@@ -4,6 +4,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
+from two_feeds import write_two_feeds
 
 from kyoshift.adapters.kyoto_toilets import SOURCE
 from kyoshift.domain.models import (
@@ -18,6 +19,12 @@ from kyoshift.domain.models import (
 def no_local_feeds(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     """Tests never read feeds that a developer has downloaded."""
     monkeypatch.setenv("KYOSHIFT_GTFS_DIR", str(tmp_path / "no-feeds"))
+
+
+@pytest.fixture
+def two_feeds(tmp_path: Path) -> Path:
+    write_two_feeds(tmp_path)
+    return tmp_path
 
 
 @pytest.fixture

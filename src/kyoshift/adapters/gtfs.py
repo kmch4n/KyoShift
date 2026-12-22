@@ -13,6 +13,7 @@ from collections import defaultdict
 from collections.abc import Callable, Iterator, Set
 from dataclasses import dataclass
 from datetime import date
+from functools import lru_cache
 from pathlib import Path
 
 from kyoshift.domain.timetable import Call, Feed, Route, Service, Stop, Trip
@@ -161,6 +162,7 @@ def _read(archive: _Archive, feed_id: str) -> Feed:
     )
 
 
+@lru_cache(10_000)  # A feed repeats the same few values in most rows.
 def _integer(value: str) -> int:
     """Stricter than int(), which accepts underscores and other digits."""
     if not re.fullmatch(r"\d{1,9}", value, re.ASCII):
@@ -284,6 +286,7 @@ def _services(archive: _Archive) -> dict[str, Service]:
     return services
 
 
+@lru_cache(10_000)
 def _seconds(value: str) -> int:
     if not (match := TIME.fullmatch(value)):
         raise ValueError

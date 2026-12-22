@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 
 import pytest
 from reference import search as judge
-from reference.generate import generate, generate_lines, place
+from reference.generate import generate, generate_lines, generate_shuttles, place
 from reference.planted import stop_at
 
 from kyoshift.domain import rounds
@@ -197,18 +197,28 @@ def test_lines_with_several_trips_equal_the_judge() -> None:
     assert options > 1000
 
 
-def test_ruling_out_by_final_options_changes_nothing(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    """Small networks never pile up labels, so rule them out in every step."""
+def always_crowded(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Small networks never pile up labels, so treat every step as if they did."""
     monkeypatch.setattr(rounds, "CROWD", -1)
     monkeypatch.setattr(rounds, "STEP_SECONDS", 60)
-    for make in (generate, generate_lines):
-        for seed in range(1000):
+    monkeypatch.setattr(rounds, "CROWDED_STEP", 0)
+    monkeypatch.setattr(rounds, "SPREADS", (0, 300, 900))
+
+
+@pytest.mark.parametrize("step", [60, 600])
+def test_shortcuts_for_crowded_searches_change_nothing(
+    monkeypatch: pytest.MonkeyPatch, step: int
+) -> None:
+    always_crowded(monkeypatch)
+    monkeypatch.setattr(rounds, "STEP_SECONDS", step)
+    for make in (generate, generate_lines, generate_shuttles):
+        for seed in range(500):
             network, request = make(seed)
-            request = replace(request, limit=5)
+            request = replace(request, limit=1 + seed % 5)
             found = search(prepare([to_feed(network)]), to_request(request))
             assert [values(o) for o in found] == judge.solve(network, request), seed
+            for option in found:
+                check_legs(network, request, option)
 
 
 class _Listing(judge._Search):
@@ -263,8 +273,8 @@ def test_equal_values_are_shown_with_the_smallest_ids(
 ) -> None:
     choices = 0
     for seed in range(1000):
-        monkeypatch.setattr(rounds, "CROWD", -1 if seed % 2 else 5_000)
-        monkeypatch.setattr(rounds, "STEP_SECONDS", 60 if seed % 2 else 600)
+        if seed == 500:
+            always_crowded(monkeypatch)
         network, request = generate(seed)
         # Copies under other names, sorting before and after the original.
         copies = (
@@ -356,6 +366,55 @@ def test_final_option_does_not_rule_out_more_rides_that_end_sooner(
     timetable = prepare([feed_of(*trips, stops=(A, B, C, end))])
     request = ask(place(A), place(end), at=700, arrive_by=True)
     assert brief(search(timetable, request)) == [(650, 700, 1, 0), (600, 650, 3, 0)]
+
+
+@pytest.mark.parametrize("arrive_by", [True, False])
+def test_walk_past_the_part_searched_does_not_hide_a_sooner_journey(
+    monkeypatch: pytest.MonkeyPatch, arrive_by: bool
+) -> None:
+    # Riding on from A ends early, so A is searched first; walking from it ends
+    # after the journey by way of Q, which that first part does not reach.
+    monkeypatch.setattr(rounds, "CROWDED_STEP", 0)
+    spots = {"o": -9000, "d": 0, "a": 800, "q": -850, "m": 20_000, "n": 30_000}
+    at = {name: stop_at(name, metres) for name, metres in spots.items()}
+    rides = ["o600m602", "m604n606", "n608d610", "o600a630", "a632d640", "o600q627"]
+    trips = []
+    for ride in rides:
+        calls: tuple[tuple[judge.Stop, int], ...]
+        calls = (at[ride[0]], int(ride[1:4])), (at[ride[4]], int(ride[5:]))
+        if not arrive_by:  # The same map, mirrored in time around 700.
+            calls = tuple((stop, 1400 - minute) for stop, minute in calls[::-1])
+        trips.append(trip(ride, *calls))
+    timetable = prepare([feed_of(*trips, stops=tuple(at.values()))])
+    ends = [place(at["o"]), place(at["d"])]
+    request = (
+        ask(*ends, at=800, arrive_by=True) if arrive_by else ask(*ends[::-1], at=600)
+    )
+    third = (600, 644, 1, 850) if arrive_by else (756, 800, 1, 850)
+    assert brief(search(timetable, request))[2] == third
+
+
+def test_walking_all_the_way_does_not_hide_a_sooner_journey(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    stops = tuple(stop_at(f"g{n}", n * 950) for n in range(4))
+    a, b, c, d = stops
+    trips = (
+        trip("1", (a, 600), (b, 601)),
+        trip("2", (b, 603), (c, 604)),
+        trip("3", (c, 606), (d, 607)),
+    )
+    timetable = prepare([feed_of(*trips, stops=stops)])
+    request = ask(
+        *map(place, stops),
+        at=677,
+        visit_minutes=(1, 1),
+        arrive_by=True,
+        pace="slow",
+    )
+    expected = search(timetable, request)
+    monkeypatch.setattr(rounds, "CROWDED_STEP", 0)
+    assert search(timetable, request) == expected
 
 
 def test_tie_goes_to_the_smallest_trip_then_stop() -> None:

@@ -11,8 +11,13 @@
    find the latest clocks from which a journey still ends sooner. Later steps
    leave earlier, so a label past those clocks is dropped unless it can still
    save a ride or walking.
+4. When one step alone piles up labels, it starts again, looking only slightly
+   past the earliest possible end, then further. Options are listed by departure
+   and then by end, so once enough leave at the latest departure, none that ends
+   later can come before them.
 """
 
+import math
 from bisect import bisect_left, bisect_right
 from collections import defaultdict
 from typing import NamedTuple
@@ -21,6 +26,9 @@ from kyoshift.domain.query import MAX_RIDES, Latest, Link, Query
 
 STEP_SECONDS = 600
 CROWD = 5_000
+CROWDED_STEP = 10_000
+MOST_LABELS = 60_000  # Usually one to four seconds of work.
+SPREADS = (1_800, 7_200)  # Seconds past the earliest end to look at first.
 NEVER = -(10**9)
 
 
@@ -46,6 +54,7 @@ class _Bounds(NamedTuple):
     alight: list[list[Latest]]
     leave: list[int]  # Leaving each place to ride.
     departure: int
+    end: int  # When the journey must be over.
 
 
 class _Rival(NamedTuple):
@@ -53,7 +62,15 @@ class _Rival(NamedTuple):
 
     rides: int
     metres: int
-    bounds: _Bounds  # Latest clocks that end before it does.
+    bounds: _Bounds  # Latest clocks whose journeys it does not rule out.
+
+
+class SearchTooLarge(Exception):
+    """The answer would take too much work; there is no partial answer."""
+
+
+class _Crowded(Exception):
+    """A step made more labels than it is worth finishing in one go."""
 
 
 def _matched(bag: list[Label], label: Label) -> bool:
@@ -81,10 +98,81 @@ def _keep(bag: list[Label], label: Label) -> bool:
     return True
 
 
+def _bounds(query: Query, end: int) -> _Bounds:
+    near, links = query.near, query.links
+    start, count = query.start, query.segments
+    board: list[list[Latest]] = [[{}, {}, {}] for _ in range(count)]
+    alight: list[list[Latest]] = [[{}, {}, {}] for _ in range(count)]
+    leave = [NEVER] * count + [end]
+    for i in reversed(range(count)):
+        finish = max(
+            leave[j] - links[i + 1, j].seconds
+            for j in range(i + 1, count + 1)
+            if (i + 1, j) in links
+        )
+        for used in reversed(range(MAX_RIDES)):
+            latest = {stop: finish - link.seconds for stop, link in near[i + 1].items()}
+            if used + 1 < MAX_RIDES:
+                _before_changes(query, board[i][used + 1], latest)
+            latest = {a: time for a, time in latest.items() if time >= start}
+            alight[i][used] = latest
+            board[i][used] = _latest_boardings(query, latest)
+        leave[i] = max(
+            (
+                board[i][0].get(stop, NEVER) - link.seconds
+                for stop, link in near[i].items()
+            ),
+            default=NEVER,
+        )
+    departure = max(
+        leave[j] - links[0, j].seconds for j in range(count + 1) if (0, j) in links
+    )
+    return _Bounds(board, alight, leave, departure, end)
+
+
+def _before_changes(query: Query, board: Latest, latest: Latest) -> None:
+    """Raise the latest arrivals to those that still catch a next ride."""
+    pace, changes = query.pace, query.opposite.changes
+    for b, time in board.items():
+        for a, _, seconds in changes[b]:
+            before = time - seconds[pace]
+            if before > latest.get(a, NEVER):
+                latest[a] = before
+
+
+def _latest_boardings(query: Query, alight: Latest) -> Latest:
+    start, runs = query.start, query.runs
+    # The last trip in time for each place where a run is worth leaving.
+    useful: defaultdict[int, dict[int, int]] = defaultdict(dict)
+    for stop, time in alight.items():
+        for run, position, arrivals in query.alightings(stop):
+            trip = bisect_right(arrivals, time - runs[run].offset) - 1
+            if trip >= 0:
+                useful[run][position] = trip
+    latest: Latest = {}
+    for run, trips in useful.items():
+        pattern, offset, _ = runs[run]
+        trip = -1
+        for position in range(max(trips), -1, -1):
+            if trip >= 0 and pattern.can_board[position]:
+                time = pattern.departures[position][trip] + offset
+                if time >= start and time > latest.get(pattern.stops[position], NEVER):
+                    latest[pattern.stops[position]] = time
+            trip = max(trip, trips.get(position, -1))
+    return latest
+
+
+def _copy(segments: list[Bags]) -> list[Bags]:
+    return [{stop: bag[:] for stop, bag in bags.items()} for bags in segments]
+
+
 class Rounds:
-    def __init__(self, query: Query) -> None:
-        self.query = query
-        self.bounds = self._bounds(query.end)
+    def __init__(self, query: Query, opposite: Query) -> None:
+        self.query, self.opposite = query, opposite
+        self.bounds = _bounds(query, query.end)
+        self.ends: dict[int, _Bounds] = {}
+        self.work = 0  # Labels made so far.
+        self.spare: float = CROWDED_STEP  # Labels this step may still make.
         segments = range(query.segments)
         self.rivals: list[_Rival] = []
         self.rides_after = [self._rides_after(i) for i in segments]
@@ -100,21 +188,62 @@ class Rounds:
     def best(self, limit: int) -> list[Label]:
         """Return the first values in order, latest departure first."""
         start, before = self.query.start, self.bounds.departure + 1
-        sooner: dict[int, _Bounds] = {}
         while len(self.found) < limit and before > start:
             cutoff = max(start, before - STEP_SECONDS)
-            self._step(cutoff, before)
+            self._search(cutoff, before, limit)
             # Skip hours without service, such as the night, in one step.
             before = self._departure_before(cutoff) + 1
             if len(self.found) < limit and before > start and self._is_crowded():
-                for time in {label.time for label in self.found} - sooner.keys():
-                    sooner[time] = self._bounds(time - 1)
                 self.rivals = [
-                    _Rival(label.rides, label.metres, sooner[label.time])
-                    for label in self.found
+                    self._rival(label, label.time - 1) for label in self.found
                 ]
         self.found.sort(key=lambda v: (v.lateness, v.time, v.rides, v.metres))
         return self.found[:limit]
+
+    def _search(self, cutoff: int, before: int, limit: int) -> None:
+        """Take one step, in parts by when the journey ends if it is crowded."""
+        query, bounds, rivals = self.query, self.bounds, self.rivals
+        found, at_place = self.found[:], [bag[:] for bag in self.at_place]
+        ready, arrived = _copy(self.ready), _copy(self.arrived)
+
+        def again(end_bounds: _Bounds) -> None:
+            self.found, self.at_place = found[:], [bag[:] for bag in at_place]
+            self.ready, self.arrived = _copy(ready), _copy(arrived)
+            self.fresh_at_place = [[] for _ in at_place]
+            self.fresh_ready = [[] for _ in at_place]
+            self.bounds, self.spare = end_bounds, math.inf
+            self._step(cutoff, before)
+            self.bounds = bounds
+
+        self.spare = CROWDED_STEP
+        try:
+            self._step(cutoff, before)
+            return
+        except _Crowded:
+            pass
+        latest = before - 1
+        earliest = -_bounds(self.opposite, -latest).departure
+        for spread in SPREADS:
+            if (end := earliest + spread) >= query.end:
+                break
+            again(_bounds(query, end))
+            leading = [label for label in self.found if -label.lateness >= latest]
+            if len(leading) >= limit:
+                return
+            # Nothing leaves later than these, so they rule out what ends later.
+            # They must be found again, as their labels are needed for tracing.
+            self.rivals = rivals + [
+                self._rival(label, label.time)
+                for label in leading
+                if label not in found
+            ]
+        again(bounds)
+
+    def _rival(self, label: Label, end: int) -> _Rival:
+        """An option that rules out journeys ending after a clock."""
+        if end not in self.ends:
+            self.ends[end] = _bounds(self.query, end)
+        return _Rival(label.rides, label.metres, self.ends[end])
 
     def _is_crowded(self) -> bool:
         """Whether handling more labels would cost more than ruling them out."""
@@ -149,71 +278,6 @@ class Rounds:
                 return True
         return False
 
-    def _bounds(self, end: int) -> _Bounds:
-        near, links = self.query.near, self.query.links
-        start, count = self.query.start, self.query.segments
-        board: list[list[Latest]] = [[{}, {}, {}] for _ in range(count)]
-        alight: list[list[Latest]] = [[{}, {}, {}] for _ in range(count)]
-        leave = [NEVER] * count + [end]
-        for i in reversed(range(count)):
-            finish = max(
-                leave[j] - links[i + 1, j].seconds
-                for j in range(i + 1, count + 1)
-                if (i + 1, j) in links
-            )
-            for used in reversed(range(MAX_RIDES)):
-                latest = {
-                    stop: finish - link.seconds for stop, link in near[i + 1].items()
-                }
-                if used + 1 < MAX_RIDES:
-                    self._before_changes(board[i][used + 1], latest)
-                latest = {a: time for a, time in latest.items() if time >= start}
-                alight[i][used] = latest
-                board[i][used] = self._latest_boardings(latest)
-            leave[i] = max(
-                (
-                    board[i][0].get(stop, NEVER) - link.seconds
-                    for stop, link in near[i].items()
-                ),
-                default=NEVER,
-            )
-        departure = max(
-            leave[j] - links[0, j].seconds for j in range(count + 1) if (0, j) in links
-        )
-        return _Bounds(board, alight, leave, departure)
-
-    def _before_changes(self, board: Latest, latest: Latest) -> None:
-        """Raise the latest arrivals to those that still catch a next ride."""
-        pace, changes = self.query.pace, self.query.opposite.changes
-        for b, time in board.items():
-            for a, _, seconds in changes[b]:
-                before = time - seconds[pace]
-                if before > latest.get(a, NEVER):
-                    latest[a] = before
-
-    def _latest_boardings(self, alight: Latest) -> Latest:
-        start, runs = self.query.start, self.query.runs
-        # The last trip in time for each place where a run is worth leaving.
-        useful: defaultdict[int, dict[int, int]] = defaultdict(dict)
-        for stop, time in alight.items():
-            for run, position, arrivals in self.query.alightings(stop):
-                trip = bisect_right(arrivals, time - runs[run].offset) - 1
-                if trip >= 0:
-                    useful[run][position] = trip
-        latest: Latest = {}
-        for run, trips in useful.items():
-            pattern, offset, _ = runs[run]
-            trip = -1
-            for position in range(max(trips), -1, -1):
-                if trip >= 0 and pattern.can_board[position]:
-                    time = pattern.departures[position][trip] + offset
-                    if time >= start and time > latest.get(
-                        pattern.stops[position], NEVER
-                    ):
-                        latest[pattern.stops[position]] = time
-                trip = max(trip, trips.get(position, -1))
-        return latest
-
     def _departure_before(self, cutoff: int) -> int:
         """The latest time before the cutoff to set out, on foot or to ride."""
         query, found = self.query, self.query.start - 1
@@ -239,7 +303,7 @@ class Rounds:
         query = self.query
         if walk := query.links.get((0, query.segments)):
             departure = query.end - walk.seconds
-            if cutoff <= departure < before:
+            if cutoff <= departure < before and query.end <= self.bounds.end:
                 _keep(self.found, Label(query.end, -departure, 0, walk.metres))
         for i in range(query.segments):
             for label in self.fresh_at_place[i]:
@@ -262,6 +326,15 @@ class Rounds:
                 return
             if _keep(self.ready[i].setdefault(stop, []), moved):
                 self.fresh_ready[i].append((stop, moved))
+                self._count()
+                self.spare -= 1
+                if self.spare < 0:
+                    raise _Crowded
+
+    def _count(self) -> None:
+        self.work += 1
+        if self.work > MOST_LABELS:
+            raise SearchTooLarge
 
     def _first_boardings(self, i: int, cutoff: int, before: int) -> _Boarded:
         """Board every trip that starts a journey after walking to place `i`."""
@@ -332,6 +405,7 @@ class Rounds:
                                 continue
                             if _keep(bag, label):
                                 reached.append((stop, label))
+                                self._count()
                                 self._complete(i, stop, label)
                 while waiting < len(entries) and entries[waiting][0] == position:
                     _, d, r, m, used = entries[waiting][1]
@@ -346,7 +420,7 @@ class Rounds:
         if link and egress:
             t, d, r, m, _ = label
             time = t + egress.seconds + link.seconds
-            if time <= self.query.end:
+            if time <= self.bounds.end:
                 _keep(self.found, Label(time, d, r, m + egress.metres + link.metres))
 
     def _visit(self, i: int, stop: int, label: Label) -> None:

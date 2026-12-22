@@ -5,12 +5,14 @@ import logging
 import unicodedata
 from collections.abc import Iterable
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 from pydantic import ValidationError
 
 from kyoshift.adapters.gtfs import FeedError, read_feed
+from kyoshift.domain.network import prepare
+from kyoshift.domain.services import ServiceDays, service_days
 from kyoshift.domain.stops import StopGroup, group_stops
 from kyoshift.domain.timetable import Feed
 from kyoshift.feeds import ARCHIVE, FEEDS, MANIFEST, FeedConfig, FeedManifest
@@ -44,10 +46,24 @@ class TransitData:
             if loaded.feed is not None
             for group in group_stops(loaded.feed)
         )
+        self.groups = {group.id: group for group in self._groups}
+        self.timetable = prepare(
+            loaded.feed for loaded in self.feeds if loaded.feed is not None
+        )
 
     def require(self, today: date) -> None:
         if not self.feeds or not all(feed.usable_on(today) for feed in self.feeds):
             raise TransitUnavailable
+
+    def service_days(self, start: datetime, end: datetime) -> list[ServiceDays]:
+        """Per feed, the service days that a journey in [start, end] can use."""
+        timetable = self.timetable
+        return [
+            service_days(feed, start, end, last_call)
+            for feed, last_call in zip(
+                timetable.feeds, timetable.last_calls, strict=True
+            )
+        ]
 
     def search_stops(self, query: str) -> list[StopGroup]:
         """Exact names first, then names starting with, then containing, the query."""

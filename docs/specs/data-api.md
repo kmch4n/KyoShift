@@ -16,12 +16,13 @@ Status: accepted implementation scope following the API-first direction and [sou
 | `GET /v1/sources` | Source descriptions and integration state, including conditional and reference-only sources. No credential values or implied live availability. |
 | `GET /v1/facilities` | Paginated toilet snapshot search: optional name/address `q`, equipment booleans, and paired `lat`/`lon`. Optional `radius_m` requires coordinates; default radius with coordinates is 1000 m, maximum 10000 m. `limit` 1–100 (default 20), `offset` >= 0. |
 | `GET /v1/stops?q=京都&limit=10` | Stop and station name search in the local feeds; `q` must be nonblank and <= 100 characters, `limit` 1–50. Width, case and spaces are ignored, and a subway station also matches with a trailing `駅`. Exact names come first, then prefixes, then other matches. Returns group ID, name, mode, coordinates and platforms, plus the sources of both feeds. See [transit data](transit-data.md). |
+| `POST /v1/journeys` | Timetable journeys between two places with up to three visits, leaving after or arriving by a time. See [journey planning](journey-planning.md). |
 
-Facility results include total matches before pagination. Without coordinates, order by namespaced ID and return null distance. With coordinates, exclude missing coordinates, filter using unrounded Haversine distance, sort by distance then ID, and label distance `straight_line`. Do not estimate walking time or determine whether a bus can be caught.
+Facility results include total matches before pagination. Without coordinates, order by namespaced ID and return null distance. With coordinates, exclude missing coordinates, filter using unrounded Haversine distance, sort by distance then ID, and label distance `straight_line`. The facility search does not estimate walking time.
 
-Failures: invalid query combinations/values return 422; unusable transit data returns 503 with code `transit_data_unavailable`. Errors contain no file paths or credential values.
+Failures: invalid query combinations/values return 422 with the location and reason, never the value or unknown field name sent; unusable transit data returns 503 with code `transit_data_unavailable`. Errors contain no file paths or credential values.
 
-Examples: `GET /v1/facilities?q=清水&wheelchair=true`, `GET /v1/facilities?lat=34.9858&lon=135.7588&radius_m=1000`, and `GET /v1/stops?q=京都駅` are independent reusable searches, not a combined journey planner.
+Examples: `GET /v1/facilities?q=清水&wheelchair=true`, `GET /v1/facilities?lat=34.9858&lon=135.7588&radius_m=1000`, and `GET /v1/stops?q=京都駅` are independent reusable searches. Their IDs can be used as places in `POST /v1/journeys`.
 
 ## Import and verification
 

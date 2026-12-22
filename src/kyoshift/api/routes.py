@@ -1,11 +1,15 @@
 """HTTP validation and source delivery; domain search remains reusable."""
 
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from datetime import date
+from threading import BoundedSemaphore
 from typing import Annotated
 
 from fastapi import APIRouter, HTTPException, Query
 
+from kyoshift.api.journey_models import JourneyRequest, JourneyResponse
+from kyoshift.api.journeys import Places, plan
 from kyoshift.catalog import feed_source, source_catalog
 from kyoshift.domain.facilities import search_facilities
 from kyoshift.domain.models import (
@@ -22,11 +26,19 @@ from kyoshift.domain.models import (
 from kyoshift.domain.stops import StopGroup
 from kyoshift.transit import TransitData, TransitUnavailable
 
+MAX_SEARCHES = 2
+MAX_WAITING = 8
+SEARCH_WAIT_SECONDS = 5.0
+
 
 def build_router(
     snapshot: FacilitySnapshot, transit: TransitData, today: Callable[[], date]
 ) -> APIRouter:
     router = APIRouter(prefix="/v1")
+    places = Places(transit, snapshot)
+    # Waiting takes a worker thread, which the other endpoints need too.
+    admitted = BoundedSemaphore(MAX_SEARCHES + MAX_WAITING)
+    searching = BoundedSemaphore(MAX_SEARCHES)
 
     @router.get("/sources", response_model=SourcesResponse)
     def sources() -> SourcesResponse:
@@ -76,12 +88,7 @@ def build_router(
     ) -> StopResponse:
         if not q.strip():
             raise HTTPException(422, detail="q must not be blank")
-        try:
-            transit.require(today())
-        except TransitUnavailable:
-            raise HTTPException(
-                503, detail={"code": "transit_data_unavailable"}
-            ) from None
+        require_transit(transit, today())
         found = transit.search_stops(q)
         return StopResponse(
             data=[stop_record(group) for group in found[:limit]],
@@ -89,7 +96,30 @@ def build_router(
             sources=[feed_source(loaded) for loaded in transit.feeds],
         )
 
+    @router.post("/journeys", response_model=JourneyResponse)
+    def journeys(wanted: JourneyRequest) -> JourneyResponse:
+        require_transit(transit, today())
+        with turn(admitted, 0), turn(searching, SEARCH_WAIT_SECONDS):
+            return plan(wanted, transit, places)
+
     return router
+
+
+@contextmanager
+def turn(places: BoundedSemaphore, seconds: float) -> Iterator[None]:
+    if not places.acquire(timeout=seconds):
+        raise HTTPException(503, detail={"code": "busy"}, headers={"Retry-After": "5"})
+    try:
+        yield
+    finally:
+        places.release()
+
+
+def require_transit(transit: TransitData, today: date) -> None:
+    try:
+        transit.require(today)
+    except TransitUnavailable:
+        raise HTTPException(503, detail={"code": "transit_data_unavailable"}) from None
 
 
 def stop_record(group: StopGroup) -> StopGroupRecord:
