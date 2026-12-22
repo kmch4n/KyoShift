@@ -52,6 +52,22 @@ test("two quick taps on the back button stay on the page", async ({ page }) => {
     await expect(page.locator("#input")).toBeVisible();
 });
 
+test("the back button works after a reload and a step forward", async ({ page }) => {
+    await open(page);
+    await fromTo(page);
+    await search(page);
+    await expect(page.locator(".plate")).toBeVisible();
+    await page.goBack();
+    await page.reload();
+    await page.goForward();
+    await fromTo(page);
+    await search(page);
+    await expect(page.locator(".plate")).toBeVisible();
+    await page.getByRole("button", { name: "条件を変える" }).click();
+    await expect(page.locator("#input")).toBeVisible();
+    await expect(page.locator("#result")).toBeHidden();
+});
+
 test("editing a chosen place drops the choice", async ({ page }) => {
     await open(page);
     await fromTo(page);
@@ -114,6 +130,7 @@ test("the nearest toilets come first and the rest on request", async ({ page }) 
     // A tap anywhere on a row chooses it and folds the list; arrow keys do not.
     await page.locator(".toilet__more").nth(1).click();
     await expect(page.locator(".toilet")).toHaveCount(1);
+    await expect(page.locator(".toilet input")).toBeFocused();
     await expect(page.getByRole("radio", { name: "時間不明トイレ" })).toBeChecked();
     await expect(page.getByText("今使えるかどうかは分かりません")).toBeVisible();
     await page.getByRole("button", { name: "ほかのトイレを選ぶ" }).click();
@@ -179,6 +196,24 @@ test("a failed toilet list can be asked for again", async ({ page }) => {
     await page.unroute("**/v1/facilities?*");
     await page.getByRole("button", { name: "もう一度調べる" }).click();
     await expect(page.locator(".toilet")).toHaveCount(5);
+});
+
+test("leaving a field during a slow search leaves no stale message", async ({
+    page,
+}) => {
+    await open(page);
+    const field = page.getByRole("combobox", { name: "出発" });
+    await field.fill(STATION);
+    await expect(page.getByRole("option")).toHaveCount(1);
+    await field.press("Escape");
+    await search(page);
+    await expect(page.getByText("候補の中から選んでください")).toBeVisible();
+    await page.route("**/v1/stops?*", () => {});
+    await field.click();
+    await expect(page.getByText("候補を調べています")).toBeVisible();
+    await field.blur();
+    await expect(page.getByText("候補を調べています")).toHaveCount(0);
+    await expect(field).not.toHaveAttribute("aria-invalid");
 });
 
 test("a slow stop search says that it is working", async ({ page }) => {

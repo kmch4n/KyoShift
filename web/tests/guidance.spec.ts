@@ -139,6 +139,38 @@ test("leaving now means the moment of each search", async ({ page }) => {
     await expect(page.locator(".plate__date")).toHaveText("12月24日（木）");
 });
 
+test("a repeated search compares and marks days from its own moment", async ({
+    page,
+}) => {
+    await open(page);
+    await fromTo(page);
+    await addLuggage(page);
+    await search(page);
+    await expect(page.locator(".cost__sum")).toHaveText("寄り道で +40分");
+    const arrival = await page.locator(time).textContent();
+    await page.goBack();
+
+    await page.clock.setFixedTime(new Date("2026-12-23T10:15:00+09:00"));
+    const sent: unknown[] = [];
+    page.on("request", (request) => {
+        if (request.url().endsWith("/v1/journeys")) {
+            sent.push(request.postDataJSON().time.depart_after);
+        }
+    });
+    await page.goForward();
+    await expect(page.locator(".cost__sum")).toBeVisible();
+    expect(sent).toEqual(Array(2).fill("2026-12-23T10:15:00+09:00"));
+    expect(arrival).toBe("11:20着");
+
+    // From the next morning, that day is no longer "the next day".
+    await page.goBack();
+    await page.clock.setFixedTime(new Date("2026-12-24T09:00:00+09:00"));
+    await page.goForward();
+    await expect(page.locator(".plate__date")).toHaveText("12月24日（木）");
+    await expect(page.locator(".cost__sum")).toBeVisible();
+    await expect(page.locator("#result")).not.toContainText("翌日");
+});
+
 test("an abandoned search is cancelled and never shows its answer", async ({
     page,
 }) => {

@@ -232,7 +232,9 @@ export function toilet(remove: () => void): VisitBlock {
                     chosen = item;
                     say(PUBLISHED);
                     // Arrow keys choose while browsing, so they keep the list open.
-                    if (pointed) show("chosen");
+                    if (!pointed) return;
+                    show("chosen");
+                    element.querySelector("input")?.focus();
                 },
             }),
             h("span", { class: "toilet__name", id: `${id}-name` }, item.name),

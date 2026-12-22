@@ -138,7 +138,7 @@ function rides(option: Option): string {
 }
 
 /** What the errands cost against going directly, in the traveller's own terms. */
-function cost(option: Option, direct: Option, trip: Trip): HTMLElement {
+function cost(option: Option, direct: Option, trip: Trip): HTMLElement[] {
     const minutes = trip.arriveBy
         ? minutesBetween(option.departure, direct.departure)
         : minutesBetween(direct.arrival, option.arrival);
@@ -148,9 +148,7 @@ function cost(option: Option, direct: Option, trip: Trip): HTMLElement {
             : minutes < 0
               ? `直接行くより${-minutes}分${trip.arriveBy ? "遅く出られる" : "早く着く"}`
               : `寄り道で${trip.arriveBy ? ` ${minutes}分早く出発` : ` +${minutes}分`}`;
-    return h(
-        "div",
-        { class: "cost" },
+    return [
         h("p", { class: "cost__sum" }, text),
         h(
             "p",
@@ -159,7 +157,7 @@ function cost(option: Option, direct: Option, trip: Trip): HTMLElement {
             time(trip.arriveBy ? direct.departure : direct.arrival, trip),
             trip.arriveBy ? " 発" : " 着",
         ),
-    );
+    ];
 }
 
 function warnings(option: Option): Node[] {
@@ -174,9 +172,10 @@ function comparison(
     direct: Promise<Option | null>,
     trip: Trip,
 ): HTMLElement {
-    const slot = h("div", { class: "cost" }, h("p", {}, "直接行く場合と比べています"));
+    const waiting = h("p", {}, "直接行く場合と比べています");
+    const slot = h("div", { class: "cost", role: "status" }, waiting);
     void direct.then((found) =>
-        found ? slot.replaceWith(cost(option, found, trip)) : slot.remove(),
+        found ? slot.replaceChildren(...cost(option, found, trip)) : slot.remove(),
     );
     return slot;
 }

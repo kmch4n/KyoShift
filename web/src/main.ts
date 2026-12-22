@@ -226,6 +226,7 @@ async function run(wanted: Search): Promise<void> {
 }
 
 function showResult(search: Search): void {
+    leaving = false;
     inputView.hidden = true;
     resultView.hidden = false;
     // The browser keeps titles in its history, so this one names no place.
@@ -255,6 +256,8 @@ window.addEventListener("popstate", (event) => {
     if ((event.state as { view?: string } | null)?.view === "result" && last) {
         return showResult(last);
     }
+    // After a reload, going forward finds a result that is no longer known.
+    history.replaceState(null, "");
     showInput();
     byId("input-title").focus();
 });

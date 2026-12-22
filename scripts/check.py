@@ -31,7 +31,8 @@ GROUPS = (
             ("pnpm", "run", "format:check"),
             ("pnpm", "run", "types"),
             ("pnpm", "run", "build"),
-            ("pnpm", "run", "test"),
+            # Without pnpm in between, so that stopping it also stops its browsers.
+            ("node_modules/.bin/playwright", "test"),
         ),
     ),
 )
@@ -74,7 +75,7 @@ class Group:
 
     def stop(self) -> None:
         if self.process is not None and self.process.poll() is None:
-            self.process.terminate()
+            self.process.send_signal(signal.SIGINT)  # Playwright cleans up on this.
             self.process.wait()
 
     def text(self) -> bytes:

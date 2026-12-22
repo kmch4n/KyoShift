@@ -123,6 +123,7 @@ export class PlaceField {
         const text = this.input.value.trim();
         if (this.stop || !text || !this.list.hidden) return;
         this.cancel();
+        this.say(null);
         void this.search(text);
     }
 
