@@ -41,6 +41,7 @@ class _Builder:
         self.min_change: dict[tuple[str, str], int] = {}
         self.forbidden: set[tuple[str, str]] = set()
         self.spoilt = False
+        self.walked = False  # The previous segment had no ride.
 
     def spoil(self, chance: float) -> bool:
         """Break the journey at most once, so that one rule alone decides it."""
@@ -80,7 +81,10 @@ class _Builder:
             chosen = self.stop(metres + apart)
         pair = (last.id, chosen.id)
         kind = rng.random()
-        if kind < 0.3:
+        if self.walked:  # Only a long change time still matters after the walk.
+            self.min_change[pair] = 1500
+            self.walked = False
+        elif kind < 0.3:
             self.min_change[pair] = rng.choice((60, 420, 720))
         elif kind < 0.4:
             self.min_change[pair[::-1]] = rng.choice((420, 720))
@@ -106,10 +110,11 @@ def planted(rng: random.Random) -> tuple[Network, Request]:
             clock += visits[-1]
         between_visits = 0 < segment < segments - 1
         if between_visits and rng.random() < 0.4:
-            distance = rng.choice((300, 999))
+            distance = rng.choice((50, 50, 300, 999))
             here = (max(here) + distance,)
             clock += build.walk(distance)
             places.append(here)
+            build.walked = True
             continue
         first = len(build.rides)
         for ride in range(rng.choice((1, 1, 2, 2, 3, 3, 4))):

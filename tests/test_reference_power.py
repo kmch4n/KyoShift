@@ -46,6 +46,13 @@ FAULTS = {
         "                    (ready.alighted.stop, stop) in self.network.forbidden\n"
         "                ):",
     ),
+    "alighting forgotten after a walked segment": (
+        "self.arrive(at + 1, self.walked(state, distance))",
+        "last = state.alighted and Alighted(state.alighted.stop, 0)\n"
+        "            _, _, *rest = self._rest(state)\n"
+        "            state = State(state.clock, state.departure, last, *rest)\n"
+        "            self.arrive(at + 1, self.walked(state, distance))",
+    ),
     "type 3 ignored": ("if (a, b) in self.network.forbidden", "if False"),
     "type 3 reversed": ("if (a, b) in self", "if (b, a) in self"),
     "feed minimum ignored": ("min_change.get((a, b), 0)", "min_change.get((), 0)"),

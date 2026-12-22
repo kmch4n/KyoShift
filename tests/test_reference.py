@@ -195,6 +195,15 @@ def test_change_time_after_a_visit_includes_the_walk(
     assert [v.arrival // 60 for v in result] == ([630] if caught else [])
 
 
+@pytest.mark.parametrize(("departs", "caught"), [(625, True), (624, False)])
+def test_change_time_outlasts_a_walked_segment(departs: int, caught: bool) -> None:
+    # Two visits of 1 minute and two walks of 1 minute end at 614.
+    trips = [trip("1", (A, 600), (B, 610)), trip("2", (B, departs), (C, 640))]
+    via = (A, B, stop_at("near", 5050), C)
+    found = run(trips, *via, visits=(1, 1), min_change={("b", "b"): 900})
+    assert found == ([(600, 640, 2, 100)] if caught else [])
+
+
 def test_transfer_rules_have_a_direction() -> None:
     b1, b2 = stop_at("b1", 5000), stop_at("b2", 5030)
     trips = [trip("1", (A, 600), (b1, 610)), trip("2", (b2, 613), (C, 620))]
