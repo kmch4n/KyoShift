@@ -52,7 +52,7 @@ The footer shows the Public Transportation Open Data Center notice, feed version
 
 - Designed at 360 px first; usable to 1440 px. Touch targets at least 44 px.
 - WCAG 2.2 AA: keyboard operation, visible focus, labelled fields, results announced, no meaning by color alone, `prefers-reduced-motion` respected.
-- Entered places and labels stay in page memory. No analytics, cookies or third-party requests.
+- Entered places and labels stay in page memory, out of the address, the browser history and the page title. No analytics, cookies or third-party requests.
 - Loading, empty, error and offline states are designed, not defaults.
 
 ## Technology

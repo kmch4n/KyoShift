@@ -1,5 +1,6 @@
 """Run the same non-mutating verification steps locally and in CI."""
 
+import signal
 import subprocess
 import sys
 import tempfile
@@ -81,7 +82,12 @@ class Group:
         return self.output.read()
 
 
+def interrupted(signum: int, frame: object) -> None:
+    raise SystemExit(128 + signum)
+
+
 def main() -> int:
+    signal.signal(signal.SIGTERM, interrupted)  # So that the groups are stopped too.
     if not (WEB / "node_modules").is_dir():
         print("web tools missing; run: pnpm --dir web install --frozen-lockfile")
         return 1

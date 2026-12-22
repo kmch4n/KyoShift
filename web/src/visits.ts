@@ -9,6 +9,8 @@ export interface Errand {
     label: string;
     /** Where the traveller walks to; the API leaves it to the caller. */
     placeName: string;
+    /** What is published about the place, for the traveller to judge. */
+    note?: string;
 }
 
 export interface VisitBlock {
@@ -157,6 +159,10 @@ const EQUIPMENT = {
 
 const PUBLISHED = "掲載時点の情報です。今使えるかどうかは分かりません。";
 
+function hours(item: Facility): string {
+    return `利用時間 ${item.opening_hours_text ?? "不明"}`;
+}
+
 interface Row {
     item: Facility;
     element: HTMLElement;
@@ -233,11 +239,7 @@ export function toilet(remove: () => void): VisitBlock {
             h(
                 "span",
                 { class: "toilet__more", id: `${id}-more` },
-                h(
-                    "span",
-                    {},
-                    `直線で約${distance}m、利用時間 ${item.opening_hours_text ?? "不明"}`,
-                ),
+                h("span", {}, `直線で約${distance}m、${hours(item)}`),
                 h("span", {}, equipment.join("、")),
             ),
         );
@@ -309,6 +311,7 @@ export function toilet(remove: () => void): VisitBlock {
             minutes: minutes.value(),
             label: chosen!.name,
             placeName: chosen!.name,
+            note: hours(chosen!),
         }),
     };
 }

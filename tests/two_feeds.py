@@ -49,7 +49,7 @@ def write_two_feeds(root: Path, valid_to: dict[str, str] | None = None) -> None:
         "kyoto-city-bus",
         (valid_to or {}).get("kyoto-city-bus", "20270331"),
         stops=STOPS + "l,荷物前,35.05,135.75,,,A\nt,試験寺,35.10,135.75,,,\n",
-        routes=route.format("試験206", 3),
+        routes=route.format("試験２０６", 3),
         trips=head + "".join(f"r,wk,{name},試験寺\n" for name, _ in BUS),
         stop_times=rows(*BUS),
         **common,

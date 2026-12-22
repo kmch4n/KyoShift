@@ -10,7 +10,9 @@ Type=exec
 DynamicUser=yes
 WorkingDirectory=/srv/kyoshift/app
 Environment=KYOSHIFT_GTFS_DIR=/srv/kyoshift/gtfs PYTHONDONTWRITEBYTECODE=1
-ExecStart=/srv/kyoshift/app/.venv/bin/uvicorn kyoshift.api.app:create_app --factory --host 127.0.0.1 --port 8094 --no-access-log --limit-concurrency 20
+# KYOSHIFT_CONTACT is set here, outside the public repository.
+EnvironmentFile=/srv/kyoshift/site.env
+ExecStart=/srv/kyoshift/app/.venv/bin/uvicorn kyoshift.api.app:create_app --factory --host 127.0.0.1 --port 8094 --no-access-log --limit-concurrency 100
 Restart=always
 RestartSec=10
 MemoryMax=1G

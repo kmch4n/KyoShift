@@ -92,6 +92,8 @@ function check(): { focus(): void } | null {
 }
 
 interface Search {
+    /** Leave now, whenever the search runs, also when it is repeated. */
+    now: boolean;
     trip: Trip;
     wanted: JourneyRequest;
     direct: JourneyRequest | null;
@@ -102,7 +104,8 @@ function read(): Search {
     const to = destination.stop!;
     const place = (id: string): PlaceInput => ({ stop_group_id: id });
     const errands = blocks.map((block) => block.read());
-    const asked = withOffset(when() === "now" ? nowInJapan() : moment.value);
+    const now = when() === "now";
+    const asked = withOffset(now ? nowInJapan() : moment.value);
     const arriveBy = when() === "arrive";
     const wanted: JourneyRequest = {
         origin: place(from.id),
@@ -116,6 +119,7 @@ function read(): Search {
         limit: OPTIONS,
     };
     return {
+        now,
         trip: {
             origin: stopName(from),
             destination: stopName(to),
@@ -131,7 +135,21 @@ function read(): Search {
     };
 }
 
+/** A search from "now" that is repeated later must not offer departed services. */
+function atThisMoment(search: Search): Search {
+    if (!search.now) return search;
+    const asked = withOffset(nowInJapan());
+    const time = { depart_after: asked };
+    return {
+        ...search,
+        trip: { ...search.trip, asked },
+        wanted: { ...search.wanted, time },
+        direct: search.direct && { ...search.direct, time },
+    };
+}
+
 function showInput(): void {
+    leaving = false;
     running?.abort();
     status.textContent = "";
     document.title = TITLE;
@@ -139,7 +157,12 @@ function showInput(): void {
     inputView.hidden = false;
 }
 
+let leaving = false;
+
 function back(): void {
+    // A second tap would leave the page itself.
+    if (leaving) return;
+    leaving = true;
     history.back();
 }
 
@@ -159,7 +182,8 @@ function frame(trip: Trip, ...content: (Node | null)[]): void {
     );
 }
 
-async function run(search: Search): Promise<void> {
+async function run(wanted: Search): Promise<void> {
+    const search = atThisMoment(wanted);
     running?.abort();
     const current = new AbortController();
     running = current;
@@ -168,20 +192,22 @@ async function run(search: Search): Promise<void> {
     frame(trip, h("div", { class: "waiting" }, h("p", {}, "移動案を調べています")));
     byId("result-title").focus();
     try {
-        const [found, direct] = await Promise.all([
-            findJourneys(search.wanted, current.signal),
-            // Without the comparison the answer is still worth showing.
-            search.direct
-                ? findJourneys(search.direct, current.signal).catch(() => null)
-                : null,
-        ]);
+        // The answer never waits for the comparison, and is worth showing without it.
+        const direct =
+            search.direct &&
+            findJourneys(search.direct, current.signal).then(
+                (result) => result.options[0] ?? null,
+                () => null,
+            );
+        const found = await findJourneys(search.wanted, current.signal);
         if (current.signal.aborted) return;
-        frame(trip, ...journeys(found, direct?.options[0] ?? null, trip));
+        frame(trip, ...journeys(found, direct, trip));
         status.textContent = found.options.length
             ? `移動案が${found.options.length}件見つかりました`
             : "移動案は見つかりませんでした";
     } catch (error) {
         if (current.signal.aborted) return;
+        current.abort();
         const text = failureText(error);
         frame(
             trip,
@@ -189,7 +215,7 @@ async function run(search: Search): Promise<void> {
             canRetry(error)
                 ? h(
                       "button",
-                      { class: "btn", type: "button", click: () => void run(search) },
+                      { class: "btn", type: "button", click: () => void run(wanted) },
                       "もう一度調べる",
                   )
                 : null,
@@ -202,7 +228,8 @@ async function run(search: Search): Promise<void> {
 function showResult(search: Search): void {
     inputView.hidden = true;
     resultView.hidden = false;
-    document.title = `${search.trip.origin}から${search.trip.destination} KyoShift`;
+    // The browser keeps titles in its history, so this one names no place.
+    document.title = "移動案 KyoShift";
     window.scrollTo(0, 0);
     void run(search);
 }

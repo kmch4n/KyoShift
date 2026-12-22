@@ -16,7 +16,12 @@ test("mistakes are named at their field and the first one gets the focus", async
 }) => {
     await open(page);
     await page.getByRole("combobox", { name: "行き先" }).fill("どこか");
-    await expect(page.getByText("一致する停留所や駅がありません")).toBeVisible();
+    await expect(page.locator("#destination .help")).toHaveText(
+        "一致する停留所や駅がありません",
+    );
+    await expect(page.locator("#destination [role=status]")).toHaveText(
+        "一致する停留所や駅がありません",
+    );
     await search(page);
     await expect(page.getByRole("combobox", { name: "出発" })).toBeFocused();
     await expect(page.getByText("停留所か駅を選んでください")).toBeVisible();
@@ -26,6 +31,25 @@ test("mistakes are named at their field and the first one gets the focus", async
     await fromTo(page, STATION, STATION);
     await search(page);
     await expect(page.getByText("出発と同じ場所です")).toBeVisible();
+});
+
+test("two quick taps on the back button stay on the page", async ({ page }) => {
+    await open(page);
+    await fromTo(page);
+    await search(page);
+    await expect(page.locator(".plate")).toBeVisible();
+    await page.getByRole("button", { name: "条件を変える" }).evaluate((button) => {
+        (button as HTMLButtonElement).click();
+        (button as HTMLButtonElement).click();
+    });
+    await expect(page.getByRole("combobox", { name: "出発" })).toHaveValue(
+        `${STATION}（地下鉄）`,
+    );
+    // And it works again after the next search.
+    await search(page);
+    await expect(page.locator(".plate")).toBeVisible();
+    await page.getByRole("button", { name: "条件を変える" }).click();
+    await expect(page.locator("#input")).toBeVisible();
 });
 
 test("editing a chosen place drops the choice", async ({ page }) => {
@@ -91,11 +115,59 @@ test("the nearest toilets come first and the rest on request", async ({ page }) 
     await page.locator(".toilet__more").nth(1).click();
     await expect(page.locator(".toilet")).toHaveCount(1);
     await expect(page.getByRole("radio", { name: "時間不明トイレ" })).toBeChecked();
+    await expect(page.getByText("今使えるかどうかは分かりません")).toBeVisible();
     await page.getByRole("button", { name: "ほかのトイレを選ぶ" }).click();
     await expect(page.locator(".toilet")).toHaveCount(7);
     await page.keyboard.press("ArrowUp");
     await expect(page.getByRole("radio", { name: "試験公衆トイレ" })).toBeChecked();
     await expect(page.locator(".toilet")).toHaveCount(7);
+});
+
+test("changing the stop drops the toilet chosen near the old one", async ({ page }) => {
+    await open(page);
+    await fromTo(page);
+    await page.getByRole("button", { name: "＋トイレに寄る" }).click();
+    await choose(page, "どの停留所か駅の近くで寄るか", LUGGAGE);
+    await page.getByRole("radio", { name: "試験公衆トイレ" }).check();
+    await choose(page, "どの停留所か駅の近くで寄るか", "試験北駅");
+    await expect(page.locator(".toilet")).toHaveCount(5);
+    await search(page);
+    await expect(page.getByText("立ち寄るトイレを選んでください")).toBeVisible();
+});
+
+test("Enter that confirms a kana conversion does not send the form", async ({
+    page,
+}) => {
+    await open(page);
+    const allowed = await page
+        .getByRole("combobox", { name: "出発" })
+        .evaluate((field) =>
+            [{ isComposing: true }, { keyCode: 229 }, {}].map((how) =>
+                field.dispatchEvent(
+                    new KeyboardEvent("keydown", {
+                        key: "Enter",
+                        cancelable: true,
+                        ...how,
+                    }),
+                ),
+            ),
+        );
+    expect(allowed).toEqual([false, false, true]);
+});
+
+test("stops with the same name stay distinguishable", async ({ page }) => {
+    await open(page);
+    await page.route("**/v1/stops?*", async (route) => {
+        const response = await route.fetch();
+        const json = await response.json();
+        const [stop] = json.data;
+        const twin = { ...stop, id: "twin", platforms: [{ id: "x", label: "Z" }] };
+        await route.fulfill({ response, json: { ...json, data: [stop, twin] } });
+    });
+    await page.getByRole("combobox", { name: "出発" }).fill(LUGGAGE);
+    await expect(page.getByRole("option").nth(0)).toContainText("のりば A");
+    await page.getByRole("option").nth(1).click();
+    await expect(page.locator("#origin .help")).toHaveText("のりば Z");
 });
 
 test("a failed toilet list can be asked for again", async ({ page }) => {
@@ -202,6 +274,11 @@ test("the list closes with Escape and keeps the text", async ({ page }) => {
     await field.press("Escape");
     await expect(page.getByRole("listbox")).toBeHidden();
     await expect(field).toHaveValue(STATION);
+    await field.press("ArrowDown");
+    await expect(page.getByRole("option")).toBeVisible();
+    await field.press("Escape");
+    await field.click();
+    await expect(page.getByRole("option")).toBeVisible();
     await choose(page, "出発", STATION);
     await expect(field).toHaveValue(`${STATION}（地下鉄）`);
 

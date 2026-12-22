@@ -101,23 +101,32 @@ export class Failure extends Error {
 
 const TIMEOUT_MS = 30_000;
 
+/** Fetch JSON. Only the caller's own cancellation is passed on as it is. */
+async function load(path: string, init: RequestInit): Promise<[Response, unknown]> {
+    // AbortSignal.any would be shorter, but phones from early 2024 lack it.
+    const stop = new AbortController();
+    const cancel = (): void => stop.abort();
+    let late = false;
+    const timer = window.setTimeout(() => {
+        late = true;
+        cancel();
+    }, TIMEOUT_MS);
+    init.signal?.addEventListener("abort", cancel);
+    let response: Response | null = null;
+    try {
+        response = await fetch(path, { ...init, signal: stop.signal });
+        return [response, await response.json()];
+    } catch (error) {
+        if (init.signal?.aborted) throw error;
+        throw new Failure(late || response ? "failed" : "offline");
+    } finally {
+        window.clearTimeout(timer);
+        init.signal?.removeEventListener("abort", cancel);
+    }
+}
+
 async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
-    const limit = AbortSignal.timeout(TIMEOUT_MS);
-    const signal = init.signal ? AbortSignal.any([init.signal, limit]) : limit;
-    let response: Response;
-    let body: unknown;
-    try {
-        response = await fetch(path, { ...init, signal });
-    } catch (error) {
-        if (init.signal?.aborted) throw error;
-        throw new Failure(limit.aborted ? "failed" : "offline");
-    }
-    try {
-        body = await response.json();
-    } catch (error) {
-        if (init.signal?.aborted) throw error;
-        throw new Failure("failed");
-    }
+    const [response, body] = await load(path, init);
     if (response.ok) return body as T;
     const detail = (body as { detail?: { code?: unknown } } | null)?.detail;
     if (typeof detail?.code !== "string") throw new Failure("failed");

@@ -30,6 +30,7 @@ async function fits(page: Page): Promise<void> {
 
 for (const scheme of ["light", "dark"] as const) {
     test(`both states are accessible in the ${scheme} theme`, async ({ page }) => {
+        test.slow(); // The scan is heavy when other checks run beside it.
         await page.emulateMedia({ colorScheme: scheme });
         await open(page);
         await expect(page.locator(".source")).toHaveCount(3);
@@ -72,6 +73,24 @@ for (const width of [320, 360, 768, 1440]) {
     });
 }
 
+for (const width of [320, 360]) {
+    test(`text at twice the size is not cut off at ${width} px`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 740 });
+        await open(page);
+        await page.evaluate(() => (document.documentElement.style.fontSize = "200%"));
+        await fromTo(page);
+        await addLuggage(page);
+        await page.getByRole("button", { name: "＋トイレに寄る" }).click();
+        await choose(page, "どの停留所か駅の近くで寄るか", LUGGAGE);
+        await fits(page);
+        await page.getByRole("radio", { name: "試験公衆トイレ" }).check();
+        await search(page);
+        await expect(page.locator(".cost__sum")).toBeVisible();
+        for (const more of await page.locator("summary").all()) await more.click();
+        await fits(page);
+    });
+}
+
 test("the footer names the sources, their dates and the contact", async ({ page }) => {
     await open(page);
     const foot = page.locator("footer");
@@ -104,6 +123,8 @@ test("nothing is stored or requested elsewhere, and nothing is blocked", async (
     expect([...hosts]).toEqual([new URL(page.url()).host]);
     expect(errors).toEqual([]);
     expect(await context.cookies()).toEqual([]);
+    expect(await page.title()).toBe("移動案 KyoShift");
+    expect(await page.evaluate(() => history.state)).toEqual({ view: "result" });
     expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(
         0,
     );

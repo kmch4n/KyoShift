@@ -104,6 +104,7 @@ export function timeline(option: Option, trip: Trip): HTMLElement {
                         time(leg.arrival, trip),
                         "まで",
                     ),
+                    errand?.note ? h("p", { class: "step__more" }, errand.note) : null,
                 );
             }
             case "wait":
@@ -167,7 +168,24 @@ function warnings(option: Option): Node[] {
         : [];
 }
 
-function answer(option: Option, direct: Option | null, trip: Trip): HTMLElement {
+/** Filled in when the direct trip is known, or removed when there is none. */
+function comparison(
+    option: Option,
+    direct: Promise<Option | null>,
+    trip: Trip,
+): HTMLElement {
+    const slot = h("div", { class: "cost" }, h("p", {}, "直接行く場合と比べています"));
+    void direct.then((found) =>
+        found ? slot.replaceWith(cost(option, found, trip)) : slot.remove(),
+    );
+    return slot;
+}
+
+function answer(
+    option: Option,
+    direct: Promise<Option | null> | null,
+    trip: Trip,
+): HTMLElement {
     const main = trip.arriveBy ? option.departure : option.arrival;
     const other = trip.arriveBy ? option.arrival : option.departure;
     return h(
@@ -187,7 +205,7 @@ function answer(option: Option, direct: Option | null, trip: Trip): HTMLElement 
             trip.arriveBy ? " 着、" : " 発、",
             `${option.total_minutes}分、${rides(option)}`,
         ),
-        direct && cost(option, direct, trip),
+        direct && comparison(option, direct, trip),
     );
 }
 
@@ -223,7 +241,7 @@ function another(option: Option, trip: Trip): HTMLElement {
 /** The options found, or the sentence that says there are none. */
 export function journeys(
     found: Journeys,
-    direct: Option | null,
+    direct: Promise<Option | null> | null,
     trip: Trip,
 ): (Node | null)[] {
     const [best, ...others] = found.options;

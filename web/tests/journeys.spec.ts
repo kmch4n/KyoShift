@@ -110,6 +110,9 @@ test("after the last service the next day is named", async ({ page }) => {
     await expect(page.locator("#result > .notice")).toHaveText(
         "今日の運行は終了しています。翌日の始発以降の案です",
     );
+    const others = await page.locator("details").count();
+    expect(others).toBeGreaterThan(0);
+    await expect(page.locator("details .notice")).toHaveCount(others);
     await expect(page.locator(".plate__date")).toHaveText("12月24日（木）");
     expect((await steps(page))[0]).toMatch(/^翌日 10:00/);
 });

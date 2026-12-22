@@ -27,6 +27,7 @@ export class PlaceField {
     private readonly hint: string;
     private found: StopGroup[] = [];
     private active = -1;
+    private detail = "";
     private timer = 0;
     private searching: AbortController | null = null;
 
@@ -63,6 +64,7 @@ export class PlaceField {
             input: () => this.typed(),
             // Typing over a chosen place replaces it.
             focus: () => this.stop && this.input.select(),
+            click: () => this.reopen(),
             blur: () => this.close(),
             keydown: (event) => this.key(event as KeyboardEvent),
         });
@@ -93,10 +95,16 @@ export class PlaceField {
 
     say(problem: string | null): void {
         // An example is no longer useful beside the chosen place.
-        this.help.textContent = problem ?? (this.stop ? "" : this.hint);
+        this.help.textContent = problem ?? (this.stop ? this.detail : this.hint);
         this.help.classList.toggle("help--error", problem !== null);
         if (problem) this.input.setAttribute("aria-invalid", "true");
         else this.input.removeAttribute("aria-invalid");
+    }
+
+    /** A problem that appears while typing, away from the focus. */
+    private announce(problem: string): void {
+        this.say(problem);
+        this.live.textContent = problem;
     }
 
     private typed(): void {
@@ -108,6 +116,14 @@ export class PlaceField {
         const text = this.input.value.trim();
         if (!text) return this.close();
         this.timer = window.setTimeout(() => void this.search(text), PAUSE_MS);
+    }
+
+    /** Bring back a list that was closed before anything was chosen. */
+    private reopen(): void {
+        const text = this.input.value.trim();
+        if (this.stop || !text || !this.list.hidden) return;
+        this.cancel();
+        void this.search(text);
     }
 
     private cancel(): void {
@@ -128,11 +144,11 @@ export class PlaceField {
             if (searching.signal.aborted) return;
             this.say(null);
             this.show(found);
-            if (!found.length) this.say("一致する停留所や駅がありません");
+            if (!found.length) this.announce("一致する停留所や駅がありません");
         } catch (error) {
             if (searching.signal.aborted) return;
             this.close();
-            this.say(failureText(error));
+            this.announce(failureText(error));
         } finally {
             window.clearTimeout(slow);
         }
@@ -142,9 +158,6 @@ export class PlaceField {
         this.found = found;
         this.active = -1;
         this.input.removeAttribute("aria-activedescendant");
-        const key = (stop: StopGroup): string => `${stop.mode}:${stop.name}`;
-        const repeated = (stop: StopGroup): boolean =>
-            found.filter((other) => key(other) === key(stop)).length > 1;
         this.list.replaceChildren(
             ...found.map((stop, index) =>
                 h(
@@ -159,7 +172,7 @@ export class PlaceField {
                     },
                     h("span", { class: "found__name" }, stopName(stop)),
                     h("span", { class: "found__mode" }, MODES[stop.mode]),
-                    repeated(stop) &&
+                    this.repeated(stop) &&
                         h("span", { class: "found__more" }, platformText(stop)),
                 ),
             ),
@@ -168,6 +181,14 @@ export class PlaceField {
         this.list.hidden = !open;
         this.input.setAttribute("aria-expanded", String(open));
         this.live.textContent = found.length ? `候補が${found.length}件あります` : "";
+    }
+
+    /** Several stops share this name, so the platforms have to tell them apart. */
+    private repeated(stop: StopGroup): boolean {
+        const same = this.found.filter(
+            (other) => other.mode === stop.mode && other.name === stop.name,
+        );
+        return same.length > 1;
     }
 
     private close(): void {
@@ -181,6 +202,7 @@ export class PlaceField {
 
     private choose(stop: StopGroup): void {
         this.stop = stop;
+        this.detail = this.repeated(stop) ? platformText(stop) : "";
         this.input.value = `${stopName(stop)}（${MODES[stop.mode]}）`;
         this.say(null);
         this.close();
@@ -188,9 +210,14 @@ export class PlaceField {
     }
 
     private key(event: KeyboardEvent): void {
-        if (event.isComposing || this.list.hidden) {
+        // Safari ends the conversion first and marks its Enter only with this code.
+        if (event.isComposing || event.keyCode === 229) {
             // Enter that confirms a kana conversion must not send the form.
-            if (event.isComposing && event.key === "Enter") event.preventDefault();
+            if (event.key === "Enter") event.preventDefault();
+            return;
+        }
+        if (this.list.hidden) {
+            if (event.key === "ArrowDown") this.reopen();
             return;
         }
         const last = this.found.length - 1;

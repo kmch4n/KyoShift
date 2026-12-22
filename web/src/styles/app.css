@@ -15,6 +15,7 @@ body {
     font-variant-numeric: tabular-nums;
     line-break: strict;
     word-break: auto-phrase;
+    overflow-wrap: anywhere;
 }
 h1,
 h2,
@@ -25,6 +26,7 @@ h3 {
 }
 h1 span {
     display: inline-block;
+    max-width: 100%;
 }
 h1:focus {
     outline: none;
@@ -89,7 +91,6 @@ main.shell {
     color: var(--color-ink);
     font-weight: 800;
     font-size: var(--text-sm);
-    white-space: nowrap;
     cursor: pointer;
     transition: background-color var(--dur-micro) steps(1);
 }
@@ -208,7 +209,7 @@ main.shell {
 }
 .add {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr));
     gap: var(--space-xs);
     margin-top: var(--space-xs);
 }
@@ -386,6 +387,7 @@ main.shell {
 }
 .plate__time {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
     gap: var(--space-xs);
     font-size: 1.44rem;
@@ -393,7 +395,9 @@ main.shell {
     color: var(--color-accent-2);
 }
 .plate__time time {
-    font-size: 4rem;
+    /* Large text settings must not push the time off a phone. */
+    font-size: min(4rem, 20vw);
+    white-space: nowrap;
     line-height: 1.1;
     letter-spacing: var(--tracking-display);
 }
