@@ -1,18 +1,18 @@
-"""Create the API without contacting external services at startup."""
+"""Create the API without contacting external services."""
 
-from collections.abc import AsyncIterator
-from contextlib import asynccontextmanager
+from collections.abc import Callable
+from datetime import date, datetime
 from typing import Literal
+from zoneinfo import ZoneInfo
 
-import httpx2
 from fastapi import FastAPI
 from pydantic import BaseModel
 
-from kyoshift.adapters.kcb import KcbClient
 from kyoshift.adapters.kyoto_toilets import load_snapshot
 from kyoshift.api.routes import build_router
 from kyoshift.domain.models import FacilitySnapshot
 from kyoshift.settings import Settings
+from kyoshift.transit import TransitData, load_transit
 
 
 class HealthResponse(BaseModel):
@@ -21,33 +21,23 @@ class HealthResponse(BaseModel):
     status: Literal["ok"] = "ok"
 
 
+def tokyo_today() -> date:
+    return datetime.now(ZoneInfo("Asia/Tokyo")).date()
+
+
 def create_app(
     settings: Settings | None = None,
     snapshot: FacilitySnapshot | None = None,
-    transport: httpx2.AsyncBaseTransport | None = None,
+    transit: TransitData | None = None,
+    today: Callable[[], date] = tokyo_today,
 ) -> FastAPI:
     """Build an isolated application instance for serving or testing."""
     config = settings if settings is not None else Settings()
-    data = snapshot if snapshot is not None else load_snapshot()
+    facilities = snapshot if snapshot is not None else load_snapshot()
+    timetable = transit if transit is not None else load_transit(config.gtfs_dir)
 
-    @asynccontextmanager
-    async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-        app.state.kcb_client = None
-        if config.kcb_api_key and config.kcb_api_key.get_secret_value():
-            async with httpx2.AsyncClient(
-                base_url=str(config.kcb_base_url).rstrip("/") + "/",
-                timeout=5.0,
-                follow_redirects=False,
-                trust_env=False,
-                transport=transport,
-            ) as cl:
-                app.state.kcb_client = KcbClient(cl, config.kcb_api_key)
-                yield
-        else:
-            yield
-
-    app = FastAPI(title="KyoShift API", version="0.1.0", lifespan=lifespan)
-    app.include_router(build_router(data))
+    app = FastAPI(title="KyoShift API", version="0.1.0")
+    app.include_router(build_router(facilities, timetable, today))
 
     @app.get("/health", response_model=HealthResponse)
     async def health() -> HealthResponse:

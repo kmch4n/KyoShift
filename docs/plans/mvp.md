@@ -26,8 +26,13 @@
 - [x] **M1.1 Feed reader.** `read_feed(path, feed_id) -> Feed`, raising `FeedError` with the file, row and reason. One test per validation rule, including archive limits.
 - [x] **M1.2 Services and stops.** `active_services(feed, date)`, multi-day windows, stop groups with a 300 m cap on every pair.
 - [x] **M1.3 Update command.** Atomic replacement and token redaction on success, HTTP error and timeout.
+<<<<<<< HEAD
 - [ ] **M1.4 Delivery.** Local `/v1/stops`, feed state in `/v1/sources`, error codes; then remove the KCB adapter and settings. Needs real feeds for acceptance.
 - [ ] **M2.1 Search core.** Equal to the reference on the 2,000 generated networks that `tests/test_reference_power.py` shows can expose a broken rule.
+=======
+- [x] **M1.4 Delivery.** Local `/v1/stops`, feed state in `/v1/sources`, error codes; then remove the KCB adapter and settings. Needs real feeds for acceptance.
+- [ ] **M2.1 Search core.** Equal to the reference on 500 generated networks.
+>>>>>>> c8afa61 ([✨] Serve stops and stations from local feeds)
 - [ ] **M2.2 Visits and `arrive_by`.** Departure as late as the whole chain allows.
 - [ ] **M2.3 Journey API.** Contract, warnings, coverage errors, real-data and speed acceptance.
 

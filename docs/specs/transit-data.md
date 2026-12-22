@@ -1,6 +1,6 @@
 # Transit Data
 
-Status: accepted by the user on 2026-12-22; not yet implemented. Supersedes the KCB rows in [data API](data-api.md) and [sources](data-sources.md) once M1 is merged.
+Status: accepted by the user on 2026-12-22; implemented in M1.
 
 ## Why KyoShift reads the feeds itself
 
@@ -12,7 +12,7 @@ Measured on 2026-12-22 against the running KCB API:
 
 A throwaway round-based search over the same expired feed loaded one service day in about 2 seconds with 61 MB, then answered five stop pairs in 14–17 ms each. KCB covers buses only. Alternatives considered: updating and fixing KCB (changes a running service, still bus-only), or calling KCB and patching its results (keeps the expiry and speed problems).
 
-The KCB service, its files and its data stay untouched. Its adapter and settings are removed from KyoShift once local stop search passes acceptance.
+The KCB service, its files and its data stay untouched. KyoShift no longer calls it.
 
 ## Feeds
 

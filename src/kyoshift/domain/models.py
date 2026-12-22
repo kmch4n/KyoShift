@@ -33,12 +33,22 @@ class SourceMetadata(Record):
     notices: list[str] = Field(default_factory=list)
 
 
+class FeedStatus(Record):
+    """Unknown when the feed could not be loaded."""
+
+    version: str | None = None
+    valid_from: date | None = None
+    valid_to: date | None = None
+    usable_until: date | None = None
+
+
 class SourceEntry(Record):
     source: SourceMetadata
+    feed: FeedStatus | None = None
     integration: Literal[
         "snapshot",
-        "configured_api",
-        "unconfigured_api",
+        "local_feed",
+        "unavailable_feed",
         "reference_only",
         "application_required",
     ]
@@ -83,15 +93,24 @@ class FacilityResponse(Record):
     source: SourceMetadata
 
 
-class Stop(Record):
+class Platform(Record):
+    id: Name
+    label: str | None = None
+    coordinates: Coordinates
+
+
+class StopGroupRecord(Record):
+    id: Name
     name: Name
-    platform_ids: list[Name] = Field(min_length=1)
+    mode: Literal["bus", "subway", "other"]
+    coordinates: Coordinates
+    platforms: list[Platform] = Field(min_length=1)
 
 
 class StopResponse(Record):
-    data: list[Stop]
+    data: list[StopGroupRecord]
     total: int
-    source: SourceMetadata
+    sources: list[SourceMetadata]
 
 
 class SourcesResponse(Record):

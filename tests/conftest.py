@@ -1,6 +1,7 @@
 """Synthetic source data for isolated contract and search tests."""
 
 from datetime import UTC, datetime
+from pathlib import Path
 
 import pytest
 
@@ -11,6 +12,12 @@ from kyoshift.domain.models import (
     Facility,
     FacilitySnapshot,
 )
+
+
+@pytest.fixture(autouse=True)
+def no_local_feeds(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """Tests never read feeds that a developer has downloaded."""
+    monkeypatch.setenv("KYOSHIFT_GTFS_DIR", str(tmp_path / "no-feeds"))
 
 
 @pytest.fixture

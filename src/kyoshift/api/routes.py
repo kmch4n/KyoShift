@@ -1,11 +1,12 @@
 """HTTP validation and source delivery; domain search remains reusable."""
 
-from typing import Annotated, cast
+from collections.abc import Callable
+from datetime import date
+from typing import Annotated
 
-from fastapi import APIRouter, HTTPException, Query, Request
+from fastapi import APIRouter, HTTPException, Query
 
-from kyoshift.adapters.kcb import KcbClient, UpstreamError
-from kyoshift.catalog import source_catalog
+from kyoshift.catalog import feed_source, source_catalog
 from kyoshift.domain.facilities import search_facilities
 from kyoshift.domain.models import (
     Coordinates,
@@ -13,20 +14,23 @@ from kyoshift.domain.models import (
     FacilitySnapshot,
     Latitude,
     Longitude,
+    Platform,
     SourcesResponse,
+    StopGroupRecord,
     StopResponse,
 )
+from kyoshift.domain.stops import StopGroup
+from kyoshift.transit import TransitData, TransitUnavailable
 
 
-def build_router(snapshot: FacilitySnapshot) -> APIRouter:
+def build_router(
+    snapshot: FacilitySnapshot, transit: TransitData, today: Callable[[], date]
+) -> APIRouter:
     router = APIRouter(prefix="/v1")
 
     @router.get("/sources", response_model=SourcesResponse)
-    def sources(request: Request) -> SourcesResponse:
-        return source_catalog(
-            snapshot.source,
-            kcb_configured=(getattr(request.app.state, "kcb_client", None) is not None),
-        )
+    def sources() -> SourcesResponse:
+        return source_catalog(snapshot.source, transit, today())
 
     @router.get("/facilities", response_model=FacilityResponse)
     def facilities(
@@ -66,21 +70,42 @@ def build_router(snapshot: FacilitySnapshot) -> APIRouter:
         )
 
     @router.get("/stops", response_model=StopResponse)
-    async def stops(
-        request: Request,
+    def stops(
         q: Annotated[str, Query(min_length=1, max_length=100)],
         limit: Annotated[int, Query(ge=1, le=50)] = 10,
     ) -> StopResponse:
         if not q.strip():
             raise HTTPException(422, detail="q must not be blank")
-        cl = cast(KcbClient | None, getattr(request.app.state, "kcb_client", None))
-        if cl is None:
-            raise HTTPException(503, detail={"code": "source_not_configured"})
         try:
-            return await cl.search_stops(q.strip(), limit)
-        except UpstreamError as error:
+            transit.require(today())
+        except TransitUnavailable:
             raise HTTPException(
-                error.status_code, detail={"code": error.code}
+                503, detail={"code": "transit_data_unavailable"}
             ) from None
+        found = transit.search_stops(q)
+        return StopResponse(
+            data=[stop_record(group) for group in found[:limit]],
+            total=len(found),
+            sources=[feed_source(loaded) for loaded in transit.feeds],
+        )
 
     return router
+
+
+def stop_record(group: StopGroup) -> StopGroupRecord:
+    return StopGroupRecord(
+        id=group.id,
+        name=group.name,
+        mode=group.mode,
+        coordinates=Coordinates(latitude=group.latitude, longitude=group.longitude),
+        platforms=[
+            Platform(
+                id=stop.id,
+                label=stop.platform,
+                coordinates=Coordinates(
+                    latitude=stop.latitude, longitude=stop.longitude
+                ),
+            )
+            for stop in group.platforms
+        ],
+    )
