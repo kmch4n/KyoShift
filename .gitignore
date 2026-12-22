@@ -16,6 +16,10 @@ build/
 dist/
 *.egg-info/
 
+# Web development artifacts
+node_modules/
+test-results/
+
 # Local agent settings and execution artifacts
 .claude/settings.local.json
 .worktrees/

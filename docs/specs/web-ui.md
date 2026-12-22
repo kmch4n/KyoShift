@@ -1,6 +1,6 @@
 # Web UI
 
-Status: proposed. The user chose the design method, product name and contact on 2026-12-22; the scope and wording below still await approval. Implements J1–J3 of the [product spec](product.md) on the [journey API](journey-planning.md). Visual design uses the `hallmark` skill.
+Status: accepted by the user on 2026-12-23; being implemented as M3. Implements J1–J3 of the [product spec](product.md) on the [journey API](journey-planning.md). Visual design uses the `hallmark` skill.
 
 ## The one thing to get right
 
@@ -57,7 +57,7 @@ The footer shows the Public Transportation Open Data Center notice, feed version
 
 ## Technology
 
-Recommended: **TypeScript with Vite and no UI framework**, built to static files that the API process serves from the same origin. Two states and one form do not need a framework, and one origin avoids CORS and a second server.
+**TypeScript with Vite and no UI framework**, built to static files that the API process serves from the same origin. Two states and one form do not need a framework, and one origin avoids CORS and a second server.
 
 | Alternative | Why not |
 | --- | --- |
@@ -72,6 +72,10 @@ Recommended: **TypeScript with Vite and no UI framework**, built to static files
 
 ## Decisions
 
-Made by the user: `hallmark` for visual design, the product name **KyoShift**, and the contact address.
+Made by the user: `hallmark` for visual design, the product name **KyoShift**, the contact address, and the scope and wording above.
 
-Open: approval of the scope and wording above.
+Made while building:
+
+- The Wayfind theme from `hallmark`: station signs in cool grey, near-black and amber, square 2 px borders. Its typeface is bundled, so the page makes no third-party request.
+- The comparison is left out when the origin and destination are the same, because there is no direct trip to compare with.
+- Four texts the table did not foresee: `adjacent_service_day_not_covered`, `place_not_found`, no connection, and any other failure. They are listed with the approved ones in `web/src/texts.ts`.

@@ -1,0 +1,29 @@
+{
+    "name": "kyoshift-web",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "packageManager": "pnpm@10.34.5",
+    "engines": {
+        "node": ">=22"
+    },
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "types": "tsc --noEmit",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "test": "playwright test"
+    },
+    "devDependencies": {
+        "@axe-core/playwright": "^4.14.1",
+        "@playwright/test": "^1.66.1",
+        "@types/node": "^26.6.12",
+        "prettier": "^3.10.3",
+        "typescript": "^7.1.2",
+        "vite": "^8.4.4"
+    },
+    "dependencies": {
+        "@fontsource/chivo-mono": "^5.3.1"
+    }
+}
