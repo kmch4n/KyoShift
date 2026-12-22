@@ -1,6 +1,6 @@
 # Development Harness
 
-Status: accepted by the user on 2026-12-22; M0.1 is implemented; see the [plan](../plans/mvp.md). Depends on the rules in [development](../agents/development.md) and [review and merge](../agents/review-and-merge.md).
+Status: accepted by the user on 2026-12-22; M0 is implemented; see the [plan](../plans/mvp.md). Depends on the rules in [development](../agents/development.md) and [review and merge](../agents/review-and-merge.md).
 
 ## Goal
 
