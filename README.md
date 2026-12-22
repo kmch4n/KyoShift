@@ -18,9 +18,9 @@ API は複数の利用場面に対応する汎用性を持たせます。上の�
 
 ## 現在の状態
 
-API の開発環境と検証基盤を整備しています。FastAPI の最小構成と health check を用意し、データ接続や検索などの業務機能はこれから実装します。
+API の開発環境と検証基盤に加え、公衆トイレの検索と KCB 停留所検索の接続を実装しています。施設検索には京都市の公開データ136件を使用します。荷物預かりと混雑予測は、データの取得・再利用条件を確認してから追加します。
 
-開発は24時間稼働する Ubuntu Server 上で進めます。検証には外部 API や認証情報を使いません。
+開発は24時間稼働する Ubuntu Server 上で進めます。通常の自動テストには外部 API や実際の認証情報を使いません。
 
 ## セットアップと検証
 
@@ -50,7 +50,43 @@ uv run --locked --no-env-file uvicorn kyoshift.api.app:create_app --factory --re
 - API ドキュメント：`http://127.0.0.1:8092/docs`。
 - OpenAPI：`http://127.0.0.1:8092/openapi.json`。
 
-health check はプロセスの応答確認です。外部データの取得状況や鮮度は確認しません。この段階では `.env` の設定は不要です。
+health check はプロセスの応答確認です。外部データの取得状況や鮮度は確認しません。
+
+## 利用できる API
+
+| エンドポイント | 内容 |
+| --- | --- |
+| `GET /v1/sources` | 出典・ライセンス・更新情報・接続状況と制約の一覧 |
+| `GET /v1/facilities` | 公衆トイレの名称・設備・周辺検索。認証情報は不要 |
+| `GET /v1/stops` | KCB API による停留所名検索。専用の接続設定が必要 |
+
+```bash
+curl --get http://127.0.0.1:8092/v1/facilities --data-urlencode 'q=清水' --data 'wheelchair=true'
+curl --get http://127.0.0.1:8092/v1/facilities --data 'lat=34.9858' --data 'lon=135.7588' --data 'radius_m=1000'
+```
+
+施設検索は `limit` と `offset` でページを指定できます。周辺検索の距離は直線距離です。徒歩時間、現在の開放状況、設備の現地での利用可否は保証しません。設備の不明値は `null` のまま返します。「ベビー対応」は、おむつ交換台の有無とは区別しています。
+
+KCB 停留所検索を使う場合は、[.env.example](.env.example) の `KYOSHIFT_KCB_BASE_URL` と `KYOSHIFT_KCB_API_KEY` を既存の `.env` に追加してください。既存の設定は残します。キーが未設定なら停留所検索は HTTP 503 を返し、施設検索はそのまま使えます。元の KCB API のファイルやサービスを変更する必要はありません。
+
+入力の不備は HTTP 422、上流 API の失敗は 502、タイムアウトは 504 を返します。詳しい入出力と制約は [API 仕様](docs/specs/data-api.md) とローカルの `/docs` で確認できます。
+
+## データの出典と更新
+
+公衆トイレのデータは、京都市オープンデータの[公衆トイレ一覧](https://data.city.kyoto.lg.jp/dataset/00307/)を利用しています。元データの更新日は2026年9月4日、ライセンスは [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) です。現行シートから項目を抽出し、ID と設備表記を変換しています。取得日時と元ファイルの SHA-256 は同梱データに記録しています。起動時に自動更新は行いません。
+
+データを更新する場合は、公式ページから XLSX を取得し、元データの更新日を指定して変換します。
+
+```bash
+uv run --locked --no-env-file python scripts/import_kyoto_toilets.py .run/source-audit/toilets.xlsx src/kyoshift/data/kyoto-toilets.json --updated-on 2026-09-04
+uv run --locked --no-env-file python scripts/check.py
+```
+
+実際の取得日時が分かる場合は `--retrieved-at` にタイムゾーン付きの日時を指定してください。省略時は取得日時を `null` とし、変換した時刻で補いません。
+
+KCB の交通データは公共交通オープンデータセンター由来です。利用通知は API レスポンスの `source.notices` に含めています。アプリを公開する際は、利用者が確認できる場所に表示する必要があります。
+
+荷物預かりは公式案内への参照、観光快適度は CSV の申込先の確認まで進めています。施設一覧・ロッカー満空情報・混雑予測値はまだ取り込んでいません。各データの確認結果と次の取得作業は [データソース一覧](docs/specs/data-sources.md) にまとめています。
 
 ## API を先に整備する
 

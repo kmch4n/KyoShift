@@ -1,0 +1,2605 @@
+{
+    "source": {
+        "id": "kyoto-city-toilets",
+        "title": "公衆トイレ一覧",
+        "publisher": "京都市",
+        "url": "https://data.city.kyoto.lg.jp/dataset/00307/",
+        "license_name": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "updated_on": "2026-09-04",
+        "retrieved_at": "2026-12-22T05:08:26.200262Z",
+        "attribution": "京都市オープンデータ『公衆トイレ一覧』を利用",
+        "changes": "Selected fields normalized from the current worksheet; IDs namespaced and equipment markers converted to true/false/null. Opening text preserved.",
+        "notices": [
+            "掲載時点の設備情報です。現在の開放状況や利用可否を保証しません。",
+            "ベビー対応の記載は、おむつ交換台の存在を保証するものではありません。"
+        ]
+    },
+    "original_sha256": "f1b6518b529bf179886dea2eb2d1e2bf0a0ed143d5bd23c72554d00200b57b63",
+    "facilities": [
+        {
+            "id": "kyoto-toilet:1",
+            "source_record_id": "1",
+            "category": "toilet",
+            "name": "岩屋橋バス停前観光トイレ",
+            "name_reading": "いわやばしばすていまえかんこうといれ",
+            "address": "北区雲ヶ畑出谷町",
+            "coordinates": {
+                "latitude": 35.1243898968466,
+                "longitude": 135.715967843522
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:10",
+            "source_record_id": "10",
+            "category": "toilet",
+            "name": "花脊原地中の町観光トイレ",
+            "name_reading": "はなせはらちなかのまちかんこうといれ",
+            "address": "左京区花脊原地町",
+            "coordinates": {
+                "latitude": 35.2356652948404,
+                "longitude": 135.769701340597
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:11",
+            "source_record_id": "11",
+            "category": "toilet",
+            "name": "花脊大悲山観光トイレ",
+            "name_reading": "はなせだいひざんかんこうといれ",
+            "address": "左京区花脊原地町",
+            "coordinates": {
+                "latitude": 35.2327725899946,
+                "longitude": 135.792769753373
+            },
+            "opening_hours_text": "午前6時から\n午後5時まで",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:12",
+            "source_record_id": "12",
+            "category": "toilet",
+            "name": "花脊観光トイレ",
+            "name_reading": "はなせかんこうといれ",
+            "address": "左京区花脊大布施町",
+            "coordinates": {
+                "latitude": 35.2089285872509,
+                "longitude": 135.775692012418
+            },
+            "opening_hours_text": "午前8時から\n午後6時まで",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:13",
+            "source_record_id": "13",
+            "category": "toilet",
+            "name": "別所自治会館観光トイレ",
+            "name_reading": "べっしょじちかいかんかんこうといれ",
+            "address": "左京区花脊別所町",
+            "coordinates": {
+                "latitude": 35.1703966877535,
+                "longitude": 135.782741347865
+            },
+            "opening_hours_text": "午前8時から\n午後6時まで",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:14",
+            "source_record_id": "14",
+            "category": "toilet",
+            "name": "貴船神社観光トイレ",
+            "name_reading": "きふねじんじゃかんこうといれ",
+            "address": "左京区鞍馬貴船町",
+            "coordinates": {
+                "latitude": 35.121983653926,
+                "longitude": 135.763242087761
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:15",
+            "source_record_id": "15",
+            "category": "toilet",
+            "name": "貴船一ノ谷観光トイレ",
+            "name_reading": "きぶねいちのたにかんこうといれ",
+            "address": "左京区鞍馬貴船町",
+            "coordinates": {
+                "latitude": 35.1188498424856,
+                "longitude": 135.762510665656
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:16",
+            "source_record_id": "16",
+            "category": "toilet",
+            "name": "叡山電鉄貴船口駅前観光トイレ",
+            "name_reading": "えいざんでんてつきぶねぐちえきまえかんこうといれ",
+            "address": "左京区鞍馬貴船町",
+            "coordinates": {
+                "latitude": 35.1059648915893,
+                "longitude": 135.763686430671
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": true,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:17",
+            "source_record_id": "17",
+            "category": "toilet",
+            "name": "叡山電鉄八瀬比叡山口駅前観光トイレ",
+            "name_reading": "えいざんでんてつやせひえいざんぐちえきまえかんこうといれ",
+            "address": "左京区八瀬野瀬町",
+            "coordinates": {
+                "latitude": 35.0651873319222,
+                "longitude": 135.808551227626
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:18",
+            "source_record_id": "18",
+            "category": "toilet",
+            "name": "松ヶ崎大黒天妙圓寺観光トイレ",
+            "name_reading": "まつがさきだいこくてんみょうえんじかんこうといれ",
+            "address": "左京区松ヶ崎東町",
+            "coordinates": {
+                "latitude": 35.053764234064,
+                "longitude": 135.785961859522
+            },
+            "opening_hours_text": "午前9時から\n午後5時まで",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:19",
+            "source_record_id": "19",
+            "category": "toilet",
+            "name": "京都芸術大学観光トイレ",
+            "name_reading": "きょうとげいじゅつだいがくかんこうといれ",
+            "address": "左京区北白川瓜生山",
+            "coordinates": {
+                "latitude": 35.0373137458898,
+                "longitude": 135.791825908597
+            },
+            "opening_hours_text": "午前7時から\n午後7時まで",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:2",
+            "source_record_id": "2",
+            "category": "toilet",
+            "name": "出合橋バス停前観光トイレ",
+            "name_reading": "であいばしばすていまえかんこうといれ",
+            "address": "北区雲ケ畑中津川町",
+            "coordinates": {
+                "latitude": 35.1115751417173,
+                "longitude": 135.724264485283
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:20",
+            "source_record_id": "20",
+            "category": "toilet",
+            "name": "大豊神社観光トイレ",
+            "name_reading": "おおとよじんじゃかんこうといれ",
+            "address": "左京区鹿ヶ谷宮ノ前町",
+            "coordinates": {
+                "latitude": 35.0182383558809,
+                "longitude": 135.796181507343
+            },
+            "opening_hours_text": "午前7時から\n午後5時まで",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:21",
+            "source_record_id": "21",
+            "category": "toilet",
+            "name": "南禅寺観光トイレ",
+            "name_reading": "なんぜんじかんこうといれ",
+            "address": "左京区南禅寺福地町",
+            "coordinates": {
+                "latitude": 35.0109499548356,
+                "longitude": 135.791998520298
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": false,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:22",
+            "source_record_id": "22",
+            "category": "toilet",
+            "name": "知恩院観光トイレ",
+            "name_reading": "ちおんいんかんこうといれ",
+            "address": "東山区林下町",
+            "coordinates": {
+                "latitude": 35.0054222706826,
+                "longitude": 135.781246633134
+            },
+            "opening_hours_text": "午前8時から\n午後8時まで",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:23",
+            "source_record_id": "23",
+            "category": "toilet",
+            "name": "東福寺観光トイレ",
+            "name_reading": "とうふくじかんこうといれ",
+            "address": "東山区本町15丁目",
+            "coordinates": {
+                "latitude": 34.9810488846982,
+                "longitude": 135.771596858925
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": false,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:24",
+            "source_record_id": "24",
+            "category": "toilet",
+            "name": "日向大神宮観光トイレ",
+            "name_reading": "ひむかいだいじんぐうかんこうといれ",
+            "address": "山科区日ノ岡夷谷町",
+            "coordinates": {
+                "latitude": 35.0061638273314,
+                "longitude": 135.795047553373
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:25",
+            "source_record_id": "25",
+            "category": "toilet",
+            "name": "毘沙門堂観光トイレ",
+            "name_reading": "びしゃもんどうかんこうといれ",
+            "address": "山科区安朱稲荷山町",
+            "coordinates": {
+                "latitude": 35.0016711717359,
+                "longitude": 135.818078320238
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:26",
+            "source_record_id": "26",
+            "category": "toilet",
+            "name": "牛尾山法厳寺観光トイレ",
+            "name_reading": "うしのうざんほうごんじかんこうといれ",
+            "address": "山科区音羽南谷",
+            "coordinates": {
+                "latitude": 34.9691614247337,
+                "longitude": 135.847581934388
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:27",
+            "source_record_id": "27",
+            "category": "toilet",
+            "name": "京北下中町運動広場観光トイレ",
+            "name_reading": "けいほくしもなかちょううんどうひろばかんこうといれ",
+            "address": "右京区京北下中町寺ノ下",
+            "coordinates": {
+                "latitude": 35.1938687207763,
+                "longitude": 135.640361160716
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:28",
+            "source_record_id": "28",
+            "category": "toilet",
+            "name": "愛宕ゆうこうの郷観光トイレ",
+            "name_reading": "あたごゆうこうのさとかんこうといれ",
+            "address": "右京区嵯峨樒原宮ノ上町",
+            "coordinates": {
+                "latitude": 35.0764479362513,
+                "longitude": 135.611864942985
+            },
+            "opening_hours_text": "午前9時から\n午後6時まで",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": true,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:29",
+            "source_record_id": "29",
+            "category": "toilet",
+            "name": "水尾自治会バス乗務員待合所観光トイレ",
+            "name_reading": "みずおじちかいばすじょうむいんまちあいしょかんこうといれ",
+            "address": "右京区嵯峨水尾岡ノ窪町",
+            "coordinates": {
+                "latitude": 35.0431470535915,
+                "longitude": 135.626296415373
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:3",
+            "source_record_id": "3",
+            "category": "toilet",
+            "name": "上賀茂神社観光トイレ",
+            "name_reading": "かみがもじんじゃかんこうといれ",
+            "address": "北区上賀茂本山",
+            "coordinates": {
+                "latitude": 35.0594673340102,
+                "longitude": 135.751725465611
+            },
+            "opening_hours_text": "午前8時から\n午後6時まで",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": true,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:30",
+            "source_record_id": "30",
+            "category": "toilet",
+            "name": "あだしの念仏寺前今井駐車場観光トイレ",
+            "name_reading": "あだしのねんぶつじまえいまいちゅうしゃじょうかんこうといれ",
+            "address": "右京区嵯峨鳥居本一華表町",
+            "coordinates": {
+                "latitude": 35.0282436900415,
+                "longitude": 135.665559180985
+            },
+            "opening_hours_text": "午前9時から\n午後7時まで",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:31",
+            "source_record_id": "31",
+            "category": "toilet",
+            "name": "広沢池南バスプール観光トイレ",
+            "name_reading": "ひろさわのいけみなみばすぷーるかんこうといれ",
+            "address": "右京区嵯峨広沢西裏町",
+            "coordinates": {
+                "latitude": 35.0257241857845,
+                "longitude": 135.687556444194
+            },
+            "opening_hours_text": "午前8時45分\nから午後6時45分まで",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:32",
+            "source_record_id": "32",
+            "category": "toilet",
+            "name": "樫原公会堂観光トイレ",
+            "name_reading": "かたぎはらこうかいどうかんこうといれ",
+            "address": "西京区樫原下ノ町",
+            "coordinates": {
+                "latitude": 34.9747967838846,
+                "longitude": 135.691109024567
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:33",
+            "source_record_id": "33",
+            "category": "toilet",
+            "name": "善峯寺バス停前観光トイレ",
+            "name_reading": "よしみねでらばすていまえかんこうといれ",
+            "address": "西京区大原野小塩町",
+            "coordinates": {
+                "latitude": 34.9379409971944,
+                "longitude": 135.646458997612
+            },
+            "opening_hours_text": "午前7時から\n午後6時まで",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:34",
+            "source_record_id": "34",
+            "category": "toilet",
+            "name": "叡山電鉄鞍馬駅前観光トイレ",
+            "name_reading": "えいざんでんてつくらまえきまえかんこうといれ",
+            "address": "左京区鞍馬本町",
+            "coordinates": {
+                "latitude": 35.1128727766797,
+                "longitude": 135.772429652776
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:35",
+            "source_record_id": "35",
+            "category": "toilet",
+            "name": "赤山禅院観光トイレ",
+            "name_reading": "せきざんぜんいんかんこうといれ",
+            "address": "左京区修学院開根坊町",
+            "coordinates": {
+                "latitude": 35.0558005899947,
+                "longitude": 135.801739869313
+            },
+            "opening_hours_text": "午前6時から\n午後5時まで",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:36",
+            "source_record_id": "36",
+            "category": "toilet",
+            "name": "八瀬観光トイレ",
+            "name_reading": "やせかんこうといれ",
+            "address": "左京区八瀬秋元町",
+            "coordinates": {
+                "latitude": 35.0836846278286,
+                "longitude": 135.818446573656
+            },
+            "opening_hours_text": "午前9時から\n午後5時まで",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": true,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:37",
+            "source_record_id": "37",
+            "category": "toilet",
+            "name": "愛宕神社山頂観光トイレ",
+            "name_reading": "あたごじんじゃさんちょうかんこうといれ",
+            "address": "右京区嵯峨愛宕町",
+            "coordinates": {
+                "latitude": 35.0576987,
+                "longitude": 135.635204
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:38",
+            "source_record_id": "38",
+            "category": "toilet",
+            "name": "平岡八幡宮観光トイレ",
+            "name_reading": "ひらおかはちまんぐうかんこうといれ",
+            "address": "右京区梅ケ畑宮ノ口町",
+            "coordinates": {
+                "latitude": 35.0404041296152,
+                "longitude": 135.687914968716
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:39",
+            "source_record_id": "39",
+            "category": "toilet",
+            "name": "松尾大社観光トイレ",
+            "name_reading": "まつおたいしゃかんこうといれ",
+            "address": "西京区嵐山宮町",
+            "coordinates": {
+                "latitude": 35.0003239,
+                "longitude": 135.6859469
+            },
+            "opening_hours_text": "午前7時から\n午後6時まで",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:4",
+            "source_record_id": "4",
+            "category": "toilet",
+            "name": "府立植物園前観光トイレ",
+            "name_reading": "ふりつしょくぶつえんまえかんこうといれ",
+            "address": "北区上賀茂今井河原町",
+            "coordinates": {
+                "latitude": 35.0509944002643,
+                "longitude": 135.759622649716
+            },
+            "opening_hours_text": "午前10時から\n午後8時まで",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:40",
+            "source_record_id": "40",
+            "category": "toilet",
+            "name": "下桂御霊神社観光トイレ",
+            "name_reading": "しもかつらごりょうじんじゃかんこうといれ",
+            "address": "西京区桂久方町",
+            "coordinates": {
+                "latitude": 34.9847815337502,
+                "longitude": 135.707789506746
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:41",
+            "source_record_id": "41",
+            "category": "toilet",
+            "name": "石田の天穂日命神社観光トイレ",
+            "name_reading": "いしだのあめのほひのみことじんじゃかんこうといれ",
+            "address": "伏見区石田森西町",
+            "coordinates": {
+                "latitude": 34.9397462758751,
+                "longitude": 135.80185635585
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:42",
+            "source_record_id": "42",
+            "category": "toilet",
+            "name": "広河原トラウトタウン観光トイレ",
+            "name_reading": "ひろがわらとらうとたうんかんこうといれ",
+            "address": "左京区広河原菅原町",
+            "coordinates": {
+                "latitude": 35.2592210261578,
+                "longitude": 135.751239419606
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:43",
+            "source_record_id": "43",
+            "category": "toilet",
+            "name": "粟田神社観光トイレ",
+            "name_reading": "あわたじんじゃかんこうといれ",
+            "address": "東山区粟田口鍛冶町",
+            "coordinates": {
+                "latitude": 35.00847939122,
+                "longitude": 135.785402113492
+            },
+            "opening_hours_text": "午前6時から\n午後5時まで",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:44",
+            "source_record_id": "44",
+            "category": "toilet",
+            "name": "東福寺日下門トイレ",
+            "name_reading": "とうふくじにっかもんかんこうといれ",
+            "address": "東山区本町15丁目",
+            "coordinates": {
+                "latitude": 34.9764479915137,
+                "longitude": 135.772952890209
+            },
+            "opening_hours_text": "午前8時30分\nから午後4時30分まで",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": false,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:45",
+            "source_record_id": "45",
+            "category": "toilet",
+            "name": "三十三間堂観光トイレ",
+            "name_reading": "さんじゅうさんげんどうかんこうといれ",
+            "address": "東山区三十三間堂廻り",
+            "coordinates": {
+                "latitude": 34.9888926307707,
+                "longitude": 135.771309160119
+            },
+            "opening_hours_text": "午前8時から\n午後4時まで",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": true,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:46",
+            "source_record_id": "46",
+            "category": "toilet",
+            "name": "熊鷹の滝観光トイレ",
+            "name_reading": "くまたかのたきかんこうといれ",
+            "address": "伏見区深草坊山町",
+            "coordinates": {
+                "latitude": 34.9630919055149,
+                "longitude": 135.78086200188
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:47",
+            "source_record_id": "47",
+            "category": "toilet",
+            "name": "叡山電鉄二ノ瀬駅前観光トイレ",
+            "name_reading": "えいざんでんてつにのせえきまえかんこうといれ",
+            "address": "左京区鞍馬二ノ瀬町",
+            "coordinates": {
+                "latitude": 35.097847729321,
+                "longitude": 135.763114896328
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:48",
+            "source_record_id": "48",
+            "category": "toilet",
+            "name": "東寺観光トイレ",
+            "name_reading": "とうじかんこうといれ",
+            "address": "南区九条町",
+            "coordinates": {
+                "latitude": 34.982067331251,
+                "longitude": 135.748144811701
+            },
+            "opening_hours_text": "午前5時から\n午後5時まで",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": true,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:49",
+            "source_record_id": "49",
+            "category": "toilet",
+            "name": "鈴虫寺観光トイレ",
+            "name_reading": "すずむしでらかんこうといれ",
+            "address": "西京区松室地家町",
+            "coordinates": {
+                "latitude": 34.9937710495453,
+                "longitude": 135.685332337432
+            },
+            "opening_hours_text": "午前9時から\n午後5時まで",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:5",
+            "source_record_id": "5",
+            "category": "toilet",
+            "name": "平野神社観光トイレ",
+            "name_reading": "ひらのじんじゃかんこうといれ",
+            "address": "北区平野宮本町",
+            "coordinates": {
+                "latitude": 35.0324269301598,
+                "longitude": 135.732755684059
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:50",
+            "source_record_id": "50",
+            "category": "toilet",
+            "name": "嵐電北野白梅町駅観光トイレ",
+            "name_reading": "らんでんきたのはくばいちょうえきかんこうといれ",
+            "address": "北区北野上白梅町",
+            "coordinates": {
+                "latitude": 35.0274190987127,
+                "longitude": 135.730898860761
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": true,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:51",
+            "source_record_id": "51",
+            "category": "toilet",
+            "name": "嵐電嵐山駅観光トイレ",
+            "name_reading": "らんでんあらしやまえきかんこうといれ",
+            "address": "右京区嵯峨天龍寺造路町",
+            "coordinates": {
+                "latitude": 35.0153000892413,
+                "longitude": 135.677900819701
+            },
+            "opening_hours_text": "午前8時から\n午前0時まで",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": true,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:52",
+            "source_record_id": "52",
+            "category": "toilet",
+            "name": "大覚寺観光トイレ",
+            "name_reading": "だいかくじかんこうといれ",
+            "address": "右京区嵯峨大覚寺門前六道町",
+            "coordinates": {
+                "latitude": 35.0271556485368,
+                "longitude": 135.677721028223
+            },
+            "opening_hours_text": "終日\n（多機能トイレのみ、午前９時から午後４時３０分まで）",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": false,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:53",
+            "source_record_id": "53",
+            "category": "toilet",
+            "name": "熊野若王子神社観光トイレ",
+            "name_reading": "くまのにゃくおうじじんじゃかんこうといれ",
+            "address": "左京区若王子町",
+            "coordinates": {
+                "latitude": 35.015670273731,
+                "longitude": 135.796305217161
+            },
+            "opening_hours_text": "午前9時から\n午後5時まで",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:54",
+            "source_record_id": "54",
+            "category": "toilet",
+            "name": "八大神社観光トイレ",
+            "name_reading": "はちだいじんじゃかんこうといれ",
+            "address": "左京区一乗寺松原町",
+            "coordinates": {
+                "latitude": 35.0433629410166,
+                "longitude": 135.79665242585
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:55",
+            "source_record_id": "55",
+            "category": "toilet",
+            "name": "隨心院観光トイレ",
+            "name_reading": "ずいしんいんかんこうといれ",
+            "address": "山科区小野御霊町",
+            "coordinates": {
+                "latitude": 34.960087,
+                "longitude": 135.816468
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:56",
+            "source_record_id": "56",
+            "category": "toilet",
+            "name": "御香宮神社観光トイレ",
+            "name_reading": "ごこうじんじゃかんこうといれ",
+            "address": "伏見区御香宮門前町",
+            "coordinates": {
+                "latitude": 34.9344848642357,
+                "longitude": 135.767107443586
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:57",
+            "source_record_id": "57",
+            "category": "toilet",
+            "name": "北野天満宮梅苑南観光トイレ",
+            "name_reading": "きたのてんまんぐうばいえんみなみ\nかんこうといれ",
+            "address": "上京区上京区馬喰町",
+            "coordinates": {
+                "latitude": 35.02951,
+                "longitude": 135.73486
+            },
+            "opening_hours_text": "午前6時30分\nから午後11時30分まで",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": true,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:58",
+            "source_record_id": "58",
+            "category": "toilet",
+            "name": "嵐電帷子ノ辻駅観光トイレ",
+            "name_reading": "らんでんかたびらのつじえきかんこうといれ",
+            "address": "右京区京都市右京区太秦帷子ケ辻町",
+            "coordinates": {
+                "latitude": 35.0153644741188,
+                "longitude": 135.700238042327
+            },
+            "opening_hours_text": "午前7時から\n午後11時まで",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": false,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:59",
+            "source_record_id": "59",
+            "category": "toilet",
+            "name": "衣笠馬場町観光トイレ",
+            "name_reading": "きぬがさばばちょうかんこうといれ",
+            "address": "北区京都市北区衣笠馬場町",
+            "coordinates": {
+                "latitude": 35.0390301528114,
+                "longitude": 135.732144632522
+            },
+            "opening_hours_text": "午前8時30分から午後4時30分まで",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:6",
+            "source_record_id": "6",
+            "category": "toilet",
+            "name": "上御霊神社観光トイレ",
+            "name_reading": "かみごりょうじんじゃかんこうといれ",
+            "address": "上京区上御霊竪町",
+            "coordinates": {
+                "latitude": 35.0363338317195,
+                "longitude": 135.761363742328
+            },
+            "opening_hours_text": "午前6時から\n午後6時まで",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:7",
+            "source_record_id": "7",
+            "category": "toilet",
+            "name": "大原来迎院町観光トイレ",
+            "name_reading": "おおはららいこういんちょうかんこうといれ",
+            "address": "左京区大原来迎院町",
+            "coordinates": {
+                "latitude": 35.1188674060527,
+                "longitude": 135.833379704925
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:8",
+            "source_record_id": "8",
+            "category": "toilet",
+            "name": "広河原バス停前観光トイレ",
+            "name_reading": "ひろがわらばすていまえかんこうといれ",
+            "address": "左京区広河原尾花町",
+            "coordinates": {
+                "latitude": 35.2664663150626,
+                "longitude": 135.742220836208
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:9",
+            "source_record_id": "9",
+            "category": "toilet",
+            "name": "久多の里自然環境活用センター観光トイレ",
+            "name_reading": "くたのさとしぜんかんきょうかつようせんたーかんこうといれ",
+            "address": "左京区久多下の町",
+            "coordinates": {
+                "latitude": 35.2632959909372,
+                "longitude": 135.824383535582
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:A-1",
+            "source_record_id": "Ａ－１",
+            "category": "toilet",
+            "name": "清水寺境内公衆トイレ",
+            "name_reading": "きよみずでらけいだいこうしゅうといれ",
+            "address": "東山区清水1丁目",
+            "coordinates": {
+                "latitude": 34.9947321,
+                "longitude": 135.78270614
+            },
+            "opening_hours_text": "午前6時から\n午後6時まで\n（7月、8月は\n午後6時30分）",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": true,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:A-10",
+            "source_record_id": "Ａ－１０",
+            "category": "toilet",
+            "name": "円山公園弁天堂前公衆トイレ",
+            "name_reading": "まるやまこうえんべんてんどうまえこうしゅうといれ",
+            "address": "東山区円山町",
+            "coordinates": {
+                "latitude": 35.0032846,
+                "longitude": 135.7833217
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:A-11",
+            "source_record_id": "Ａ－１１",
+            "category": "toilet",
+            "name": "祇園白川公衆トイレ",
+            "name_reading": "ぎおんしらかわこうしゅうといれ",
+            "address": "東山区石橋町",
+            "coordinates": {
+                "latitude": 35.0065142,
+                "longitude": 135.7775194
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:A-12",
+            "source_record_id": "Ａ－１２",
+            "category": "toilet",
+            "name": "四条大橋東詰公衆トイレ",
+            "name_reading": "しじょうおおはしひがしづめこうしゅうといれ",
+            "address": "東山区川端町",
+            "coordinates": {
+                "latitude": 35.0041722,
+                "longitude": 135.7722931
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:A-13",
+            "source_record_id": "Ａ－１３",
+            "category": "toilet",
+            "name": "大和大路団栗南公衆トイレ",
+            "name_reading": "やまとおおじどんぐりみなみこうしゅうといれ",
+            "address": "東山区小松町",
+            "coordinates": {
+                "latitude": 35.0010985,
+                "longitude": 135.7725814
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:A-2",
+            "source_record_id": "Ａ－２",
+            "category": "toilet",
+            "name": "清水坂観光駐車場東公衆トイレ\n（蛇口屋稼業因東司）",
+            "name_reading": "きよみずざかかんこうちゅうしゃじょうひがしこうしゅうといれ",
+            "address": "東山区清水2丁目",
+            "coordinates": {
+                "latitude": 34.9964289,
+                "longitude": 135.7802639
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:A-3",
+            "source_record_id": "Ａ－３",
+            "category": "toilet",
+            "name": "清水坂観光駐車場トイレ",
+            "name_reading": "きよみずざかかんこうちゅうしゃじょうといれ",
+            "address": "東山区清水2丁目",
+            "coordinates": {
+                "latitude": 34.9967518,
+                "longitude": 135.7796803
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:A-4",
+            "source_record_id": "Ａ－４",
+            "category": "toilet",
+            "name": "高台寺公園公衆トイレ",
+            "name_reading": "こうだいじこうえんこうしゅうといれ",
+            "address": "東山区下河原町",
+            "coordinates": {
+                "latitude": 34.9995198,
+                "longitude": 135.7799635
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": false,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:A-5",
+            "source_record_id": "Ａ－５",
+            "category": "toilet",
+            "name": "五条大橋西詰公衆トイレ",
+            "name_reading": "ごじょうおおはしにしづめこうしゅうといれ",
+            "address": "下京区下材木町",
+            "coordinates": {
+                "latitude": 34.9960944,
+                "longitude": 135.7675945
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": true,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:A-6",
+            "source_record_id": "Ａ－６",
+            "category": "toilet",
+            "name": "祇園石段下公衆トイレ",
+            "name_reading": "ぎおんいしだんしたこうしゅうといれ",
+            "address": "東山区祇園町北側",
+            "coordinates": {
+                "latitude": 35.0044051,
+                "longitude": 135.77785
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:A-7",
+            "source_record_id": "Ａ－７",
+            "category": "toilet",
+            "name": "円山公園一休庵前公衆トイレ",
+            "name_reading": "まるやまこうえんいっきゅうあんまえこうしゅうといれ",
+            "address": "東山区祇園町北側",
+            "coordinates": {
+                "latitude": 35.0041436,
+                "longitude": 135.7794177
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": true,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:A-8",
+            "source_record_id": "Ａ－８",
+            "category": "toilet",
+            "name": "円山公園藤ノ棚東公衆トイレ",
+            "name_reading": "まるやまこうえんふじのたなひがしこうしゅうといれ",
+            "address": "東山区円山町",
+            "coordinates": {
+                "latitude": 35.003713,
+                "longitude": 135.7820463
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:A-9",
+            "source_record_id": "Ａ－９",
+            "category": "toilet",
+            "name": "円山公園銅像前公衆トイレ",
+            "name_reading": "まるやまこうえんどうぞうまえこうしゅうといれ",
+            "address": "東山区円山町",
+            "coordinates": {
+                "latitude": 35.0030769,
+                "longitude": 135.78144684
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:B-1",
+            "source_record_id": "Ｂ－１",
+            "category": "toilet",
+            "name": "JR嵯峨嵐山駅前公衆トイレ",
+            "name_reading": "じぇいあーるさがあらしやまえきまえこうしゅうといれ",
+            "address": "右京区嵯峨天龍寺車道町",
+            "coordinates": {
+                "latitude": 35.018601,
+                "longitude": 135.681568
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": false,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:B-10",
+            "source_record_id": "Ｂ－１０",
+            "category": "toilet",
+            "name": "嵯峨清滝公衆トイレ",
+            "name_reading": "さがきよたきこうしゅうといれ",
+            "address": "右京区嵯峨清滝田鶴原町",
+            "coordinates": {
+                "latitude": 35.0395004,
+                "longitude": 135.6583388
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:B-11",
+            "source_record_id": "Ｂ－１１",
+            "category": "toilet",
+            "name": "嵯峨公園トイレ",
+            "name_reading": "さがこうえんといれ",
+            "address": "右京区嵯峨天龍寺立石町",
+            "coordinates": {
+                "latitude": 35.0198080167197,
+                "longitude": 135.672824722119
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": false,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:B-2",
+            "source_record_id": "Ｂ－２",
+            "category": "toilet",
+            "name": "嵐山観光駐車場トイレ",
+            "name_reading": "あらしやまかんこうちゅうしゃじょうといれ",
+            "address": "右京区嵯峨天龍寺造路町",
+            "coordinates": {
+                "latitude": 35.0141743,
+                "longitude": 135.6790738
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": true,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:B-3",
+            "source_record_id": "Ｂ－３",
+            "category": "toilet",
+            "name": "天龍寺南門前公衆トイレ",
+            "name_reading": "てんりゅうじみなみもんまえこうしゅうといれ",
+            "address": "右京区嵯峨天龍寺芒ノ馬場町",
+            "coordinates": {
+                "latitude": 35.01350355,
+                "longitude": 135.674161
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:B-4",
+            "source_record_id": "Ｂ－４",
+            "category": "toilet",
+            "name": "亀山公園下公衆トイレ",
+            "name_reading": "かめやまこうえんしたこうしゅうといれ",
+            "address": "右京区嵯峨亀ノ尾町",
+            "coordinates": {
+                "latitude": 35.0133267,
+                "longitude": 135.6729689
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": false,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:B-5",
+            "source_record_id": "Ｂ－５",
+            "category": "toilet",
+            "name": "嵐山中ノ島公園東公衆トイレ",
+            "name_reading": "あらしやまなかのしまこうえんひがしこうしゅうといれ",
+            "address": "右京区嵯峨中ノ島町",
+            "coordinates": {
+                "latitude": 35.0118186,
+                "longitude": 135.6791715
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:B-6",
+            "source_record_id": "Ｂ－６",
+            "category": "toilet",
+            "name": "嵐山中ノ島公園西公衆トイレ\n（嵐山さくらトイレ）",
+            "name_reading": "あらしやまなかのしまこうえんにしこうしゅうといれ",
+            "address": "右京区嵯峨中ノ島町",
+            "coordinates": {
+                "latitude": 35.0115747,
+                "longitude": 135.6782837
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": false,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:B-7",
+            "source_record_id": "Ｂ－７",
+            "category": "toilet",
+            "name": "嵐山渡月小橋西公衆トイレ",
+            "name_reading": "あらしやまとげつこばしにしこうしゅうといれ",
+            "address": "西京区嵯峨元禄山町",
+            "coordinates": {
+                "latitude": 35.0117719,
+                "longitude": 135.6761808
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:B-8",
+            "source_record_id": "Ｂ－８",
+            "category": "toilet",
+            "name": "清凉寺境内公衆トイレ",
+            "name_reading": "せいりょうじけいだいこうしゅうといれ",
+            "address": "右京区嵯峨釈迦堂藤ノ木町",
+            "coordinates": {
+                "latitude": 35.0230457,
+                "longitude": 135.6737481
+            },
+            "opening_hours_text": "午前6時頃から午後6時頃まで",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:B-9",
+            "source_record_id": "Ｂ－９",
+            "category": "toilet",
+            "name": "嵯峨落柿舎北公衆トイレ",
+            "name_reading": "さがらくししゃきたこうしゅうといれ",
+            "address": "右京区嵯峨小倉山緋明神町",
+            "coordinates": {
+                "latitude": 35.0208701,
+                "longitude": 135.6702598
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:C-1",
+            "source_record_id": "Ｃ－１",
+            "category": "toilet",
+            "name": "烏丸七条西北角公衆トイレ",
+            "name_reading": "からすましちじょうせいほくかどこうしゅうといれ",
+            "address": "下京区桜木町",
+            "coordinates": {
+                "latitude": 34.9895189,
+                "longitude": 135.7594661
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:C-2",
+            "source_record_id": "Ｃ－２",
+            "category": "toilet",
+            "name": "花屋町新町東公衆トイレ",
+            "name_reading": "はなやちょうしんまちひがしこうしゅうといれ",
+            "address": "下京区常葉町",
+            "coordinates": {
+                "latitude": 34.9932709,
+                "longitude": 135.7571554
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:C-3",
+            "source_record_id": "Ｃ－３",
+            "category": "toilet",
+            "name": "七条堀川西公衆トイレ",
+            "name_reading": "しちじょうほりかわにしこうしゅうといれ",
+            "address": "下京区八百屋町",
+            "coordinates": {
+                "latitude": 34.9893728,
+                "longitude": 135.7526446
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:C-4",
+            "source_record_id": "Ｃ－４",
+            "category": "toilet",
+            "name": "七本松七条北公衆トイレ",
+            "name_reading": "しちほんまつしちじょうきたこうしゅうといれ",
+            "address": "下京区朱雀北ノ口町",
+            "coordinates": {
+                "latitude": 34.9894486,
+                "longitude": 135.7392691
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:D-1",
+            "source_record_id": "Ｄ－１",
+            "category": "toilet",
+            "name": "京阪三条駅前広場公衆トイレ",
+            "name_reading": "けいはんさんじょうえきまえひろばこうしゅうといれ",
+            "address": "東山区若松町",
+            "coordinates": {
+                "latitude": 35.0081212,
+                "longitude": 135.7735142
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": true,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:D-2",
+            "source_record_id": "Ｄ－２",
+            "category": "toilet",
+            "name": "姉小路寺町東公衆トイレ",
+            "name_reading": "あねやこうじてらまちひがしこうしゅうといれ",
+            "address": "中京区天性寺前町",
+            "coordinates": {
+                "latitude": 35.0095767,
+                "longitude": 135.7673411
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:D-3",
+            "source_record_id": "Ｄ－３",
+            "category": "toilet",
+            "name": "木屋町公衆トイレ",
+            "name_reading": "きやまちこうしゅうといれ",
+            "address": "中京区下樵木町",
+            "coordinates": {
+                "latitude": 35.006445,
+                "longitude": 135.7706107
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:D-4",
+            "source_record_id": "Ｄ－４",
+            "category": "toilet",
+            "name": "蛸薬師新京極公衆トイレ",
+            "name_reading": "たこやくししんきょうごくこうしゅうといれ",
+            "address": "中京区東側町",
+            "coordinates": {
+                "latitude": 35.0058452,
+                "longitude": 135.7674041
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": true,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:D-5",
+            "source_record_id": "Ｄ－５",
+            "category": "toilet",
+            "name": "六角新京極東公衆トイレ",
+            "name_reading": "ろっかくしんきょうごくひがしこうしゅうといれ",
+            "address": "中京区桜之町",
+            "coordinates": {
+                "latitude": 35.0071985,
+                "longitude": 135.7677776
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:D-6",
+            "source_record_id": "Ｄ－６",
+            "category": "toilet",
+            "name": "第二京極公衆トイレ",
+            "name_reading": "だいにきょうごくこうしゅうといれ",
+            "address": "中京区裏寺町",
+            "coordinates": {
+                "latitude": 35.0050751,
+                "longitude": 135.7678453
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:E-1",
+            "source_record_id": "Ｅ－１",
+            "category": "toilet",
+            "name": "大和大路七条北東角公衆トイレ",
+            "name_reading": "やまとおおじしちじょうほくとうかどこうしゅうといれ",
+            "address": "東山区茶屋町",
+            "coordinates": {
+                "latitude": 34.9894266,
+                "longitude": 135.7713194
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": true,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:E-2",
+            "source_record_id": "Ｅ－２",
+            "category": "toilet",
+            "name": "三十三間堂バスプール公衆トイレ",
+            "name_reading": "さんじゅうさんげんどうばすぷーるこうしゅうといれ",
+            "address": "東山区三十三間堂廻り",
+            "coordinates": {
+                "latitude": 34.9887476,
+                "longitude": 135.7723259
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": true,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:F-1",
+            "source_record_id": "Ｆ－１",
+            "category": "toilet",
+            "name": "銀閣寺橋西詰公衆トイレ",
+            "name_reading": "ぎんかくじばしにしづめこうしゅうといれ",
+            "address": "左京区銀閣寺前町",
+            "coordinates": {
+                "latitude": 35.0273409,
+                "longitude": 135.7946446
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:F-2",
+            "source_record_id": "Ｆ－２",
+            "category": "toilet",
+            "name": "銀閣寺観光駐車場トイレ",
+            "name_reading": "ぎんかくじかんこうちゅうしゃじょうといれ",
+            "address": "左京区浄土寺石橋町",
+            "coordinates": {
+                "latitude": 35.026908,
+                "longitude": 135.7948317
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:F-3",
+            "source_record_id": "Ｆ－３",
+            "category": "toilet",
+            "name": "吉田神社境内公衆トイレ",
+            "name_reading": "よしだじんじゃけいだいこうしゅうといれ",
+            "address": "左京区吉田本町",
+            "coordinates": {
+                "latitude": 35.0251522,
+                "longitude": 135.7836905
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:F-4",
+            "source_record_id": "Ｆ－４",
+            "category": "toilet",
+            "name": "東一条川端東公衆トイレ",
+            "name_reading": "ひがしいちじょうかわばたひがしこうしゅうといれ",
+            "address": "左京区吉田河原町",
+            "coordinates": {
+                "latitude": 35.025284,
+                "longitude": 135.7724989
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:G-1",
+            "source_record_id": "Ｇ－１",
+            "category": "toilet",
+            "name": "岡崎グラウンド西北角公衆トイレ",
+            "name_reading": "おかざきぐらうんどせいほくかどこうしゅうといれ",
+            "address": "左京区岡崎最勝寺町",
+            "coordinates": {
+                "latitude": 35.0148726,
+                "longitude": 135.7832781
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:G-2",
+            "source_record_id": "Ｇ－２",
+            "category": "toilet",
+            "name": "岡崎グラウンド西南角公衆トイレ\n（京都ココログループのトイレ）",
+            "name_reading": "おかざきぐらうんどせいなんかどこうしゅうといれ",
+            "address": "左京区岡崎最勝寺町",
+            "coordinates": {
+                "latitude": 35.0140197,
+                "longitude": 135.7827959
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:G-3",
+            "source_record_id": "Ｇ－３",
+            "category": "toilet",
+            "name": "川端丸太町南公衆トイレ",
+            "name_reading": "かわばたまるたまちみなみこうしゅうといれ",
+            "address": "左京区下堤町",
+            "coordinates": {
+                "latitude": 35.0173357,
+                "longitude": 135.7720497
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:H-1",
+            "source_record_id": "Ｈ－１",
+            "category": "toilet",
+            "name": "龍安寺境内公衆トイレ",
+            "name_reading": "りょうあんじけいだいこうしゅうといれ",
+            "address": "右京区龍安寺御陵ノ下町",
+            "coordinates": {
+                "latitude": 35.0330766,
+                "longitude": 135.7196889
+            },
+            "opening_hours_text": "午前8時から午後5時まで（12月から2月は午前8時30分から午後4時30分まで）",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": false,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:H-2",
+            "source_record_id": "Ｈ－２",
+            "category": "toilet",
+            "name": "御室仁和寺東公衆トイレ",
+            "name_reading": "おむろにんなじひがしこうしゅうといれ",
+            "address": "右京区御室大内",
+            "coordinates": {
+                "latitude": 35.0284589,
+                "longitude": 135.7157085
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": true,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:J-1",
+            "source_record_id": "Ｊ－１",
+            "category": "toilet",
+            "name": "中書島蓬莱橋南詰公衆トイレ",
+            "name_reading": "ちゅうしょじまほうらいばしみなみづめこうしゅうといれ",
+            "address": "伏見区東柳町",
+            "coordinates": {
+                "latitude": 34.9298504,
+                "longitude": 135.760028
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": true,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:J-2",
+            "source_record_id": "Ｊ－２",
+            "category": "toilet",
+            "name": "乃木神社前公衆トイレ",
+            "name_reading": "のぎじんじゃまえこうしゅうといれ",
+            "address": "伏見区桃山町三河",
+            "coordinates": {
+                "latitude": 34.9333875,
+                "longitude": 135.7756787
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:K-1",
+            "source_record_id": "Ｋ－１",
+            "category": "toilet",
+            "name": "上立売浄福寺東公衆トイレ",
+            "name_reading": "かみだちうりじょうふくじひがしこうしゅうといれ",
+            "address": "上京区紋屋町",
+            "coordinates": {
+                "latitude": 35.0322349,
+                "longitude": 135.7459504
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:K-2",
+            "source_record_id": "Ｋ－２",
+            "category": "toilet",
+            "name": "西陣（今出川千本）公衆トイレ",
+            "name_reading": "にしじんこうしゅうといれ",
+            "address": "上京区般舟院前町",
+            "coordinates": {
+                "latitude": 35.0299249,
+                "longitude": 135.743971
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:K-3",
+            "source_record_id": "Ｋ－３",
+            "category": "toilet",
+            "name": "堀川中立売南公衆トイレ",
+            "name_reading": "ほりかわなかだちうりみなみこうしゅうといれ",
+            "address": "上京区役人町",
+            "coordinates": {
+                "latitude": 35.02482164,
+                "longitude": 135.7519251
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:K-4",
+            "source_record_id": "Ｋ－４",
+            "category": "toilet",
+            "name": "千本釈迦堂公衆トイレ",
+            "name_reading": "せんぼんしゃかどうこうしゅうといれ",
+            "address": "上京区溝前町",
+            "coordinates": {
+                "latitude": 35.031210931,
+                "longitude": 135.7396996
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:L-1",
+            "source_record_id": "Ｌ－１",
+            "category": "toilet",
+            "name": "大徳寺東門前公衆トイレ",
+            "name_reading": "だいとくじひがしもんまえこうしゅうといれ",
+            "address": "北区紫野大徳寺町",
+            "coordinates": {
+                "latitude": 35.0411189,
+                "longitude": 135.7473801
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:L-2",
+            "source_record_id": "Ｌ－２",
+            "category": "toilet",
+            "name": "船岡山公園（上）公衆トイレ",
+            "name_reading": "ふなおかやまこうえんうえこうしゅうといれ",
+            "address": "北区紫野北舟岡町",
+            "coordinates": {
+                "latitude": 35.0397245,
+                "longitude": 135.7392226
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:L-3",
+            "source_record_id": "Ｌ－３",
+            "category": "toilet",
+            "name": "船岡山公園（下）公衆トイレ",
+            "name_reading": "ふなおかやまこうえんしたこうしゅうといれ",
+            "address": "北区紫野下若草町",
+            "coordinates": {
+                "latitude": 35.0402205847047,
+                "longitude": 135.741073755225
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:L-4",
+            "source_record_id": "Ｌ－４",
+            "category": "toilet",
+            "name": "烏丸北大路南公衆トイレ",
+            "name_reading": "からすまきたおおじみなみこうしゅうといれ",
+            "address": "北区小山上総町",
+            "coordinates": {
+                "latitude": 35.04283072,
+                "longitude": 135.7594943
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:M-1",
+            "source_record_id": "Ｍ－１",
+            "category": "toilet",
+            "name": "出町橋西詰公衆トイレ",
+            "name_reading": "でまちばしにしづめこうしゅうといれ",
+            "address": "上京区青龍町",
+            "coordinates": {
+                "latitude": 35.03049054,
+                "longitude": 135.7705383
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:M-2",
+            "source_record_id": "Ｍ－２",
+            "category": "toilet",
+            "name": "出町柳駅前公衆トイレ",
+            "name_reading": "でまちやなぎえきまえこうしゅうといれ",
+            "address": "左京区田中下柳町",
+            "coordinates": {
+                "latitude": 35.03011826,
+                "longitude": 135.773034
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": true,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:M-3",
+            "source_record_id": "Ｍ－３",
+            "category": "toilet",
+            "name": "北大路橋西詰公衆トイレ",
+            "name_reading": "きたおおじばしにしづめこうしゅうといれ",
+            "address": "北区小山下内河原町",
+            "coordinates": {
+                "latitude": 35.0441054,
+                "longitude": 135.7619673
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:P-1",
+            "source_record_id": "Ｐ－１",
+            "category": "toilet",
+            "name": "二条公園公衆トイレ",
+            "name_reading": "にじょうこうえんこうしゅうといれ",
+            "address": "上京区主税町",
+            "coordinates": {
+                "latitude": 35.0166569,
+                "longitude": 135.745644
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": true,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:P-2",
+            "source_record_id": "Ｐ－２",
+            "category": "toilet",
+            "name": "二条城外壕公衆トイレ",
+            "name_reading": "にじょうじょうそとぼりこうしゅうといれ",
+            "address": "中京区二条城町",
+            "coordinates": {
+                "latitude": 35.01222831,
+                "longitude": 135.7473425
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": true,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:P-3",
+            "source_record_id": "Ｐ－３",
+            "category": "toilet",
+            "name": "京福四条大宮駅南公衆トイレ",
+            "name_reading": "けいふくしじょうおおみやえきみなみこうしゅうといれ",
+            "address": "下京区四条大宮町",
+            "coordinates": {
+                "latitude": 35.003156,
+                "longitude": 135.7485589
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:Q-1",
+            "source_record_id": "Ｑ－１",
+            "category": "toilet",
+            "name": "寺町丸太町北公衆トイレ",
+            "name_reading": "てらまちまるたまちきたこうしゅうといれ",
+            "address": "上京区京都御苑",
+            "coordinates": {
+                "latitude": 35.0176839,
+                "longitude": 135.7672539
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:Q-2",
+            "source_record_id": "Ｑ－２",
+            "category": "toilet",
+            "name": "荒神橋西詰公衆トイレ",
+            "name_reading": "こうじんばしにしづめこうしゅうといれ",
+            "address": "上京区上生洲町",
+            "coordinates": {
+                "latitude": 35.0213473,
+                "longitude": 135.7705912
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:R-1",
+            "source_record_id": "Ｒ－１",
+            "category": "toilet",
+            "name": "大原の里公衆トイレ",
+            "name_reading": "おおはらのさとこうしゅうといれ",
+            "address": "左京区大原来迎院町",
+            "coordinates": {
+                "latitude": 35.1197824,
+                "longitude": 135.8287341
+            },
+            "opening_hours_text": "午前6時30分頃～午後9時30分頃",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": false,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:R-2",
+            "source_record_id": "Ｒ－２",
+            "category": "toilet",
+            "name": "寂光院公衆トイレ",
+            "name_reading": "じゃっこういんこうしゅうといれ",
+            "address": "左京区大原草生町",
+            "coordinates": {
+                "latitude": 35.1234187,
+                "longitude": 135.8216008
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": false,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:R-3",
+            "source_record_id": "Ｒ－３",
+            "category": "toilet",
+            "name": "江文神社公衆トイレ",
+            "name_reading": "えぶみじんじゃこうしゅうといれ",
+            "address": "左京区大原野村町",
+            "coordinates": {
+                "latitude": 35.1130347,
+                "longitude": 135.8139082
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:S-1",
+            "source_record_id": "Ｓ－１",
+            "category": "toilet",
+            "name": "烏丸御池公衆トイレ",
+            "name_reading": "からすまおいけこうしゅうといれ",
+            "address": "中京区虎屋町",
+            "coordinates": {
+                "latitude": 35.0106619,
+                "longitude": 135.7591778
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": true,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:S-2",
+            "source_record_id": "Ｓ－２",
+            "category": "toilet",
+            "name": "京都御池創生館トイレ",
+            "name_reading": "きょうとおいけそうせいかんといれ",
+            "address": "中京区東八幡町",
+            "coordinates": {
+                "latitude": 35.0110349,
+                "longitude": 135.7641618
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": false,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:S-3",
+            "source_record_id": "Ｓ－３",
+            "category": "toilet",
+            "name": "錦小路東洞院東公衆トイレ",
+            "name_reading": "にしきこうじひがしのとういんひがしこうしゅうといれ",
+            "address": "中京区阪東屋町",
+            "coordinates": {
+                "latitude": 35.0049779,
+                "longitude": 135.7612323
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:T-1",
+            "source_record_id": "Ｔ－１",
+            "category": "toilet",
+            "name": "高雄神護寺下公衆トイレ",
+            "name_reading": "たかおじんごじしたこうしゅうといれ",
+            "address": "右京区梅ケ畑高雄町",
+            "coordinates": {
+                "latitude": 35.0540722,
+                "longitude": 135.6728549
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:T-2",
+            "source_record_id": "Ｔ－２",
+            "category": "toilet",
+            "name": "高雄観光駐車場トイレ",
+            "name_reading": "たかおかんこうちゅうしゃじょうといれ",
+            "address": "右京区梅ケ畑川西町",
+            "coordinates": {
+                "latitude": 35.0609906,
+                "longitude": 135.6793194
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:U-1",
+            "source_record_id": "Ｕ－１",
+            "category": "toilet",
+            "name": "一乗寺下り松公衆トイレ",
+            "name_reading": "いちじょうじさがりまつこうしゅうといれ",
+            "address": "左京区一乗寺花ノ木町",
+            "coordinates": {
+                "latitude": 35.0437618,
+                "longitude": 135.7937863
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:V-1",
+            "source_record_id": "Ｖ－１",
+            "category": "toilet",
+            "name": "醍醐三宝院公衆トイレ",
+            "name_reading": "だいごさんぼういんこうしゅうといれ",
+            "address": "伏見区醍醐東大路町",
+            "coordinates": {
+                "latitude": 34.9506324,
+                "longitude": 135.8179557
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:W-1",
+            "source_record_id": "Ｗ－１",
+            "category": "toilet",
+            "name": "大原野公衆トイレ",
+            "name_reading": "おおはらのこうしゅうといれ",
+            "address": "左京区大原野南春日町",
+            "coordinates": {
+                "latitude": 34.9584283,
+                "longitude": 135.655273
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": true,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:X-1",
+            "source_record_id": "Ｘ－１",
+            "category": "toilet",
+            "name": "上黒田公衆トイレ",
+            "name_reading": "かみくろだこうしゅうといれ",
+            "address": "右京区京北上黒田町",
+            "coordinates": {
+                "latitude": 35.2077602,
+                "longitude": 135.7400684
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": false,
+                "ostomate": false,
+                "wheelchair": false
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:X-2",
+            "source_record_id": "Ｘ－２",
+            "category": "toilet",
+            "name": "常照皇寺公衆トイレ",
+            "name_reading": "じょうしょうこうじこうしゅうといれ",
+            "address": "右京区京北井戸町",
+            "coordinates": {
+                "latitude": 35.2000105,
+                "longitude": 135.6844997
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": true,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        },
+        {
+            "id": "kyoto-toilet:X-3",
+            "source_record_id": "Ｘ－３",
+            "category": "toilet",
+            "name": "中地公衆トイレ",
+            "name_reading": "ちゅうじこうしゅうといれ",
+            "address": "右京区京北中地町",
+            "coordinates": {
+                "latitude": 35.1400856,
+                "longitude": 135.5884431
+            },
+            "opening_hours_text": "終日",
+            "equipment": {
+                "baby_support": true,
+                "ostomate": false,
+                "wheelchair": true
+            },
+            "availability": "unknown"
+        }
+    ]
+}
