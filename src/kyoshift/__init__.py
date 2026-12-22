@@ -1,0 +1,1 @@
+"""Kyoto mobility API foundation."""
