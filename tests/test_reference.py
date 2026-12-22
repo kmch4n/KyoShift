@@ -6,7 +6,8 @@ from typing import Any
 
 import pytest
 from reference import search
-from reference.generate import generate, place, stop_at
+from reference.generate import generate, place
+from reference.planted import stop_at
 from reference.search import DAY, Call, Network, Request, Stop, Trip, Values, solve
 
 A, B, C = (stop_at(name, km * 1000) for name, km in (("a", 0), ("b", 5), ("c", 10)))
@@ -177,6 +178,79 @@ def test_boarding_and_alighting_restrictions() -> None:
 def test_loop_trip_uses_the_right_visit_of_a_stop() -> None:
     loop = trip("loop", (B, 600), (A, 605), (C, 610), (B, 620))
     assert run([loop], A, B) == [(605, 620, 1, 0)]
+
+
+@pytest.mark.parametrize(("departs", "caught"), [(618, True), (617, False)])
+def test_change_time_after_a_visit_includes_the_walk(
+    departs: int, caught: bool
+) -> None:
+    # The visit place contains both platforms, so only the change time matters.
+    near = stop_at("n", 5300)
+    trips = [trip("1", (A, 600), (B, 610)), trip("2", (near, departs), (C, 630))]
+    request = Request(
+        (place(A), place(B, near), place(C)), (1,), "depart_after", 600 * 60
+    )
+    result = solve(Network((A, B, C, near), tuple(trips)), request)
+    assert [v.arrival // 60 for v in result] == ([630] if caught else [])
+
+
+def test_transfer_rules_have_a_direction() -> None:
+    b1, b2 = stop_at("b1", 5000), stop_at("b2", 5030)
+    trips = [trip("1", (A, 600), (b1, 610)), trip("2", (b2, 613), (C, 620))]
+    stops = (A, b1, b2, C)
+    there, back = ("b1", "b2"), ("b2", "b1")
+    found = [(600, 620, 2, 30)]
+    assert run(trips, A, C, stops=stops, min_change={back: 600}) == found
+    assert run(trips, A, C, stops=stops, min_change={there: 600}) == []
+    assert run(trips, A, C, stops=stops, forbidden=frozenset({back})) == found
+    assert run(trips, A, C, stops=stops, forbidden=frozenset({there})) == []
+
+
+@pytest.mark.parametrize("mode", ["depart_after", "arrive_by"])
+def test_ties_prefer_fewer_rides_then_less_walking(mode: str) -> None:
+    far, farther = stop_at("f", 10_200), stop_at("g", 10_300)
+    trips = [
+        trip("1", (A, 600), (B, 610)),
+        trip("2", (B, 620), (C, 640)),
+        trip("3", (A, 600), (far, 636)),
+        trip("4", (A, 600), (farther, 634)),
+    ]
+    at = 600 if mode == "depart_after" else 640
+    options = run(trips, A, C, stops=(A, B, C, far, farther), mode=mode, at=at)
+    assert options == [(600, 640, 1, 200), (600, 640, 2, 0)]
+
+
+def test_equal_first_value_is_settled_by_the_second() -> None:
+    far = stop_at("f", 10_200)
+    direct = trip("1", (A, 602), (far, 636))
+    chain = [trip("2", (A, 605), (B, 610)), trip("3", (B, 620), (C, 640))]
+    options = run([direct, *chain], A, C, stops=(A, B, C, far))
+    assert options == [(605, 640, 2, 0), (602, 640, 1, 200)]
+
+    chain = [trip("2", (A, 602), (B, 610)), trip("3", (B, 620), (C, 638))]
+    options = run(
+        [direct, *chain], A, C, stops=(A, B, C, far), mode="arrive_by", at=640
+    )
+    assert options == [(602, 638, 2, 0), (602, 640, 1, 200)]
+
+
+@pytest.mark.parametrize(("distance", "found"), [(999, True), (1001, False)])
+def test_egress_walk_limit(distance: int, found: bool) -> None:
+    end = stop_at("end", 5000 + distance)
+    result = run([trip("1", (A, 600), (B, 610))], A, end)
+    assert result == ([(600, 630, 1, 999)] if found else [])
+
+
+@pytest.mark.parametrize(("at", "found"), [(599, True), (600, True), (601, False)])
+def test_leaving_before_the_requested_time_is_refused(at: int, found: bool) -> None:
+    # 300 m takes 6 minutes, so boarding at 606 means leaving at 600.
+    start = stop_at("start", -300)
+    assert bool(run([trip("1", (A, 606), (B, 610))], start, B, at=at)) is found
+
+
+@pytest.mark.parametrize(("minutes", "found"), [(1440, True), (1441, False)])
+def test_journey_without_rides_must_fit_the_window(minutes: int, found: bool) -> None:
+    assert bool(run([], A, A, A, visits=(minutes,))) is found
 
 
 def test_generator_is_repeatable_and_covers_interesting_cases() -> None:

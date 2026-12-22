@@ -2,14 +2,8 @@
 
 import random
 
+from reference.planted import METRE, MINUTE, planted, stop_at
 from reference.search import DAY, Call, Network, Place, Request, Stop, Trip
-
-METRE = 1 / 111_194.93
-MINUTE = 60
-
-
-def stop_at(name: str, metres_north: float, station: str | None = None) -> Stop:
-    return Stop(name, 35 + metres_north * METRE, 135.75, station)
 
 
 def place(*stops: Stop) -> Place:
@@ -17,7 +11,12 @@ def place(*stops: Stop) -> Place:
 
 
 def generate(seed: int) -> tuple[Network, Request]:
+    """Mostly planted journeys; every fourth network is plain random trips."""
     rng = random.Random(seed)
+    return planted(rng) if seed % 4 else _scattered(rng)
+
+
+def _scattered(rng: random.Random) -> tuple[Network, Request]:
     # Clusters 5 km apart; stops inside one are within or just beyond a change.
     stops: list[Stop] = []
     for cluster in range(3):
@@ -29,7 +28,8 @@ def generate(seed: int) -> tuple[Network, Request]:
 
     base = rng.choice((8 * 60, 23 * 60 + 30, 0))
     trips = [_trip(rng, f"t{n}", stops, base) for n in range(rng.randint(3, 6))]
-    if rng.random() < 0.5:
+    first, second = trips[0].calls[:2]
+    if second.arrival - first.departure >= 2 * MINUTE:
         trips.append(_overtaker(trips[0]))
 
     pairs = [(a.id, b.id) for a in stops for b in stops]
@@ -85,12 +85,12 @@ def _trip(rng: random.Random, name: str, stops: list[Stop], base: int) -> Trip:
 
 
 def _overtaker(trip: Trip) -> Trip:
-    """Same stops, leaves a minute later, arrives no later than the original."""
+    """Same stops, leaves a minute later and arrives a minute earlier."""
     calls = tuple(
         Call(c.stop, c.arrival + shift, c.departure + shift, c.board, c.alight)
         for c, shift in zip(
             trip.calls,
-            [MINUTE] + [0] * (len(trip.calls) - 1),
+            [MINUTE] + [-MINUTE] * (len(trip.calls) - 1),
             strict=True,
         )
     )
