@@ -197,18 +197,28 @@ def test_lines_with_several_trips_equal_the_judge() -> None:
     assert options > 1000
 
 
-def test_ruling_out_by_final_options_changes_nothing(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    """Small networks never pile up labels, so rule them out in every step."""
+def always_crowded(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Small networks never pile up labels, so treat every step as if they did."""
     monkeypatch.setattr(rounds, "CROWD", -1)
     monkeypatch.setattr(rounds, "STEP_SECONDS", 60)
+    monkeypatch.setattr(rounds, "CROWDED_STEP", 0)
+    monkeypatch.setattr(rounds, "SPREADS", (0, 300, 900))
+
+
+@pytest.mark.parametrize("step", [60, 600])
+def test_shortcuts_for_crowded_searches_change_nothing(
+    monkeypatch: pytest.MonkeyPatch, step: int
+) -> None:
+    always_crowded(monkeypatch)
+    monkeypatch.setattr(rounds, "STEP_SECONDS", step)
     for make in (generate, generate_lines):
-        for seed in range(1000):
+        for seed in range(500):
             network, request = make(seed)
-            request = replace(request, limit=5)
+            request = replace(request, limit=1 + seed % 5)
             found = search(prepare([to_feed(network)]), to_request(request))
             assert [values(o) for o in found] == judge.solve(network, request), seed
+            for option in found:
+                check_legs(network, request, option)
 
 
 class _Listing(judge._Search):
@@ -263,8 +273,8 @@ def test_equal_values_are_shown_with_the_smallest_ids(
 ) -> None:
     choices = 0
     for seed in range(1000):
-        monkeypatch.setattr(rounds, "CROWD", -1 if seed % 2 else 5_000)
-        monkeypatch.setattr(rounds, "STEP_SECONDS", 60 if seed % 2 else 600)
+        if seed == 500:
+            always_crowded(monkeypatch)
         network, request = generate(seed)
         # Copies under other names, sorting before and after the original.
         copies = (

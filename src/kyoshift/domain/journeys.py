@@ -79,7 +79,7 @@ def search(timetable: PreparedTimetable, request: Request) -> tuple[Option, ...]
     forward = Query(timetable, request, mirrored=False)
     mirrored = Query(timetable, request, mirrored=True)
     query, opposite = (forward, mirrored) if request.arrive_by else (mirrored, forward)
-    rounds = Rounds(query)
+    rounds = Rounds(query, opposite)
     options = []
     for values in rounds.best(request.limit):
         departure, arrival = -values.lateness, values.time
