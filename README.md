@@ -18,9 +18,39 @@ API は複数の利用場面に対応する汎用性を持たせます。上の�
 
 ## 現在の状態
 
-開発ルールを整備している段階です。アプリケーション、セットアップコマンド、自動テスト、CI はまだありません。利用方法と動作確認済みのコマンドは、実装に合わせて追加します。
+API の開発環境と検証基盤を整備しています。FastAPI の最小構成と health check を用意し、データ接続や検索などの業務機能はこれから実装します。
 
-開発は24時間稼働する Ubuntu Server 上で進めます。まず、再現できる開発環境と、ローカル・CI で共通の検証コマンドを整備します。
+開発は24時間稼働する Ubuntu Server 上で進めます。検証には外部 API や認証情報を使いません。
+
+## セットアップと検証
+
+Python 3.14.4 と [uv](https://docs.astral.sh/uv/getting-started/installation/) を使用します。CI の uv は `0.9.26` に固定しています。初回のセットアップには Python やパッケージを取得するためのネットワーク接続が必要です。
+
+```bash
+uv sync --locked
+uv run --locked --no-env-file python scripts/check.py
+```
+
+検証コマンドは Ruff の lint・format チェック、mypy の型チェック、pytest を順に実行し、失敗した段階で終了します。ファイルの自動修正は行いません。GitHub Actions でも同じコマンドを実行します。
+
+個別のテストや自動整形は次のコマンドで実行できます。
+
+```bash
+uv run --locked --no-env-file pytest tests/test_health.py
+uv run --locked --no-env-file ruff format .
+```
+
+## ローカルで API を起動する
+
+```bash
+uv run --locked --no-env-file uvicorn kyoshift.api.app:create_app --factory --reload --host 127.0.0.1 --port 8092
+```
+
+- 動作確認：`http://127.0.0.1:8092/health`。正常時は `{"status": "ok"}` を返します。
+- API ドキュメント：`http://127.0.0.1:8092/docs`。
+- OpenAPI：`http://127.0.0.1:8092/openapi.json`。
+
+health check はプロセスの応答確認です。外部データの取得状況や鮮度は確認しません。この段階では `.env` の設定は不要です。
 
 ## API を先に整備する
 
