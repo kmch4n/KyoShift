@@ -16,6 +16,40 @@ def generate(seed: int) -> tuple[Network, Request]:
     return planted(rng) if seed % 4 else _scattered(rng)
 
 
+def generate_lines(seed: int) -> tuple[Network, Request]:
+    """Lines of several stops, each served by a few trips at varying speeds."""
+    rng = random.Random(seed)
+    stops = [
+        stop_at(f"{cluster}{index}", cluster * 5000 + index * 200)
+        for cluster in range(5)
+        for index in range(rng.randint(1, 2))
+    ]
+    trips = []
+    for line in range(rng.randint(2, 3)):
+        route = rng.sample(stops, rng.randint(3, min(5, len(stops))))
+        blocked = rng.choice((None, None, *range(len(route))))
+        start = 480 + rng.randint(0, 10)
+        for number in range(rng.randint(2, 4)):
+            clock, calls = start, []
+            for n, stop in enumerate(route):
+                free = n != blocked
+                time = clock * MINUTE + rng.choice((0, 0, 1))
+                calls.append(Call(stop.id, time, time, free, free))
+                clock += rng.randint(2, 6)
+            trips.append(Trip(f"l{line}t{number}", frozenset({1}), tuple(calls)))
+            start += rng.randint(1, 8)
+    count = rng.choice((2, 2, 3))
+    late = rng.random() < 0.5
+    return Network(tuple(stops), tuple(trips)), Request(
+        tuple(place(stop) for stop in rng.sample(stops, count)),
+        tuple(rng.choice((1, 5)) for _ in range(count - 2)),
+        "arrive_by" if late else "depart_after",
+        (480 + (rng.randint(20, 60) if late else rng.randint(0, 5))) * MINUTE + DAY,
+        "normal",
+        rng.randint(1, 5),
+    )
+
+
 def _scattered(rng: random.Random) -> tuple[Network, Request]:
     # Clusters 5 km apart; stops inside one are within or just beyond a change.
     stops: list[Stop] = []
