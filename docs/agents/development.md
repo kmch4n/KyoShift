@@ -13,7 +13,7 @@ Read before specification work, implementation, tests, environment setup, or tas
 
 - Keep patches small and follow established conventions. Use Python with `uv` as the initial environment direction; add reproducible dependencies and one verification command shared by local development and CI.
 - Keep verified setup/test commands and implementation status in the README. Never claim unavailable commands or checks pass.
-- Build deterministic unit and contract tests with fixed fixtures and mocked [KCB API](https://github.com/kmch4n/kcb_api) responses. Keep live-data integration checks separate and explicitly invoked; normal CI must not require production secrets or live services.
+- Build deterministic unit and contract tests with fixed fixtures and synthetic feeds. Keep live-data integration checks separate and explicitly invoked; normal CI must not require production secrets or live services.
 - Verify relevant acceptance criteria, failure cases, lint, formatting, and types as appropriate. Do not add tests that merely mirror implementation or trivial documentation changes.
 - Judge completion using recorded results for the current changes. Intentional behavior changes must update both the spec and tests. Agent hooks may invoke verification but are not the sole completion gate.
 - Bound automated retries and repair loops. On repeated failure, preserve changes and evidence, record the blocker, and stop rather than retry indefinitely.

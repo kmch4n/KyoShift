@@ -1,5 +1,7 @@
 # Operational Notes
 
+> **Superseded for transit:** KyoShift no longer uses KCB API. It reads the official feeds itself; see [transit data](../specs/transit-data.md) and the [plan](../plans/mvp.md). KCB statements below are history, and the KCB service must still be left unchanged.
+
 Observed 2026-12-22. These notes explain verified setup and past failures; inspect current state before reusing them. Policies remain in [development](../agents/development.md) and [review/merge](../agents/review-and-merge.md).
 
 ## Local development

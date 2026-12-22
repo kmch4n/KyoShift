@@ -5,17 +5,12 @@ from fastapi.testclient import TestClient
 
 from kyoshift.api.app import create_app
 from kyoshift.domain.models import FacilitySnapshot
-from kyoshift.settings import Settings
 
 
 def test_facility_provenance_and_unknown_availability(
     snapshot: FacilitySnapshot,
 ) -> None:
-    with TestClient(
-        create_app(
-            settings=Settings(_env_file=None, kcb_api_key=None), snapshot=snapshot
-        )
-    ) as cl:
+    with TestClient(create_app(snapshot=snapshot)) as cl:
         response = cl.get("/v1/facilities", params={"wheelchair": "true"})
     assert response.status_code == 200
     result = response.json()
@@ -48,34 +43,24 @@ def test_facility_provenance_and_unknown_availability(
     ],
 )
 def test_invalid_facility_queries(query: str, snapshot: FacilitySnapshot) -> None:
-    with TestClient(
-        create_app(
-            settings=Settings(_env_file=None, kcb_api_key=None), snapshot=snapshot
-        )
-    ) as cl:
+    with TestClient(create_app(snapshot=snapshot)) as cl:
         assert cl.get(f"/v1/facilities?{query}").status_code == 422
 
 
-def test_catalog_and_unconfigured_kcb() -> None:
-    with TestClient(
-        create_app(settings=Settings(_env_file=None, kcb_api_key=None))
-    ) as cl:
+def test_catalog_without_downloaded_feeds() -> None:
+    with TestClient(create_app()) as cl:
         response = cl.get("/v1/sources")
-        stops = cl.get("/v1/stops?q=京都駅")
     assert response.status_code == 200
     sources = {row["source"]["id"]: row for row in response.json()["data"]}
     assert sources["kyoto-city-toilets"]["integration"] == "snapshot"
-    assert sources["kcb-api"]["integration"] == "unconfigured_api"
+    assert sources["kyoto-city-bus"]["integration"] == "unavailable_feed"
+    assert sources["kyoto-city-subway"]["feed"]["usable_until"] == "2027-03-12"
     assert sources["kyoto-luggage-guidance"]["integration"] == "reference_only"
     assert sources["kyoto-comfort-forecast"]["integration"] == "application_required"
-    assert stops.status_code == 503
-    assert stops.json() == {"detail": {"code": "source_not_configured"}}
 
 
 def test_real_packaged_snapshot_is_served() -> None:
-    with TestClient(
-        create_app(settings=Settings(_env_file=None, kcb_api_key=None))
-    ) as cl:
+    with TestClient(create_app()) as cl:
         result = cl.get("/v1/facilities", params={"q": "清水", "limit": 100})
         schema = cl.get("/openapi.json").json()
     assert result.status_code == 200

@@ -1,10 +1,56 @@
 """Integration status is distinct from source reachability and availability."""
 
-from kyoshift.adapters.kcb import KCB_SOURCE
-from kyoshift.domain.models import SourceEntry, SourceMetadata, SourcesResponse
+from datetime import date
+
+from kyoshift.domain.models import (
+    FeedStatus,
+    SourceEntry,
+    SourceMetadata,
+    SourcesResponse,
+)
+from kyoshift.transit import LoadedFeed, TransitData
+
+ODPT_NOTICES = [
+    "本アプリケーションが利用する公共交通データは、公共交通オープンデータセンターにおいて提供されるものです。",
+    "公共交通事業者により提供されたデータを元にしていますが、必ずしも正確・完全なものとは限りません。",
+    "本アプリケーションの表示内容について、公共交通事業者への直接の問合せは行わないでください。",
+]
 
 
-def source_catalog(toilets: SourceMetadata, *, kcb_configured: bool) -> SourcesResponse:
+def feed_source(loaded: LoadedFeed) -> SourceMetadata:
+    manifest = loaded.manifest
+    return SourceMetadata(
+        id=loaded.config.id,
+        title=loaded.config.title,
+        publisher="京都市交通局",
+        url=loaded.config.catalog_url,
+        license_name="公共交通オープンデータ基本ライセンス",
+        license_url="https://developer.odpt.org/terms/data_basic_license.html",
+        updated_on=manifest.published_on if manifest else None,
+        retrieved_at=manifest.retrieved_at if manifest else None,
+        attribution="公共交通オープンデータセンター / 京都市交通局",
+        notices=ODPT_NOTICES,
+    )
+
+
+def _feed_entry(loaded: LoadedFeed, today: date) -> SourceEntry:
+    manifest = loaded.manifest
+    return SourceEntry(
+        source=feed_source(loaded),
+        feed=FeedStatus(
+            version=manifest.version if manifest else None,
+            valid_from=manifest.valid_from if manifest else None,
+            valid_to=manifest.valid_to if manifest else None,
+            usable_until=loaded.config.usable_until,
+        ),
+        integration="local_feed" if loaded.usable_on(today) else "unavailable_feed",
+        limitations=["Timetable data; delays and cancellations are not included."],
+    )
+
+
+def source_catalog(
+    toilets: SourceMetadata, transit: TransitData, today: date
+) -> SourcesResponse:
     return SourcesResponse(
         data=[
             SourceEntry(
@@ -15,14 +61,7 @@ def source_catalog(toilets: SourceMetadata, *, kcb_configured: bool) -> SourcesR
                     "Baby support does not establish diaper-changing equipment.",
                 ],
             ),
-            SourceEntry(
-                source=KCB_SOURCE,
-                integration="configured_api" if kcb_configured else "unconfigured_api",
-                limitations=[
-                    "An upstream key is required; configuration is not a health check.",
-                    "GTFS publication date is not exposed by stop search.",
-                ],
-            ),
+            *(_feed_entry(loaded, today) for loaded in transit.feeds),
             SourceEntry(
                 source=SourceMetadata(
                     id="kyoto-luggage-guidance",
@@ -47,7 +86,7 @@ def source_catalog(toilets: SourceMetadata, *, kcb_configured: bool) -> SourcesR
                 ),
                 integration="application_required",
                 limitations=[
-                    "CSV access requires an application; none has been submitted.",
+                    "CSV access requires an application; no records are imported.",
                     "Reuse terms and CSV schema remain unverified.",
                 ],
             ),

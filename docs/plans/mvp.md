@@ -25,13 +25,14 @@
 - [x] **M0.2 Reference search.** `solve(network, request) -> list[Values]`, where `Values` is departure, arrival, rides, walking metres. Hand-calculated cases for every timing and ordering rule, plus a seeded generator. It enumerates every journey, so it suits small networks only; M2.3 adds a faster independent scan for real feeds and checks it against this one.
 - [x] **M1.1 Feed reader.** `read_feed(path, feed_id) -> Feed`, raising `FeedError` with the file, row and reason. One test per validation rule, including archive limits.
 - [x] **M1.2 Services and stops.** `active_services(feed, date)`, multi-day windows, stop groups with a 300 m cap on every pair.
-- [ ] **M1.3 Update command.** Atomic replacement and token redaction on success, HTTP error and timeout.
-- [ ] **M1.4 Delivery.** Local `/v1/stops`, feed state in `/v1/sources`, error codes; then remove the KCB adapter and settings. Needs real feeds for acceptance.
+- [x] **M1.3 Update command.** Atomic replacement and token redaction on success, HTTP error and timeout.
+- [x] **M1.4 Delivery.** Local `/v1/stops`, feed state in `/v1/sources`, error codes; then remove the KCB adapter and settings. Needs real feeds for acceptance.
 - [ ] **M2.1 Search core.** Equal to the reference on the 2,000 generated networks that `tests/test_reference_power.py` shows can expose a broken rule.
 - [ ] **M2.2 Visits and `arrive_by`.** Departure as late as the whole chain allows.
 - [ ] **M2.3 Journey API.** Contract, warnings, coverage errors, real-data and speed acceptance.
+- [ ] **After 2027-03-12.** Delete every copy of the subway feed, as its terms require. The user decides beforehand whether the public site stops or continues with buses only.
 
-M1.4 acceptance needs `KYOSHIFT_ODPT_TOKEN`. Tasks up to M2.2 use synthetic feeds and do not wait for it.
+Both feeds are downloaded with the center's token, so real-data acceptance can run from M1.3 on.
 
 ## Inputs likely to surprise us
 

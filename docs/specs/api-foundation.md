@@ -9,7 +9,7 @@ Build KyoShift as a reusable Kyoto mobility API integrating transit, luggage sto
 - Develop the API foundation before the Web UI. Mobile applications and MCP are future consumers of the same capabilities.
 - Support multiple use cases instead of restricting the API to one screen or luggage-storage journey. Use representative journeys to validate contracts and results.
 - Keep ingestion, normalized data, search/planning logic, and HTTP delivery separate within this repository. Do not split services or repositories prematurely.
-- Reuse KCB API where appropriate. Source-specific limitations must remain visible after normalization.
+- Read transit feeds directly, not through KCB API. Source-specific limitations must remain visible after normalization.
 - Further source coverage, journey endpoints, walking-time calculation, storage, public-client authentication, and UI details remain unresolved. This direction does not authorize speculative data claims or production deployment.
 
 ## Responsibility boundaries
