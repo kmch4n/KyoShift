@@ -204,7 +204,7 @@ def test_ruling_out_by_final_options_changes_nothing(
     monkeypatch.setattr(rounds, "CROWD", -1)
     monkeypatch.setattr(rounds, "STEP_SECONDS", 60)
     for make in (generate, generate_lines):
-        for seed in range(SEEDS):
+        for seed in range(1000):
             network, request = make(seed)
             request = replace(request, limit=5)
             found = search(prepare([to_feed(network)]), to_request(request))
@@ -258,9 +258,13 @@ def ride_ids(option: Option) -> tuple[str, ...]:
     )
 
 
-def test_equal_values_are_shown_with_the_smallest_ids() -> None:
+def test_equal_values_are_shown_with_the_smallest_ids(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     choices = 0
     for seed in range(1000):
+        monkeypatch.setattr(rounds, "CROWD", -1 if seed % 2 else 5_000)
+        monkeypatch.setattr(rounds, "STEP_SECONDS", 60 if seed % 2 else 600)
         network, request = generate(seed)
         # Copies under other names, sorting before and after the original.
         copies = (
@@ -336,6 +340,22 @@ def test_same_or_overlapping_group_takes_no_time(arrive_by: bool) -> None:
         found = search(timetable, ask(place(A, B), destination, arrive_by=arrive_by))
         assert brief(found) == [(600, 600, 0, 0)]
         assert found[0].legs == ()
+
+
+def test_final_option_does_not_rule_out_more_rides_that_end_sooner(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(rounds, "CROWD", -1)
+    end = stop_at("end", 15_000)
+    trips = [
+        trip("direct", (A, 650), (end, 700)),
+        trip("1", (A, 600), (B, 610)),
+        trip("2", (B, 620), (C, 630)),
+        trip("3", (C, 640), (end, 650)),
+    ]
+    timetable = prepare([feed_of(*trips, stops=(A, B, C, end))])
+    request = ask(place(A), place(end), at=700, arrive_by=True)
+    assert brief(search(timetable, request)) == [(650, 700, 1, 0), (600, 650, 3, 0)]
 
 
 def test_tie_goes_to_the_smallest_trip_then_stop() -> None:

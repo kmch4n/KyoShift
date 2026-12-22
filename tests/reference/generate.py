@@ -33,7 +33,8 @@ def generate_lines(seed: int) -> tuple[Network, Request]:
             clock, calls = start, []
             for n, stop in enumerate(route):
                 free = n != blocked
-                calls.append(Call(stop.id, clock * 60, clock * 60, free, free))
+                time = clock * MINUTE + rng.choice((0, 0, 1))
+                calls.append(Call(stop.id, time, time, free, free))
                 clock += rng.randint(2, 6)
             trips.append(Trip(f"l{line}t{number}", frozenset({1}), tuple(calls)))
             start += rng.randint(1, 8)
