@@ -84,10 +84,10 @@ def download(
 
 
 @contextmanager
-def only_update(versions: Path, feed: FeedConfig) -> Iterator[None]:
+def only_update(versions: Path) -> Iterator[None]:
     """Let one update of a feed run at a time."""
     versions.mkdir(parents=True, exist_ok=True)
-    with (versions / f".{feed.id}.lock").open("w") as lock:
+    with (versions / ".lock").open("w") as lock:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
@@ -102,7 +102,9 @@ def install(
     today = now.astimezone(ZoneInfo("Asia/Tokyo")).date()
     if feed.usable_until and today > feed.usable_until:
         raise UpdateError(f"permission to use this feed ended on {feed.usable_until}")
-    with only_update(root / VERSIONS, feed):
+    if (root / feed.id).exists() and not (root / feed.id).is_symlink():
+        raise UpdateError("something other than a link is in the place of the feed")
+    with only_update(root / VERSIONS / feed.id):
         return _install(content, feed, published_on, root, now, today)
 
 
@@ -114,8 +116,8 @@ def _install(
     now: datetime,
     today: date,
 ) -> FeedManifest:
-    versions = root / VERSIONS
-    staging = Path(tempfile.mkdtemp(prefix=f"{feed.id}-", dir=versions))
+    versions = root / VERSIONS / feed.id
+    staging = Path(tempfile.mkdtemp(dir=versions))
     link = root / feed.id
     try:
         (staging / ARCHIVE).write_bytes(content)
@@ -140,13 +142,13 @@ def _install(
         )
         # Replacing a symbolic link is atomic, so readers never see a mixture.
         pending = staging / "link"
-        pending.symlink_to(Path(VERSIONS) / staging.name)
+        pending.symlink_to(Path(VERSIONS) / feed.id / staging.name)
         os.replace(pending, link)
     finally:
         # Whatever happened, keep only the version in use. This also clears what
         # an interrupted run left behind.
-        for version in versions.glob(f"{feed.id}-*"):
-            if version.resolve() != link.resolve():
+        for version in versions.iterdir():
+            if version.is_dir() and version.resolve() != link.resolve():
                 shutil.rmtree(version, ignore_errors=True)
     return manifest
 

@@ -180,8 +180,9 @@ def test_http_library_logging_never_shows_the_token(
     assert not logging.getLogger("httpcore2.http11").isEnabledFor(logging.ERROR)
 
 
-def versions(root: Path) -> list[Path]:
-    return [path for path in (root / ".versions").iterdir() if path.is_dir()]
+def versions(root: Path, feed_id: str = BUS) -> list[Path]:
+    folder = root / ".versions" / feed_id
+    return [path for path in folder.iterdir() if path.is_dir()]
 
 
 def test_interruption_after_the_switch_keeps_the_new_feed(
@@ -204,18 +205,42 @@ def test_interruption_after_the_switch_keeps_the_new_feed(
 
 def test_leftovers_are_cleared_for_this_feed_only(tmp_path: Path) -> None:
     root = tmp_path / "out"
-    for name in (f"{BUS}-killed", "kyoto-city-subway-other"):
+    for name in (f"{BUS}/killed", f"{BUS}-night/live"):
         (root / ".versions" / name).mkdir(parents=True)
     assert run(root, serve(archive(tmp_path))) == 0
-    names = {path.name for path in versions(root)}
-    assert names == {(root / BUS).resolve().name, "kyoto-city-subway-other"}
+    assert versions(root) == [(root / BUS).resolve()]
+    assert len(versions(root, f"{BUS}-night")) == 1
+
+
+def test_directory_in_place_of_the_link_is_left_alone(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    kept = tmp_path / BUS / "feed.zip"
+    kept.parent.mkdir()
+    kept.write_text("mine")
+    assert run(tmp_path, serve(archive(tmp_path))) == 1
+    assert "other than a link" in capsys.readouterr().err
+    assert kept.read_text() == "mine"
+
+
+def test_configured_folder_is_the_default(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = tmp_path / "configured"
+    monkeypatch.setenv("KYOSHIFT_GTFS_DIR", str(root))
+    settings = update.OdptSettings(_env_file=None)
+    settings.token = SecretStr(TOKEN)
+    transport = httpx2.MockTransport(serve(archive(tmp_path)))
+    arguments = ["--feed", BUS, "--date", "20261217"]
+    assert update.main(arguments, settings, transport) == 0
+    assert (root / BUS / "feed.zip").is_file()
 
 
 def test_second_update_of_the_same_feed_is_refused(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     root = tmp_path / "out"
-    with update.only_update(root / ".versions", FEEDS[BUS]):
+    with update.only_update(root / ".versions" / BUS):
         assert run(root, serve(archive(tmp_path))) == 1
     assert "another update" in capsys.readouterr().err
     assert run(root, serve(archive(tmp_path))) == 0
