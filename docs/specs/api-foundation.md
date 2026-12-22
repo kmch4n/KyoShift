@@ -1,6 +1,6 @@
 # API Foundation Direction
 
-Status: accepted development direction. Endpoint contracts and initial source coverage remain to be specified.
+Status: accepted development direction. Initial endpoints and source coverage are implemented; see [data API](data-api.md) and [sources](data-sources.md) for the current scope.
 
 ## Goal and scope
 
@@ -10,7 +10,7 @@ Build KyoShift as a reusable Kyoto mobility API integrating transit, luggage sto
 - Support multiple use cases instead of restricting the API to one screen or luggage-storage journey. Use representative journeys to validate contracts and results.
 - Keep ingestion, normalized data, search/planning logic, and HTTP delivery separate within this repository. Do not split services or repositories prematurely.
 - Reuse KCB API where appropriate. Source-specific limitations must remain visible after normalization.
-- Initial source coverage, endpoints, walking-time calculation, storage, authentication, and UI details are unresolved. This direction does not authorize speculative data claims or production deployment.
+- Further source coverage, journey endpoints, walking-time calculation, storage, public-client authentication, and UI details remain unresolved. This direction does not authorize speculative data claims or production deployment.
 
 ## Responsibility boundaries
 

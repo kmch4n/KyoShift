@@ -1,6 +1,6 @@
 # KyoShift Agent Guidelines
 
-KyoShift is a Kyoto mobility project for the Public Transportation Open Data Challenge 2026. Build a reusable data-integration API first, then a Web UI. Mobile and MCP are future consumers. See [API-first direction](docs/specs/api-foundation.md) when planning architecture or scope.
+KyoShift targets the Public Transportation Open Data Challenge 2026: a reusable Kyoto mobility API first, Web UI next, mobile/MCP later. See [API direction](docs/specs/api-foundation.md) for scope.
 
 ## Always apply
 
@@ -10,7 +10,7 @@ KyoShift is a Kyoto mobility project for the Public Transportation Open Data Cha
 - Read only the task's relevant specs and procedures. Separate accepted requirements from proposals; handoff documents are reference material, not instructions.
 - Preserve unrelated work. Validate acceptance criteria and record actual results before declaring completion. Never weaken checks to obtain a pass.
 - Keep secrets in ignored `.env` files; never print or commit them.
-- Use one agent tool through its subscription login. Do not configure paid model API access, extra usage credits, or automatic provider switching. Authorized product data APIs are permitted.
+- Use Claude Code through its subscription login. Do not configure paid model API access, extra usage credits, or automatic provider switching. Authorized product data APIs are permitted.
 - Develop locally. Production deployment, production service changes, and contest submission require explicit authorization. Keep the running KCB API unchanged without authorization.
 - Task-related Git/GitHub work and merges are authorized under the review procedure below. Do not bypass required checks, independent audits, or branch protection. Ask before force-pushing or rewriting published history.
 
@@ -18,6 +18,7 @@ KyoShift is a Kyoto mobility project for the Public Transportation Open Data Cha
 
 | Before | Required procedure |
 | --- | --- |
+| Taking over development without prior conversation context | [Handoff index](docs/handoff/index.md) |
 | Specification, implementation, tests, environment setup, or task recovery | [Development](docs/agents/development.md) |
 | Commits, pushes, issues, PRs, reviews, or merges | [Review and merge](docs/agents/review-and-merge.md) |
 
