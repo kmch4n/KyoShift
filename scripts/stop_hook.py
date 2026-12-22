@@ -5,7 +5,9 @@ Verifies the checkout that contains this script. Writes only under .run/hook/.
 
 import hashlib
 import json
+import os
 import re
+import signal
 import subprocess
 import sys
 from pathlib import Path
@@ -14,10 +16,10 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 STATE = ROOT / ".run" / "hook"
 PASSED = STATE / "passed"
-GATED = (
-    *("src", "tests", "scripts", ".github", ".claude"),
-    *("pyproject.toml", "uv.lock", ".python-version"),
-)
+# Everything can influence the gate except documentation.
+GATED = (".", ":(exclude)*.md")
+# A Git hook or wrapper may point these at another repository.
+ENV = {key: value for key, value in os.environ.items() if key[:4] != "GIT_"}
 MAX_BLOCKS = 3
 GATE_SECONDS = 240
 EXCERPT_CHARS = 4000
@@ -25,7 +27,12 @@ EXCERPT_CHARS = 4000
 
 def git(*args: str) -> str:
     return subprocess.run(
-        ["git", *args], cwd=ROOT, capture_output=True, text=True, check=True
+        ["git", *args],
+        cwd=ROOT,
+        env=ENV,
+        capture_output=True,
+        text=True,
+        check=True,
     ).stdout
 
 
@@ -65,36 +72,48 @@ def parked_status() -> str | None:
     branch = git("branch", "--show-current").strip()
     for record in sorted((ROOT / ".run" / "tasks").glob("*.md")):
         text = record.read_text(encoding="utf-8")
-        fields: dict[str, str] = dict(
-            re.findall(r"^(Branch|Status):[ \t]*(\S+)", text, re.MULTILINE)
-        )
-        if fields.get("Branch") == branch and fields.get("Status") in (
-            "waiting",
-            "blocked",
+        fields: dict[str, str] = {}
+        for key, value in re.findall(
+            r"^(Branch|Status):[ \t]*(\S+)", text, re.MULTILINE
         ):
-            return fields["Status"]
+            fields.setdefault(key, value)
+        status = fields.get("Status")
+        if fields.get("Branch") == branch and status in ("waiting", "blocked"):
+            return status
     return None
+
+
+def interrupted(signum: int, frame: object) -> None:
+    raise SystemExit(128 + signum)
 
 
 def run_gate() -> str | None:
     """Return None on success, otherwise the end of the gate's output."""
-    try:
-        result = subprocess.run(
-            [sys.executable, "scripts/check.py"],
-            cwd=ROOT,
-            stdin=subprocess.DEVNULL,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-            text=True,
-            errors="replace",
-            timeout=GATE_SECONDS,
-            check=False,
-        )
-    except subprocess.TimeoutExpired:
-        return f"The gate did not finish within {GATE_SECONDS} seconds."
-    if result.returncode == 0:
+    signal.signal(signal.SIGTERM, interrupted)
+    late = ""
+    with subprocess.Popen(
+        [sys.executable, "scripts/check.py"],
+        cwd=ROOT,
+        env=ENV,
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        errors="replace",
+        start_new_session=True,
+    ) as gate:
+        try:
+            output, _ = gate.communicate(timeout=GATE_SECONDS)
+        except subprocess.TimeoutExpired:
+            os.killpg(gate.pid, signal.SIGKILL)
+            output, _ = gate.communicate()
+            late = f"\nThe gate did not finish within {GATE_SECONDS} seconds."
+        except BaseException:
+            os.killpg(gate.pid, signal.SIGKILL)
+            raise
+    if gate.returncode == 0:
         return None
-    return result.stdout[-EXCERPT_CHARS:] or f"Exit code {result.returncode}."
+    return output[-EXCERPT_CHARS:] + (late or f"\nExit code {gate.returncode}.")
 
 
 def decide(event: dict[str, Any]) -> dict[str, str]:
@@ -112,8 +131,12 @@ def decide(event: dict[str, Any]) -> dict[str, str]:
     failure = run_gate()
     if failure is None:
         counter.unlink(missing_ok=True)
-        if content_hash() == content:
-            PASSED.write_text(content)
+        if content_hash() != content:
+            return {
+                "systemMessage": "Files changed during verification; the current "
+                "content is not verified."
+            }
+        PASSED.write_text(content)
         return {}
 
     continuing = bool(event.get("stop_hook_active")) and counter.exists()
@@ -128,8 +151,9 @@ def decide(event: dict[str, Any]) -> dict[str, str]:
     return {
         "decision": "block",
         "reason": f"scripts/check.py fails ({blocks + 1}/{MAX_BLOCKS}). Fix the "
-        "cause without weakening checks. If the task cannot continue, record it "
-        f"in .run/tasks/ with its Branch and Status.\n\n{failure}",
+        "cause without weakening checks. If the task cannot continue, "
+        "record it in .run/tasks/<task>.md with the lines 'Branch: <name>' and "
+        f"'Status: blocked' or 'Status: waiting'.\n\n{failure}",
     }
 
 

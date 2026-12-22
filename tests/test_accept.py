@@ -1,5 +1,6 @@
 """Acceptance must never report success for something it did not check."""
 
+import json
 import subprocess
 import sys
 import zipfile
@@ -11,10 +12,10 @@ SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "accept.py"
 FEEDS = ("kyoto-city-bus", "kyoto-city-subway")
 
 
-def accept(root: Path) -> subprocess.CompletedProcess[str]:
+def accept(root: Path, script: Path = SCRIPT) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         [
-            *(sys.executable, SCRIPT, "--date", "2026-12-23"),
+            *(sys.executable, script, "--date", "2026-12-23"),
             *("--feeds", root / "gtfs", "--output", root / "out"),
         ],
         capture_output=True,
@@ -64,4 +65,34 @@ def test_usable_feeds_without_checks_are_not_a_pass(tmp_path: Path) -> None:
     result = accept(tmp_path)
     assert result.returncode == 1
     assert "no acceptance checks" in result.stdout
-    assert (tmp_path / "out" / "latest.json").exists()
+    report = json.loads((tmp_path / "out" / "latest.json").read_text())
+    assert report["passed"] is False
+    assert report["completed_checks"] == []
+    assert report["problems"]
+
+
+@pytest.mark.parametrize(
+    ("body", "code", "completed"),
+    [
+        ("return []", 0, ["probe"]),
+        ("return ['bad row']", 1, ["probe"]),
+        ("raise ValueError('boom')", 1, []),
+    ],
+)
+def test_registered_check_outcomes(
+    tmp_path: Path, body: str, code: int, completed: list[str]
+) -> None:
+    write_feeds(tmp_path, feed_info("20261223", "20261223"))
+    (tmp_path / "out").mkdir()
+    (tmp_path / "out" / "latest.json").write_text('{"passed": true}')
+    wrapper = tmp_path / "wrapper.py"
+    wrapper.write_text(
+        f"import sys\nsys.path.insert(0, {str(SCRIPT.parent)!r})\nimport accept\n"
+        f"def probe(feeds, day):\n    {body}\n"
+        "accept.CHECKS['probe'] = probe\nraise SystemExit(accept.main())\n"
+    )
+    result = accept(tmp_path, wrapper)
+    assert result.returncode == code
+    report = json.loads((tmp_path / "out" / "latest.json").read_text())
+    assert report["passed"] is (code == 0)
+    assert report["completed_checks"] == completed

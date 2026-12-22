@@ -28,10 +28,7 @@ def feed_problem(archive_path: Path, day: date) -> str | None:
             datetime.strptime(row[key], "%Y%m%d").date()
             for key in ("feed_start_date", "feed_end_date")
         )
-    except (
-        *(OSError, zipfile.BadZipFile, KeyError, StopIteration),
-        *(TypeError, ValueError),
-    ) as error:
+    except Exception as error:  # Damaged archives fail in many different ways.
         return f"unreadable ({type(error).__name__})"
     if not start <= day <= end:
         return f"does not cover {day}; valid {start} to {end}"
@@ -46,6 +43,10 @@ def main() -> int:
     parser.add_argument("--output", type=Path, default=ROOT / ".run" / "acceptance")
     args = parser.parse_args()
 
+    args.output.mkdir(parents=True, exist_ok=True)
+    report_path = args.output / "latest.json"
+    report_path.unlink(missing_ok=True)
+
     problems = [
         f"{feed}: {problem}"
         for feed in FEEDS
@@ -54,9 +55,14 @@ def main() -> int:
     completed: list[str] = []
     if not problems:
         for name, check in CHECKS.items():
-            problems += [f"{name}: {item}" for item in check(args.feeds, args.date)]
+            try:
+                found = check(args.feeds, args.date)
+            except Exception as error:
+                problems.append(f"{name}: crashed ({type(error).__name__}: {error})")
+                continue
+            problems += [f"{name}: {item}" for item in found]
             completed.append(name)
-        if not completed:
+        if not CHECKS:
             problems.append("no acceptance checks are registered yet")
 
     report = {
@@ -65,11 +71,11 @@ def main() -> int:
         "completed_checks": completed,
         "problems": problems,
     }
-    args.output.mkdir(parents=True, exist_ok=True)
-    (args.output / "latest.json").write_text(
+    report_path.write_text(
         json.dumps(report, ensure_ascii=False, indent=4) + "\n", encoding="utf-8"
     )
-    print("\n".join([*problems, "FAILED" if problems else "PASSED"]))
+    lines = [f"completed: {name}" for name in completed]
+    print("\n".join([*lines, *problems, "FAILED" if problems else "PASSED"]))
     return 1 if problems else 0
 
 

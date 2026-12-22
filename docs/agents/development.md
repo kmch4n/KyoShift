@@ -21,6 +21,7 @@ Read before specification work, implementation, tests, environment setup, or tas
 ## Recovery
 
 - Save transient state and logs under ignored `.run/` at task boundaries: task/spec reference, branch and commit, unfinished changes, validation results, blocker, and next action. Never include secrets.
+- Task records are `.run/tasks/<task>.md`. The first `Branch: <name>` and `Status: active|waiting|blocked` lines, written exactly so, tell the Stop hook whether the current branch may stop unverified.
 - Distinguish completion, failure, usage-limit waiting, and decisions requiring user input. Resume from Git state and recorded evidence, not a narrative alone.
 
 ## Documents and data

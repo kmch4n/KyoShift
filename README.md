@@ -33,7 +33,7 @@ uv run --locked --no-env-file python scripts/check.py
 
 検証コマンドは Ruff の lint・format チェック、mypy の型チェック、pytest を順に実行し、失敗した段階で終了します。ファイルの自動修正は行いません。GitHub Actions でも同じコマンドを実行します。
 
-Claude Code で開発する場合は、応答の終了時に [Stop フック](scripts/stop_hook.py)が同じ検証を実行し、失敗を最大3回まで作業中のセッションに返します。実データを使う受け入れ確認は `scripts/accept.py` で行いますが、確認項目はまだなく、現時点では必ず失敗します。
+Claude Code で開発する場合は、文書以外に未検証の変更があると、応答の終了時に [Stop フック](scripts/stop_hook.py)が同じ検証を実行し、失敗を最大3回まで作業中のセッションに返します。実データを使う受け入れ確認は `scripts/accept.py` で行いますが、確認項目はまだなく、現時点では必ず失敗します。
 
 個別のテストや自動整形は次のコマンドで実行できます。
 
