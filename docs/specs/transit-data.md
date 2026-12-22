@@ -40,11 +40,12 @@ From the [Basic License](https://developer.odpt.org/terms/data_basic_license.htm
 
 Reject the feed when any of these hold:
 
-- A required file or column is missing, an ID is duplicated, or a reference points nowhere.
+- In the files KyoShift reads, a required file or column is missing, an ID is duplicated, or a reference points nowhere. `agency.txt` is not read.
+- No trip has two or more timed stops.
 - Coordinates are not finite or lie outside latitude 34–36 / longitude 135–137.
 - A stop time is malformed or decreases along a trip, or a trip's first or last time is blank. A blank time in between is legal: that stop is skipped for boarding and alighting, and the count is reported.
 - `feed_info.txt` has no validity range.
-- `frequencies.txt` has rows. Support is added only if a real feed needs it.
+- `transfers.txt` has a rule limited to certain routes or trips, or `frequencies.txt` has rows. Support is added only if a real feed needs it.
 
 If a real feed is rejected, the builder reports the exact defect and asks before relaxing a rule.
 
