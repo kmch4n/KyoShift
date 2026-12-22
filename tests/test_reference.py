@@ -100,6 +100,7 @@ def test_ride_limit_starts_again_after_visit() -> None:
         trip(str(n), (line[n], 600 + 10 * n), (line[n + 1], 605 + 10 * n))
         for n in range(4)
     ]
+    assert run(trips, line[0], line[3], stops=tuple(line)) == [(600, 625, 3, 0)]
     assert run(trips, line[0], line[4], stops=tuple(line)) == []
     assert run(trips, line[0], line[2], line[4], visits=(5,), stops=tuple(line)) == [
         (600, 635, 4, 0)
