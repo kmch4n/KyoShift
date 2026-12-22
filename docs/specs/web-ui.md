@@ -39,7 +39,7 @@ Times in the sketch are illustrative.
 | --- | --- |
 | Walking time | 徒歩 約n分（直線距離からの推定） |
 | Any timetable result | 時刻表に基づく予定です。遅れや運休は反映していません |
-| `next_service_day` | 今日の運行は終了しています。翌日の始発以降の案です |
+| `next_service_day` | 今夜の運行は終了しています。次の始発以降の案です |
 | No option, data valid | この条件で乗れる便は見つかりませんでした |
 | `service_date_not_covered` | この日の時刻表データがありません（対応期間 …） |
 | `transit_data_unavailable` | 時刻表データを利用できません。便がないという意味ではありません |

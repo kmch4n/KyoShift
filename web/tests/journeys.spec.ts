@@ -108,7 +108,7 @@ test("after the last service the next day is named", async ({ page }) => {
     await fromTo(page);
     await search(page);
     await expect(page.locator("#result > .notice")).toHaveText(
-        "今日の運行は終了しています。翌日の始発以降の案です",
+        "今夜の運行は終了しています。次の始発以降の案です",
     );
     const others = await page.locator("details").count();
     expect(others).toBeGreaterThan(0);

@@ -3,7 +3,7 @@ import { dateText } from "./time.ts";
 
 /** Wording fixed by docs/specs/web-ui.md. */
 export const TIMETABLE = "時刻表に基づく予定です。遅れや運休は反映していません";
-export const NEXT_SERVICE_DAY = "今日の運行は終了しています。翌日の始発以降の案です";
+export const NEXT_SERVICE_DAY = "今夜の運行は終了しています。次の始発以降の案です";
 export const NO_OPTION = "この条件で乗れる便は見つかりませんでした";
 export const ADJACENT_DAY =
     "前後の日の時刻表データがそろっていないため、ここにない便があるかもしれません";
