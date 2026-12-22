@@ -16,7 +16,7 @@ from kyoshift.domain.services import (
     service_days,
 )
 from kyoshift.domain.stops import group_stops
-from kyoshift.domain.timetable import Feed, Stop
+from kyoshift.domain.timetable import Feed, Route, Stop
 
 TOKYO = ZoneInfo("Asia/Tokyo")
 
@@ -66,17 +66,41 @@ def test_window_loads_every_service_day_it_can_touch(feed: Feed) -> None:
     assert days(feed, "2026-12-23T10:00", hours=2) == (["12-23"], [])
 
 
+def test_last_call_counts_the_wait_at_the_end(feed: Feed) -> None:
+    trip = feed.trips["t2"]
+    waiting = trip.calls[-1]._replace(departure=26 * 3600)
+    changed = replace(trip, calls=(*trip.calls[:-1], waiting))
+    assert last_call_seconds(replace(feed, trips={"t2": changed})) == 26 * 3600
+
+
 def test_unknown_neighbouring_days_are_not_treated_as_empty(feed: Feed) -> None:
     assert days(feed, "2026-12-01T00:10") == (["12-01", "12-02"], ["11-30"])
     assert days(feed, "2027-03-31T23:50") == (["03-31"], ["04-01"])
 
 
-def test_groups_follow_stations_and_names(feed: Feed) -> None:
-    groups = {group.id: group for group in group_stops(feed)}
+def of_type(feed: Feed, *kinds: int) -> Feed:
+    routes = {str(kind): Route(str(kind), "", kind) for kind in kinds}
+    return replace(feed, routes=routes)
+
+
+def test_subway_groups_follow_stations(feed: Feed) -> None:
+    groups = {group.id: group for group in group_stops(of_type(feed, 1))}
     assert set(groups) == {"test:a", "test:b", "test:s"}
     station = groups["test:s"]
-    assert (station.name, station.latitude, station.mode) == ("試験駅", 35.02, "bus")
+    assert (station.name, station.latitude, station.mode) == ("試験駅", 35.02, "subway")
     assert [stop.id for stop in station.platforms] == ["s1", "s2"]
+
+
+@pytest.mark.parametrize(("north", "together"), [(35.021, True), (35.03, False)])
+def test_bus_groups_ignore_stations(feed: Feed, north: float, together: bool) -> None:
+    moved = replace(feed.stops["s2"], latitude=north)
+    groups = group_stops(replace(feed, stops={**feed.stops, "s2": moved}))
+    found = [[p.id for p in g.platforms] for g in groups if g.name == "試験駅"]
+    assert found == ([["s1", "s2"]] if together else [["s1"], ["s2"]])
+
+
+def test_feed_with_several_route_types_has_no_single_mode(feed: Feed) -> None:
+    assert {group.mode for group in group_stops(of_type(feed, 1, 3))} == {"other"}
 
 
 def with_stops(feed: Feed, *metres: float) -> Feed:

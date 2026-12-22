@@ -94,6 +94,13 @@ def test_blank_time_between_stops_is_skipped_and_counted(tmp_path: Path) -> None
     assert feed.untimed_calls == 1
 
 
+def test_every_blank_time_is_counted(tmp_path: Path) -> None:
+    blank = FILES["stop_times.txt"].replace("t1,s1,3", "t1,b,3,,,,\nt1,s1,4")
+    blank = blank.replace("t1,b,2,10:05:00,10:06:00", "t1,b,2,,")
+    feed = read_feed(write_feed(tmp_path / "feed.zip", stop_times=blank), "test")
+    assert feed.untimed_calls == 2
+
+
 def test_stop_order_follows_sequence_not_file_order(tmp_path: Path) -> None:
     lines = FILES["stop_times.txt"].splitlines(keepends=True)
     shuffled = "".join([lines[0], *reversed(lines[1:])])
@@ -120,7 +127,11 @@ def test_both_calendar_files_missing(tmp_path: Path) -> None:
         ("stops", "stop_lat", "latitude", None, "column stop_lat is missing"),
         ("stops", "platform_code", "stop_name", None, "duplicate columns"),
         ("stops", "b,試験橋", "a,試験橋", 3, "stop_id is duplicated"),
-        ("stops", "35.01", "nan", 3, "outside the service area"),
+        ("stops", "35.01", "nan", 3, "stop_lat is invalid"),
+        ("stops", "35.01", "3_5.01", 3, "stop_lat is invalid"),
+        ("stops", "35.01", "33.9", 3, "outside the service area"),
+        ("stops", "35.01,135.75", "35.01,137.1", 3, "outside the service area"),
+        ("stops", "35.02,135.75,1,,", "35.02,135.75,1,s,", 4, "a station cannot"),
         ("stops", "35.01", "36.01", 3, "outside the service area"),
         ("stops", "35.01,135.75", "35.01,134.9", 3, "outside the service area"),
         ("stops", "35.01", "", 3, "stop_lat is blank"),
@@ -142,6 +153,10 @@ def test_both_calendar_files_missing(tmp_path: Path) -> None:
         ("stop_times", "t1,b", "t1,s", 3, "not a platform"),
         ("stop_times", "t1,b,2", "t1,b,1", 3, "stop_sequence is duplicated"),
         ("stop_times", "10:05:00", "10:60:00", 3, "arrival_time is invalid"),
+        ("stop_times", "10:05:00", "１０:05:00", 3, "arrival_time is invalid"),
+        ("stop_times", "t1,b,2", "t1,b,1_0", 3, "stop_sequence is invalid"),
+        ("stop_times", "t1,b,2", "t1,b,-1", 3, "stop_sequence is invalid"),
+        ("stop_times", "10:10:00,10:10:00", "10:05:30,10:10:00", 4, "time decreases"),
         ("stop_times", "10:05:00", "10:07:00", 3, "departure is before arrival"),
         ("stop_times", "10:05:00", "09:59:00", 3, "time decreases"),
         ("stop_times", "10:00:00,10:00:00", ",", 2, "first or last time is blank"),
@@ -150,7 +165,8 @@ def test_both_calendar_files_missing(tmp_path: Path) -> None:
         ("stop_times", "t1,b,2,", "t1,b,2,,", 3, "wrong number of values"),
         ("transfers", "a,b,0", "a,x,0", 5, "transfer stop is unknown"),
         ("transfers", "s,b,2,300", "s,b,2,", 2, "min_transfer_time is blank"),
-        ("transfers", "s,b,2,300", "s,b,2,-1", 2, "is negative"),
+        ("transfers", "s,b,2,300", "s,b,2,-1", 2, "min_transfer_time is invalid"),
+        ("transfers", "s,b,2,300", "s,b,2,86401", 2, "is over a day"),
         ("transfers", "a,b,0", "s1,b,0", 5, "transfer is duplicated"),
         ("feed_info", "20270331", "", 2, "feed_end_date is blank"),
         ("feed_info", "20270331", "20261130", 2, "ends before it starts"),
@@ -173,10 +189,24 @@ def test_unsupported_features_are_rejected(tmp_path: Path) -> None:
     assert "not supported" in rejected(path).reason
 
 
-def test_feed_info_needs_exactly_one_row(tmp_path: Path) -> None:
-    header = FILES["feed_info.txt"].splitlines()[0]
-    path = write_feed(tmp_path / "feed.zip", feed_info=header + "\n")
+def test_staying_on_board_is_not_a_change_rule(tmp_path: Path) -> None:
+    transfers = "from_stop_id,to_stop_id,transfer_type,from_trip_id\n,,5,t1\n,,4,t1\n"
+    feed = read_feed(write_feed(tmp_path / "feed.zip", transfers=transfers), "test")
+    assert (feed.minimum_changes, feed.forbidden_changes) == ({}, frozenset())
+
+
+@pytest.mark.parametrize("rows", [0, 2])
+def test_feed_info_needs_exactly_one_row(tmp_path: Path, rows: int) -> None:
+    header, row = FILES["feed_info.txt"].splitlines(keepends=True)
+    path = write_feed(tmp_path / "feed.zip", feed_info=header + row * rows)
     assert "exactly one row" in rejected(path).reason
+
+
+@pytest.mark.parametrize("kept", [0, 1])
+def test_feed_without_a_usable_trip(tmp_path: Path, kept: int) -> None:
+    lines = FILES["stop_times.txt"].splitlines(keepends=True)[: kept + 1]
+    path = write_feed(tmp_path / "feed.zip", stop_times="".join(lines))
+    assert rejected(path).reason == "no trip can be ridden"
 
 
 def test_archive_that_is_not_a_zip(tmp_path: Path) -> None:
@@ -218,6 +248,34 @@ def test_archive_limits(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None
     monkeypatch.undo()
     monkeypatch.setattr(gtfs, "MAX_TOTAL_BYTES", 500)
     assert "over the limit" in rejected(path).reason
+
+
+@pytest.mark.parametrize("method", [zipfile.ZIP_BZIP2, zipfile.ZIP_LZMA])
+def test_other_compression_is_refused(tmp_path: Path, method: int) -> None:
+    path = write_feed(tmp_path / "feed.zip")
+    with zipfile.ZipFile(path, "a", method) as archive:
+        archive.writestr("extra.txt", "x")
+    assert rejected(path).reason == "unsupported compression method"
+
+
+def test_member_larger_than_declared_is_refused(tmp_path: Path) -> None:
+    path = write_feed(tmp_path / "feed.zip", routes=None)
+    with zipfile.ZipFile(path, "a", zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr("routes.txt", FILES["routes.txt"] + "\n" * 1_000_000)
+    size, data = len(FILES["routes.txt"].encode()) + 1_000_000, path.read_bytes()
+    assert data.count(size.to_bytes(4, "little")) == 2
+    path.write_bytes(
+        data.replace(size.to_bytes(4, "little"), (60).to_bytes(4, "little"))
+    )
+    assert rejected(path).file == "routes.txt"
+
+
+def test_archive_needing_a_newer_zip_version(tmp_path: Path) -> None:
+    path = write_feed(tmp_path / "feed.zip")
+    data = bytearray(path.read_bytes())
+    data[data.index(b"PK\x01\x02") + 6] = 99
+    path.write_bytes(data)
+    assert rejected(path).file == "archive"
 
 
 def test_unknown_members_are_never_opened_or_extracted(tmp_path: Path) -> None:

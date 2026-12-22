@@ -25,7 +25,7 @@ class StopGroup:
 
 
 def group_stops(feed: Feed) -> tuple[StopGroup, ...]:
-    """Group by station, otherwise by name while every pair is within the span."""
+    """Group subway platforms by station, and other stops by name within the span."""
     kinds = {route.type for route in feed.routes.values()}
     mode = MODES.get(kinds.pop(), "other") if len(kinds) == 1 else "other"
 
@@ -34,7 +34,7 @@ def group_stops(feed: Feed) -> tuple[StopGroup, ...]:
     for stop in sorted(feed.stops.values(), key=lambda stop: stop.id):
         if stop.is_station:
             continue
-        if stop.parent_station:
+        if mode == "subway" and stop.parent_station:
             stations[stop.parent_station].append(stop)
             continue
         for members in named[stop.name]:

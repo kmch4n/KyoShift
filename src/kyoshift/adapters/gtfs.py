@@ -6,7 +6,6 @@ and nothing is extracted to disk.
 
 import csv
 import io
-import math
 import re
 import zipfile
 import zlib
@@ -27,7 +26,10 @@ WEEKDAYS = (
     *("monday", "tuesday", "wednesday", "thursday"),
     *("friday", "saturday", "sunday"),
 )
-TIME = re.compile(r"(\d{1,2}):([0-5]\d):([0-5]\d)")
+MAX_CHANGE_SECONDS = 86_400
+# Python only bounds the output of these two while a member is being read.
+METHODS = {zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED}
+TIME = re.compile(r"(\d{1,2}):([0-5]\d):([0-5]\d)", re.ASCII)
 
 type Pair = tuple[str, str]
 
@@ -87,6 +89,8 @@ class _Archive:
             member.file_size > MAX_MEMBER_BYTES for member in members
         ):
             raise FeedError("archive", "uncompressed size is over the limit")
+        if any(member.compress_type not in METHODS for member in members):
+            raise FeedError("archive", "unsupported compression method")
         self._names = frozenset(names)
 
     def __contains__(self, name: str) -> bool:
@@ -126,7 +130,10 @@ def read_feed(path: Path, feed_id: str) -> Feed:
     try:
         with zipfile.ZipFile(path) as opened:
             return _read(_Archive(opened), feed_id)
-    except (OSError, zipfile.BadZipFile) as error:
+    except (
+        *(OSError, zipfile.BadZipFile),
+        *(NotImplementedError, UnicodeDecodeError),
+    ) as error:
         raise FeedError("archive", f"unreadable ({type(error).__name__})") from None
 
 
@@ -154,6 +161,19 @@ def _read(archive: _Archive, feed_id: str) -> Feed:
     )
 
 
+def _integer(value: str) -> int:
+    """Stricter than int(), which accepts underscores and other digits."""
+    if not re.fullmatch(r"\d{1,9}", value, re.ASCII):
+        raise ValueError
+    return int(value)
+
+
+def _decimal(value: str) -> float:
+    if not re.fullmatch(r"-?\d{1,3}(\.\d{1,20})?", value, re.ASCII):
+        raise ValueError
+    return float(value)
+
+
 def _date(value: str) -> date:
     if not re.fullmatch(r"\d{8}", value, re.ASCII):
         raise ValueError
@@ -179,8 +199,8 @@ def _feed_info(archive: _Archive) -> tuple[str | None, date, date]:
 
 
 def _coordinate(row: _Row, column: str, limits: tuple[float, float]) -> float:
-    value = row.parse(column, float)
-    if not math.isfinite(value) or not limits[0] <= value <= limits[1]:
+    value = row.parse(column, _decimal)
+    if not limits[0] <= value <= limits[1]:
         raise row.fail(f"{column} is outside the service area: {value}")
     return value
 
@@ -221,7 +241,7 @@ def _routes(archive: _Archive) -> dict[str, Route]:
     for row in archive.rows("routes.txt", "route_id", "route_type"):
         route_id = row.need("route_id")
         name = row.get("route_short_name") or row.need("route_long_name")
-        route = Route(route_id, name, row.parse("route_type", int))
+        route = Route(route_id, name, row.parse("route_type", _integer))
         _add(routes, row, "route_id", route_id, route)
     return routes
 
@@ -292,6 +312,8 @@ def _trips(
         trip_id: Trip(trip_id, *detail, calls=calls.get(trip_id, ()))
         for trip_id, detail in details.items()
     }
+    if not any(len(trip.calls) > 1 for trip in trips.values()):
+        raise FeedError("stop_times.txt", "no trip can be ridden")
     return trips, untimed
 
 
@@ -308,7 +330,7 @@ def _calls(
             raise row.fail(f"trip_id is unknown: {trip_id!r}")
         if (stop := stops.get(stop_id)) is None or stop.is_station:
             raise row.fail(f"stop_id is not a platform: {stop_id!r}")
-        sequence = row.parse("stop_sequence", int)
+        sequence = row.parse("stop_sequence", _integer)
         if sequence in found[trip_id]:
             raise row.fail(f"stop_sequence is duplicated: {sequence}")
         found[trip_id][sequence] = (row.line, _call(row, stop_id))
@@ -384,9 +406,9 @@ def _changes(
                 raise row.fail(f"transfer stop is unknown: {stop_id!r}")
         if pair in rules:
             raise row.fail(f"transfer is duplicated: {pair}")
-        seconds = row.parse("min_transfer_time", int) if kind == "2" else 0
-        if seconds < 0:
-            raise row.fail("min_transfer_time is negative")
+        seconds = row.parse("min_transfer_time", _integer) if kind == "2" else 0
+        if seconds > MAX_CHANGE_SECONDS:
+            raise row.fail("min_transfer_time is over a day")
         rules[pair] = kind, seconds
 
     expanded: dict[Pair, tuple[str, int]] = {}
