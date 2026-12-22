@@ -1,5 +1,7 @@
 # Project State and Remaining Work
 
+> **Superseded for transit:** KyoShift no longer uses KCB API. It reads the official feeds itself; see [transit data](../specs/transit-data.md) and the [plan](../plans/mvp.md). KCB statements below are history, and the KCB service must still be left unchanged.
+
 Snapshot: 2026-12-22, implementation `a0e9cd5`. Verify Git/CI before relying on this state. No open PRs or unfinished tracked changes remained at handoff; completed local/remote branches were removed, leaving `main`.
 
 ## Goal and submission constraints

@@ -3,6 +3,7 @@
 import importlib.util
 import json
 import logging
+import os
 import sys
 from collections.abc import Callable
 from datetime import UTC, date, datetime, timedelta
@@ -93,7 +94,7 @@ def test_new_feed_replaces_old_and_leaves_nothing_behind(tmp_path: Path) -> None
     for version in ("v1", "v2"):
         assert run(root, serve(archive(tmp_path, version=version))) == 0
     assert read_feed(root / BUS / "feed.zip", BUS).version == "v2"
-    assert len(list((root / ".versions").iterdir())) == 1
+    assert len(versions(root)) == 1
     assert sorted(p.name for p in (root / BUS).iterdir()) == [
         "feed.zip",
         "manifest.json",
@@ -113,6 +114,20 @@ def redirect_elsewhere(request: httpx2.Request) -> httpx2.Response:
     return httpx2.Response(302, headers={"location": "https://example.com/f.zip"})
 
 
+def redirect_without_tls(request: httpx2.Request) -> httpx2.Response:
+    assert request.url.host == "api.odpt.org"
+    plain = SIGNED.replace("https://", "http://")
+    return httpx2.Response(302, headers={"location": plain})
+
+
+def unexpected_error(request: httpx2.Request) -> httpx2.Response:
+    raise ValueError(f"cannot handle {request.url}")
+
+
+def system_error(request: httpx2.Request) -> httpx2.Response:
+    raise OSError(f"cannot reach {request.url}")
+
+
 def storage_fails(request: httpx2.Request) -> httpx2.Response:
     if request.url.host == "api.odpt.org":
         return httpx2.Response(302, headers={"location": SIGNED})
@@ -125,6 +140,9 @@ def storage_fails(request: httpx2.Request) -> httpx2.Response:
         (refuse, "HTTP 403"),
         (time_out, "ReadTimeout"),
         (redirect_elsewhere, "unexpected host"),
+        (redirect_without_tls, "unexpected host"),
+        (unexpected_error, "ValueError"),
+        (system_error, "OSError"),
         (storage_fails, "HTTP 500"),
         (serve(b"not a zip"), "unreadable"),
     ],
@@ -148,7 +166,7 @@ def test_failure_keeps_previous_feed_and_hides_secrets(
     assert "secret-signature" not in text
     assert (root / BUS).resolve() == before
     assert read_feed(root / BUS / "feed.zip", BUS).version == "v1"
-    assert len(list((root / ".versions").iterdir())) == 1
+    assert len(versions(root)) == 1
 
 
 def test_http_library_logging_never_shows_the_token(
@@ -158,6 +176,56 @@ def test_http_library_logging_never_shows_the_token(
         run(tmp_path / "out", serve(archive(tmp_path)))
     assert TOKEN not in caplog.text
     assert "secret-signature" not in caplog.text
+    # The transport used in tests never reaches this library, which logs as well.
+    assert not logging.getLogger("httpcore2.http11").isEnabledFor(logging.ERROR)
+
+
+def versions(root: Path) -> list[Path]:
+    return [path for path in (root / ".versions").iterdir() if path.is_dir()]
+
+
+def test_interruption_after_the_switch_keeps_the_new_feed(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = tmp_path / "out"
+    assert run(root, serve(archive(tmp_path))) == 0
+    replace = os.replace
+
+    def interrupted(source: Path, target: Path) -> None:
+        replace(source, target)
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(os, "replace", interrupted)
+    with pytest.raises(KeyboardInterrupt):
+        run(root, serve(archive(tmp_path, version="v2")))
+    assert read_feed(root / BUS / "feed.zip", BUS).version == "v2"
+    assert versions(root) == [(root / BUS).resolve()]
+
+
+def test_leftovers_are_cleared_for_this_feed_only(tmp_path: Path) -> None:
+    root = tmp_path / "out"
+    for name in (f"{BUS}-killed", "kyoto-city-subway-other"):
+        (root / ".versions" / name).mkdir(parents=True)
+    assert run(root, serve(archive(tmp_path))) == 0
+    names = {path.name for path in versions(root)}
+    assert names == {(root / BUS).resolve().name, "kyoto-city-subway-other"}
+
+
+def test_second_update_of_the_same_feed_is_refused(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = tmp_path / "out"
+    with update.only_update(root / ".versions", FEEDS[BUS]):
+        assert run(root, serve(archive(tmp_path))) == 1
+    assert "another update" in capsys.readouterr().err
+    assert run(root, serve(archive(tmp_path))) == 0
+
+
+@pytest.mark.parametrize("value", ["2026121", "202611", "2026-12-17", "20261232"])
+def test_malformed_publication_date(tmp_path: Path, value: str) -> None:
+    with pytest.raises(SystemExit):
+        update.main(["--feed", BUS, "--date", value, "--output", str(tmp_path)])
+    assert not list(tmp_path.iterdir())
 
 
 def test_feed_not_valid_today_is_not_installed(

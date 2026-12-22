@@ -76,12 +76,19 @@ def _rank(name: str, wanted: str) -> int:
 
 
 def load_transit(root: Path) -> TransitData:
-    return TransitData(_load(root / config.id, config) for config in FEEDS.values())
+    return TransitData(_current(root / config.id, config) for config in FEEDS.values())
+
+
+def _current(link: Path, config: FeedConfig) -> LoadedFeed:
+    """Read the version in use, again if an update replaced it meanwhile."""
+    folder = link.resolve()
+    loaded = _load(folder, config)
+    if loaded.feed is None and link.resolve() != folder:
+        loaded = _load(link.resolve(), config)
+    return loaded
 
 
 def _load(folder: Path, config: FeedConfig) -> LoadedFeed:
-    # The folder is a link that an update may switch; read one version throughout.
-    folder = folder.resolve()
     try:
         manifest = FeedManifest.model_validate_json((folder / MANIFEST).read_bytes())
         digest = hashlib.sha256((folder / ARCHIVE).read_bytes()).hexdigest()

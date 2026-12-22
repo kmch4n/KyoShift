@@ -12,7 +12,8 @@ from zoneinfo import ZoneInfo
 
 from kyoshift.adapters.gtfs import read_feed
 from kyoshift.domain.services import active_services
-from kyoshift.feeds import DEFAULT_FEED_DIR, FEEDS
+from kyoshift.feeds import FEEDS
+from kyoshift.settings import Settings
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -94,7 +95,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     today = datetime.now(ZoneInfo("Asia/Tokyo")).date()
     parser.add_argument("--date", type=date.fromisoformat, default=today)
-    parser.add_argument("--feeds", type=Path, default=DEFAULT_FEED_DIR)
+    parser.add_argument("--feeds", type=Path, default=Settings().gtfs_dir)
     parser.add_argument("--output", type=Path, default=ROOT / ".run" / "acceptance")
     args = parser.parse_args()
 

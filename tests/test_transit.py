@@ -2,20 +2,32 @@
 
 import hashlib
 import json
-from datetime import date
+import shutil
+from datetime import UTC, date, datetime, tzinfo
 from pathlib import Path
+from typing import Self
 
 import pytest
 from fastapi.testclient import TestClient
 from gtfs_files import FILES, write_feed
 
+from kyoshift import transit
+from kyoshift.adapters.gtfs import read_feed
+from kyoshift.api import app
 from kyoshift.api.app import create_app
+from kyoshift.domain.timetable import Feed
 from kyoshift.settings import Settings
 from kyoshift.transit import load_transit, normalize
 
 SUBWAY_STOPS = (
     "stop_id,stop_name,stop_lat,stop_lon,location_type,parent_station\n"
     "s,試験,35.0,135.75,1,\ns1,試験,35.0,135.75,0,s\ns2,試験,35.0,135.75,0,s\n"
+)
+
+
+SUBWAY_TIMES = (
+    "trip_id,stop_id,stop_sequence,arrival_time,departure_time\n"
+    "t1,s1,1,10:00:00,10:00:00\nt1,s2,2,10:02:00,10:02:00\n"
 )
 
 
@@ -28,7 +40,7 @@ def root(tmp_path: Path) -> Path:
         "kyoto-city-subway",
         stops=SUBWAY_STOPS,
         routes=FILES["routes.txt"].replace(",3\n", ",1\n"),
-        stop_times="trip_id,stop_id,stop_sequence,arrival_time,departure_time\n",
+        stop_times=SUBWAY_TIMES,
         transfers=None,
     )
     return root
@@ -158,6 +170,36 @@ def test_feed_replaced_on_disk_waits_for_restart(root: Path) -> None:
     store(root, "kyoto-city-bus", stops=renamed)
     assert names(cl, "新試験橋") == []
     assert names(client(root), "新試験橋") == [("bus", "新試験橋")]
+
+
+def test_feed_replaced_while_loading_is_read_again(
+    root: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    link, old, new = (root / name for name in ("kyoto-city-bus", "old", "new"))
+    store(root / "made", "kyoto-city-bus")
+    (root / "made" / "kyoto-city-bus").rename(new)
+    link.rename(old)
+    link.symlink_to(old)
+
+    def replaced(path: Path, feed_id: str) -> Feed:
+        if path.parent == old:
+            link.unlink()
+            link.symlink_to(new)
+            shutil.rmtree(old)
+        return read_feed(path, feed_id)
+
+    monkeypatch.setattr(transit, "read_feed", replaced)
+    assert names(client(root), "試験橋") == [("bus", "試験橋")]
+
+
+def test_day_changes_at_midnight_in_tokyo(monkeypatch: pytest.MonkeyPatch) -> None:
+    class Clock(datetime):
+        @classmethod
+        def now(cls, tz: tzinfo | None = None) -> Self:
+            return cls(2027, 3, 12, 15, 0, tzinfo=UTC).astimezone(tz)
+
+    monkeypatch.setattr(app, "datetime", Clock)
+    assert app.tokyo_today() == date(2027, 3, 13)
 
 
 def test_loading_reads_only_configured_feeds(root: Path) -> None:

@@ -1,12 +1,17 @@
 """Acceptance must never report success for something it did not check."""
 
+import importlib.util
 import json
 import subprocess
 import sys
 import zipfile
+from datetime import date
 from pathlib import Path
 
 import pytest
+from gtfs_files import edited, write_feed
+
+from kyoshift.domain.timetable import Feed
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "accept.py"
 FEEDS = ("kyoto-city-bus", "kyoto-city-subway")
@@ -104,3 +109,39 @@ def test_registered_check_outcomes(
     report = json.loads((tmp_path / "out" / "latest.json").read_text())
     assert report["passed"] is (code == 0)
     assert report["completed_checks"] == completed
+
+
+def weekly_services(feed: Feed, day: date) -> set[str]:
+    return {
+        service_id
+        for service_id, service in feed.services.items()
+        if service.start <= day <= service.end and service.weekdays[day.weekday()]
+    }
+
+
+def trips_by_date(root: Path, *, ignore_exceptions: bool = False) -> list[str]:
+    spec = importlib.util.spec_from_file_location("accept", SCRIPT)
+    assert spec and spec.loader
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    if ignore_exceptions:
+        setattr(module, "active_services", weekly_services)  # noqa: B010
+    problems: list[str] = module.check_trips_by_date(root, date(2027, 1, 1))
+    return problems
+
+
+def test_trip_check_notices_ignored_calendar_exceptions(tmp_path: Path) -> None:
+    calendar = edited("calendar", "wk,1,1,1,1,1,0,0", "wk,1,1,1,1,1,1,1")
+    for feed in FEEDS:
+        write_feed(tmp_path / feed / "feed.zip", **calendar)
+    assert trips_by_date(tmp_path) == []
+    problems = trips_by_date(tmp_path, ignore_exceptions=True)
+    assert problems == [f"{f} 2027-01-01: trips differ from raw files" for f in FEEDS]
+
+
+def test_trip_check_notices_days_without_trips(tmp_path: Path) -> None:
+    for feed in FEEDS:  # The synthetic feed has no weekend service.
+        write_feed(tmp_path / feed / "feed.zip")
+    assert f"{FEEDS[0]} 2027-01-02: no trips in the raw files" in trips_by_date(
+        tmp_path
+    )

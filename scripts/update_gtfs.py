@@ -1,13 +1,17 @@
 """Download one ODPT feed, validate it, then replace the local copy."""
 
 import argparse
+import fcntl
 import hashlib
 import json
 import logging
 import os
+import re
 import shutil
 import sys
 import tempfile
+from collections.abc import Iterator
+from contextlib import contextmanager
 from datetime import UTC, date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -20,12 +24,12 @@ from kyoshift.adapters.gtfs import FeedError, read_feed
 from kyoshift.domain.services import covers
 from kyoshift.feeds import (
     ARCHIVE,
-    DEFAULT_FEED_DIR,
     FEEDS,
     MANIFEST,
     FeedConfig,
     FeedManifest,
 )
+from kyoshift.settings import Settings
 
 URL = "https://api.odpt.org/api/v4/files/odpt/KyotoMunicipalTransportation/"
 STORAGE_HOST = "dataodpt.blob.core.windows.net"
@@ -71,10 +75,24 @@ def download(
                 content += chunk
                 if len(content) > MAX_DOWNLOAD_BYTES:
                     raise UpdateError("download is over the size limit")
-    except (httpx2.HTTPError, httpx2.InvalidURL) as error:
-        # The original error may carry a URL with the token or a signature.
+    except UpdateError:
+        raise
+    except Exception as error:
+        # Any other error may carry a URL with the token or a signature.
         raise UpdateError(f"download failed: {type(error).__name__}") from None
     return bytes(content)
+
+
+@contextmanager
+def only_update(versions: Path, feed: FeedConfig) -> Iterator[None]:
+    """Let one update of a feed run at a time."""
+    versions.mkdir(parents=True, exist_ok=True)
+    with (versions / f".{feed.id}.lock").open("w") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise UpdateError("another update of this feed is running") from None
+        yield
 
 
 def install(
@@ -84,8 +102,19 @@ def install(
     today = now.astimezone(ZoneInfo("Asia/Tokyo")).date()
     if feed.usable_until and today > feed.usable_until:
         raise UpdateError(f"permission to use this feed ended on {feed.usable_until}")
+    with only_update(root / VERSIONS, feed):
+        return _install(content, feed, published_on, root, now, today)
+
+
+def _install(
+    content: bytes,
+    feed: FeedConfig,
+    published_on: date,
+    root: Path,
+    now: datetime,
+    today: date,
+) -> FeedManifest:
     versions = root / VERSIONS
-    versions.mkdir(parents=True, exist_ok=True)
     staging = Path(tempfile.mkdtemp(prefix=f"{feed.id}-", dir=versions))
     link = root / feed.id
     try:
@@ -109,20 +138,22 @@ def install(
             + "\n",
             encoding="utf-8",
         )
-        previous = link.resolve() if link.is_symlink() else None
         # Replacing a symbolic link is atomic, so readers never see a mixture.
         pending = staging / "link"
         pending.symlink_to(Path(VERSIONS) / staging.name)
         os.replace(pending, link)
-    except BaseException:
-        shutil.rmtree(staging)
-        raise
-    if previous and previous.parent == versions.resolve():
-        shutil.rmtree(previous, ignore_errors=True)
+    finally:
+        # Whatever happened, keep only the version in use. This also clears what
+        # an interrupted run left behind.
+        for version in versions.glob(f"{feed.id}-*"):
+            if version.resolve() != link.resolve():
+                shutil.rmtree(version, ignore_errors=True)
     return manifest
 
 
 def published_date(value: str) -> date:
+    if not re.fullmatch(r"\d{8}", value, re.ASCII):  # strptime takes fewer digits.
+        raise ValueError
     return datetime.strptime(value, "%Y%m%d").date()
 
 
@@ -139,7 +170,7 @@ def main(
         type=published_date,
         help="publication date shown in the catalog, as YYYYMMDD",
     )
-    parser.add_argument("--output", type=Path, default=DEFAULT_FEED_DIR)
+    parser.add_argument("--output", type=Path, default=Settings().gtfs_dir)
     args = parser.parse_args(argv)
 
     # These libraries log full request URLs, which contain the token.
