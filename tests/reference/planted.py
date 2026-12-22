@@ -180,6 +180,7 @@ def _compete(build: _Builder, chain: list[_Ride]) -> None:
         if rng.random() < 0.6:  # Walk back to the same place at the same time.
             end = build.stop(build.metres[end.id] + 200)
             arrives -= build.walk(200)
+        arrives = max(arrives, departs + 1)
         build.rides.append(_Ride(first.start, departs, end, arrives))
     elif kind < 0.7:
         ride = rng.choice(chain)

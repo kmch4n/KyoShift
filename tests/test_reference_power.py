@@ -122,3 +122,10 @@ def test_generated_trips_overtake(answers: list[list[Values]]) -> None:
             for b in trips
         )
     assert count >= 50
+
+
+def test_generated_trips_never_run_backwards() -> None:
+    for seed in range(SEEDS):
+        for trip in generate(seed)[0].trips:
+            times = [t for call in trip.calls for t in (call.arrival, call.departure)]
+            assert times == sorted(times), (seed, trip.id)
