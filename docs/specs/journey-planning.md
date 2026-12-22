@@ -41,13 +41,14 @@ J1's comparison is two calls, with and without the visit, using the first option
 - A service departing exactly when the traveller is ready can be boarded.
 - **Changing services** needs 2 minutes within the same `stop_id` or the same subway `parent_station`. Any other pair needs the walking time plus 2 minutes, even inside one stop group. A longer `min_transfer_time` in `transfers.txt` wins, and transfer type 3 forbids the change.
 - The first boarding of the journey needs no extra time. After a visit, the traveller boards from the stop reached once the visit's minutes have passed; when that is shorter than the change time between the two platforms, the change time applies instead. Transfer type 3 does not apply across a visit.
+- In other words, two consecutive rides are always at least one change time apart, even with visits or walked segments between them.
 - Walking minutes are straight-line distance × 1.3 ÷ pace, rounded up to a whole minute. This is **a deliberate change** from the current rule of never estimating walking time: without it no errand can be timed. The value is always labelled an estimate, and it cannot see rivers, stairs, crossings or station interiors.
 - Walking is limited to 1,000 m to or from a place and 400 m between services. A segment may be walked entirely when its ends are within 1,000 m.
 - Each segment between places uses at most 3 rides. Ride and walking limits start again after a visit.
 
 ## Choosing options
 
-Each option has four values: departure, arrival, rides, and total walking distance.
+Each option has four values: departure, arrival, rides, and total walking distance. Each walk counts as whole metres, rounded up.
 
 - `depart_after` orders options by earliest arrival, then latest departure, fewest rides, least walking.
 - `arrive_by` orders them by latest departure, then earliest arrival, fewest rides, least walking.
