@@ -68,6 +68,18 @@ test("the back button works after a reload and a step forward", async ({ page })
     await expect(page.locator("#result")).toBeHidden();
 });
 
+test("the skip link keeps the result open", async ({ page }) => {
+    await open(page);
+    await fromTo(page);
+    await search(page);
+    await expect(page.locator(".plate")).toBeVisible();
+    await page.locator(".skip").focus();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#result h1")).toBeFocused();
+    await expect(page.locator(".plate")).toBeVisible();
+    expect(new URL(page.url()).hash).toBe("");
+});
+
 test("editing a chosen place drops the choice", async ({ page }) => {
     await open(page);
     await fromTo(page);

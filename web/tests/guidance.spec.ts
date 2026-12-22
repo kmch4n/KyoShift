@@ -118,6 +118,7 @@ test("the answer does not wait for the comparison", async ({ page }) => {
     await search(page);
     await expect(page.locator(time)).toHaveText("11:20着");
     await expect(page.locator(".cost")).toHaveText("直接行く場合と比べています");
+    await expect(page.locator(".cost")).toHaveRole("status");
     answer();
     await expect(page.locator(".cost__sum")).toHaveText("寄り道で +40分");
 });

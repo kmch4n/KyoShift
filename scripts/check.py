@@ -76,7 +76,11 @@ class Group:
     def stop(self) -> None:
         if self.process is not None and self.process.poll() is None:
             self.process.send_signal(signal.SIGINT)  # Playwright cleans up on this.
-            self.process.wait()
+            try:
+                self.process.wait(timeout=5)
+            except subprocess.TimeoutExpired:  # Started where SIGINT is ignored.
+                self.process.terminate()
+                self.process.wait()
 
     def text(self) -> bytes:
         self.output.seek(0)

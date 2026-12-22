@@ -262,6 +262,12 @@ window.addEventListener("popstate", (event) => {
     byId("input-title").focus();
 });
 
+// Following the link would add a history entry, which closes the result.
+document.querySelector(".skip")!.addEventListener("click", (event) => {
+    event.preventDefault();
+    byId(resultView.hidden ? "input-title" : "result-title").focus();
+});
+
 // A reload keeps the history entry but not the places.
 if (history.state) history.replaceState(null, "");
 changeWhen();
