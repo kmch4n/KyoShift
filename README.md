@@ -33,6 +33,8 @@ uv run --locked --no-env-file python scripts/check.py
 
 検証コマンドは Ruff の lint・format チェック、mypy の型チェック、pytest を順に実行し、失敗した段階で終了します。ファイルの自動修正は行いません。GitHub Actions でも同じコマンドを実行します。
 
+Claude Code で開発する場合は、文書以外に未検証の変更があると、応答の終了時に [Stop フック](scripts/stop_hook.py)が同じ検証を実行し、失敗を最大3回まで作業中のセッションに返します。実データを使う受け入れ確認は `scripts/accept.py` で行いますが、確認項目はまだなく、現時点では必ず失敗します。
+
 個別のテストや自動整形は次のコマンドで実行できます。
 
 ```bash
@@ -102,6 +104,6 @@ API の段階ではリクエスト・レスポンスの具体例と自動テス�
 
 ## 開発の進め方
 
-開発ルールは [AGENTS.md](AGENTS.md) から参照できます。詳しい手順は `docs/agents/`、必要な仕様書は `docs/specs/` にまとめ、小さな仕様と受け入れ条件に沿って実装とテストを進めます。
+開発ルールは [AGENTS.md](AGENTS.md) から参照できます。詳しい手順は `docs/agents/`、必要な仕様書は `docs/specs/`、実装計画は [docs/plans/](docs/plans/mvp.md) にまとめ、小さな仕様と受け入れ条件に沿って実装とテストを進めます。
 
 README は日本語、Issue・PR は英語で記載します。仕様書は簡潔な英語を基本とし、日本語のほうが正確に伝わる箇所には日本語を使います。
