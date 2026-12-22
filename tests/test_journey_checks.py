@@ -12,7 +12,7 @@ from journey_checks import TOKYO, Case, verify
 from two_feeds import LUGGAGE, STATION, TEMPLE
 
 from kyoshift.adapters.gtfs import read_feed
-from kyoshift.domain.journeys import Option, Request, search
+from kyoshift.domain.journeys import Option, Request, WaitLeg, search
 from kyoshift.domain.network import prepare
 from kyoshift.domain.stops import group_stops
 from kyoshift.feeds import FEEDS
@@ -85,10 +85,17 @@ def without(index: int) -> Callable[[Option], Option]:
         (leg(0, service_day=date(2026, 12, 25)), "does not run"),
         (leg(1, metres=500), "wrong distance"),
         (leg(3, arrival=datetime(2026, 12, 23, 10, 50, tzinfo=TOKYO)), "follow"),
-        (leg(2, visit=1), "out of order"),
+        (leg(2, visit=1), "visits are out of order"),
+        (leg(4, headsign="別の行先"), "headsign differs"),
+        (leg(0, route_name="別の路線"), "route name"),
+        (leg(1, metres=55), "wrong distance"),
         (shifted(4, 5), "not in the raw timetable"),
         (without(1), "do not follow"),
-        (without(4), "away from the destination"),
+        (without(4), "does not end with a ride"),
+        (
+            lambda option: replace(option, legs=option.legs[:3]),
+            "away from the destination",
+        ),
         (lambda option: replace(option, rides=1), "totals differ"),
         (lambda option: replace(option, walking_m=0), "totals differ"),
         (lambda option: replace(option, arrival=option.arrival + MINUTE), "earliest"),
@@ -103,6 +110,39 @@ def test_wrong_answers_are_noticed(
     case, options = answer
     problems = verify(two_feeds, DAY, [(case, (change(options[0]),))])
     assert any(reason in problem for problem in problems), problems
+
+
+@pytest.mark.parametrize(
+    ("change", "reason"),
+    [
+        (lambda options: options[::-1], "out of order"),
+        (lambda options: options[:1] * 2, "repeated"),
+        (lambda options: options * 2, "too many"),
+        (lambda options: (options[0], replace(options[0], rides=9)), "no better"),
+    ],
+)
+def test_wrong_lists_are_noticed(
+    two_feeds: Path,
+    answer: tuple[Case, tuple[Option, ...]],
+    change: Callable[[tuple[Option, ...]], tuple[Option, ...]],
+    reason: str,
+) -> None:
+    case, options = answer
+    assert len(options) == 2
+    problems = verify(two_feeds, DAY, [(case, change(options))])
+    assert any(reason in problem for problem in problems), problems
+
+
+def test_leaving_too_early_is_noticed(
+    two_feeds: Path, answer: tuple[Case, tuple[Option, ...]]
+) -> None:
+    case, (option, *_) = answer
+    early = option.departure - 10 * MINUTE
+    waited = replace(
+        option, departure=early, legs=(WaitLeg(early, option.departure), *option.legs)
+    )
+    problems = verify(two_feeds, DAY, [(case, (waited,))])
+    assert any("before the first ride" in problem for problem in problems)
 
 
 def test_missing_answer_is_noticed(

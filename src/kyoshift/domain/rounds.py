@@ -231,7 +231,6 @@ class Rounds:
                 if label not in found
             ]
         again(bounds)
-        self.rivals = rivals
 
     def _rival(self, label: Label, end: int) -> _Rival:
         """An option that rules out journeys ending after a clock."""

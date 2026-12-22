@@ -54,15 +54,20 @@ def edited(name: str, old: str, new: str) -> dict[str, str | None]:
     return {name: text.replace(old, new)}
 
 
-def store(root: Path, feed_id: str, **changes: str | None) -> None:
+def store(
+    root: Path, feed_id: str, valid_to: str = "20270331", **changes: str | None
+) -> None:
     """Install a feed the way the update command does."""
+    if valid_to != "20270331":
+        info = FILES["feed_info.txt"]
+        changes["feed_info"] = info.replace("20270331", valid_to)
     archive = write_feed(root / feed_id / "feed.zip", **changes)
     manifest = {
         "feed_id": feed_id,
         "published_on": "2026-12-17",
         "version": "v1",
         "valid_from": "2026-12-01",
-        "valid_to": "2027-03-31",
+        "valid_to": f"{valid_to[:4]}-{valid_to[4:6]}-{valid_to[6:]}",
         "retrieved_at": "2026-12-22T00:00:00Z",
         "sha256": hashlib.sha256(archive.read_bytes()).hexdigest(),
     }

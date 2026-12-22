@@ -9,6 +9,7 @@ from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from functools import cache
+from itertools import pairwise, permutations
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -23,12 +24,15 @@ from kyoshift.domain.journeys import (
     Request,
     RideLeg,
     VisitLeg,
+    WaitLeg,
     WalkLeg,
     search,
 )
 from kyoshift.domain.network import Place, prepare
 from kyoshift.domain.stops import StopGroup, group_stops
 from kyoshift.feeds import FEEDS
+
+type Labels = tuple[dict[str, str], dict[tuple[str, str, int], str]]
 
 TOKYO = ZoneInfo("Asia/Tokyo")
 REQUESTS = 200
@@ -60,7 +64,7 @@ def cases(groups: list[StopGroup], days: list[date]) -> Iterator[Case]:
     busy = [group for group in groups if group.name in BUSY]
     for day in days:
         for number in range(math.ceil(REQUESTS / len(days))):
-            visits = rng.choice((0, 0, 1, 1, 2, 3))
+            visits = rng.choice((0, 0, 1, 1, 2, 3, 3))
             pool = busy if number % 2 else groups
             chosen = [rng.choice(pool) for _ in range(visits + 2)]
             places: list[Place] = [
@@ -71,10 +75,10 @@ def cases(groups: list[StopGroup], days: list[date]) -> Iterator[Case]:
                 latitude, longitude = min(places[-1])
                 places[-1] = frozenset({(latitude + 0.002, longitude - 0.001)})
             midnight = datetime(day.year, day.month, day.day, tzinfo=TOKYO)
-            # Mostly daytime, but every fifth request may fall at night.
-            first, last = (0, 24) if number % 5 == 0 else (7, 22)
+            # Mostly daytime; evenings can mean waiting for the next morning.
+            first, last = ((0, 24), (17, 22), (7, 22), (7, 22), (7, 22))[number % 5]
             minute = rng.randrange(first * 60, last * 60)
-            stays = tuple(rng.choice((5, 15, 30, 90)) for _ in range(visits))
+            stays = tuple(rng.choice((5, 15, 30, 90, 240)) for _ in range(visits))
             yield Case(
                 day,
                 Request(
@@ -125,6 +129,7 @@ def verify(
 ) -> list[str]:
     network = raw_feeds.raw_network([feeds / id for id in FEEDS], day, SUBWAYS)
     trips = {trip.id: trip for trip in network.trips}
+    labels = {id: raw_feeds.raw_labels(feeds / id) for id in FEEDS}
     scans = cache(lambda pace: Scan(network, pace))
     midnight = datetime(day.year, day.month, day.day, tzinfo=TOKYO)
 
@@ -147,10 +152,38 @@ def verify(
             first = options[0]
             best = clock(first.departure if request.arrive_by else first.arrival)
         found = [first_option_problem(scan, wanted, best)]
+        found.append(_order_problem(options, request))
         for option in options:
             found.append(_option_problem(option, case, scan, trips))
+            found.append(_label_problem(option, labels))
         problems += [f"{case}: {problem}" for problem in found if problem]
     return problems
+
+
+def _order_problem(options: tuple[Option, ...], request: Request) -> str | None:
+    values = []
+    for option in options:
+        leave, arrive = -option.departure.timestamp(), option.arrival.timestamp()
+        first = (leave, arrive) if request.arrive_by else (arrive, leave)
+        values.append((*first, option.rides, option.walking_m))
+    if len(values) > request.limit or any(a >= b for a, b in pairwise(values)):
+        return "options are too many, repeated or out of order"
+    for a, b in permutations(values, 2):
+        if all(x <= y for x, y in zip(a, b, strict=True)):
+            return "an option is no better than another in any way"
+    return None
+
+
+def _label_problem(option: Option, labels: dict[str, Labels]) -> str | None:
+    for leg in option.legs:
+        if isinstance(leg, RideLeg):
+            names, signs = labels[leg.feed_id]
+            midnight = datetime.combine(leg.service_day, datetime.min.time(), TOKYO)
+            start = int((leg.departure - midnight).total_seconds())
+            sign = signs.get((leg.trip_id, leg.board.stop.id, start))
+            if (leg.route_name, leg.headsign or "") != (names.get(leg.trip_id), sign):
+                return "route name or headsign differs from the raw files"
+    return None
 
 
 def _option_problem(
@@ -164,7 +197,7 @@ def _option_problem(
     here: str | Place = request.places[0]  # The stop or requested place stood at.
     place = rides = total_rides = metres = 0
 
-    for leg in option.legs:
+    for number, leg in enumerate(option.legs):
         if leg.departure != now or leg.arrival < now:
             return "legs do not follow each other"
         now = leg.arrival
@@ -207,12 +240,18 @@ def _option_problem(
             there = end_id or target
             distance = scan.distance(here, there)
             limit = CHANGE_WALK_M if start_id and end_id else PLACE_WALK_M
-            if distance > limit or abs(leg.metres - distance) > 1:
+            if distance > limit or leg.metres != math.ceil(round(distance, 6)):
                 return "walk has a wrong distance"
             if (leg.arrival - leg.departure).total_seconds() != scan.walk(distance):
                 return "walk has a wrong duration"
             metres += leg.metres
             here = there
+        elif isinstance(leg, WaitLeg):
+            following = option.legs[number + 1 : number + 2]
+            if leg.arrival == leg.departure or not total_rides:
+                return "wait is empty or before the first ride"
+            if not isinstance(following[0] if following else None, RideLeg):
+                return "wait does not end with a ride"
         elif isinstance(leg, VisitLeg):
             if leg.visit != place:
                 return "visits are out of order"

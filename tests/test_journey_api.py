@@ -9,7 +9,7 @@ from typing import Any
 import pytest
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
-from two_feeds import LUGGAGE, STATION, TEMPLE
+from two_feeds import LUGGAGE, STATION, TEMPLE, write_two_feeds
 
 from kyoshift.api import routes
 from kyoshift.api.app import create_app
@@ -178,6 +178,44 @@ def test_next_service_day_warning(
     assert option["warnings"] == (["next_service_day"] if warned else [])
 
 
+def test_every_choice_reaches_the_search(cl: TestClient) -> None:
+    assert len(ask(cl, body(limit=1))["options"]) == 1
+    assert len(ask(cl, body(limit=5))["options"]) == 2
+    walk = {
+        "origin": {"lat": 35.0, "lon": 135.75},
+        "destination": {"lat": 35.0045, "lon": 135.75},
+    }
+    normal = ask(cl, body(**walk))["options"][0]
+    slow = ask(cl, body(**walk, pace="slow"))["options"][0]
+    assert (normal["walking_m"], normal["total_minutes"]) == (501, 10)
+    assert (slow["walking_m"], slow["total_minutes"]) == (501, 14)
+
+
+def test_ride_ends_where_the_traveller_gets_off(cl: TestClient) -> None:
+    ride, walk, *_, last = ask(cl, body())["options"][0]["legs"]
+    assert (ride["alight"]["id"], last["alight"]["id"]) == ("s2", "t")
+    assert (walk["start"]["id"], walk["end"]["id"]) == ("s2", "l")
+
+
+def test_arriving_by_a_time_never_warns_about_the_next_day(cl: TestClient) -> None:
+    time = {"arrive_by": "2026-12-24T06:00:00+09:00"}
+    option = ask(cl, body(time=time, origin={"stop_group_id": LUGGAGE}))["options"][0]
+    assert clock(option["departure"]) == "05:30"
+    assert option["warnings"] == []
+
+
+@pytest.mark.parametrize("shorter", ["kyoto-city-bus", "kyoto-city-subway"])
+def test_coverage_is_what_both_feeds_cover(
+    tmp_path: Path, snapshot: FacilitySnapshot, shorter: str
+) -> None:
+    write_two_feeds(tmp_path, valid_to={shorter: "20261224"})
+    both = client(tmp_path, snapshot)
+    late = refused(both, body("2026-12-25T10:00:00+09:00"), 422)
+    assert late == NOT_COVERED | {"valid_to": "2026-12-24"}
+    result = ask(both, body("2026-12-24T10:00:00+09:00"))
+    assert result["warnings"] == ["adjacent_service_day_not_covered"]
+
+
 def refused(cl: TestClient, wanted: dict[str, Any], status: int) -> Any:
     response = cl.post("/v1/journeys", json=wanted)
     assert response.status_code == status, response.text
@@ -279,6 +317,14 @@ def test_numbers_json_cannot_hold(cl: TestClient, value: str) -> None:
         "/v1/journeys", content=text, headers={"content-type": "application/json"}
     )
     assert response.status_code == 422
+
+
+def test_errors_are_few_and_hide_unknown_field_names(cl: TestClient) -> None:
+    unknown = {f"秘密{n}": 1 for n in range(1000)}
+    response = cl.post("/v1/journeys", json=body(**unknown))
+    assert response.status_code == 422
+    assert len(response.json()["detail"]) == 20
+    assert "秘密" not in str(response.json())
 
 
 def test_errors_do_not_repeat_what_was_sent(cl: TestClient) -> None:

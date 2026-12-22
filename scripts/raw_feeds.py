@@ -63,6 +63,25 @@ def _raw_calls(folder: Path, prefix: str) -> dict[str, tuple[Call, ...]]:
     }
 
 
+def raw_labels(folder: Path) -> tuple[dict[str, str], dict[tuple[str, str, int], str]]:
+    """Route names by trip, and signs by trip, boarding stop and time."""
+    routes = {
+        row["route_id"]: row.get("route_short_name") or row.get("route_long_name", "")
+        for row in raw_rows(folder, "routes.txt")
+    }
+    names, signs = {}, {}
+    for row in raw_rows(folder, "trips.txt"):
+        names[row["trip_id"]] = routes[row["route_id"]].strip()
+        signs[row["trip_id"]] = row.get("trip_headsign", "").strip()
+    return names, {
+        (row["trip_id"], row["stop_id"], _seconds(row["departure_time"])): row.get(
+            "stop_headsign", ""
+        ).strip()
+        or signs[row["trip_id"]]
+        for row in raw_rows(folder, "stop_times.txt")
+    }
+
+
 def raw_network(folders: Iterable[Path], day: date, subways: set[str]) -> Network:
     """Every feed around one date; service day n is `day` plus n days."""
     stops: list[Stop] = []

@@ -27,6 +27,9 @@ def tokyo_today() -> date:
     return datetime.now(ZoneInfo("Asia/Tokyo")).date()
 
 
+MAX_PROBLEMS = 20
+
+
 def create_app(
     settings: Settings | None = None,
     snapshot: FacilitySnapshot | None = None,
@@ -45,10 +48,14 @@ def create_app(
     async def invalid(_: Request, error: Exception) -> JSONResponse:
         """Say what is wrong without repeating what the traveller sent."""
         assert isinstance(error, RequestValidationError)
-        problems = [
-            {key: problem[key] for key in ("type", "loc", "msg")}
-            for problem in error.errors()
-        ]
+        problems = []
+        for problem in error.errors()[:MAX_PROBLEMS]:
+            where = list(problem["loc"])
+            if problem["type"] == "extra_forbidden":
+                where.pop()  # An unknown field's name is the sender's own text.
+            problems.append(
+                {"type": problem["type"], "loc": where, "msg": problem["msg"]}
+            )
         return JSONResponse({"detail": problems}, status_code=422)
 
     @app.get("/health", response_model=HealthResponse)
