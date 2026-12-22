@@ -181,7 +181,7 @@ def test_next_service_day_warning(
 def test_every_choice_reaches_the_search(cl: TestClient) -> None:
     assert len(ask(cl, body(limit=1))["options"]) == 1
     assert len(ask(cl, body(limit=5))["options"]) == 2
-    walk = {
+    walk: dict[str, Any] = {
         "origin": {"lat": 35.0, "lon": 135.75},
         "destination": {"lat": 35.0045, "lon": 135.75},
     }
@@ -320,7 +320,7 @@ def test_numbers_json_cannot_hold(cl: TestClient, value: str) -> None:
 
 
 def test_errors_are_few_and_hide_unknown_field_names(cl: TestClient) -> None:
-    unknown = {f"秘密{n}": 1 for n in range(1000)}
+    unknown: dict[str, Any] = {f"秘密{n}": 1 for n in range(1000)}
     response = cl.post("/v1/journeys", json=body(**unknown))
     assert response.status_code == 422
     assert len(response.json()["detail"]) == 20
