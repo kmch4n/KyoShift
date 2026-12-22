@@ -24,11 +24,14 @@ class StopGroup:
     platforms: tuple[Stop, ...]
 
 
+def feed_mode(feed: Feed) -> Mode:
+    kinds = {route.type for route in feed.routes.values()}
+    return MODES.get(kinds.pop(), "other") if len(kinds) == 1 else "other"
+
+
 def group_stops(feed: Feed) -> tuple[StopGroup, ...]:
     """Group subway platforms by station, and other stops by name within the span."""
-    kinds = {route.type for route in feed.routes.values()}
-    mode = MODES.get(kinds.pop(), "other") if len(kinds) == 1 else "other"
-
+    mode = feed_mode(feed)
     stations: defaultdict[str, list[Stop]] = defaultdict(list)
     named: defaultdict[str, list[list[Stop]]] = defaultdict(list)
     for stop in sorted(feed.stops.values(), key=lambda stop: stop.id):

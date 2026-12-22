@@ -15,7 +15,8 @@
 | `tests/reference/` | Reference search and network generator, independent of `src/` |
 | `src/kyoshift/adapters/gtfs.py` | Read and validate a feed archive |
 | `src/kyoshift/domain/timetable.py` | Services per date, stops, groups; no file access |
-| `src/kyoshift/domain/journeys.py` | Search over a prepared timetable |
+| `src/kyoshift/domain/network.py` | Prepare feeds once for searches on any date |
+| `src/kyoshift/domain/journeys.py` | Search over a prepared timetable; `query.py`, `rounds.py` and `tracing.py` hold its steps |
 | `src/kyoshift/transit.py` | Load configured feeds, hold their state |
 | `scripts/update_gtfs.py` | Download, validate, replace |
 
@@ -27,8 +28,8 @@
 - [x] **M1.2 Services and stops.** `active_services(feed, date)`, multi-day windows, stop groups with a 300 m cap on every pair.
 - [x] **M1.3 Update command.** Atomic replacement and token redaction on success, HTTP error and timeout.
 - [x] **M1.4 Delivery.** Local `/v1/stops`, feed state in `/v1/sources`, error codes; then remove the KCB adapter and settings. Needs real feeds for acceptance.
-- [ ] **M2.1 Search core.** Equal to the reference on the 2,000 generated networks that `tests/test_reference_power.py` shows can expose a broken rule.
-- [ ] **M2.2 Visits and `arrive_by`.** Departure as late as the whole chain allows.
+- [x] **M2.1 Search core.** Equal to the reference on the 2,000 generated networks that `tests/test_reference_power.py` shows can expose a broken rule.
+- [x] **M2.2 Visits and `arrive_by`.** Departure as late as the whole chain allows.
 - [ ] **M2.3 Journey API.** Contract, warnings, coverage errors, real-data and speed acceptance.
 - [ ] **After 2027-03-12.** Delete every copy of the subway feed, as its terms require. The user decides beforehand whether the public site stops or continues with buses only.
 
