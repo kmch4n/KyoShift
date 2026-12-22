@@ -130,6 +130,7 @@ def verify(
     network = raw_feeds.raw_network([feeds / id for id in FEEDS], day, SUBWAYS)
     trips = {trip.id: trip for trip in network.trips}
     labels = {id: raw_feeds.raw_labels(feeds / id) for id in FEEDS}
+    platforms = {id: raw_feeds.raw_platforms(feeds / id) for id in FEEDS}
     scans = cache(lambda pace: Scan(network, pace))
     midnight = datetime(day.year, day.month, day.day, tzinfo=TOKYO)
 
@@ -156,6 +157,7 @@ def verify(
         for option in options:
             found.append(_option_problem(option, case, scan, trips))
             found.append(_label_problem(option, labels))
+            found.append(_platform_problem(option, platforms))
         problems += [f"{case}: {problem}" for problem in found if problem]
     return problems
 
@@ -183,6 +185,18 @@ def _label_problem(option: Option, labels: dict[str, Labels]) -> str | None:
             sign = signs.get((leg.trip_id, leg.board.stop.id, start))
             if (leg.route_name, leg.headsign or "") != (names.get(leg.trip_id), sign):
                 return "route name or headsign differs from the raw files"
+    return None
+
+
+def _platform_problem(
+    option: Option, platforms: dict[str, dict[str, tuple[str, str]]]
+) -> str | None:
+    for leg in option.legs:
+        if isinstance(leg, RideLeg):
+            for platform in (leg.board, leg.alight):
+                shown = platform.stop.name, platform.stop.platform or ""
+                if shown != platforms[leg.feed_id].get(platform.stop.id):
+                    return "stop name or platform differs from the raw files"
     return None
 
 

@@ -13,6 +13,7 @@ from two_feeds import LUGGAGE, STATION, TEMPLE, write_two_feeds
 
 from kyoshift.api import routes
 from kyoshift.api.app import create_app
+from kyoshift.domain import rounds
 from kyoshift.domain.models import Coordinates, FacilitySnapshot
 from kyoshift.settings import Settings
 
@@ -334,9 +335,22 @@ def test_errors_do_not_repeat_what_was_sent(cl: TestClient) -> None:
     assert "秘密" not in response.json().__repr__()
 
 
-def test_searches_beyond_the_limit_are_refused_then_accepted_again(
+def test_too_large_a_search_is_an_error_not_a_shorter_list(
     cl: TestClient, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    monkeypatch.setattr(rounds, "MOST_LABELS", 1)
+    assert refused(cl, body(), 422) == {"code": "search_too_large"}
+
+
+@pytest.mark.parametrize(("waiting", "seconds"), [(8, 0.05), (0, 60)])
+def test_searches_beyond_the_limit_are_refused_then_accepted_again(
+    two_feeds: Path,
+    snapshot: FacilitySnapshot,
+    monkeypatch: pytest.MonkeyPatch,
+    waiting: int,
+    seconds: float,
+) -> None:
+    """Refused after waiting in vain, or at once when no more may wait."""
     started, finish = Semaphore(0), Event()
 
     def slow(*_: Any) -> Any:
@@ -344,9 +358,11 @@ def test_searches_beyond_the_limit_are_refused_then_accepted_again(
         assert finish.wait(10)
         raise HTTPException(418)
 
-    monkeypatch.setattr(routes, "SEARCH_WAIT_SECONDS", 0.05)
+    monkeypatch.setattr(routes, "MAX_WAITING", waiting)
+    monkeypatch.setattr(routes, "SEARCH_WAIT_SECONDS", seconds)
     monkeypatch.setattr(routes, "plan", slow)
-    with ThreadPoolExecutor(2) as pool:
+    cl = client(two_feeds, snapshot)
+    with ThreadPoolExecutor(routes.MAX_SEARCHES) as pool:
         running = [
             pool.submit(cl.post, "/v1/journeys", json=body())
             for _ in range(routes.MAX_SEARCHES)
@@ -354,8 +370,11 @@ def test_searches_beyond_the_limit_are_refused_then_accepted_again(
         try:
             for _ in running:
                 assert started.acquire(timeout=10)
-            assert refused(cl, body(), 503) == {"code": "busy"}
-            assert cl.get("/health").status_code == 200
+            refusal = cl.post("/v1/journeys", json=body())
+            assert not finish.is_set()
+            assert refusal.status_code == 503
+            assert refusal.json() == {"detail": {"code": "busy"}}
+            assert refusal.headers["Retry-After"] == "5"
         finally:
             finish.set()
         assert {done.result().status_code for done in running} == {418}

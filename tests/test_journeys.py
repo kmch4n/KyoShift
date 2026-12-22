@@ -380,6 +380,7 @@ def test_walk_past_the_part_searched_does_not_hide_a_sooner_journey(
     rides = ["o600m602", "m604n606", "n608d610", "o600a630", "a632d640", "o600q627"]
     trips = []
     for ride in rides:
+        calls: tuple[tuple[judge.Stop, int], ...]
         calls = (at[ride[0]], int(ride[1:4])), (at[ride[4]], int(ride[5:]))
         if not arrive_by:  # The same map, mirrored in time around 700.
             calls = tuple((stop, 1400 - minute) for stop, minute in calls[::-1])

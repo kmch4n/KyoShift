@@ -26,6 +26,7 @@ from kyoshift.domain.journeys import (
     Option,
     Request,
     RideLeg,
+    SearchTooLarge,
     VisitLeg,
     WaitLeg,
     WalkLeg,
@@ -78,17 +79,20 @@ def plan(
     assert asked is not None
     start, end = window(asked, wanted.time.arrive_by is not None, transit)
 
-    options = search(
-        transit.timetable,
-        Request(
-            places=points,
-            time=asked,
-            visit_minutes=tuple(visit.minutes for visit in wanted.visits),
-            arrive_by=wanted.time.arrive_by is not None,
-            pace=wanted.pace,
-            limit=wanted.limit,
-        ),
-    )
+    try:
+        options = search(
+            transit.timetable,
+            Request(
+                places=points,
+                time=asked,
+                visit_minutes=tuple(visit.minutes for visit in wanted.visits),
+                arrive_by=wanted.time.arrive_by is not None,
+                pace=wanted.pace,
+                limit=wanted.limit,
+            ),
+        )
+    except SearchTooLarge:
+        raise problem(422, "search_too_large") from None
     days = transit.service_days(start, end)
     incomplete = any(feed_days.uncovered for feed_days in days)
     if incomplete and not options:

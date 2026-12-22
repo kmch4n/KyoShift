@@ -82,6 +82,14 @@ def raw_labels(folder: Path) -> tuple[dict[str, str], dict[tuple[str, str, int],
     }
 
 
+def raw_platforms(folder: Path) -> dict[str, tuple[str, str]]:
+    """Name and platform code of every stop."""
+    return {
+        row["stop_id"]: (row["stop_name"].strip(), row.get("platform_code", "").strip())
+        for row in raw_rows(folder, "stops.txt")
+    }
+
+
 def raw_network(folders: Iterable[Path], day: date, subways: set[str]) -> Network:
     """Every feed around one date; service day n is `day` plus n days."""
     stops: list[Stop] = []

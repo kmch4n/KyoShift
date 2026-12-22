@@ -10,7 +10,7 @@ from datetime import date, datetime, timedelta
 
 from kyoshift.domain.network import Platform, PreparedTimetable, gap
 from kyoshift.domain.query import Link, Query, Request
-from kyoshift.domain.rounds import Rounds
+from kyoshift.domain.rounds import Rounds, SearchTooLarge
 from kyoshift.domain.tracing import Ride, Tracer
 
 __all__ = [
@@ -18,6 +18,7 @@ __all__ = [
     "Option",
     "Request",
     "RideLeg",
+    "SearchTooLarge",
     "VisitLeg",
     "WaitLeg",
     "WalkLeg",
@@ -75,7 +76,10 @@ class Option:
 
 
 def search(timetable: PreparedTimetable, request: Request) -> tuple[Option, ...]:
-    """Return the best options in order; empty when nothing fits the window."""
+    """Return the best options in order; empty when nothing fits the window.
+
+    Raises SearchTooLarge rather than leaving any option out.
+    """
     forward = Query(timetable, request, mirrored=False)
     mirrored = Query(timetable, request, mirrored=True)
     query, opposite = (forward, mirrored) if request.arrive_by else (mirrored, forward)

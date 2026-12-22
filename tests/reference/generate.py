@@ -55,7 +55,7 @@ def generate_shuttles(seed: int) -> tuple[Network, Request]:
     rng = random.Random(seed)
     origin, end = stop_at("o", -9000), stop_at("d", 0)
     stops = [origin, end]
-    trips = []
+    trips: list[Trip] = []
 
     def run(*calls: tuple[Stop, int]) -> None:
         trips.append(

@@ -12,7 +12,7 @@ from journey_checks import TOKYO, Case, verify
 from two_feeds import LUGGAGE, STATION, TEMPLE
 
 from kyoshift.adapters.gtfs import read_feed
-from kyoshift.domain.journeys import Option, Request, WaitLeg, search
+from kyoshift.domain.journeys import Option, Request, RideLeg, WaitLeg, search
 from kyoshift.domain.network import prepare
 from kyoshift.domain.stops import group_stops
 from kyoshift.feeds import FEEDS
@@ -53,6 +53,13 @@ def leg(index: int, **changes: Any) -> Callable[[Option], Option]:
         return replace(option, legs=tuple(legs))
 
     return change
+
+
+def _renamed(options: tuple[Option, ...]) -> tuple[Option, ...]:
+    ride = options[0].legs[0]
+    assert isinstance(ride, RideLeg)
+    stop = replace(ride.board.stop, name="別の駅")
+    return (leg(0, board=ride.board._replace(stop=stop))(options[0]), *options[1:])
 
 
 def shifted(index: int, minutes: int) -> Callable[[Option], Option]:
@@ -118,6 +125,7 @@ def test_wrong_answers_are_noticed(
         (lambda options: options[::-1], "out of order"),
         (lambda options: options[:1] * 2, "repeated"),
         (lambda options: options * 2, "too many"),
+        (_renamed, "platform differs"),
         (lambda options: (options[0], replace(options[0], rides=9)), "no better"),
     ],
 )

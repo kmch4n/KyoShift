@@ -1,6 +1,7 @@
 """HTTP validation and source delivery; domain search remains reusable."""
 
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from datetime import date
 from threading import BoundedSemaphore
 from typing import Annotated
@@ -26,6 +27,7 @@ from kyoshift.domain.stops import StopGroup
 from kyoshift.transit import TransitData, TransitUnavailable
 
 MAX_SEARCHES = 2
+MAX_WAITING = 8
 SEARCH_WAIT_SECONDS = 5.0
 
 
@@ -34,6 +36,8 @@ def build_router(
 ) -> APIRouter:
     router = APIRouter(prefix="/v1")
     places = Places(transit, snapshot)
+    # Waiting takes a worker thread, which the other endpoints need too.
+    admitted = BoundedSemaphore(MAX_SEARCHES + MAX_WAITING)
     searching = BoundedSemaphore(MAX_SEARCHES)
 
     @router.get("/sources", response_model=SourcesResponse)
@@ -95,17 +99,20 @@ def build_router(
     @router.post("/journeys", response_model=JourneyResponse)
     def journeys(wanted: JourneyRequest) -> JourneyResponse:
         require_transit(transit, today())
-        # A few searches take seconds; queued ones must not pile up behind them.
-        if not searching.acquire(timeout=SEARCH_WAIT_SECONDS):
-            raise HTTPException(
-                503, detail={"code": "busy"}, headers={"Retry-After": "5"}
-            )
-        try:
+        with turn(admitted, 0), turn(searching, SEARCH_WAIT_SECONDS):
             return plan(wanted, transit, places)
-        finally:
-            searching.release()
 
     return router
+
+
+@contextmanager
+def turn(places: BoundedSemaphore, seconds: float) -> Iterator[None]:
+    if not places.acquire(timeout=seconds):
+        raise HTTPException(503, detail={"code": "busy"}, headers={"Retry-After": "5"})
+    try:
+        yield
+    finally:
+        places.release()
 
 
 def require_transit(transit: TransitData, today: date) -> None:

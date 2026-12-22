@@ -27,6 +27,7 @@ from kyoshift.domain.query import MAX_RIDES, Latest, Link, Query
 STEP_SECONDS = 600
 CROWD = 5_000
 CROWDED_STEP = 10_000
+MOST_LABELS = 60_000  # About two seconds of work.
 SPREADS = (1_800, 7_200)  # Seconds past the earliest end to look at first.
 NEVER = -(10**9)
 
@@ -62,6 +63,10 @@ class _Rival(NamedTuple):
     rides: int
     metres: int
     bounds: _Bounds  # Latest clocks whose journeys it does not rule out.
+
+
+class SearchTooLarge(Exception):
+    """The answer would take too much work; there is no partial answer."""
 
 
 class _Crowded(Exception):
@@ -166,6 +171,7 @@ class Rounds:
         self.query, self.opposite = query, opposite
         self.bounds = _bounds(query, query.end)
         self.ends: dict[int, _Bounds] = {}
+        self.work = 0  # Labels made so far.
         self.spare: float = CROWDED_STEP  # Labels this step may still make.
         segments = range(query.segments)
         self.rivals: list[_Rival] = []
@@ -320,9 +326,15 @@ class Rounds:
                 return
             if _keep(self.ready[i].setdefault(stop, []), moved):
                 self.fresh_ready[i].append((stop, moved))
+                self._count()
                 self.spare -= 1
                 if self.spare < 0:
                     raise _Crowded
+
+    def _count(self) -> None:
+        self.work += 1
+        if self.work > MOST_LABELS:
+            raise SearchTooLarge
 
     def _first_boardings(self, i: int, cutoff: int, before: int) -> _Boarded:
         """Board every trip that starts a journey after walking to place `i`."""
@@ -393,6 +405,7 @@ class Rounds:
                                 continue
                             if _keep(bag, label):
                                 reached.append((stop, label))
+                                self._count()
                                 self._complete(i, stop, label)
                 while waiting < len(entries) and entries[waiting][0] == position:
                     _, d, r, m, used = entries[waiting][1]

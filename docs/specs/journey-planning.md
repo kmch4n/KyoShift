@@ -59,7 +59,7 @@ Each option has four values: departure, arrival, rides, and total walking distan
 
 ## Errors
 
-Invalid shape, coordinates, times without an offset, or both time fields: 422. Unknown stop group or facility: 404 `place_not_found`. A facility without published coordinates: 422 `place_without_coordinates`. Both name the `place` as `origin`, `visits.0` and so on, or `destination`. At most two searches run at once; a request that waits over 5 seconds for its turn gets 503 `busy`. Data errors follow [transit data](transit-data.md). Errors contain no file paths, tokens or stack traces.
+Invalid shape, coordinates, times without an offset, or both time fields: 422. Unknown stop group or facility: 404 `place_not_found`. A facility without published coordinates: 422 `place_without_coordinates`. Both name the `place` as `origin`, `visits.0` and so on, or `destination`. A search that would take too much work, about two seconds, gets 422 `search_too_large` instead of an incomplete list; this can happen with several long visits overnight. At most two searches run at once and eight wait; a request beyond those, or one that waits over 5 seconds, gets 503 `busy`. Data errors follow [transit data](transit-data.md). Errors contain no file paths, tokens or stack traces.
 
 ## Structure
 
