@@ -1,7 +1,6 @@
 """Deterministic snapshot searches using straight-line distance only."""
 
-import math
-
+from kyoshift.domain.geo import straight_line_m
 from kyoshift.domain.models import (
     Coordinates,
     FacilityResponse,
@@ -11,14 +10,7 @@ from kyoshift.domain.models import (
 
 
 def distance_m(start: Coordinates, end: Coordinates) -> float:
-    lat1, lat2 = map(math.radians, (start.latitude, end.latitude))
-    delta_lat = lat2 - lat1
-    delta_lon = math.radians(end.longitude - start.longitude)
-    value = (
-        math.sin(delta_lat / 2) ** 2
-        + math.cos(lat1) * math.cos(lat2) * math.sin(delta_lon / 2) ** 2
-    )
-    return 6_371_000 * 2 * math.asin(math.sqrt(min(1.0, max(0.0, value))))
+    return straight_line_m(start.latitude, start.longitude, end.latitude, end.longitude)
 
 
 def search_facilities(
