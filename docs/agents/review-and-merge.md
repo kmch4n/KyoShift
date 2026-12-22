@@ -9,6 +9,12 @@ Read before commits, pushes, issues, PRs, reviews, or merges. Root [AGENTS.md](.
 - Verify the hosting account belongs to the user before pushing or creating GitHub content. Include only task-related changes and no secrets.
 - PRs must explain the behavior change and relevant verification. Merge only when applicable checks pass for the current head, required reviews are satisfied, and conflicts and blocking findings are resolved. Pending, skipped, missing, or stale required checks do not count as passes.
 
+## Branch cleanup
+
+- After merging, synchronize local `main`, then remove the completed task's local and remote branches and prune stale remote-tracking refs. Include cleanup in task completion; no additional confirmation is needed for verified merged branches.
+- Before deletion, confirm the branch has no open PR, active worktree, ongoing task, or unmerged/unpushed work. For squash/rebase merges, verify that the merged PR's head matches the branch tip and its merge commit is included in `main`; Git ancestry alone may not identify these branches as merged.
+- Never delete the default branch, protected branches, or branches with uncertain ownership or outstanding work. Delete only the verified task branches, not all branches matching a naming pattern. Prefer normal deletion; force local deletion only after verifying integration for a squash/rebase merge.
+
 ## Independent audit
 
 - Require an independent sub-agent audit for changes to authentication, secrets, permissions, CI/harness execution, dependency installation scripts, production configuration, destructive operations, or transit/time/availability calculations affecting user guidance. Also request one for broad changes or uncertain correctness.
