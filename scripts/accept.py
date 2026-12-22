@@ -6,15 +6,70 @@ import io
 import json
 import zipfile
 from collections.abc import Callable
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from kyoshift.adapters.gtfs import read_feed
+from kyoshift.domain.services import active_services
+from kyoshift.feeds import DEFAULT_FEED_DIR, FEEDS
+
 ROOT = Path(__file__).resolve().parents[1]
-FEEDS = ("kyoto-city-bus", "kyoto-city-subway")
+
+type Check = Callable[[Path, date], list[str]]
+
+
+def raw_rows(folder: Path, name: str) -> list[dict[str, str]]:
+    """Read a file plainly, sharing no code with the feed reader."""
+    with zipfile.ZipFile(folder / "feed.zip") as archive:
+        if name not in archive.namelist():
+            return []
+        text = archive.read(name).decode("utf-8-sig")
+    return list(csv.DictReader(io.StringIO(text, newline="")))
+
+
+def raw_active_trips(folder: Path, day: date) -> set[str]:
+    stamp = day.strftime("%Y%m%d")
+    active = {
+        row["service_id"]
+        for row in raw_rows(folder, "calendar.txt")
+        if row["start_date"] <= stamp <= row["end_date"]
+        and row[day.strftime("%A").lower()] == "1"
+    }
+    for row in raw_rows(folder, "calendar_dates.txt"):
+        if row["date"] == stamp and row["exception_type"] == "1":
+            active.add(row["service_id"])
+        elif row["date"] == stamp:
+            active.discard(row["service_id"])
+    trips = raw_rows(folder, "trips.txt")
+    return {row["trip_id"] for row in trips if row["service_id"] in active}
+
+
+def sample_days(day: date) -> list[date]:
+    """The date itself, a weekend, New Year, the vernal equinox, the last day."""
+    saturday = day + timedelta(days=(5 - day.weekday()) % 7)
+    fixed = (date(2027, 1, 1), date(2027, 3, 21), date(2027, 3, 31))
+    return sorted({day, saturday, saturday + timedelta(days=1), *fixed})
+
+
+def check_trips_by_date(feeds: Path, day: date) -> list[str]:
+    problems = []
+    for feed_id in FEEDS:
+        feed = read_feed(feeds / feed_id / "feed.zip", feed_id)
+        for sample in sample_days(day):
+            expected = raw_active_trips(feeds / feed_id, sample)
+            services = active_services(feed, sample)
+            actual = {t.id for t in feed.trips.values() if t.service_id in services}
+            print(f"{feed_id} {sample}: {len(actual)} trips, raw {len(expected)}")
+            if not expected:
+                problems.append(f"{feed_id} {sample}: no trips in the raw files")
+            if actual != expected:
+                problems.append(f"{feed_id} {sample}: trips differ from raw files")
+    return problems
+
 
 # Each check takes the feed folder and a service date, and returns its problems.
-CHECKS: dict[str, Callable[[Path, date], list[str]]] = {}
+CHECKS: dict[str, Check] = {"trips by date": check_trips_by_date}
 
 
 def feed_problem(archive_path: Path, day: date) -> str | None:
@@ -39,7 +94,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     today = datetime.now(ZoneInfo("Asia/Tokyo")).date()
     parser.add_argument("--date", type=date.fromisoformat, default=today)
-    parser.add_argument("--feeds", type=Path, default=ROOT / ".run" / "gtfs")
+    parser.add_argument("--feeds", type=Path, default=DEFAULT_FEED_DIR)
     parser.add_argument("--output", type=Path, default=ROOT / ".run" / "acceptance")
     args = parser.parse_args()
 

@@ -21,7 +21,7 @@ The KCB service, its files and its data stay untouched. Its adapter and settings
 | `kyoto-city-bus` | [City Bus 20261217](https://ckan.odpt.org/dataset/kyoto_municipal_transportation_kyoto_city_bus_gtfs), version `Kyoto_City_Bus_GTFS_2026_0014_01` | 2026-12-01 to 2027-03-31 | ODPT Basic License |
 | `kyoto-city-subway` | [City Subway 20260703](https://ckan.odpt.org/dataset/kyoto_municipal_transportation_kyoto_city_subway_gtfs), version `20260314` | 2026-03-14 to 2027-03-31 | ODPT Basic License in the license field, but its description says it is published only during the 2026 challenge |
 
-These values come from the catalog pages. The files have **not** been downloaded: the token in `.env` works on `api-challenge.odpt.org` but `api.odpt.org`, which serves both feeds, rejects it. M1 needs a token for that host in `KYOSHIFT_ODPT_TOKEN`.
+Both feeds are served by `api.odpt.org` and need the center's token, `ODPT_AccessToken` in `.env`. The separate challenge token works only on `api-challenge.odpt.org`, which neither feed uses.
 
 ## Terms that shape the design
 

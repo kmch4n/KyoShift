@@ -60,15 +60,24 @@ def test_feed_not_covering_date_fails(tmp_path: Path, start: str, end: str) -> N
     assert "does not cover 2026-12-23" in result.stdout
 
 
-def test_usable_feeds_without_checks_are_not_a_pass(tmp_path: Path) -> None:
+def test_no_registered_checks_is_not_a_pass(tmp_path: Path) -> None:
     write_feeds(tmp_path, feed_info("20261223", "20261223"))
-    result = accept(tmp_path)
+    result = accept(tmp_path, wrapper(tmp_path, "accept.CHECKS.clear()"))
     assert result.returncode == 1
     assert "no acceptance checks" in result.stdout
     report = json.loads((tmp_path / "out" / "latest.json").read_text())
     assert report["passed"] is False
     assert report["completed_checks"] == []
     assert report["problems"]
+
+
+def wrapper(root: Path, setup: str) -> Path:
+    path = root / "wrapper.py"
+    path.write_text(
+        f"import sys\nsys.path.insert(0, {str(SCRIPT.parent)!r})\nimport accept\n"
+        f"{setup}\nraise SystemExit(accept.main())\n"
+    )
+    return path
 
 
 @pytest.mark.parametrize(
@@ -86,13 +95,11 @@ def test_registered_check_outcomes(
     write_feeds(tmp_path, feed_info("20261223", "20261223"))
     (tmp_path / "out").mkdir()
     (tmp_path / "out" / "latest.json").write_text('{"passed": true}')
-    wrapper = tmp_path / "wrapper.py"
-    wrapper.write_text(
-        f"import sys\nsys.path.insert(0, {str(SCRIPT.parent)!r})\nimport accept\n"
+    setup = (
         f"def probe(feeds, day):\n    {body}\n"
-        "accept.CHECKS['probe'] = probe\nraise SystemExit(accept.main())\n"
+        "accept.CHECKS.clear()\naccept.CHECKS['probe'] = probe"
     )
-    result = accept(tmp_path, wrapper)
+    result = accept(tmp_path, wrapper(tmp_path, setup))
     assert result.returncode == code
     report = json.loads((tmp_path / "out" / "latest.json").read_text())
     assert report["passed"] is (code == 0)
