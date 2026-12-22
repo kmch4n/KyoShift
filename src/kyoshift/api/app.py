@@ -5,7 +5,9 @@ from datetime import date, datetime
 from typing import Literal
 from zoneinfo import ZoneInfo
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
 from kyoshift.adapters.kyoto_toilets import load_snapshot
@@ -38,6 +40,16 @@ def create_app(
 
     app = FastAPI(title="KyoShift API", version="0.1.0")
     app.include_router(build_router(facilities, timetable, today))
+
+    @app.exception_handler(RequestValidationError)
+    async def invalid(_: Request, error: Exception) -> JSONResponse:
+        """Say what is wrong without repeating what the traveller sent."""
+        assert isinstance(error, RequestValidationError)
+        problems = [
+            {key: problem[key] for key in ("type", "loc", "msg")}
+            for problem in error.errors()
+        ]
+        return JSONResponse({"detail": problems}, status_code=422)
 
     @app.get("/health", response_model=HealthResponse)
     async def health() -> HealthResponse:

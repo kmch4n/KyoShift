@@ -46,4 +46,5 @@ init_typed = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["scripts"]
 addopts = "--strict-config --strict-markers -ra"

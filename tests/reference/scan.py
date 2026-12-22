@@ -76,6 +76,11 @@ class Scan:
         walk = 0 if self.same(a, b) else self.walk(gap(self.points[a], self.points[b]))
         return max(walk + CHANGE, self.network.min_change.get((a, b), 0))
 
+    def distance(self, a: str | Place, b: str | Place) -> float:
+        """Between two stops, places, or one of each."""
+        first, second = (self.points[x] if isinstance(x, str) else x for x in (a, b))
+        return 0 if a == b else gap(first, second)
+
     def _changes(self, a: str) -> Iterable[tuple[str, int]]:
         here = self.stops[a]
         for b, there in self.stops.items():
@@ -119,14 +124,14 @@ class Scan:
                 yield at._replace(clock=at.clock + self.walk(distance))
 
         ready: dict[str, int] = {}
-        for stop, metres in self._around(here).items():
+        for stop, metres in self.around(here).items():
             for at in standing:
                 time = at.clock + self.walk(metres)
                 if at.stop is not None:
                     time = max(time, at.alighted + self.change(at.stop, stop))
                 ready[stop] = min(time, ready.get(stop, time))
 
-        around = self._around(there)
+        around = self.around(there)
         for _ in range(MAX_RIDES):
             alighted = self._ride(ready, until)
             ready = {}
@@ -137,9 +142,10 @@ class Scan:
                     later = time + seconds
                     ready[onward] = min(later, ready.get(onward, later))
 
-    def _around(self, place: Place) -> dict[str, float]:
+    def around(self, place: Place, limit: float = PLACE_WALK_M) -> dict[str, float]:
+        """Distance of the stops within a limit of a place."""
         near = {stop: gap(place, point) for stop, point in self.points.items()}
-        return {stop: far for stop, far in near.items() if far <= PLACE_WALK_M}
+        return {stop: far for stop, far in near.items() if far <= limit}
 
     def _ride(self, ready: dict[str, int], until: int) -> dict[str, int]:
         """Earliest time to get off at each stop after one more ride."""

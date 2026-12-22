@@ -1,7 +1,5 @@
 """Local feeds behind the API, using synthetic archives only."""
 
-import hashlib
-import json
 import shutil
 from datetime import UTC, date, datetime, tzinfo
 from pathlib import Path
@@ -9,7 +7,7 @@ from typing import Self
 
 import pytest
 from fastapi.testclient import TestClient
-from gtfs_files import FILES, write_feed
+from gtfs_files import FILES, store, write_feed
 
 from kyoshift import transit
 from kyoshift.adapters.gtfs import read_feed
@@ -44,20 +42,6 @@ def root(tmp_path: Path) -> Path:
         transfers=None,
     )
     return root
-
-
-def store(root: Path, feed_id: str, **changes: str | None) -> None:
-    archive = write_feed(root / feed_id / "feed.zip", **changes)
-    manifest = {
-        "feed_id": feed_id,
-        "published_on": "2026-12-17",
-        "version": "v1",
-        "valid_from": "2026-12-01",
-        "valid_to": "2027-03-31",
-        "retrieved_at": "2026-12-22T00:00:00Z",
-        "sha256": hashlib.sha256(archive.read_bytes()).hexdigest(),
-    }
-    (root / feed_id / "manifest.json").write_text(json.dumps(manifest))
 
 
 def client(root: Path, today: date = date(2026, 12, 23)) -> TestClient:

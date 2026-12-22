@@ -30,7 +30,7 @@
 - [x] **M1.4 Delivery.** Local `/v1/stops`, feed state in `/v1/sources`, error codes; then remove the KCB adapter and settings. Needs real feeds for acceptance.
 - [x] **M2.1 Search core.** Equal to the reference on the 2,000 generated networks that `tests/test_reference_power.py` shows can expose a broken rule.
 - [x] **M2.2 Visits and `arrive_by`.** Departure as late as the whole chain allows.
-- [ ] **M2.3 Journey API.** Contract, warnings, coverage errors, real-data and speed acceptance.
+- [x] **M2.3 Journey API.** Contract, warnings, coverage errors, real-data and speed acceptance.
 - [ ] **After 2027-03-12.** Delete every copy of the subway feed, as its terms require. The user decides beforehand whether the public site stops or continues with buses only.
 
 Both feeds are downloaded with the center's token, so real-data acceptance can run from M1.3 on.
