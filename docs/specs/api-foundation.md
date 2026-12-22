@@ -1,6 +1,6 @@
 # API Foundation Direction
 
-Status: accepted development direction. Initial endpoints and source coverage are implemented; see [data API](data-api.md) and [sources](data-sources.md) for the current scope.
+Status: accepted development direction. Initial endpoints and source coverage are implemented; see [data API](data-api.md) and [sources](data-sources.md) for the current scope. The MVP is defined in [product](product.md), [transit data](transit-data.md), [journey planning](journey-planning.md) and [harness](harness.md); where they differ from this page, they win.
 
 ## Goal and scope
 
