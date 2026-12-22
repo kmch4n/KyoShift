@@ -1,6 +1,6 @@
 # Web UI
 
-Status: proposed; awaiting user approval. Implements J1–J3 of the [product spec](product.md) on the [journey API](journey-planning.md). Visual direction is a separate decision, listed at the end.
+Status: proposed. The user chose the design method, product name and contact on 2026-12-22; the scope and wording below still await approval. Implements J1–J3 of the [product spec](product.md) on the [journey API](journey-planning.md). Visual design uses the `hallmark` skill.
 
 ## The one thing to get right
 
@@ -44,7 +44,7 @@ Times in the sketch are illustrative.
 | `service_date_not_covered` | この日の時刻表データがありません（対応期間 …） |
 | `transit_data_unavailable` | 時刻表データを利用できません。便がないという意味ではありません |
 
-The footer shows the Public Transportation Open Data Center notice, feed versions, validity and retrieval time, the Kyoto City attribution, and the contact address.
+The footer shows the Public Transportation Open Data Center notice, feed versions, validity and retrieval time, the Kyoto City attribution, and the contact address. The address is the one the user named, read from local configuration rather than written in this public repository.
 
 ## Quality
 
@@ -68,8 +68,8 @@ Recommended: **TypeScript with Vite and no UI framework**, built to static files
 - An automated accessibility check reports no serious issue in either state, in light and dark themes.
 - On the real feeds, J1 from 京都駅 to 清水道 can be completed on a 360 px screen, and each displayed time matches the API response.
 
-## Decisions for the user
+## Decisions
 
-1. Approve this scope and wording.
-2. Design method: `hallmark` or `frontend-design`.
-3. The product name shown to users, and the contact address.
+Made by the user: `hallmark` for visual design, the product name **KyoShift**, and the contact address.
+
+Open: approval of the scope and wording above.

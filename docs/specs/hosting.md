@@ -1,6 +1,6 @@
 # Public Hosting
 
-Status: proposed; awaiting user approval. Nothing here has been deployed, purchased or configured.
+Status: the user chose the host and shape on 2026-12-22. Nothing has been deployed or configured, and the deployment itself still needs approval after the review below.
 
 ## Needs
 
@@ -9,20 +9,26 @@ Status: proposed; awaiting user approval. Nothing here has been deployed, purcha
 - Feeds copied to the host privately. They are never in the image, the repository or a public bucket.
 - HTTPS, because browsers restrict features and users expect it.
 
-## Options
+## Shape
 
-| Option | For | Against |
-| --- | --- | --- |
-| A. This Ubuntu server behind an outbound tunnel | No new machine; memory is plentiful; feeds stay where they are | The home or lab line and power become the contest's uptime; needs a tunnel account and a domain |
-| B. A small rented server | Independent of the development machine; predictable | Monthly cost; another machine to patch |
-| C. A container platform | Managed HTTPS and restarts | Free tiers often sleep or have under 512 MB; limits and prices must be checked at the time |
+KyoShift is published from the existing Ubuntu server in the same way as KCB API:
 
-Recommended: **A for a first public version, with B as the fallback** if the server's connection cannot be relied on until March. The application is the same in both, so moving later is cheap. Whether the server is allowed to publish a service, and how reliable its connection is, only the user can say.
+- A systemd service runs the application on a loopback port of its own and restarts it after a failure or reboot.
+- The server's existing Apache terminates HTTPS on a subdomain and forwards to that port.
+- KCB API, its service, port and site configuration are not changed.
+
+This needs no new machine, account or payment. The server's connection and power become the contest's uptime, so a small rented server stays the fallback; the application would be the same there.
+
+| Step | Who |
+| --- | --- |
+| Subdomain, its DNS record and certificate | User, by hand |
+| Service unit and Apache site file, prepared for review | Developer |
+| Installing them and going public | Only after the user approves the deployment |
 
 ## Before anything is public
 
 - API documentation pages off, cross-origin requests refused, request size and rate limits on, and errors without internal detail.
-- The process runs as its own user with read-only feeds and no token. The token stays on the machine that updates the feeds.
+- The process has read-only access to its files and feeds and holds no token. The token stays on the machine that updates the feeds.
 - Dependencies checked for known vulnerabilities, and an independent security review.
 - Logs without places, labels or full IP addresses, kept 14 days.
 - A restart brings the service back by itself. An external check reports when the page or the timetable data becomes unavailable.
@@ -35,8 +41,7 @@ The license requires an update within one week of a notice. The catalog is check
 
 Take the public site down or remove the subway, and delete the subway data. This is a user decision made before that date.
 
-## Decisions for the user
+## Open
 
-1. Option A, B or C, and any account or payment it needs.
-2. Domain name.
-3. Approval of the deployment itself, after the review above.
+1. The subdomain name, once the user has created it.
+2. Approval of the deployment, after the review above.
