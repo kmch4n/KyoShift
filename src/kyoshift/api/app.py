@@ -12,6 +12,7 @@ from pydantic import BaseModel
 
 from kyoshift.adapters.kyoto_toilets import load_snapshot
 from kyoshift.api.routes import build_router
+from kyoshift.api.web import add_web
 from kyoshift.domain.models import FacilitySnapshot
 from kyoshift.settings import Settings
 from kyoshift.transit import TransitData, load_transit
@@ -61,5 +62,7 @@ def create_app(
     @app.get("/health", response_model=HealthResponse)
     async def health() -> HealthResponse:
         return HealthResponse()
+
+    add_web(app, config.web_dir, config.contact)
 
     return app

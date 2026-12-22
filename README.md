@@ -18,20 +18,21 @@ API は複数の利用場面に対応する汎用性を持たせます。上の�
 
 ## 現在の状態
 
-API の開発環境と検証基盤に加え、公衆トイレの検索と、市バス・地下鉄の停留所検索、時刻表に基づく移動案の検索を実装しています。画面は未実装です。施設検索には京都市の公開データ136件を使用します。荷物預かりと混雑予測は、データの取得・再利用条件を確認してから追加します。
+公衆トイレの検索、市バス・地下鉄の停留所検索、時刻表に基づく移動案の検索を行う API と、それを使う Web 画面を実装しています。画面では、荷物預けやトイレの寄り道を入れた移動案を調べ、直接行く場合との差を確認できます。まだ公開はしていません。施設検索には京都市の公開データ136件を使用します。荷物預かりと混雑予測は、データの取得・再利用条件を確認してから追加します。
 
 開発は24時間稼働する Ubuntu Server 上で進めます。通常の自動テストには外部 API や実際の認証情報を使いません。
 
 ## セットアップと検証
 
-Python 3.14.4 と [uv](https://docs.astral.sh/uv/getting-started/installation/) を使用します。CI の uv は `0.9.26` に固定しています。初回のセットアップには Python やパッケージを取得するためのネットワーク接続が必要です。
+Python 3.14.4 と [uv](https://docs.astral.sh/uv/getting-started/installation/)、画面の開発には Node.js 22 と [pnpm](https://pnpm.io/ja/installation)、Google Chrome を使用します。CI の uv は `0.9.26` に固定しています。初回のセットアップには Python やパッケージを取得するためのネットワーク接続が必要です。
 
 ```bash
 uv sync --locked
+pnpm --dir web install --frozen-lockfile
 uv run --locked --no-env-file python scripts/check.py
 ```
 
-検証コマンドは Ruff の lint・format チェック、mypy の型チェック、pytest を順に実行し、失敗した段階で終了します。ファイルの自動修正は行いません。GitHub Actions でも同じコマンドを実行します。
+検証コマンドは、Python 側の Ruff・mypy・pytest と、画面側の Prettier・型チェック・ビルド・ブラウザーテストを同時に実行し、すべて通った場合だけ成功します。ブラウザーテストは、架空の時刻表を読み込んだ API に画面をつないで行います。ファイルの自動修正は行いません。GitHub Actions でも同じコマンドを実行します。
 
 Claude Code で開発する場合は、文書以外に未検証の変更があると、応答の終了時に [Stop フック](scripts/stop_hook.py)が同じ検証を実行し、失敗を最大3回まで作業中のセッションに返します。実データを使う受け入れ確認は `scripts/accept.py` で行います。
 
@@ -53,6 +54,17 @@ uv run --locked --no-env-file uvicorn kyoshift.api.app:create_app --factory --re
 - OpenAPI：`http://127.0.0.1:8092/openapi.json`。
 
 health check はプロセスの応答確認です。外部データの取得状況や鮮度は確認しません。
+
+## 画面を起動する
+
+画面をビルドしてから API を起動すると、`http://127.0.0.1:8092/` で開けます。
+
+```bash
+pnpm --dir web build
+uv run --locked uvicorn kyoshift.api.app:create_app --factory --host 127.0.0.1 --port 8092
+```
+
+画面に載せる問い合わせ先は `.env` の `KYOSHIFT_CONTACT` に設定します。入力した場所や用事の名前は保存しません。画面を編集しながら確認する場合は、API を起動したまま `pnpm --dir web dev` を実行し、表示された URL を開いてください。
 
 ## 利用できる API
 

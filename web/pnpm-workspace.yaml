@@ -1,0 +1,2 @@
+# Refuse releases younger than three days.
+minimumReleaseAge: 4320
