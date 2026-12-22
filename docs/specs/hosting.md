@@ -7,6 +7,8 @@ Status: the user chose the host and shape on 2026-12-22. Nothing has been deploy
 - Publicly usable free of charge from submission until 2027-03-12, per the [contest conditions](product.md#contest-conditions).
 - One Python process, about 360 MB of memory with both feeds loaded, and usually 7–9 seconds to start (up to 12 when the server is busy).
 - Feeds copied to the host privately. They are never in the image, the repository or a public bucket.
+- The built page, `web/dist`, made on the development machine. The host needs no Node.
+- The contact address in `KYOSHIFT_CONTACT`, set only on the host.
 - HTTPS, because browsers restrict features and users expect it.
 
 ## Shape

@@ -16,3 +16,5 @@ class Settings(BaseSettings):
     )
 
     gtfs_dir: Path = DEFAULT_FEED_DIR
+    web_dir: Path = Path(__file__).resolve().parents[2] / "web" / "dist"
+    contact: str | None = None
