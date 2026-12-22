@@ -394,6 +394,29 @@ def test_walk_past_the_part_searched_does_not_hide_a_sooner_journey(
     assert brief(search(timetable, request))[2] == third
 
 
+def test_walking_all_the_way_does_not_hide_a_sooner_journey(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    stops = tuple(stop_at(f"g{n}", n * 950) for n in range(4))
+    a, b, c, d = stops
+    trips = (
+        trip("1", (a, 600), (b, 601)),
+        trip("2", (b, 603), (c, 604)),
+        trip("3", (c, 606), (d, 607)),
+    )
+    timetable = prepare([feed_of(*trips, stops=stops)])
+    request = ask(
+        *map(place, stops),
+        at=677,
+        visit_minutes=(1, 1),
+        arrive_by=True,
+        pace="slow",
+    )
+    expected = search(timetable, request)
+    monkeypatch.setattr(rounds, "CROWDED_STEP", 0)
+    assert search(timetable, request) == expected
+
+
 def test_tie_goes_to_the_smallest_trip_then_stop() -> None:
     twin = replace(B, id="b0")
     early = trip("t1", (A, 600), (B, 610), (twin, 610))

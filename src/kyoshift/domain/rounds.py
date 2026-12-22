@@ -27,7 +27,7 @@ from kyoshift.domain.query import MAX_RIDES, Latest, Link, Query
 STEP_SECONDS = 600
 CROWD = 5_000
 CROWDED_STEP = 10_000
-MOST_LABELS = 60_000  # About two seconds of work.
+MOST_LABELS = 60_000  # Usually one to four seconds of work.
 SPREADS = (1_800, 7_200)  # Seconds past the earliest end to look at first.
 NEVER = -(10**9)
 
