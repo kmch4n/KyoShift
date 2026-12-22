@@ -53,6 +53,7 @@ class _Bounds(NamedTuple):
     alight: list[list[Latest]]
     leave: list[int]  # Leaving each place to ride.
     departure: int
+    end: int  # When the journey must be over.
 
 
 class _Rival(NamedTuple):
@@ -121,7 +122,7 @@ def _bounds(query: Query, end: int) -> _Bounds:
     departure = max(
         leave[j] - links[0, j].seconds for j in range(count + 1) if (0, j) in links
     )
-    return _Bounds(board, alight, leave, departure)
+    return _Bounds(board, alight, leave, departure, end)
 
 
 def _before_changes(query: Query, board: Latest, latest: Latest) -> None:
@@ -296,7 +297,7 @@ class Rounds:
         query = self.query
         if walk := query.links.get((0, query.segments)):
             departure = query.end - walk.seconds
-            if cutoff <= departure < before:
+            if cutoff <= departure < before and query.end <= self.bounds.end:
                 _keep(self.found, Label(query.end, -departure, 0, walk.metres))
         for i in range(query.segments):
             for label in self.fresh_at_place[i]:
@@ -406,7 +407,7 @@ class Rounds:
         if link and egress:
             t, d, r, m, _ = label
             time = t + egress.seconds + link.seconds
-            if time <= self.query.end:
+            if time <= self.bounds.end:
                 _keep(self.found, Label(time, d, r, m + egress.metres + link.metres))
 
     def _visit(self, i: int, stop: int, label: Label) -> None:

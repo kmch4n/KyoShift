@@ -50,6 +50,42 @@ def generate_lines(seed: int) -> tuple[Network, Request]:
     )
 
 
+def generate_shuttles(seed: int) -> tuple[Network, Request]:
+    """Stops from which one may walk to the destination or ride on to it."""
+    rng = random.Random(seed)
+    origin, end = stop_at("o", -9000), stop_at("d", 0)
+    stops = [origin, end]
+    trips = []
+
+    def run(*calls: tuple[Stop, int]) -> None:
+        trips.append(
+            Trip(
+                f"t{len(trips)}",
+                frozenset({1}),
+                tuple(Call(stop.id, at * MINUTE, at * MINUTE) for stop, at in calls),
+            )
+        )
+
+    for n in range(rng.randint(2, 4)):
+        near = stop_at(f"n{n}", rng.choice((-1, 1)) * rng.randint(300, 990))
+        stops.append(near)
+        reached = 600 + rng.randint(5, 40)
+        run((origin, 600), (near, reached))
+        if rng.random() < 0.6:
+            leaves = reached + rng.randint(2, 6)
+            run((near, leaves), (end, leaves + rng.randint(1, 8)))
+    if rng.random() < 0.7:
+        run((origin, 600), (end, 600 + rng.randint(5, 45)))
+    return Network(tuple(stops), tuple(trips)), Request(
+        (place(origin), place(end)),
+        (),
+        "arrive_by",
+        720 * MINUTE + DAY,
+        "normal",
+        rng.randint(1, 5),
+    )
+
+
 def _scattered(rng: random.Random) -> tuple[Network, Request]:
     # Clusters 5 km apart; stops inside one are within or just beyond a change.
     stops: list[Stop] = []

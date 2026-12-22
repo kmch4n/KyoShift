@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 
 import pytest
 from reference import search as judge
-from reference.generate import generate, generate_lines, place
+from reference.generate import generate, generate_lines, generate_shuttles, place
 from reference.planted import stop_at
 
 from kyoshift.domain import rounds
@@ -211,7 +211,7 @@ def test_shortcuts_for_crowded_searches_change_nothing(
 ) -> None:
     always_crowded(monkeypatch)
     monkeypatch.setattr(rounds, "STEP_SECONDS", step)
-    for make in (generate, generate_lines):
+    for make in (generate, generate_lines, generate_shuttles):
         for seed in range(500):
             network, request = make(seed)
             request = replace(request, limit=1 + seed % 5)
@@ -366,6 +366,31 @@ def test_final_option_does_not_rule_out_more_rides_that_end_sooner(
     timetable = prepare([feed_of(*trips, stops=(A, B, C, end))])
     request = ask(place(A), place(end), at=700, arrive_by=True)
     assert brief(search(timetable, request)) == [(650, 700, 1, 0), (600, 650, 3, 0)]
+
+
+@pytest.mark.parametrize("arrive_by", [True, False])
+def test_walk_past_the_part_searched_does_not_hide_a_sooner_journey(
+    monkeypatch: pytest.MonkeyPatch, arrive_by: bool
+) -> None:
+    # Riding on from A ends early, so A is searched first; walking from it ends
+    # after the journey by way of Q, which that first part does not reach.
+    monkeypatch.setattr(rounds, "CROWDED_STEP", 0)
+    spots = {"o": -9000, "d": 0, "a": 800, "q": -850, "m": 20_000, "n": 30_000}
+    at = {name: stop_at(name, metres) for name, metres in spots.items()}
+    rides = ["o600m602", "m604n606", "n608d610", "o600a630", "a632d640", "o600q627"]
+    trips = []
+    for ride in rides:
+        calls = (at[ride[0]], int(ride[1:4])), (at[ride[4]], int(ride[5:]))
+        if not arrive_by:  # The same map, mirrored in time around 700.
+            calls = tuple((stop, 1400 - minute) for stop, minute in calls[::-1])
+        trips.append(trip(ride, *calls))
+    timetable = prepare([feed_of(*trips, stops=tuple(at.values()))])
+    ends = [place(at["o"]), place(at["d"])]
+    request = (
+        ask(*ends, at=800, arrive_by=True) if arrive_by else ask(*ends[::-1], at=600)
+    )
+    third = (600, 644, 1, 850) if arrive_by else (756, 800, 1, 850)
+    assert brief(search(timetable, request))[2] == third
 
 
 def test_tie_goes_to_the_smallest_trip_then_stop() -> None:
