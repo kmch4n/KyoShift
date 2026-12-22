@@ -1,6 +1,6 @@
 # KyoShift Agent Guidelines
 
-KyoShift is an MCP project for the Public Transportation Open Data Challenge 2026, combining Kyoto transit with luggage storage, facility stops, and crowd forecasts. Initial scope is pending; prioritize a small, working submission.
+KyoShift is a Kyoto mobility project for the Public Transportation Open Data Challenge 2026. Build a reusable data-integration API first, then a Web UI. Mobile and MCP are future consumers. See [API-first direction](docs/specs/api-foundation.md) when planning architecture or scope.
 
 ## Always apply
 
