@@ -16,7 +16,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 STATE = ROOT / ".run" / "hook"
 PASSED = STATE / "passed"
-# Everything can influence the gate except documentation.
+# Markdown is documentation, which the spec leaves to CI.
 GATED = (".", ":(exclude)*.md")
 # A Git hook or wrapper may point these at another repository.
 ENV = {key: value for key, value in os.environ.items() if key[:4] != "GIT_"}
@@ -89,7 +89,8 @@ def interrupted(signum: int, frame: object) -> None:
 
 def run_gate() -> str | None:
     """Return None on success, otherwise the end of the gate's output."""
-    signal.signal(signal.SIGTERM, interrupted)
+    for signum in (signal.SIGTERM, signal.SIGHUP):
+        signal.signal(signum, interrupted)
     late = ""
     with subprocess.Popen(
         [sys.executable, "scripts/check.py"],

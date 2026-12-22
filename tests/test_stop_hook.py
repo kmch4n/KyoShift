@@ -2,9 +2,11 @@
 
 import json
 import os
+import signal
 import subprocess
 import sys
 import time
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -210,23 +212,63 @@ def test_change_during_gate_is_not_reported_as_verified(repo: Path) -> None:
     assert not (repo / ".run" / "hook" / "passed").exists()
 
 
+# The gate records its child's process ID, then waits for it.
+HANGING = (
+    "import pathlib, subprocess, sys\n"
+    "print('started', flush=True)\n"
+    "child = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)'])\n"
+    "pathlib.Path('.run/pid.tmp').write_text(str(child.pid))\n"
+    "pathlib.Path('.run/pid.tmp').rename('.run/pid')\n"
+    "child.wait()\n"
+)
+
+
+def wait_until(condition: Callable[[], bool]) -> None:
+    deadline = time.monotonic() + 10
+    while not condition():
+        assert time.monotonic() < deadline, "condition not reached in time"
+        time.sleep(0.02)
+
+
+def is_running(pid: int) -> bool:
+    try:
+        state = Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()[0]
+    except FileNotFoundError, ProcessLookupError:
+        return False
+    return state != "Z"
+
+
 def test_timeout_blocks_with_output_and_stops_children(repo: Path) -> None:
     hook = repo / "scripts" / "stop_hook.py"
     text = hook.read_text()
     assert "GATE_SECONDS = 240" in text
-    hook.write_text(text.replace("GATE_SECONDS = 240", "GATE_SECONDS = 1"))
-    (repo / "scripts" / "check.py").write_text(
-        "import subprocess, sys\n"
-        "print('started', flush=True)\n"
-        "child = 'import time, pathlib; time.sleep(2); '\n"
-        "child += \"pathlib.Path('.run/late').touch()\"\n"
-        "subprocess.run([sys.executable, '-c', child])\n"
-    )
+    hook.write_text(text.replace("GATE_SECONDS = 240", "GATE_SECONDS = 2"))
+    (repo / "scripts" / "check.py").write_text(HANGING)
     reason = stop(repo)["reason"]
     assert "started" in reason
-    assert "did not finish within 1 seconds" in reason
-    time.sleep(1.5)
-    assert not (repo / ".run" / "late").exists()
+    assert "did not finish within 2 seconds" in reason
+    pid = int((repo / ".run" / "pid").read_text())
+    wait_until(lambda: not is_running(pid))
+
+
+@pytest.mark.parametrize("signum", [signal.SIGTERM, signal.SIGHUP])
+def test_interrupted_hook_stops_children(repo: Path, signum: signal.Signals) -> None:
+    (repo / "scripts" / "check.py").write_text(HANGING)
+    with subprocess.Popen(
+        [sys.executable, repo / "scripts" / "stop_hook.py"],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.DEVNULL,
+        env=ENV,
+    ) as hook:
+        assert hook.stdin is not None
+        hook.stdin.write(b'{"session_id": "s1"}')
+        hook.stdin.close()
+        wait_until((repo / ".run" / "pid").exists)
+        pid = int((repo / ".run" / "pid").read_text())
+        assert is_running(pid)
+        hook.send_signal(signum)
+        hook.wait(timeout=10)
+    wait_until(lambda: not is_running(pid))
 
 
 def test_first_status_in_record_wins(repo: Path) -> None:

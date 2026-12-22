@@ -57,7 +57,7 @@ def main() -> int:
         for name, check in CHECKS.items():
             try:
                 found = check(args.feeds, args.date)
-            except Exception as error:
+            except (Exception, SystemExit) as error:
                 problems.append(f"{name}: crashed ({type(error).__name__}: {error})")
                 continue
             problems += [f"{name}: {item}" for item in found]

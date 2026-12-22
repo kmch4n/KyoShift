@@ -77,6 +77,7 @@ def test_usable_feeds_without_checks_are_not_a_pass(tmp_path: Path) -> None:
         ("return []", 0, ["probe"]),
         ("return ['bad row']", 1, ["probe"]),
         ("raise ValueError('boom')", 1, []),
+        ("raise SystemExit(0)", 1, []),
     ],
 )
 def test_registered_check_outcomes(
