@@ -9,9 +9,10 @@ from zoneinfo import ZoneInfo
 
 import pytest
 from reference import search as judge
-from reference.generate import generate, place
+from reference.generate import generate, generate_lines, place
 from reference.planted import stop_at
 
+from kyoshift.domain import rounds
 from kyoshift.domain.journeys import (
     Option,
     Request,
@@ -184,6 +185,30 @@ def test_values_equal_the_judge_and_legs_obey_the_rules() -> None:
             check_legs(network, request, option)
         options += len(found)
     assert options > 1000
+
+
+def test_lines_with_several_trips_equal_the_judge() -> None:
+    options = 0
+    for seed in range(SEEDS):
+        network, request = generate_lines(seed)
+        found = search(prepare([to_feed(network)]), to_request(request))
+        assert [values(o) for o in found] == judge.solve(network, request), seed
+        options += len(found)
+    assert options > 1000
+
+
+def test_ruling_out_by_final_options_changes_nothing(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Small networks never pile up labels, so rule them out in every step."""
+    monkeypatch.setattr(rounds, "CROWD", -1)
+    monkeypatch.setattr(rounds, "STEP_SECONDS", 60)
+    for make in (generate, generate_lines):
+        for seed in range(SEEDS):
+            network, request = make(seed)
+            request = replace(request, limit=5)
+            found = search(prepare([to_feed(network)]), to_request(request))
+            assert [values(o) for o in found] == judge.solve(network, request), seed
 
 
 class _Listing(judge._Search):
@@ -401,6 +426,29 @@ def test_feeds_combine_by_walking_and_never_share_ids() -> None:
         prepare([bus, bus])
 
 
+def test_stations_of_different_feeds_are_not_one_station() -> None:
+    here, there = replace(B, station="S"), replace(stop_at("b", 5300), station="S")
+    first = feed_of(trip("1", (A, 600), (here, 610)), stops=(A, here), feed_id="x")
+    walked = [
+        feed_of(trip("1", (there, at), (C, 640)), stops=(there, C), feed_id="y")
+        for at in (617, 618)
+    ]
+    request = ask(place(A), place(C))
+    assert search(prepare([first, walked[0]]), request) == ()
+    (option,) = search(prepare([first, walked[1]]), request)
+    assert brief((option,)) == [(600, 640, 2, 300)]
+    assert [leg.metres for leg in option.legs if isinstance(leg, WalkLeg)] == [300]
+
+
+def test_stops_to_the_east_are_as_near_as_those_to_the_north() -> None:
+    degrees = 900 / (111_195 * math.cos(math.radians(A.lat)))
+    east = judge.Stop("east", A.lat, A.lon + degrees)
+    feed = feed_of(trip("1", (east, 700), (C, 710)), stops=(A, east, C))
+    (option,) = search(prepare([feed]), ask(place(A), place(C)))
+    assert option.rides == 1
+    assert 899 <= option.walking_m <= 901
+
+
 def test_one_timetable_answers_any_date_and_ignores_uncovered_days() -> None:
     late = trip("late", (A, 1450), (B, 1460))
     early = trip("early", (A, 330), (B, 340), day=1)
@@ -420,7 +468,8 @@ def test_one_timetable_answers_any_date_and_ignores_uncovered_days() -> None:
 
 
 def test_time_may_use_any_offset() -> None:
-    timetable = prepare([feed_of(trip("1", (A, 600), (B, 610)))])
+    trips = (trip("1", (A, 600), (B, 610)), trip("early", (A, 300), (B, 310)))
+    timetable = prepare([feed_of(*trips)])
     request = Request(
         (place(A), place(B)), ask(place(A), place(B)).time.astimezone(UTC)
     )

@@ -7,6 +7,10 @@
    drops those the first pass rules out. It takes departures in steps from the
    latest back and keeps its labels between steps. Every option above the
    current step is final, so it stops as soon as enough are found.
+3. When labels pile up, the first pass is repeated for every option found, to
+   find the latest clocks from which a journey still ends sooner. Later steps
+   leave earlier, so a label past those clocks is dropped unless it can still
+   save a ride or walking.
 """
 
 from bisect import bisect_left, bisect_right
@@ -16,6 +20,7 @@ from typing import NamedTuple
 from kyoshift.domain.query import MAX_RIDES, Latest, Link, Query
 
 STEP_SECONDS = 600
+CROWD = 5_000
 NEVER = -(10**9)
 
 
@@ -41,6 +46,14 @@ class _Bounds(NamedTuple):
     alight: list[list[Latest]]
     leave: list[int]  # Leaving each place to ride.
     departure: int
+
+
+class _Rival(NamedTuple):
+    """A final option, which every journey still to be found must beat."""
+
+    rides: int
+    metres: int
+    bounds: _Bounds  # Latest clocks that end before it does.
 
 
 def _matched(bag: list[Label], label: Label) -> bool:
@@ -71,8 +84,10 @@ def _keep(bag: list[Label], label: Label) -> bool:
 class Rounds:
     def __init__(self, query: Query) -> None:
         self.query = query
-        self.bounds = self._bounds()
+        self.bounds = self._bounds(query.end)
         segments = range(query.segments)
+        self.rivals: list[_Rival] = []
+        self.rides_after = [self._rides_after(i) for i in segments]
         self.found: list[Label] = []
         # Labels ready to leave a place, ready to board and arrived, by segment.
         self.at_place: list[list[Label]] = [[] for _ in segments]
@@ -85,20 +100,61 @@ class Rounds:
     def best(self, limit: int) -> list[Label]:
         """Return the first values in order, latest departure first."""
         start, before = self.query.start, self.bounds.departure + 1
+        sooner: dict[int, _Bounds] = {}
         while len(self.found) < limit and before > start:
             cutoff = max(start, before - STEP_SECONDS)
             self._step(cutoff, before)
             # Skip hours without service, such as the night, in one step.
             before = self._departure_before(cutoff) + 1
+            if len(self.found) < limit and before > start and self._is_crowded():
+                for time in {label.time for label in self.found} - sooner.keys():
+                    sooner[time] = self._bounds(time - 1)
+                self.rivals = [
+                    _Rival(label.rides, label.metres, sooner[label.time])
+                    for label in self.found
+                ]
         self.found.sort(key=lambda v: (v.lateness, v.time, v.rides, v.metres))
         return self.found[:limit]
 
-    def _bounds(self) -> _Bounds:
+    def _is_crowded(self) -> bool:
+        """Whether handling more labels would cost more than ruling them out."""
+        bags = (bag for ready in self.ready for bag in ready.values())
+        return sum(map(len, bags)) > CROWD
+
+    def _rides_after(self, i: int) -> int:
+        """The fewest rides that can follow once segment `i` is done."""
+        query, fewest = self.query, [0] * (self.query.segments + 1)
+        for j in reversed(range(i + 1, query.segments)):
+            walks = [
+                k for k in range(j + 1, query.segments + 1) if (j, k) in query.links
+            ]
+            fewest[j] = min([1 + fewest[j + 1], *(fewest[k] for k in walks)])
+        return min(
+            fewest[k]
+            for k in range(i + 1, query.segments + 1)
+            if (i + 1, k) in query.links
+        )
+
+    def _beaten(self, i: int, stop: int, label: Label, board: bool) -> bool:
+        """Whether no way on from here can beat every option already final."""
+        time, _, rides, metres, used = label
+        for rival in self.rivals:
+            if (
+                metres < rival.metres
+                or rides + self.rides_after[i] + board < rival.rides
+            ):
+                continue
+            bounds = rival.bounds.board if board else rival.bounds.alight
+            if time > bounds[i][used - (not board)].get(stop, NEVER):
+                return True
+        return False
+
+    def _bounds(self, end: int) -> _Bounds:
         near, links = self.query.near, self.query.links
         start, count = self.query.start, self.query.segments
         board: list[list[Latest]] = [[{}, {}, {}] for _ in range(count)]
         alight: list[list[Latest]] = [[{}, {}, {}] for _ in range(count)]
-        leave = [NEVER] * count + [self.query.end]
+        leave = [NEVER] * count + [end]
         for i in reversed(range(count)):
             finish = max(
                 leave[j] - links[i + 1, j].seconds
@@ -202,6 +258,8 @@ class Rounds:
         time = t + link.seconds
         if time <= self.bounds.board[i][used].get(stop, NEVER):
             moved = Label(time, d, r, m + link.metres, used)
+            if self._beaten(i, stop, moved, board=True):
+                return
             if _keep(self.ready[i].setdefault(stop, []), moved):
                 self.fresh_ready[i].append((stop, moved))
 
@@ -268,7 +326,11 @@ class Rounds:
                         bag = self.arrived[i].setdefault(stop, [])
                         for riding in on_board:
                             label = riding._replace(time=time)
-                            if not _matched(self.found, label) and _keep(bag, label):
+                            if _matched(self.found, label) or self._beaten(
+                                i, stop, label, board=False
+                            ):
+                                continue
+                            if _keep(bag, label):
                                 reached.append((stop, label))
                                 self._complete(i, stop, label)
                 while waiting < len(entries) and entries[waiting][0] == position:
