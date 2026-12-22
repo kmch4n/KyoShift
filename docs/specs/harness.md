@@ -12,7 +12,7 @@ Considered and rejected: a headless loop that relaunches `claude -p` unattended 
 
 | Part | Purpose |
 | --- | --- |
-| `scripts/check.py` | Existing gate: lint, format, types, tests. Offline, no secrets. Used locally, by the hook and in CI. |
+| `scripts/check.py` | Lint, format, types and tests of the Python code and the web page. Its groups run at the same time and all must pass. Offline, no secrets. Used locally, by the hook and in CI. |
 | `tests/reference/` | The reference journey search and the network generator. It scans every connection plainly, favours clarity over speed, and shares no code with the product search. |
 | `scripts/accept.py` | Real-data acceptance from the transit and journey specs. Needs local feeds. Prints a summary and writes details to `.run/acceptance/`. |
 | `.claude/settings.json` | Registers the Stop hook, `scripts/stop_hook.py`. Permissions are not widened. |
@@ -40,7 +40,7 @@ Speed budget: `check.py` within 60 seconds. `accept.py` splits independent parts
 - A failing gate is turned into the blocking result Claude Code expects, with a short excerpt of the failure. The gate's own exit code does not block by itself.
 - After 3 consecutive blocks it lets the session end and shows the failure. The counter and the last passing content hash live under `.run/hook/`; a pass resets the counter.
 - It lets the session stop when the task record is marked `waiting` (a question to the user) or `blocked`.
-- It uses the existing `.venv` directly, so nothing is downloaded. Apart from `.run/`, it edits nothing and never commits.
+- It uses the existing `.venv`, `web/node_modules` and installed Chrome directly, so nothing is downloaded. Apart from `.run/` and ignored build output, it edits nothing and never commits.
 - Hook behavior is checked against the installed Claude Code version and its documentation before it is written.
 
 ## Guardrails
