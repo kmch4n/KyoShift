@@ -278,6 +278,14 @@ def test_archive_needing_a_newer_zip_version(tmp_path: Path) -> None:
     assert rejected(path).file == "archive"
 
 
+def test_member_name_that_is_not_utf8(tmp_path: Path) -> None:
+    path = write_feed(tmp_path / "feed.zip")
+    with zipfile.ZipFile(path, "a") as archive:
+        archive.writestr("余分.txt", "x")
+    path.write_bytes(path.read_bytes().replace("余".encode(), b"\xff\xff\xff"))
+    assert rejected(path).reason == "unreadable (UnicodeDecodeError)"
+
+
 def test_unknown_members_are_never_opened_or_extracted(tmp_path: Path) -> None:
     path = write_feed(tmp_path / "in" / "feed.zip")
     with zipfile.ZipFile(path, "a") as archive:
