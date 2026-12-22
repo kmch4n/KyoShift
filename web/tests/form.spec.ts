@@ -80,6 +80,48 @@ test("the nearest toilets come first and the rest on request", async ({ page }) 
     await page.getByRole("button", { name: "ほかの2件も表示" }).click();
     await expect(page.locator(".toilet")).toHaveCount(7);
     await expect(page.locator(".toilet input").nth(5)).toBeFocused();
+
+    // The error shows where the traveller is looking, not below the list.
+    await choose(page, "出発", STATION);
+    await choose(page, "行き先", TEMPLE);
+    await search(page);
+    await expect(page.getByText("立ち寄るトイレを選んでください")).toBeInViewport();
+
+    // A tap anywhere on a row chooses it and folds the list; arrow keys do not.
+    await page.locator(".toilet__more").nth(1).click();
+    await expect(page.locator(".toilet")).toHaveCount(1);
+    await expect(page.getByRole("radio", { name: "時間不明トイレ" })).toBeChecked();
+    await page.getByRole("button", { name: "ほかのトイレを選ぶ" }).click();
+    await expect(page.locator(".toilet")).toHaveCount(7);
+    await page.keyboard.press("ArrowUp");
+    await expect(page.getByRole("radio", { name: "試験公衆トイレ" })).toBeChecked();
+    await expect(page.locator(".toilet")).toHaveCount(7);
+});
+
+test("a failed toilet list can be asked for again", async ({ page }) => {
+    await open(page);
+    await page.route("**/v1/facilities?*", (route) => route.abort());
+    await page.getByRole("button", { name: "＋トイレに寄る" }).click();
+    await choose(page, "どの停留所か駅の近くで寄るか", LUGGAGE);
+    await expect(page.getByText("通信できませんでした")).toBeVisible();
+    await page.unroute("**/v1/facilities?*");
+    await page.getByRole("button", { name: "もう一度調べる" }).click();
+    await expect(page.locator(".toilet")).toHaveCount(5);
+});
+
+test("a slow stop search says that it is working", async ({ page }) => {
+    await open(page);
+    let answer = (): void => {};
+    const held = new Promise<void>((done) => (answer = done));
+    await page.route("**/v1/stops?*", async (route) => {
+        await held;
+        await route.continue();
+    });
+    await page.getByRole("combobox", { name: "出発" }).fill(STATION);
+    await expect(page.getByText("候補を調べています")).toBeVisible();
+    answer();
+    await expect(page.getByRole("option")).toHaveCount(1);
+    await expect(page.getByText("候補を調べています")).toHaveCount(0);
 });
 
 test("up to three errands, each of which can be removed", async ({ page }) => {

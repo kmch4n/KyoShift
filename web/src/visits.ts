@@ -155,6 +155,13 @@ const EQUIPMENT = {
     baby_support: "ベビー",
 };
 
+const PUBLISHED = "掲載時点の情報です。今使えるかどうかは分かりません。";
+
+interface Row {
+    item: Facility;
+    element: HTMLElement;
+}
+
 function known(value: boolean | null): string {
     return value === null ? "不明" : value ? "あり" : "なし";
 }
@@ -163,79 +170,84 @@ export function toilet(remove: () => void): VisitBlock {
     const group = uniqueId("toilet");
     let chosen: Facility | null = null;
     let loading: AbortController | null = null;
+    let rows: Row[] = [];
+    let pointed = false;
     const list = h("div", { class: "toilets" });
     const help = h("p", { class: "help", role: "status", id: `${group}-help` });
     const options = h(
         "fieldset",
         { class: "field", "aria-describedby": help.id, hidden: true },
         h("legend", {}, "立ち寄るトイレ"),
-        list,
         help,
+        list,
     );
+    options.addEventListener("pointerdown", () => (pointed = true));
+    options.addEventListener("keydown", () => (pointed = false));
     const say = (text: string, problem = false): void => {
         help.textContent = text;
         help.classList.toggle("help--error", problem);
     };
 
-    const row = (item: Facility): HTMLElement => {
+    /** The nearest few, every one, or only the choice, so that the form stays short. */
+    const show = (wanted: "near" | "all" | "chosen"): void => {
+        const shown = rows.filter(({ item }, index) =>
+            wanted === "chosen" ? item === chosen : wanted === "all" || index < SHOWN,
+        );
+        list.replaceChildren(...shown.map(({ element }) => element));
+        const hidden = rows.length - shown.length;
+        if (!hidden) return;
+        const label =
+            wanted === "chosen" ? "ほかのトイレを選ぶ" : `ほかの${hidden}件も表示`;
+        const open = (): void => {
+            show("all");
+            const next = wanted === "chosen" ? shown[0] : rows[SHOWN];
+            next?.element.querySelector("input")?.focus();
+        };
+        list.append(h("button", { class: "btn", type: "button", click: open }, label));
+    };
+
+    const row = (item: Facility): Row => {
         const id = uniqueId("choice");
-        return h(
-            "div",
+        const equipment = Object.entries(EQUIPMENT).map(
+            ([key, name]) =>
+                `${name} ${known(item.equipment[key as keyof typeof EQUIPMENT])}`,
+        );
+        const distance = Math.round(item.distance_m ?? 0);
+        const element = h(
+            "label",
             { class: "toilet" },
             h("input", {
                 type: "radio",
                 name: group,
-                id,
                 value: item.id,
+                "aria-labelledby": `${id}-name`,
                 "aria-describedby": `${id}-more`,
                 change: () => {
                     chosen = item;
-                    say("");
+                    say(PUBLISHED);
+                    // Arrow keys choose while browsing, so they keep the list open.
+                    if (pointed) show("chosen");
                 },
             }),
-            h("label", { for: id }, item.name),
+            h("span", { class: "toilet__name", id: `${id}-name` }, item.name),
             h(
-                "div",
+                "span",
                 { class: "toilet__more", id: `${id}-more` },
                 h(
-                    "p",
+                    "span",
                     {},
-                    `直線で約${Math.round(item.distance_m ?? 0)}m、利用時間 ${item.opening_hours_text ?? "不明"}`,
+                    `直線で約${distance}m、利用時間 ${item.opening_hours_text ?? "不明"}`,
                 ),
-                h(
-                    "p",
-                    {},
-                    Object.entries(EQUIPMENT)
-                        .map(([key, name]) => {
-                            const value = item.equipment[key as keyof typeof EQUIPMENT];
-                            return `${name} ${known(value)}`;
-                        })
-                        .join("、"),
-                ),
+                h("span", {}, equipment.join("、")),
             ),
         );
-    };
-
-    const showMore = (others: Facility[]): HTMLElement => {
-        const button = h(
-            "button",
-            {
-                class: "btn",
-                type: "button",
-                click: () => {
-                    const rows = others.map(row);
-                    button.replaceWith(...rows);
-                    rows[0]?.querySelector("input")?.focus();
-                },
-            },
-            `ほかの${others.length}件も表示`,
-        );
-        return button;
+        return { item, element };
     };
 
     const load = async (stop: StopGroup | null): Promise<void> => {
         loading?.abort();
         chosen = null;
+        rows = [];
         list.replaceChildren();
         options.hidden = stop === null;
         if (!stop) return;
@@ -245,16 +257,27 @@ export function toilet(remove: () => void): VisitBlock {
         try {
             const found = await toiletsNear(stop, current.signal);
             if (current.signal.aborted) return;
-            list.replaceChildren(...found.slice(0, SHOWN).map(row));
-            const others = found.slice(SHOWN);
-            if (others.length) list.append(showMore(others));
+            rows = found.map(row);
+            show("near");
             say(
                 found.length
-                    ? "掲載時点の情報です。今使えるかどうかは分かりません。"
+                    ? PUBLISHED
                     : "1km以内に公衆トイレの掲載がありません。別の停留所を選んでください。",
             );
         } catch (error) {
-            if (!current.signal.aborted) say(failureText(error), true);
+            if (current.signal.aborted) return;
+            say(failureText(error), true);
+            const again = (): void => {
+                place.focus();
+                void load(stop);
+            };
+            list.append(
+                h(
+                    "button",
+                    { class: "btn", type: "button", click: again },
+                    "もう一度調べる",
+                ),
+            );
         }
     };
 

@@ -25,6 +25,13 @@ export function byId<T extends HTMLElement>(id: string): T {
     return element as T;
 }
 
+/** Text whose dates never break across lines. */
+export function withDates(text: string): (Node | string)[] {
+    return text
+        .split(/(\d{4}年\d{1,2}月\d{1,2}日)/)
+        .map((part, index) => (index % 2 ? h("span", { class: "whole" }, part) : part));
+}
+
 let count = 0;
 
 export function uniqueId(prefix: string): string {

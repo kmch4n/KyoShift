@@ -1,5 +1,5 @@
 import { findJourneys, type JourneyRequest, type PlaceInput } from "./api.ts";
-import { byId, h } from "./dom.ts";
+import { byId, h, withDates } from "./dom.ts";
 import { PlaceField, stopName } from "./place-field.ts";
 import { journeys, type Trip } from "./result.ts";
 import { showSources } from "./sources.ts";
@@ -185,7 +185,7 @@ async function run(search: Search): Promise<void> {
         const text = failureText(error);
         frame(
             trip,
-            h("p", { class: "message message--error" }, text),
+            h("p", { class: "message message--error" }, ...withDates(text)),
             canRetry(error)
                 ? h(
                       "button",

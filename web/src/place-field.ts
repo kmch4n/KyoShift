@@ -92,7 +92,8 @@ export class PlaceField {
     }
 
     say(problem: string | null): void {
-        this.help.textContent = problem ?? this.hint;
+        // An example is no longer useful beside the chosen place.
+        this.help.textContent = problem ?? (this.stop ? "" : this.hint);
         this.help.classList.toggle("help--error", problem !== null);
         if (problem) this.input.setAttribute("aria-invalid", "true");
         else this.input.removeAttribute("aria-invalid");
@@ -111,6 +112,7 @@ export class PlaceField {
 
     private cancel(): void {
         window.clearTimeout(this.timer);
+        if (this.searching && !this.input.hasAttribute("aria-invalid")) this.say(null);
         this.searching?.abort();
         this.searching = null;
     }
@@ -118,15 +120,21 @@ export class PlaceField {
     private async search(text: string): Promise<void> {
         const searching = new AbortController();
         this.searching = searching;
+        const slow = window.setTimeout(() => {
+            if (!searching.signal.aborted) this.help.textContent = "候補を調べています";
+        }, PAUSE_MS);
         try {
             const found = await findStops(text, searching.signal);
             if (searching.signal.aborted) return;
+            this.say(null);
             this.show(found);
             if (!found.length) this.say("一致する停留所や駅がありません");
         } catch (error) {
             if (searching.signal.aborted) return;
             this.close();
             this.say(failureText(error));
+        } finally {
+            window.clearTimeout(slow);
         }
     }
 

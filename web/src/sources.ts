@@ -1,5 +1,5 @@
 import { loadContact, loadSources, type Source } from "./api.ts";
-import { h } from "./dom.ts";
+import { h, withDates } from "./dom.ts";
 import { dateText, dayOf } from "./time.ts";
 
 function link(text: string, url: string): HTMLElement {
@@ -7,7 +7,12 @@ function link(text: string, url: string): HTMLElement {
 }
 
 function row(name: string, value: Node | string): HTMLElement {
-    return h("div", {}, h("dt", {}, name), h("dd", {}, value));
+    return h(
+        "div",
+        {},
+        h("dt", {}, name),
+        h("dd", {}, ...(typeof value === "string" ? withDates(value) : [value])),
+    );
 }
 
 function entry({ source, feed }: Source): HTMLElement {
