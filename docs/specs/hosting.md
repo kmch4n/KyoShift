@@ -5,7 +5,7 @@ Status: the user chose the host and shape on 2026-12-22. Nothing has been deploy
 ## Needs
 
 - Publicly usable free of charge from submission until 2027-03-12, per the [contest conditions](product.md#contest-conditions).
-- One Python process, about 350 MB of memory with both feeds loaded and 7–8 seconds to start (measured before the journey search was added).
+- One Python process, about 360 MB of memory with both feeds loaded, and usually 7–9 seconds to start (up to 12 when the server is busy).
 - Feeds copied to the host privately. They are never in the image, the repository or a public bucket.
 - HTTPS, because browsers restrict features and users expect it.
 
@@ -22,8 +22,10 @@ This needs no new machine, account or payment. The server's connection and power
 | Step | Who |
 | --- | --- |
 | Subdomain, its DNS record and certificate | User, by hand |
-| Service unit and Apache site file, prepared for review | Developer |
+| [Service unit](../hosting/kyoshift.service) and [Apache site](../hosting/apache-site.conf), prepared for review | Developer |
 | Installing them and going public | Only after the user approves the deployment |
+
+The proposed unit runs as a temporary account that cannot read home directories, so the application is installed under `/srv/kyoshift/app` with the system Python and the feeds are copied to `/srv/kyoshift/gtfs`. Only the syntax of both files has been checked; neither has been run.
 
 ## Before anything is public
 
