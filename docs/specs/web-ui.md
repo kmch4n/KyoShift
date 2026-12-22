@@ -43,6 +43,8 @@ Times in the sketch are illustrative.
 | No option, data valid | この条件で乗れる便は見つかりませんでした |
 | `service_date_not_covered` | この日の時刻表データがありません（対応期間 …） |
 | `transit_data_unavailable` | 時刻表データを利用できません。便がないという意味ではありません |
+| `search_too_large` | 条件が複雑なため調べきれませんでした。寄り道を減らすか、時刻を変えてお試しください |
+| `busy` | 混み合っています。少し待ってからもう一度お試しください |
 
 The footer shows the Public Transportation Open Data Center notice, feed versions, validity and retrieval time, the Kyoto City attribution, and the contact address. The address is the one the user named, read from local configuration rather than written in this public repository.
 
