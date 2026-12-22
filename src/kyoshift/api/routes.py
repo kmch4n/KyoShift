@@ -2,6 +2,7 @@
 
 from collections.abc import Callable
 from datetime import date
+from threading import BoundedSemaphore
 from typing import Annotated
 
 from fastapi import APIRouter, HTTPException, Query
@@ -24,12 +25,16 @@ from kyoshift.domain.models import (
 from kyoshift.domain.stops import StopGroup
 from kyoshift.transit import TransitData, TransitUnavailable
 
+MAX_SEARCHES = 2
+SEARCH_WAIT_SECONDS = 5.0
+
 
 def build_router(
     snapshot: FacilitySnapshot, transit: TransitData, today: Callable[[], date]
 ) -> APIRouter:
     router = APIRouter(prefix="/v1")
     places = Places(transit, snapshot)
+    searching = BoundedSemaphore(MAX_SEARCHES)
 
     @router.get("/sources", response_model=SourcesResponse)
     def sources() -> SourcesResponse:
@@ -90,7 +95,15 @@ def build_router(
     @router.post("/journeys", response_model=JourneyResponse)
     def journeys(wanted: JourneyRequest) -> JourneyResponse:
         require_transit(transit, today())
-        return plan(wanted, transit, places)
+        # A few searches take seconds; queued ones must not pile up behind them.
+        if not searching.acquire(timeout=SEARCH_WAIT_SECONDS):
+            raise HTTPException(
+                503, detail={"code": "busy"}, headers={"Retry-After": "5"}
+            )
+        try:
+            return plan(wanted, transit, places)
+        finally:
+            searching.release()
 
     return router
 

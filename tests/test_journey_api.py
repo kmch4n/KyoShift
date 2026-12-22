@@ -1,13 +1,17 @@
 """The journey contract over two synthetic feeds and a toilet."""
 
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
+from threading import Event, Semaphore
 from typing import Any
 
 import pytest
+from fastapi import HTTPException
 from fastapi.testclient import TestClient
 from two_feeds import LUGGAGE, STATION, TEMPLE
 
+from kyoshift.api import routes
 from kyoshift.api.app import create_app
 from kyoshift.domain.models import Coordinates, FacilitySnapshot
 from kyoshift.settings import Settings
@@ -282,6 +286,35 @@ def test_errors_do_not_repeat_what_was_sent(cl: TestClient) -> None:
     response = cl.post("/v1/journeys", json=body(visits=[visit]))
     assert response.status_code == 422
     assert "秘密" not in response.json().__repr__()
+
+
+def test_searches_beyond_the_limit_are_refused_then_accepted_again(
+    cl: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    started, finish = Semaphore(0), Event()
+
+    def slow(*_: Any) -> Any:
+        started.release()
+        assert finish.wait(10)
+        raise HTTPException(418)
+
+    monkeypatch.setattr(routes, "SEARCH_WAIT_SECONDS", 0.05)
+    monkeypatch.setattr(routes, "plan", slow)
+    with ThreadPoolExecutor(2) as pool:
+        running = [
+            pool.submit(cl.post, "/v1/journeys", json=body())
+            for _ in range(routes.MAX_SEARCHES)
+        ]
+        try:
+            for _ in running:
+                assert started.acquire(timeout=10)
+            assert refused(cl, body(), 503) == {"code": "busy"}
+            assert cl.get("/health").status_code == 200
+        finally:
+            finish.set()
+        assert {done.result().status_code for done in running} == {418}
+    # Failed searches give their place back.
+    assert refused(cl, body(), 418)
 
 
 def test_unusable_feed(two_feeds: Path, snapshot: FacilitySnapshot) -> None:
