@@ -26,8 +26,11 @@ sudo env -C /srv/kyoshift/app "$(command -v uv)" sync --locked --no-dev --compil
 Never copy `.env`: it holds the feed token. Only the address shown to users is taken from it; the service does not start without this file:
 
 ```bash
-grep '^KYOSHIFT_CONTACT=' .env | sudo install -o root -g root -m 0600 /dev/stdin /srv/kyoshift/site.env
+grep '^KYOSHIFT_CONTACT=.' .env | sudo tee /srv/kyoshift/site.env
+sudo chmod 600 /srv/kyoshift/site.env
 ```
+
+The first command shows the line it wrote. If it shows nothing, `.env` has no address.
 
 ## 3. Service
 
