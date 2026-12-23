@@ -25,17 +25,34 @@ This needs no new machine, account or payment. The server's connection and power
 | --- | --- |
 | Subdomain, its DNS record and certificate | User, by hand |
 | [Service unit](../hosting/kyoshift.service) and [Apache site](../hosting/apache-site.conf), prepared for review | Developer |
-| Installing them and going public | Only after the user approves the deployment |
+| [Installing them and going public](../hosting/install.md) | Only after the user approves the deployment |
 
-The proposed unit runs as a temporary account that cannot read home directories, so the application is installed under `/srv/kyoshift/app` with the system Python and the feeds are copied to `/srv/kyoshift/gtfs`. Only the syntax of both files has been checked; neither has been run.
+The proposed unit runs as a temporary account that cannot read home directories, so the application is installed under `/srv/kyoshift/app` with the system Python and the feeds are copied to `/srv/kyoshift/gtfs`, where only root and the service's group can read them. On 2026-12-23 the application was run on other ports behind a private Apache with this site file, and with the parts of the unit's sandbox an ordinary account can use. The complete unit has only been checked with `systemd-analyze`.
 
 ## Before anything is public
 
-- API documentation pages off, cross-origin requests refused, request size and rate limits on, and errors without internal detail.
+- API documentation pages off, cross-origin requests refused, request size and rate limits on, and errors without internal detail. See [limits](#limits).
 - The process has read-only access to its files and feeds and holds no token. The token stays on the machine that updates the feeds.
 - Dependencies checked for known vulnerabilities, and an independent security review.
 - Logs without places, labels or full IP addresses, kept 14 days.
 - A restart brings the service back by itself. An external check reports when the page or the timetable data becomes unavailable.
+
+## Limits
+
+The application applies these itself, so they hold whatever stands in front of it.
+
+| Case | Answer |
+| --- | --- |
+| Data asked for by a page of another site, told by `Sec-Fetch-Site` or `Origin` | 403 `other_origin` |
+| More than 20 journey requests at once from one address, then more than one every 4 seconds. A search on the page takes one or two. | 429 `rate_limited` with `Retry-After` |
+| More than 60 other data requests at once, then more than 2 a second | the same |
+| A body over 16 KB | 413 `request_too_large` |
+| A fault in the application | 500 `internal_error`; the log gets the kind and place of the fault, not its message, which may quote the traveller |
+| `/docs`, `/redoc`, `/openapi.json`, unless `KYOSHIFT_API_DOCS` is set | 404 |
+
+An address is an IPv4 address or an IPv6 /64 network, kept in memory only, for the 10,000 most recent. People behind one address, such as a school or a mobile carrier, share an allowance. The page and `/health` are not limited. A program that is not a browser can still ask within the limits; that cannot be told apart from the page.
+
+Before each release, `uvx pip-audit` on the exported lock and `pnpm --dir web audit` must report nothing. Both were clear on 2026-12-23.
 
 ## Feed updates
 
