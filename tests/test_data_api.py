@@ -5,6 +5,7 @@ from fastapi.testclient import TestClient
 
 from kyoshift.api.app import create_app
 from kyoshift.domain.models import FacilitySnapshot
+from kyoshift.settings import Settings
 
 
 def test_facility_provenance_and_unknown_availability(
@@ -60,7 +61,8 @@ def test_catalog_without_downloaded_feeds() -> None:
 
 
 def test_real_packaged_snapshot_is_served() -> None:
-    with TestClient(create_app()) as cl:
+    settings = Settings(_env_file=None, api_docs=True)
+    with TestClient(create_app(settings)) as cl:
         result = cl.get("/v1/facilities", params={"q": "清水", "limit": 100})
         schema = cl.get("/openapi.json").json()
     assert result.status_code == 200

@@ -1,0 +1,72 @@
+# Installing and Updating
+
+Status: a proposal, rehearsed on 2026-12-23 on other ports with a private Apache. Run nothing here until the user approves the deployment. Why it looks like this: [public hosting](../specs/hosting.md).
+
+Replace `kyoshift.example` with the real name. Steps 2 to 4 need `sudo`.
+
+## 1. Build on the development checkout
+
+```bash
+git switch main && git pull --ff-only && uv sync --locked && uv run --locked --no-env-file python scripts/check.py
+```
+
+This also builds `web/dist`.
+
+## 2. Copy
+
+```bash
+sudo groupadd --system kyoshift
+sudo install -d -o root -g kyoshift -m 0750 /srv/kyoshift /srv/kyoshift/app /srv/kyoshift/app/web
+sudo rsync -a --delete --chown=root:kyoshift --chmod=D750,F640 src pyproject.toml uv.lock README.md .python-version /srv/kyoshift/app/
+sudo rsync -a --delete --chown=root:kyoshift --chmod=D750,F640 web/dist /srv/kyoshift/app/web/
+sudo rsync -a --delete --chown=root:kyoshift --chmod=D750,F640 .run/gtfs/ /srv/kyoshift/gtfs/
+sudo env -C /srv/kyoshift/app "$(command -v uv)" sync --locked --no-dev --compile-bytecode --python /usr/bin/python3.14
+```
+
+Never copy `.env`: it holds the feed token. Only the address shown to users is taken from it; the service does not start without this file:
+
+```bash
+grep '^KYOSHIFT_CONTACT=.' .env | sudo tee /srv/kyoshift/site.env
+sudo chmod 600 /srv/kyoshift/site.env
+```
+
+The first command shows the line it wrote. If it shows nothing, `.env` has no address.
+
+## 3. Service
+
+```bash
+sudo install -m 0644 docs/hosting/kyoshift.service /etc/systemd/system/
+sudo install -m 0644 docs/hosting/journald@kyoshift.conf /etc/systemd/
+sudo systemctl daemon-reload && sudo systemctl enable --now kyoshift
+uv run --locked --no-env-file python scripts/check_site.py http://127.0.0.1:8094
+```
+
+Its log is read with `journalctl --namespace=kyoshift`. If it does not start, stop here: nothing is public yet.
+
+## 4. Apache
+
+Fill in the name and the certificate paths in a copy of `apache-site.conf`, place it in `/etc/apache2/sites-available/kyoshift.conf`, and then:
+
+```bash
+sudo install -d -o root -g adm -m 0750 /var/log/apache2/kyoshift
+sudo install -m 0644 docs/hosting/logrotate.conf /etc/logrotate.d/kyoshift
+sudo a2ensite kyoshift && sudo apache2ctl configtest && sudo systemctl reload apache2
+```
+
+A reload keeps the other sites running. All modules used are already enabled. The two log files are kept 14 days.
+
+## 5. Watch from outside
+
+```bash
+uv run --locked --no-env-file python scripts/check_site.py https://kyoshift.example
+gh variable set KYOSHIFT_URL --body https://kyoshift.example
+gh workflow run watch.yml
+```
+
+A failed hourly run is mailed by GitHub to the person who last changed its schedule. GitHub stops schedules after 60 days without activity in the repository.
+
+## Updating, and going back
+
+Repeat steps 1 and 2 (without `groupadd`), then `sudo systemctl restart kyoshift` and `check_site.py`. The site is away for about ten seconds. To go back, check out the earlier commit and do the same.
+
+To take the site down: `sudo a2dissite kyoshift && sudo systemctl reload apache2 && sudo systemctl disable --now kyoshift`, and remove the variable `KYOSHIFT_URL`.

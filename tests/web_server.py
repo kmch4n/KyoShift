@@ -59,7 +59,10 @@ def main() -> None:
         write_two_feeds(Path(folder))
         app = create_app(
             settings=Settings(
-                _env_file=None, gtfs_dir=Path(folder), contact="contact@example.com"
+                _env_file=None,
+                gtfs_dir=Path(folder),
+                contact="contact@example.com",
+                rate_limits=False,  # Every test comes from the same address.
             ),
             snapshot=snapshot.model_copy(update={"facilities": [near, far, *more]}),
             today=lambda: date(2026, 12, 23),

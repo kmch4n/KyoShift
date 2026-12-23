@@ -1,0 +1,27 @@
+name: Watch
+
+# A failure is reported by GitHub's own notification mail. Until the repository
+# variable KYOSHIFT_URL names a public installation, nothing runs.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  available:
+    name: Site and timetable
+    if: vars.KYOSHIFT_URL != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Check the public site
+        env:
+          SITE: ${{ vars.KYOSHIFT_URL }}
+        run: python3 scripts/check_site.py "$SITE"

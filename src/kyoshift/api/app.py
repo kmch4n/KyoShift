@@ -11,6 +11,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
 from kyoshift.adapters.kyoto_toilets import load_snapshot
+from kyoshift.api.guard import Guard
 from kyoshift.api.routes import build_router
 from kyoshift.api.web import add_web
 from kyoshift.domain.models import FacilitySnapshot
@@ -42,7 +43,12 @@ def create_app(
     facilities = snapshot if snapshot is not None else load_snapshot()
     timetable = transit if transit is not None else load_transit(config.gtfs_dir)
 
-    app = FastAPI(title="KyoShift API", version="0.1.0")
+    app = FastAPI(
+        title="KyoShift API",
+        version="0.1.0",
+        openapi_url="/openapi.json" if config.api_docs else None,
+    )
+    app.add_middleware(Guard, limited=config.rate_limits)
     app.include_router(build_router(facilities, timetable, today))
 
     @app.exception_handler(RequestValidationError)

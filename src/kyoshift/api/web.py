@@ -14,11 +14,6 @@ CONTENT_POLICY = (
     "img-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; "
     "frame-ancestors 'none'"
 )
-HEADERS = {
-    "Content-Security-Policy": CONTENT_POLICY,
-    "Referrer-Policy": "no-referrer",
-    "X-Content-Type-Options": "nosniff",
-}
 
 
 class SiteResponse(BaseModel):
@@ -30,7 +25,7 @@ class SiteResponse(BaseModel):
 class Page(StaticFiles):
     async def get_response(self, path: str, scope: Scope) -> Response:
         response = await super().get_response(path, scope)
-        response.headers.update(HEADERS)
+        response.headers["Content-Security-Policy"] = CONTENT_POLICY
         # Built files carry a hash in their names; the page itself does not.
         hashed = path.startswith("assets/") and response.status_code in (200, 304)
         response.headers["Cache-Control"] = (
