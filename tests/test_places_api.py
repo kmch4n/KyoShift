@@ -131,6 +131,11 @@ def test_near_places_come_first_and_unlocated_ones_never(cl: TestClient) -> None
     assert ids(cl, f"{near}&radius_m=111.3") == ["a", "c", "d"]
 
 
+def test_order_is_by_distance_on_both_sides(cl: TestClient) -> None:
+    near = "source=made&lat=35.0012&lon=135"
+    assert ids(cl, near) == ["c", "d", "b", "a"]
+
+
 def test_toilets_are_places_too(cl: TestClient) -> None:
     answer = cl.get("/v1/places?category=toilet&feature=wheelchair_toilet").json()
     assert [one["id"] for one in answer["data"]] == ["fixture:B"]

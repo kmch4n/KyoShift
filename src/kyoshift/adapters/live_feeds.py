@@ -88,7 +88,7 @@ def parse_ports(source_id: str, information: Any, status: Any) -> BicycleFile:
             continue
         try:
             ports.append(_port(source_id, one, where, state))
-        except KeyError, TypeError, ValueError:
+        except KeyError, TypeError, ValueError, OverflowError:
             unreadable += 1
     if unreadable > len(ports) * MOST_UNREADABLE:
         raise ValueError(f"{unreadable} ports cannot be read")

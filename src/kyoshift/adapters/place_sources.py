@@ -763,7 +763,10 @@ SOURCES: tuple[PlaceSource, ...] = (
             license_url="https://opendatacommons.org/licenses/odbl/1-0/",
             attribution="© OpenStreetMap contributors",
             changes=CHANGES,
-            notices=["誰でも編集できるデータで、載っていない設備もあります。"],
+            notices=[
+                "誰でも編集できるデータで、載っていない設備もあります。",
+                "駅の改札内や店舗など、利用者専用のトイレは含めていません。",
+            ],
         ),
         (Query("https://overpass-api.de/api/interpreter", "data", OSM_QUERY),),
         parse_osm,

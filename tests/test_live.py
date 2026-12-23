@@ -176,6 +176,17 @@ def test_one_odd_port_does_not_stop_the_others() -> None:
         parse_ports("hello-cycling", *feeds(3))
 
 
+def test_an_impossible_time_is_one_unreadable_port() -> None:
+    names = [str(number) for number in range(40)]
+    stations = [
+        {"station_id": name, "name": "p", "lat": 35, "lon": 135.7} for name in names
+    ]
+    states = [port_state(name) for name in names]
+    states[0]["last_reported"] = 1e20
+    feeds = ({"data": {"stations": stations}}, {"data": {"stations": states}})
+    assert len(parse_ports("hello-cycling", *feeds).ports) == 39
+
+
 def test_operator_is_current_while_any_port_is() -> None:
     [first, second] = parse_ports("hello-cycling", INFORMATION, STATUS).ports
     for other in (timedelta(hours=1), timedelta(hours=-1)):
