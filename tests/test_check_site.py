@@ -1,6 +1,7 @@
 """The outside check must notice each way the site can be unusable."""
 
 import json
+from http.client import IncompleteRead
 from pathlib import Path
 
 import check_site
@@ -52,11 +53,14 @@ def test_each_fault_is_reported(
     assert check_site.main() == 1
 
 
-def test_an_unreachable_site_is_reported(monkeypatch: pytest.MonkeyPatch) -> None:
+@pytest.mark.parametrize("error", [OSError(), IncompleteRead(b"")])
+def test_an_unreachable_site_is_reported(
+    monkeypatch: pytest.MonkeyPatch, error: Exception
+) -> None:
     answers(monkeypatch, {})
 
     def ask(*_: object, **__: object) -> tuple[int, str]:
-        raise OSError
+        raise error
 
     monkeypatch.setattr(check_site, "ask", ask)
     assert check_site.main() == 1
@@ -68,5 +72,6 @@ def test_proposed_files_agree_with_each_other() -> None:
     site = (hosting / "apache-site.conf").read_text()
     assert "--host 127.0.0.1 --port 8094" in unit
     assert "http://127.0.0.1:8094/" in site
+    assert "\nUser=kyoshift-app\n" in unit  # Never the name of the group.
     assert "KYOSHIFT_API_DOCS" not in unit
     assert "KYOSHIFT_RATE_LIMITS" not in unit

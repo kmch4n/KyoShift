@@ -8,6 +8,7 @@ import json
 import sys
 import time
 from datetime import datetime, timedelta
+from http.client import HTTPException
 from typing import Any
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
@@ -68,7 +69,7 @@ def main() -> int:
             time.sleep(PAUSE_SECONDS)
         try:
             found = problems(site)
-        except (OSError, ValueError, KeyError, TypeError) as error:
+        except (OSError, HTTPException, ValueError, KeyError, TypeError) as error:
             found = [f"no usable answer: {type(error).__name__}"]
         if not found:
             print("available")

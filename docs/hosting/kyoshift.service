@@ -8,6 +8,8 @@ Wants=network-online.target
 Type=exec
 # An account that exists only while the service runs and owns no files.
 DynamicUser=yes
+# Not the group's name: systemd refuses a group without a user of the same name.
+User=kyoshift-app
 # The one group that may read the feeds, which must not be passed on.
 SupplementaryGroups=kyoshift
 WorkingDirectory=/srv/kyoshift/app

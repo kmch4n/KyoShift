@@ -50,7 +50,7 @@ The application applies these itself, so they hold whatever stands in front of i
 | A fault in the application | 500 `internal_error`; the log gets the kind and place of the fault, not its message, which may quote the traveller |
 | `/docs`, `/redoc`, `/openapi.json`, unless `KYOSHIFT_API_DOCS` is set | 404 |
 
-An address is an IPv4 address or an IPv6 /64 network, kept in memory only, for the 10,000 most recent. People behind one address, such as a school or a mobile carrier, share an allowance. The page and `/health` are not limited. A program that is not a browser can still ask within the limits; that cannot be told apart from the page.
+An address is an IPv4 address or an IPv6 /64 network, kept in memory only, for the 10,000 most recent. People behind one address, such as a school or a mobile carrier, share an allowance. The page and `/health` are not limited. A few addresses together can still keep the search `busy`; the rest of the site stays usable, and a rule at Cloudflare is the next step if it happens. A program that is not a browser can still ask within the limits; that cannot be told apart from the page.
 
 Before each release, `uvx pip-audit` on the exported lock and `pnpm --dir web audit` must report nothing. Both were clear on 2026-12-23.
 

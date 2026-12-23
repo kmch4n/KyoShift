@@ -23,7 +23,11 @@ sudo rsync -a --delete --chown=root:kyoshift --chmod=D750,F640 .run/gtfs/ /srv/k
 sudo env -C /srv/kyoshift/app "$(command -v uv)" sync --locked --no-dev --compile-bytecode --python /usr/bin/python3.14
 ```
 
-Never copy `.env`: it holds the feed token. `/srv/kyoshift/site.env` holds one line, `KYOSHIFT_CONTACT=` with the address shown to users.
+Never copy `.env`: it holds the feed token. Only the address shown to users is taken from it; the service does not start without this file:
+
+```bash
+grep '^KYOSHIFT_CONTACT=' .env | sudo install -o root -g root -m 0600 /dev/stdin /srv/kyoshift/site.env
+```
 
 ## 3. Service
 
@@ -41,10 +45,12 @@ Its log is read with `journalctl --namespace=kyoshift`. If it does not start, st
 Fill in the name and the certificate paths in a copy of `apache-site.conf`, place it in `/etc/apache2/sites-available/kyoshift.conf`, and then:
 
 ```bash
+sudo install -d -o root -g adm -m 0750 /var/log/apache2/kyoshift
+sudo install -m 0644 docs/hosting/logrotate.conf /etc/logrotate.d/kyoshift
 sudo a2ensite kyoshift && sudo apache2ctl configtest && sudo systemctl reload apache2
 ```
 
-A reload keeps the other sites running. All modules used are already enabled. The system's own rotation keeps the two log files 14 days.
+A reload keeps the other sites running. All modules used are already enabled. The two log files are kept 14 days.
 
 ## 5. Watch from outside
 
