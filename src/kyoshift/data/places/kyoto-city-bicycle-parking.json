@@ -1,0 +1,3466 @@
+{
+    "source": {
+        "id": "kyoto-city-bicycle-parking",
+        "title": "駐輪場情報一覧",
+        "publisher": "京都市",
+        "url": "https://data.city.kyoto.lg.jp/dataset/00208/",
+        "license_name": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "updated_on": "2020-06-26",
+        "retrieved_at": "2026-12-23T13:50:31Z",
+        "attribution": "京都市オープンデータ『駐輪場情報一覧』を利用",
+        "changes": "必要な項目を抜き出し、共通の形式に変換しています。",
+        "notices": [
+            "2020年6月末時点の情報です。"
+        ]
+    },
+    "original_sha256": [
+        "ad2a7108f57baa52c0889f64ce200325b9bf107551e44c75acac76369e5356f1"
+    ],
+    "places": [
+        {
+            "id": "kyoto-city-bicycle-parking:1",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都市国際会館駅自転車等駐車場",
+            "address": "京都市岩倉大鷺町５５０番地",
+            "coordinates": {
+                "latitude": 35.0638824875761,
+                "longitude": 135.785454287786
+            },
+            "hours_text": "5:00〜1:00",
+            "fee_text": "月極 自転車：月2800円（障害者等・学生月2500円），原付：月4700円",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:10",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "烏丸鞍馬口月極駐輪場",
+            "address": "北区小山下総町",
+            "coordinates": {
+                "latitude": 35.0381570189809,
+                "longitude": 135.759171998122
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:100",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "フルーツ自転車パーク出町柳駅",
+            "address": "左京区田中上柳町77",
+            "coordinates": {
+                "latitude": 35.0302054204368,
+                "longitude": 135.774939281357
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "16時間ごと100円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:101",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "PARK@四条大宮",
+            "address": "中京区錦大宮通猪熊西入七軒町",
+            "coordinates": {
+                "latitude": 35.0049569224064,
+                "longitude": 135.74927222787
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:102",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "TOYOラビットパーク四条大宮",
+            "address": "中京区蛸薬師通大宮下る四坊大宮町173",
+            "coordinates": {
+                "latitude": 35.0055866079522,
+                "longitude": 135.748983362865
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ 月3300円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:103",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "エコステーション21 四条大宮まちかど駐輪場１",
+            "address": "京福電鉄四条大宮駅南側",
+            "coordinates": {
+                "latitude": 35.0032204917009,
+                "longitude": 135.748666543181
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "200円12Ｈ，以降3Ｈ毎に100円加算",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:104",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "T-Park大宮町",
+            "address": "中京区四条坊大宮町168－1",
+            "coordinates": {
+                "latitude": 35.0053881621214,
+                "longitude": 135.748892510161
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:105",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "エコステーション21 四条大宮まちかど駐輪場２",
+            "address": "下京区立中町",
+            "coordinates": {
+                "latitude": 35.0038234762106,
+                "longitude": 135.749698536709
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "200円6Ｈ，以降3Ｈ毎に100円加算",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:106",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "第３ｼﾊﾞｳﾗ駐輪場",
+            "address": "右京区西院高山寺町",
+            "coordinates": {
+                "latitude": 35.0031384396678,
+                "longitude": 135.732771979201
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:107",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "阪急西院駐輪センター",
+            "address": "右京区西院高山寺町",
+            "coordinates": {
+                "latitude": 35.003307,
+                "longitude": 135.73106
+            },
+            "hours_text": "06:30:00〜23:30:00",
+            "fee_text": "原付・バイク 月極のみ利用可能",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:108",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "第1ｼﾊﾞｳﾗ駐輪場",
+            "address": "右京区西院西淳和院町",
+            "coordinates": {
+                "latitude": 35.0042967014476,
+                "longitude": 135.731141289653
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:109",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "第2ｼﾊﾞｳﾗ駐輪場",
+            "address": "左京区西院西三蔵町",
+            "coordinates": {
+                "latitude": 35.0023312722582,
+                "longitude": 135.731064414288
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:11",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "東烏丸駐輪場",
+            "address": "上京区御霊鳥居前通鞍馬口下ル上御霊堅町",
+            "coordinates": {
+                "latitude": 35.0373451358277,
+                "longitude": 135.76075560173
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ 自転車2,500円/月，原付4,000円/月",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:110",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都市西院自転車駐車場",
+            "address": "右京区西院高山寺町19番地",
+            "coordinates": {
+                "latitude": 35.0039494154523,
+                "longitude": 135.732741694966
+            },
+            "hours_text": "04:30:00〜1900-01-01 01:00:00",
+            "fee_text": "月極 月2,800円（障害者等・学生月2500円）",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:111",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "フルーツバイクパーク西院",
+            "address": "左京区西院西三蔵町",
+            "coordinates": {
+                "latitude": 35.0024801122375,
+                "longitude": 135.731232142356
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "【原付】60分100円，24Ｈ最大300円，【バイク】60分100円，24Ｈ最大300円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:112",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "ブーブーパーク西院駐輪場",
+            "address": "右京区西院東淳和院町8－27",
+            "coordinates": {
+                "latitude": 35.0047336690946,
+                "longitude": 135.731760369292
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "【原付】【自動二輪】（125ｃｃ以下）1Ｈ毎100円，１日最大300円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:113",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "ブーブーパーク西院第3駐輪場",
+            "address": "中京区壬生仙念町",
+            "coordinates": {
+                "latitude": 35.0036975367751,
+                "longitude": 135.734212227505
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:114",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都市西京極自転車駐車場",
+            "address": "右京区西京極西大丸町80番地",
+            "coordinates": {
+                "latitude": 34.9931675510865,
+                "longitude": 135.718962950675
+            },
+            "hours_text": "4:30〜01:30:00",
+            "fee_text": "月極 月2,800円（障害者等・学生月2500円）",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:115",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "T-park西京極堤町",
+            "address": "右京区西京極堤町44番3",
+            "coordinates": {
+                "latitude": 34.9925034181308,
+                "longitude": 135.717779535974
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:116",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "K.M.Tパーク",
+            "address": "西京区桂南巽町",
+            "coordinates": {
+                "latitude": 34.9804011323295,
+                "longitude": 135.702126081091
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:117",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "桂駐輪センター",
+            "address": "西京区川島北裏町",
+            "coordinates": {
+                "latitude": 34.9788798700208,
+                "longitude": 135.703478388638
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:118",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "桂東阪急ビル駐輪センター",
+            "address": "西京区桂野里町",
+            "coordinates": {
+                "latitude": 34.980227438815,
+                "longitude": 135.703664753158
+            },
+            "hours_text": "06:30:00〜23:30:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:119",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都市桂駅西口自転車駐車場",
+            "address": "西京区川島有栖川町52番地",
+            "coordinates": {
+                "latitude": 34.9786928119766,
+                "longitude": 135.702094632079
+            },
+            "hours_text": "4:30〜01:30:00",
+            "fee_text": "月極 月2,800円（障害者等・学生月2500円）",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:12",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "烏丸今出川駐輪場",
+            "address": "上京区武者小路通室町東入梅屋町",
+            "coordinates": {
+                "latitude": 35.0283900608232,
+                "longitude": 135.759240252701
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:120",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都市桂駅東口自転車駐車場",
+            "address": "西京区桂野里町41番地の45",
+            "coordinates": {
+                "latitude": 34.9799029554383,
+                "longitude": 135.705295442706
+            },
+            "hours_text": "4:30〜01:30:00",
+            "fee_text": "月極 月2,800円（障害者等・学生月2500円）",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:121",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都市桂駅南自転車等駐車場",
+            "address": "西京区川嶋北裏町116番地の7",
+            "coordinates": {
+                "latitude": 34.9773414003504,
+                "longitude": 135.703352592587
+            },
+            "hours_text": "4:30〜01:30:00",
+            "fee_text": "月極 月2,800円（障害者等・学生月2500円），原付：月4700円",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:122",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "T-park桂野里町駐輪場",
+            "address": "西京区桂野里町41番15",
+            "coordinates": {
+                "latitude": 34.9799144078147,
+                "longitude": 135.705121890747
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:123",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "阪急洛西口駅駐輪センター",
+            "address": "西京区川島六ノ坪町",
+            "coordinates": {
+                "latitude": 34.964269923128,
+                "longitude": 135.703429467952
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:124",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "コクフ駐輪場",
+            "address": "西京区上桂森上町",
+            "coordinates": {
+                "latitude": 34.9905672871372,
+                "longitude": 135.694896302502
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:125",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都市松尾大社駅自転車等駐車場",
+            "address": "西京区嵐山宮ノ前町47番地の3",
+            "coordinates": {
+                "latitude": 35.0006892440038,
+                "longitude": 135.68800780394
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:126",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "阪急松尾駅前24時間駐輪場",
+            "address": "西京区嵐山宮ノ前町46番地の4",
+            "coordinates": {
+                "latitude": 35.0003037776275,
+                "longitude": 135.687977519706
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "12Ｈ毎100円，以後8Ｈ毎50円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:127",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "T-park東一川町",
+            "address": "西京区嵐山東一川町12－1",
+            "coordinates": {
+                "latitude": 35.0103482094685,
+                "longitude": 135.682081412211
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:128",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都市東寺駅自転車等駐車場",
+            "address": "南区西九条島町66番地の1",
+            "coordinates": {
+                "latitude": 34.979019663016,
+                "longitude": 135.752493001255
+            },
+            "hours_text": "5:00〜1:00",
+            "fee_text": "月極 月2,800円（障害者等・学生月2500円），原付：月4700円",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:129",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都市近鉄十条駅自転車等駐車場",
+            "address": "南区西九条西柳ノ内町91番地",
+            "coordinates": {
+                "latitude": 34.9742520079934,
+                "longitude": 135.752379312378
+            },
+            "hours_text": "5:00〜1:00",
+            "fee_text": "月極 月2,800円（障害者等・学生月2500円），原付：月4700円",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:13",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "烏丸今出川路上駐輪場",
+            "address": "上京区今出川町",
+            "coordinates": {
+                "latitude": 35.0292345891704,
+                "longitude": 135.759129428668
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "2時間まで100円 以降2時間毎50円（24時間最大500円）",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:130",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都市上鳥羽口駅自転車等駐車場",
+            "address": "伏見区竹田向代町110番地の1",
+            "coordinates": {
+                "latitude": 34.964663523413,
+                "longitude": 135.752665450676
+            },
+            "hours_text": "5:00〜1:00",
+            "fee_text": "月極 月2,800円（障害者等・学生月2500円），原付：月4700円",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:131",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "近鉄伏見駅駐輪場",
+            "address": "伏見区深草柴田屋敷町",
+            "coordinates": {
+                "latitude": 34.9464758173505,
+                "longitude": 135.76088681714
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:132",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "エコステーション21京阪丹波橋",
+            "address": "伏見区桃山井伊掃部西町",
+            "coordinates": {
+                "latitude": 34.941103499501,
+                "longitude": 135.765933946895
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:133",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "エイワバイクプール",
+            "address": "伏見区桃山井伊掃部西町",
+            "coordinates": {
+                "latitude": 34.9404025784594,
+                "longitude": 135.76548035875
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:134",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "サイクルパーク 京阪丹波橋駅前",
+            "address": "伏見区京町北7丁目6－1",
+            "coordinates": {
+                "latitude": 34.9390789715305,
+                "longitude": 135.764943849441
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "【自転車】24H150円，【バイク】24H300円 電子マネーICOCA（イコカ）で清算可能",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:135",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "伏見桃山駐輪場",
+            "address": "伏見区両替町",
+            "coordinates": {
+                "latitude": 34.9323496078501,
+                "longitude": 135.764006235552
+            },
+            "hours_text": "5:00〜0:00",
+            "fee_text": "月極のみ",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:136",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "フルーツ自転車パーク京阪伏見桃山駅",
+            "address": "伏見区魚屋町559番地",
+            "coordinates": {
+                "latitude": 34.9316688913904,
+                "longitude": 135.764614918138
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "24時間ごと100円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:137",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "向島ニュータウン（北）自転車駐車場",
+            "address": "伏見区向島二ノ丸町",
+            "coordinates": {
+                "latitude": 34.9156442419967,
+                "longitude": 135.769650441227
+            },
+            "hours_text": "5:00〜1:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:138",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "向島ニュータウン（南）自転車駐車場",
+            "address": "伏見区向島二ノ丸町",
+            "coordinates": {
+                "latitude": 34.9149068233475,
+                "longitude": 135.770243156273
+            },
+            "hours_text": "5:00〜1:00",
+            "fee_text": "月極のみ",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:139",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京阪川端駐輪センター",
+            "address": "左京区下堤町",
+            "coordinates": {
+                "latitude": 35.016217,
+                "longitude": 135.772695
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極 自転車2,100円 原付（50ｃｃ以下）：3,400円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:14",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "パーくん今出川駐輪場",
+            "address": "上京区岡松町258-1",
+            "coordinates": {
+                "latitude": 35.0298624236686,
+                "longitude": 135.758812788572
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "6H毎100円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:140",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京阪四条駐輪場",
+            "address": "東山区中ノ町",
+            "coordinates": {
+                "latitude": 35.0040018177385,
+                "longitude": 135.772612561404
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "12Ｈまで250円，以降12Ｈ毎100円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:141",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "祇園新橋ｻﾝｷﾝｶﾞﾚｰｼﾞ",
+            "address": "東山区橋本町",
+            "coordinates": {
+                "latitude": 35.0056580472346,
+                "longitude": 135.775856057111
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "【自転車】12Ｈ300円，【原付】12Ｈ500円，【バイク】12Ｈ1000円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:142",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "フルーツ自転車パーク祇園",
+            "address": "東山区祇園町北側",
+            "coordinates": {
+                "latitude": 35.0046209484618,
+                "longitude": 135.777645242059
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "8時間100円，24時間ごと150円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:143",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "フルーツ自転車パーク京阪清水五条駅",
+            "address": "東山区宮川筋8丁目431他",
+            "coordinates": {
+                "latitude": 34.9962871083023,
+                "longitude": 135.768887484721
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:144",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都市清水坂観光駐車場",
+            "address": "東山区清水四丁目161番地の1",
+            "coordinates": {
+                "latitude": 34.9957515190161,
+                "longitude": 135.779246259606
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:145",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "エコステーション21七条西",
+            "address": "東山区日吉町",
+            "coordinates": {
+                "latitude": 34.9888538608491,
+                "longitude": 135.767815887319
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:146",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "エコステーション21七条東",
+            "address": "東山区一橋宮ノ内町",
+            "coordinates": {
+                "latitude": 34.9878583553668,
+                "longitude": 135.768240061291
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:147",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "ECOPOOL七条東",
+            "address": "東山区一橋宮ノ内町",
+            "coordinates": {
+                "latitude": 34.9876323399687,
+                "longitude": 135.768477662501
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ 1ヶ月2700円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:148",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "サイクルパーク伏見稲荷駅前",
+            "address": "伏見区深草一ノ坪町41番地 パールハイツイイナリ敷地",
+            "coordinates": {
+                "latitude": 34.9683688,
+                "longitude": 135.7683862
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "【自転車】24H150円，【バイク】24H300円 電子マネーICOCA（イコカ）清算で割引あり 【自転車】24H100円，【バイク】24H200円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:149",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京阪伏見稲荷駅前24時間駐輪場",
+            "address": "伏見区深草一ノ坪町29－12",
+            "coordinates": {
+                "latitude": 34.968438351941,
+                "longitude": 135.769434445895
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:15",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "烏丸丸太町駐輪場",
+            "address": "中京区烏丸竹屋町上る大倉町215",
+            "coordinates": {
+                "latitude": 35.0164471996812,
+                "longitude": 135.759133952097
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:150",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "藤森南駐輪場",
+            "address": "伏見区深草極楽町",
+            "coordinates": {
+                "latitude": 34.9559814123047,
+                "longitude": 135.7700276516
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:151",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "エコステーション21藤森駅前",
+            "address": "伏見区深草堀田町",
+            "coordinates": {
+                "latitude": 34.9565303311882,
+                "longitude": 135.770270036726
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:152",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "エコステーション21藤森東",
+            "address": "伏見区深草堀田町",
+            "coordinates": {
+                "latitude": 34.9567028477924,
+                "longitude": 135.770620857304
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:153",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "エコステーション21藤森西",
+            "address": "伏見区深草堀田町",
+            "coordinates": {
+                "latitude": 34.9565198756248,
+                "longitude": 135.76993197326
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:154",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "藤森西駐輪場",
+            "address": "伏見区深草堀田町",
+            "coordinates": {
+                "latitude": 34.9566819367082,
+                "longitude": 135.769970244596
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:155",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京阪墨染駐輪場",
+            "address": "伏見区深草北新町",
+            "coordinates": {
+                "latitude": 34.9476583060535,
+                "longitude": 135.769562017014
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:156",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "ECOPOOL京阪丹波橋",
+            "address": "伏見区桃山井伊掃部西町",
+            "coordinates": {
+                "latitude": 34.9414912385783,
+                "longitude": 135.766085704014
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ 月2000円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:157",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京阪中書島駅駐輪場",
+            "address": "伏見区葭島矢倉町",
+            "coordinates": {
+                "latitude": 34.9270115781637,
+                "longitude": 135.760140889856
+            },
+            "hours_text": "5:00〜00:50:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:158",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "中書島西駐輪場",
+            "address": "伏見区東浜南町",
+            "coordinates": {
+                "latitude": 34.9268756067987,
+                "longitude": 135.759219188519
+            },
+            "hours_text": "5:00〜00:50:00",
+            "fee_text": "月極のみ",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:159",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京阪納所駐輪場",
+            "address": "伏見区淀池上町",
+            "coordinates": {
+                "latitude": 34.9061870309456,
+                "longitude": 135.720750117502
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ 月2500円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:16",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "フルーツ自転車パーク丸太町駅",
+            "address": "中京区丸太町通東洞院東入関東屋町673",
+            "coordinates": {
+                "latitude": 35.0172937036995,
+                "longitude": 135.761352129052
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "24時間ごと100円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:160",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "和久田商店",
+            "address": "伏見区淀本町",
+            "coordinates": {
+                "latitude": 34.9057554730933,
+                "longitude": 135.719595598873
+            },
+            "hours_text": "6:00〜22:00:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:161",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "エコステーション21京阪淀駐輪場",
+            "address": "伏見区池上町",
+            "coordinates": {
+                "latitude": 34.904854,
+                "longitude": 135.719095
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:162",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "観月橋南詰駐輪場",
+            "address": "伏見区向島善阿弥町",
+            "coordinates": {
+                "latitude": 34.9255969419784,
+                "longitude": 135.76934833539
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "（記載しない）"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:163",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "エコステーション21京阪桃山南口",
+            "address": "伏見区桃山町丹後",
+            "coordinates": {
+                "latitude": 34.9315168096147,
+                "longitude": 135.78371284342
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:164",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "エコステーション21京阪六地蔵駅前",
+            "address": "京阪六地蔵駅北側",
+            "coordinates": {
+                "latitude": 34.932134,
+                "longitude": 135.793039
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "8Ｈ100円，24Ｈ150円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:165",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "パークス茶山駅駐輪場",
+            "address": "左京区田中北春菜町",
+            "coordinates": {
+                "latitude": 35.0385316145358,
+                "longitude": 135.784603607914
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:166",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "修学院駅駐輪場",
+            "address": "左京区山端壱町田町",
+            "coordinates": {
+                "latitude": 35.0503472750318,
+                "longitude": 135.790175640312
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "原付 月極のみ利用可能",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:167",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "パークス宝ヶ池駅東，西駐輪場",
+            "address": "(東)左京区上高野上蒔町 （西）左京区上高野荒蒔町",
+            "coordinates": {
+                "latitude": 35.0579599302601,
+                "longitude": 135.792163279563
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:168",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "八幡前駅駐輪場",
+            "address": "左京区岩倉三宅町",
+            "coordinates": {
+                "latitude": 35.0665546851567,
+                "longitude": 135.79228080065
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:169",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "岩倉駅駐輪場",
+            "address": "左京区岩倉忠在地町",
+            "coordinates": {
+                "latitude": 35.0713305519559,
+                "longitude": 135.786759864377
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:17",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "御池通まちかど駐輪場（烏丸エリア）",
+            "address": "烏丸通御池交差点周辺",
+            "coordinates": {
+                "latitude": 35.0109789801222,
+                "longitude": 135.758336697571
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "3時間まで100円，以降2時間毎に50円加算",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:170",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "市原駅駐輪場",
+            "address": "左京区静市市原町",
+            "coordinates": {
+                "latitude": 35.0885194768528,
+                "longitude": 135.762969508718
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:171",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "粟津工芸",
+            "address": "右京区太秦組石町",
+            "coordinates": {
+                "latitude": 35.0130402391704,
+                "longitude": 135.708074387151
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:172",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "エコステーション21京福帷子ノ辻駅",
+            "address": "右京区太秦帷子ノ辻町",
+            "coordinates": {
+                "latitude": 35.0153607235228,
+                "longitude": 135.700887717213
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "（ＡＢブロック）【自転車】12Ｈ100円，【原付】12Ｈ200円（Ｃブロック）【自転車】3Ｈ100円，【原付】3Ｈ200円（Ｄブロック）【自転車】12Ｈ100円，【原付】12Ｈ200円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:173",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "エコステーション21車折神社駅駐輪場",
+            "address": "右京区嵯峨中又町",
+            "coordinates": {
+                "latitude": 35.016821192988,
+                "longitude": 135.688790709691
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:174",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "エコステーション21常盤駅駐輪場",
+            "address": "右京区常盤馬塚町",
+            "coordinates": {
+                "latitude": 35.0204011159724,
+                "longitude": 135.704765913077
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:175",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "エコステーション21嵐山駅駐輪場",
+            "address": "右京区嵯峨天龍寺造路町35－32 京福嵐山駅舎南側倉庫内",
+            "coordinates": {
+                "latitude": 35.0150677895441,
+                "longitude": 135.677907235131
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:176",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都市高雄観光駐車場",
+            "address": "右京区梅ケ畑栂尾町1番地の1",
+            "coordinates": {
+                "latitude": 35.0605394973499,
+                "longitude": 135.679189747861
+            },
+            "hours_text": "08:00:00〜17:00:00",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:177",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都市西賀茂自転車駐車場",
+            "address": "北区西賀茂大道口町65番地",
+            "coordinates": {
+                "latitude": 35.0640610447104,
+                "longitude": 135.744613225921
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:178",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "ブーブーパーク墨染駅前駐輪場",
+            "address": "伏見区深草芳本町671－51",
+            "coordinates": {
+                "latitude": 34.9481316,
+                "longitude": 135.7688195
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "【自転車】2Ｈ100円，24H最大500円 【バイク】2Ｈ200円，24H最大800円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:179",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "サクラ今出川ビル",
+            "address": "上京区今出川通室町東入今出川町313番地",
+            "coordinates": {
+                "latitude": 35.0292588,
+                "longitude": 135.7580437
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "【自転車】2Ｈ100円 1日最大500円 【バイク】2Ｈ200円 1日最大800円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:18",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "タカノハスクエア駐輪場",
+            "address": "下京区仏光寺通烏丸東入上柳町",
+            "coordinates": {
+                "latitude": 35.001364302964,
+                "longitude": 135.760327046728
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:180",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "フルーツ自転車パーク烏丸御池駅",
+            "address": "中京区両替町通押小路上る金吹町461番",
+            "coordinates": {
+                "latitude": 35.0127473,
+                "longitude": 135.7588974
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "10時間ごと120円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:181",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京阪伏見桃山＆近鉄桃山御陵駅前24時間駐輪場",
+            "address": "伏見区京町4丁目143",
+            "coordinates": {
+                "latitude": 34.9338045,
+                "longitude": 135.7648834
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "【バイク】1日200円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:182",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京阪丹波橋駅前24時間駐輪場",
+            "address": "伏見区京町南八丁目118番6",
+            "coordinates": {
+                "latitude": 34.9398924,
+                "longitude": 135.764582
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:183",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "Ｔ－ｐaｒｋ大堀町",
+            "address": "下京区大堀町492",
+            "coordinates": {
+                "latitude": 34.9976263,
+                "longitude": 135.7604781
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "1日300円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:184",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "ブーブーパーク北大路駅北駐輪場",
+            "address": "北区小山花ノ木町54－24",
+            "coordinates": {
+                "latitude": 35.0465132,
+                "longitude": 135.7580786
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "【自転車】24H100円，【バイク】24H200円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:185",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "大丸東洞院駐車場",
+            "address": "中京区阪東屋町652",
+            "coordinates": {
+                "latitude": 35.0049266,
+                "longitude": 135.7609785
+            },
+            "hours_text": "09:45:00〜20:15:00",
+            "fee_text": "【自転車】4H150円，以降4H毎50円加算 【原付】4H250円，以降4H毎50円加算 【自動二輪】4H300円，以降4H毎50円加算",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:186",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "フルーツ自転車パーク京都駅北",
+            "address": "下京区七条通烏丸東入真芋町220番3",
+            "coordinates": {
+                "latitude": 34.9890629,
+                "longitude": 135.7609491
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "10時間150円，以降4時間ごと50円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:187",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "フルーツ自転車パーク近鉄桃山御陵前",
+            "address": "伏見区道阿弥町138番4",
+            "coordinates": {
+                "latitude": 34.9324393,
+                "longitude": 135.7660126
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "24時間ごと100円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:188",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "錦小路バイク駐車場",
+            "address": "中京区東洞院錦小路元竹田町650",
+            "coordinates": {
+                "latitude": 35.005052,
+                "longitude": 135.7609216
+            },
+            "hours_text": "10:00:00〜20:00:00",
+            "fee_text": "【原付】3H250円，以降4H毎50円加算 【自動二輪】3H300円，以降4H毎50円加算",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:189",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "システムパーク大手筋駐輪場第2",
+            "address": "伏見区新町5－487",
+            "coordinates": {
+                "latitude": 34.9337806,
+                "longitude": 135.7634086
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "【自転車】12H100円 【バイク】12H200円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:19",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都市御射山自転車等駐車場",
+            "address": "中京区東洞院通六角下る御射山町280番地",
+            "coordinates": {
+                "latitude": 35.0065891433575,
+                "longitude": 135.761164107175
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "【自転車】～1H無料，1H～5H100円，5H～10Hまで150円，10H～24H200円，24Hごと200円 ・月極 自転車：月2800円（障害者等・学生月2500円） 【原付】～1H100円，1H～5H200円，5H～10Hまで250円，10H～24H300円，24Hごと300円 ・月極め 原付：月4700円",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:190",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "Dパーキング京都駅前駐輪場第1",
+            "address": "下京区東塩小路町字向畑680番2",
+            "coordinates": {
+                "latitude": 34.985879,
+                "longitude": 135.7613429
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:191",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "COCON烏丸駐輪場",
+            "address": "下京区烏丸通四条下る水銀屋町620番",
+            "coordinates": {
+                "latitude": 35.003312,
+                "longitude": 135.75937
+            },
+            "hours_text": "08:00:00〜23:00:00",
+            "fee_text": "1H100円，9時～24時最大500円，24時以降60分毎100円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:192",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "ブーブーパーク西院第4駐輪場",
+            "address": "右京区西院東淳和院町7番1",
+            "coordinates": {
+                "latitude": 35.0042967,
+                "longitude": 135.731679
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:193",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "梅小路公園七条入口広場 自転車・バイク駐車場",
+            "address": "下京区観喜寺町５６-３",
+            "coordinates": {
+                "latitude": 34.9889949,
+                "longitude": 135.743918
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "【バイク】2H100円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:194",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "梅小路公園大宮入口広場 南バイク駐車場",
+            "address": "下京区観喜寺町５６-３",
+            "coordinates": {
+                "latitude": 34.9867982,
+                "longitude": 135.7490316
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "【バイク】2H100円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:195",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "梅小路公園大宮南口自転車駐車場",
+            "address": "下京区観喜寺町５６-３",
+            "coordinates": {
+                "latitude": 34.9858305,
+                "longitude": 135.748897
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:196",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都駅八条口まちかど駐輪場（定期エリア）",
+            "address": "南区西九条院町",
+            "coordinates": {
+                "latitude": 34.9844068476786,
+                "longitude": 135.754732739951
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ 月2,700円（障害者等・学生月2500円）",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:197",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "JR桂川駅西口バイク駐車場",
+            "address": "南区久世高田町",
+            "coordinates": {
+                "latitude": 34.9641149,
+                "longitude": 135.7101189
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "250ｃｃ以下 8：00～20：00 100円/2H 20：00～8：00 100円/3H 入庫から24H最大300円 251ｃｃ以上 8：00～20：00 100円/1H 20：00～8：00 100円/3H 24H最大400円 月極 250cc以下 月4700円 251cc以上 月6200円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:198",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都駅八条口まちかど駐輪場（一時エリア）",
+            "address": "南区西九条院町",
+            "coordinates": {
+                "latitude": 34.984416,
+                "longitude": 135.75637
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:199",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "五条河原町駐車場",
+            "address": "下京区本塩竃町558-7",
+            "coordinates": {
+                "latitude": 34.9956935,
+                "longitude": 135.7654875
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "100円/時 当日上限500円（0時を過ぎると料金加算）",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:2",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都市松ヶ崎駅自転車駐車場",
+            "address": "左京区松ヶ崎井出ケ海道町4番地の21",
+            "coordinates": {
+                "latitude": 35.051706635188,
+                "longitude": 135.775912206067
+            },
+            "hours_text": "5:00〜1:00",
+            "fee_text": "月極 自転車：月2800円（障害者等・学生月2500円），原付：月4700円",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:20",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "芦刈バイク駐輪",
+            "address": "下京区綾小路通西洞院西入る芦刈山町126",
+            "coordinates": {
+                "latitude": 35.0025221551991,
+                "longitude": 135.754410360387
+            },
+            "hours_text": "【利用可能時間】月極24時間，一時利用AM7:30～PM9:30",
+            "fee_text": "125cc以下1日500円，125cc超1日600円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:200",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "円山駐車場",
+            "address": "東山区祇園町北側",
+            "coordinates": {
+                "latitude": 35.0045649,
+                "longitude": 135.7779409
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "【バイク】30分100円",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:201",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "八条口駐車場",
+            "address": "南区東九条西山王町31番地",
+            "coordinates": {
+                "latitude": 34.9834162199935,
+                "longitude": 135.760218670221
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:202",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都市市役所前広場自転車駐輪場",
+            "address": "中京区寺町通御池上る上本能寺前町488",
+            "coordinates": {
+                "latitude": 35.0113004654135,
+                "longitude": 135.767500698566
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極 月2,800円（障害者等・学生月2500円）",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:203",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "ゼスト御池",
+            "address": "中京区下本能寺前町４９２−１",
+            "coordinates": {
+                "latitude": 35.0108941,
+                "longitude": 135.7680022
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "7:00～22:00 30分100円 22:00～7:00 60分100円 上限 6:00～24:00 520円 21:00～9:00 520円",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:204",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "くるっとパーク四条烏丸南駐輪場",
+            "address": "下京区綾小路通烏丸東入竹屋之町251番1",
+            "coordinates": {
+                "latitude": 35.002442,
+                "longitude": 135.760675
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "6H毎100円 24H最大料金300円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:205",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "くるっとパーク四条柳馬場駐輪場",
+            "address": "中京区柳馬場通四条上る瀬戸屋町473番2",
+            "coordinates": {
+                "latitude": 35.0042994,
+                "longitude": 135.7639113
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:206",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "蹴上駅前駐輪場",
+            "address": "東山区東小物座町331",
+            "coordinates": {
+                "latitude": 35.007734,
+                "longitude": 135.790452
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ 月3,000円（日割りも可 別途相談）",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:207",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "エコステーション21 錦小路自転車駐輪場",
+            "address": "下京区四条高倉西入立売西町79番地",
+            "coordinates": {
+                "latitude": 35.0049288,
+                "longitude": 135.7617149
+            },
+            "hours_text": "09:00:00〜21:00:00",
+            "fee_text": "4H150円，以降4H毎50円加算",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:208",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "ＪＲＥＣ出町柳 月極駐輪場",
+            "address": "左京区下賀茂宮河町49番",
+            "coordinates": {
+                "latitude": 35.032596,
+                "longitude": 135.77269
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "・月極のみ 【自転車】3,000円，【原付】3,500円，【自動二輪】4,000円（全て税別） ・保証金１ヶ月分＋手数料１ヶ月分＋登録料500円（税別）が別途必要（契約時のみ）",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:209",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "ＪＲＥＣ元田中 月極駐輪場",
+            "address": "左京区田中里ノ内町64番地",
+            "coordinates": {
+                "latitude": 35.034265,
+                "longitude": 135.781039
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "・月極のみ 【自転車】2,500円，【原付】3,000円，【自動二輪】3,500円（全て税別） ・保証金１ヶ月分＋手数料１ヶ月分＋登録料500円（税別）が別途必要（契約時のみ）",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:21",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都駅ビル西駐輪場",
+            "address": "下京区東塩小路町",
+            "coordinates": {
+                "latitude": 34.9862396113187,
+                "longitude": 135.756093076323
+            },
+            "hours_text": "6:00〜01:30:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:210",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "ＪＲＥＣ一乗寺 月極駐輪場",
+            "address": "左京区一乗寺里ノ前町5番",
+            "coordinates": {
+                "latitude": 35.043822,
+                "longitude": 135.787666
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "・月極のみ 【自転車】2,500円，【原付】3,000円，【自動二輪】3,500円（全て税別） ・保証金１ヶ月分＋手数料１ヶ月分＋登録料500円（税別）が別途必要（契約時のみ）",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:211",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "エコステーション21 東塩小路町",
+            "address": "下京区烏丸通七条下る東塩小路町707番2",
+            "coordinates": {
+                "latitude": 34.988829,
+                "longitude": 135.759463
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "【自転車】8時間毎100円，【原付】8時間毎250円，【自動二輪】8時間毎350円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:212",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "エコステーション21 西院朱雀まちかど駐輪場",
+            "address": "中京区壬生東土居ノ内町20",
+            "coordinates": {
+                "latitude": 35.003085,
+                "longitude": 135.735347
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "3時間まで100円，3時間以上24時間まで150円，以降24時間毎150円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:213",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "エコステーション21 白川ビル",
+            "address": "南区東九条西山王町11",
+            "coordinates": {
+                "latitude": 34.983009,
+                "longitude": 135.76099
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "8時間まで150円，以降8時間毎50円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:214",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "エコステーション21 八条口まちかど駐輪場バイクエリア",
+            "address": "下京区東小路高倉町",
+            "coordinates": {
+                "latitude": 34.984476,
+                "longitude": 135.760851
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "【原付】3時間まで200円，以降2時間毎50円 【自動二輪】3時間まで300円，以降2時間毎50円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:215",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "エコステーション21 京都水族館",
+            "address": "下京区観喜寺町35-1",
+            "coordinates": {
+                "latitude": 34.987776,
+                "longitude": 135.748742
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "24時間毎150円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:216",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "エコステーション21 京都鉄道博物館Aエリア",
+            "address": "下京区観喜寺町15",
+            "coordinates": {
+                "latitude": 34.987491,
+                "longitude": 135.743379
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "24時間毎150円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:217",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "エコステーション21 京都鉄道博物館Bエリア",
+            "address": "下京区観喜寺町15",
+            "coordinates": {
+                "latitude": 34.986526,
+                "longitude": 135.740973
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "【自転車】24時間毎150円，【原付】2時間毎100円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:218",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "第3シバウラ駐輪場",
+            "address": "右京区西院高山寺町1",
+            "coordinates": {
+                "latitude": 35.0032753,
+                "longitude": 135.7328327
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ 【自転車】2700円， 【バイク125cc以下】Ａ料金 5,000円，Ｂ料金 6,500円（車種による） 【バイク126cc以上】7,000円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:219",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "岡松町駐輪場",
+            "address": "上京区岡松町262番地3",
+            "coordinates": {
+                "latitude": 35.029985,
+                "longitude": 135.75898
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "6時間毎150円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:22",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都駅八条口西自転車駐車場",
+            "address": "南区九条北ノ内町",
+            "coordinates": {
+                "latitude": 34.9844088269052,
+                "longitude": 135.755930232845
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ 月2,800円（障害者等・学生月2500円）",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:220",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "フルーツ自転車パーク阪急烏丸駅",
+            "address": "中京区蛸薬師通烏丸東入一蓮社町307番",
+            "coordinates": {
+                "latitude": 35.0061002658915,
+                "longitude": 135.760621997535
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "6時間毎100円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:221",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "フルーツ自転車パーク阪急烏丸駅第２",
+            "address": "下京区柳馬場通綾小路下る永原町153-4",
+            "coordinates": {
+                "latitude": 35.0021408438383,
+                "longitude": 135.7632244
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "8時間100円，24時間ごと150円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:222",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "フルーツ自転車パーク阪急大宮駅",
+            "address": "中京区岩上通錦小路下る松浦町864番",
+            "coordinates": {
+                "latitude": 35.00426788809,
+                "longitude": 135.750850431877
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "12時間毎100円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:223",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "フルーツ自転車パーク東福寺駅",
+            "address": "東山区本町十一丁目215番1",
+            "coordinates": {
+                "latitude": 34.9820420521892,
+                "longitude": 135.770563679762
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "24時間毎100円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:224",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "フルーツ自転車パーク烏丸御池駅第２",
+            "address": "中京区新町通三条下る三条町329番",
+            "coordinates": {
+                "latitude": 35.0082305709481,
+                "longitude": 135.756678491996
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "24時間毎150円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:225",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "フルーツバイクパーク地下鉄西大路御池駅",
+            "address": "中京区西ノ京下合町37番",
+            "coordinates": {
+                "latitude": 35.0101985341385,
+                "longitude": 135.732067502446
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "1時間毎100円，24時間毎最大200円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:226",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "サイクルパーク 近鉄丹波橋駅前",
+            "address": "伏見区桃山筒井伊賀東町55番",
+            "coordinates": {
+                "latitude": 34.9383493,
+                "longitude": 135.7668623
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "【自転車】24H150円，【バイク】24H300円 電子マネーICOCA（イコカ）で清算可能",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:227",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "イーパーク 烏丸六条",
+            "address": "下京区不明門通六条下る仏具屋町170番",
+            "coordinates": {
+                "latitude": 34.993986,
+                "longitude": 135.760544
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "【バイク】24H300円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:228",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "くるっとパーク縄手通新橋",
+            "address": "東山区元吉町72番",
+            "coordinates": {
+                "latitude": 35.0056346,
+                "longitude": 135.7729983
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "【バイク】60分100円（入庫から24時間最大 500円）",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:229",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "祇園縄手パーキング",
+            "address": "東山区常磐町163番1",
+            "coordinates": {
+                "latitude": 35.0050076,
+                "longitude": 135.7728564
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "3時間毎100円，24時間最大300円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:23",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都駅八条口東自転車駐車場",
+            "address": "南区東九条西山王町",
+            "coordinates": {
+                "latitude": 34.9843569417301,
+                "longitude": 135.760209397565
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ 月2,800円（障害者等・学生月2500円）",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:230",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "エコステーション２１ 壬生坊城町駐輪場",
+            "address": "京都市中京区壬生坊城町1-3",
+            "coordinates": {
+                "latitude": 35.004682,
+                "longitude": 135.748091
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "8時間毎100円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:231",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "フルーツ自転車パーク地下鉄北大路駅西",
+            "address": "京都市北区小山下花ノ木町36-3",
+            "coordinates": {
+                "latitude": 35.0446543883283,
+                "longitude": 135.757839930163
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "12時間100円，24時間ごと150円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:232",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "フルーツ自転車パーク三条新京極",
+            "address": "京都市中京区新京極通三条下る桜之町450",
+            "hours_text": "0:00〜0:00",
+            "fee_text": "8時間150円，24時間毎最大300円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:233",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "コンセプト たこライダーパーク",
+            "address": "京都府京都市中京区裏寺町",
+            "coordinates": {
+                "latitude": 35.006069,
+                "longitude": 135.768724
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "・自転車，原付，自動二輪（125cc以下）入庫可 ・一時利用 12時間最大料金 300円 ・定期利用 6,600円～11,000円／月 ※定期料金については排気量で料金が異なります。 お問い合わせください。",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:234",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "エコステーション21京阪三条駅北",
+            "address": "京都府京都市左京区孫橋町",
+            "hours_text": "0:00〜0:00",
+            "fee_text": "・自転車 12Ｈまで200円，以降12Ｈ毎100円 ・原 付 12Ｈまで300円，以降12Ｈ毎150円 ・バイク 12Ｈまで400円，以降12Ｈ毎200円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:235",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "エコステーション21 グルメシティヒカリ屋山科店",
+            "address": "京都府京都市山科区椥辻草海道町15-1",
+            "coordinates": {
+                "latitude": 34.974042,
+                "longitude": 135.816057
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "・自転車 Ａエリア）24時間ごと100円 Ｂ、Ｃエリア）24時間ごと150円 ・原付 Ａエリア）24時間ごと200円 Ｂエリア）24時間ごと250円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:236",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "T-park匂天神町",
+            "address": "京都市下京区高辻烏丸東入匂天神町640-1",
+            "coordinates": {
+                "latitude": 35.000526,
+                "longitude": 135.760191
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:237",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "百万遍まちかど駐輪場（北）",
+            "address": "百万遍交差点西側 歩道上",
+            "coordinates": {
+                "latitude": 35.028909,
+                "longitude": 135.77895
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "駐輪後６時間ごと５０円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:238",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "百万遍まちかど駐輪場（南）",
+            "address": "百万遍交差点西側 歩道上",
+            "coordinates": {
+                "latitude": 35.028709,
+                "longitude": 135.778943
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "駐輪後６時間ごと５０円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:239",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "エコステーション２１高倉地下駐輪場",
+            "address": "京都市中京区高倉通四条上ル帯屋町581",
+            "coordinates": {
+                "latitude": 35.00437,
+                "longitude": 135.762755
+            },
+            "hours_text": "09:45:00〜22:00:00",
+            "fee_text": "駐輪後4時間まで150円，以降4時間毎50円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:24",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "ｴｺｽﾃｰｼｮﾝ21下京区総合庁舎駐輪場",
+            "address": "下京区西洞院通塩小路上る東塩小路町",
+            "coordinates": {
+                "latitude": 34.9875441128854,
+                "longitude": 135.755342186953
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "【自転車】6時間まで150円 以降6時間毎100円 【原付】4時間200円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:240",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "ブーブーパーク四条堺町第2駐輪場",
+            "address": "京都市中京区堺町通四条上ル八百屋町542-1",
+            "coordinates": {
+                "latitude": 35.00422,
+                "longitude": 135.763174
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "・自転車 12時間まで100円，24時間ごと150円 ・バイク 12時間300円，24時間ごと400円",
+            "note": "民間"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:241",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "木屋町三条南バイク駐輪場",
+            "address": "中京区北車屋町２６４",
+            "coordinates": {
+                "latitude": 35.007043,
+                "longitude": 135.769856
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月～木 300円/24時間 金～日祝 400円/24時間",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:242",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "ライダーパーク塩小路高倉パーキング",
+            "address": "京都市下京区東塩小路高倉町",
+            "coordinates": {
+                "latitude": 34.986117,
+                "longitude": 135.76245
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "・自転車，原付，自動二輪入庫可 ・一時利用のみ 12時間200円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:243",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "フルーツ自転車パーク地下鉄今出川駅",
+            "address": "京都市上京区烏丸通今出川下る観三橘町536-6",
+            "coordinates": {
+                "latitude": 35.0277517680286,
+                "longitude": 135.759218375532
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "24時間ごと100円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:244",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "GSパーク 三条室町",
+            "address": "京都市中京区室町三条下る烏帽子屋町476-2他",
+            "coordinates": {
+                "latitude": 35.008312,
+                "longitude": 135.758165
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "12時間毎300円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:245",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "りんりん10（西洞院綾小路）",
+            "address": "京都市下京区西洞院通綾小路西入ル芦刈山町",
+            "coordinates": {
+                "latitude": 35.002728,
+                "longitude": 135.754432
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ 【自転車】4,400円/月，【原付（50cc以下）】6,600円/月，【自動二輪（51cc以上）】11,000円/月",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:246",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "りんりん54（近鉄丹波橋駅前）",
+            "address": "京都市伏見区桃山筒井伊賀西町",
+            "coordinates": {
+                "latitude": 34.937829,
+                "longitude": 135.765891
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ 【原付（50cc以下）】6,050円/月，【自動二輪】7,700円/月",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:247",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "りんりん58（中書島駅前）",
+            "address": "京都市伏見区南新地",
+            "coordinates": {
+                "latitude": 34.927437,
+                "longitude": 135.759727
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ 【自転車】2,420円/月，【原付（50cc以下）】3,300円/月，【自動二輪】4,400円/月",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:248",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "りんりん59（出町柳1号踏切）",
+            "address": "京都市左京区田中上柳町",
+            "coordinates": {
+                "latitude": 35.032125,
+                "longitude": 135.773912
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ 【原付（50cc以下）】3,300円/月，【自動二輪（51cc以上）】5,500円/月",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:249",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "りんりん39（五条とんがり）",
+            "address": "京都市下京区富小路五条下る本塩竈町",
+            "coordinates": {
+                "latitude": 34.995218,
+                "longitude": 135.764188
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ 【自転車】4,191円/月，【原付（50cc以下）】4,191円/月，【自動二輪】6,286円/月",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:25",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "コンセプト モンキーライダーパーク",
+            "address": "下京区東洞院七条下る東塩小路町",
+            "coordinates": {
+                "latitude": 34.9868510990163,
+                "longitude": 135.762016507824
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "12時間300円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:250",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "フルーツバイクパーク西院",
+            "address": "京都市右京区西院西三蔵町20-3",
+            "coordinates": {
+                "latitude": 35.0024502844709,
+                "longitude": 135.731284841895
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "60分100円，24時間ごと最大300円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:251",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "サイクルパーク四条炭之座",
+            "address": "京都市中京区新町西洞院の間四条上る炭之座町402番地",
+            "coordinates": {
+                "latitude": 35.004491,
+                "longitude": 135.755824
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "【自転車】 150円／24時間 【原付及び自動二輪】 300円／24時間",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:252",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "サイクルスペース四条大宮駅前24時間駐輪場",
+            "address": "京都市下京区松本町267",
+            "coordinates": {
+                "latitude": 35.003016,
+                "longitude": 135.750515
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "100円／24時間",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:26",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "T-park九条車庫",
+            "address": "南区東九条下殿田町70",
+            "coordinates": {
+                "latitude": 34.9793035387466,
+                "longitude": 135.756244611226
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:27",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "ｴｺｽﾃｰｼｮﾝ21くいな橋",
+            "address": "伏見区竹田中島町",
+            "coordinates": {
+                "latitude": 34.9632054358624,
+                "longitude": 135.758424904455
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:28",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "竹田駅西口（一時利用区画C,D）",
+            "address": "伏見区竹田樋ノ井町",
+            "coordinates": {
+                "latitude": 34.9566010738944,
+                "longitude": 135.755337663523
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:29",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "竹田駅東口（一時利用区画A西，A東，B）",
+            "address": "伏見区竹田樋ノ井町",
+            "coordinates": {
+                "latitude": 34.9566084885761,
+                "longitude": 135.756875629702
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:3",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都市高速鉄道北山駅自転車駐車場",
+            "address": "左京区下鴨半木町1番地の23",
+            "coordinates": {
+                "latitude": 35.0511305515687,
+                "longitude": 135.76520745389
+            },
+            "hours_text": "5:00〜0:30",
+            "fee_text": "月極 自転車：月2600円（学生 月2500円,障害者等 月2000円）",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:30",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "竹田駅5番出口（定期利用区画1）",
+            "address": "伏見区竹田向畑町",
+            "coordinates": {
+                "latitude": 34.9543877613996,
+                "longitude": 135.756350911829
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ 【自転車】月2700円【原付】4000円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:31",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "竹田駅6番出口（定期利用区画4）",
+            "address": "伏見区竹田西樋ノ井町",
+            "coordinates": {
+                "latitude": 34.9550513906826,
+                "longitude": 135.755889521976
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ 【自転車】2700円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:32",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "竹田駅南西（定期利用久区画3）",
+            "address": "伏見区竹田西樋ノ井町",
+            "coordinates": {
+                "latitude": 34.9543247348755,
+                "longitude": 135.755934756275
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ 【自転車】2700円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:33",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "竹田駅6番出口北（定期利用区画2）",
+            "address": "伏見区竹田西樋ノ井町",
+            "coordinates": {
+                "latitude": 34.9559485792712,
+                "longitude": 135.755871428256
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ 【自転車】2700円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:34",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "竹田駅前24時間駐輪場",
+            "address": "伏見区竹田樋ノ井町18-26",
+            "coordinates": {
+                "latitude": 34.9561821432844,
+                "longitude": 135.757341542985
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:35",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京阪六地蔵駅自転車駐車場",
+            "address": "伏見区桃山因幡町7番地",
+            "coordinates": {
+                "latitude": 34.9317970640945,
+                "longitude": 135.793047237186
+            },
+            "hours_text": "4:30〜1:00",
+            "fee_text": "125cc以下1日250円，126cc以上1日350円 月極 自転車 月2800円（障害者等・学生2500円） 125cc以下 月4700円 126cc以上 月6200円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:36",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都市石田駅自転車等駐車場",
+            "address": "伏見区石田森東町46番地",
+            "coordinates": {
+                "latitude": 34.9404796669173,
+                "longitude": 135.80361478664
+            },
+            "hours_text": "5:00〜1:00",
+            "fee_text": "月極 自転車：月2800円（障害者等・学生月2500円），原付：月4700円",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:37",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都市醍醐駅自転車駐車場",
+            "address": "伏見区醍醐高畑町1番地の36",
+            "coordinates": {
+                "latitude": 34.9513302869127,
+                "longitude": 135.810935366332
+            },
+            "hours_text": "5:00〜1:00",
+            "fee_text": "月極 自転車：月2800円（障害者等・学生月2500円）",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:39",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "エコステーション21 パセオ・ダイゴロー西館",
+            "address": "伏見区醍醐高畑町30－１",
+            "coordinates": {
+                "latitude": 34.9521468985225,
+                "longitude": 135.81091887111
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "【自転車】8Ｈまで150円，以降8Ｈ毎100円，【バイク】8Ｈ200円，以降8Ｈ毎100円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:4",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "GATO.D.M北山第一駐輪場",
+            "address": "左京区下鴨前萩町",
+            "coordinates": {
+                "latitude": 35.0512408557058,
+                "longitude": 135.767504713329
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "18時間100円（最初の1時間無料）",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:40",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都市小野駅自転車等駐車場",
+            "address": "山科区小野鐘附田町120番地の2",
+            "coordinates": {
+                "latitude": 34.9612974645096,
+                "longitude": 135.812329041983
+            },
+            "hours_text": "5:00〜1:00",
+            "fee_text": "月極 自転車：月2800円（障害者等・学生月2500円），原付：月4700円",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:41",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都市椥辻駅自転車駐車場",
+            "address": "山科区椥辻池尻町14番地の4",
+            "coordinates": {
+                "latitude": 34.9720595767413,
+                "longitude": 135.814599861397
+            },
+            "hours_text": "5:00〜1:00",
+            "fee_text": "月極 自転車：月2800円（障害者等・学生月2500円）",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:42",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "エコステーション21山科区総合庁舎来庁者駐輪場",
+            "address": "山科区椥辻池尻町14番地の2",
+            "coordinates": {
+                "latitude": 34.9719451752923,
+                "longitude": 135.813825458685
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "【自転車】8Ｈ毎100円，【自動二輪】（125ｃｃ以下）8Ｈ毎200円，【自動二輪】（125ｃｃ超）8Ｈ300円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:43",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都市東野駅自転車駐車場",
+            "address": "山科区東野片下り町27番地の4",
+            "coordinates": {
+                "latitude": 34.9813687729192,
+                "longitude": 135.816382511295
+            },
+            "hours_text": "5:00〜1:00",
+            "fee_text": "月極 自転車：月2800円（障害者等・学生月2500円）",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:44",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都市山科駅自転車等駐車場",
+            "address": "山科区安朱桟敷町200番地の2",
+            "coordinates": {
+                "latitude": 34.9915861186118,
+                "longitude": 135.81650703626
+            },
+            "hours_text": "5:00〜1:00",
+            "fee_text": "月極 自転車：月2800円（障害者等・学生月2500円），原付：月4700円",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:45",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "山科駅西自転車駐車場",
+            "address": "山科区上野御所ノ内町",
+            "coordinates": {
+                "latitude": 34.9918884026107,
+                "longitude": 135.816596132245
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:46",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "山科駅前24時間駐輪場",
+            "address": "山科区安朱中溝町14番1",
+            "coordinates": {
+                "latitude": 34.9923646819633,
+                "longitude": 135.818095464666
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:47",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都市御陵駅北自転車等駐車場",
+            "address": "山科区御陵原西町12番地の12",
+            "coordinates": {
+                "latitude": 34.9957384159313,
+                "longitude": 135.802651034069
+            },
+            "hours_text": "5:00〜1:00",
+            "fee_text": "月極のみ 自転車：2800円（障害者等・学生月2500円），原付：月4700円",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:48",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都市御陵駅南自転車駐車場",
+            "address": "山科区御陵鴨戸町51番地の7",
+            "coordinates": {
+                "latitude": 34.9957384159313,
+                "longitude": 135.802187396951
+            },
+            "hours_text": "5:00〜1:00",
+            "fee_text": "月極 自転車：月2800円（障害者等・学生月2500円）",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:49",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "蹴上駐輪場",
+            "address": "東山区三条通白川橋東入七町目東分木町",
+            "coordinates": {
+                "latitude": 35.0094655213583,
+                "longitude": 135.788117775247
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:5",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "キタオオジタウン駐輪場",
+            "address": "北区小山上総町",
+            "coordinates": {
+                "latitude": 35.0443844661653,
+                "longitude": 135.758803652796
+            },
+            "hours_text": "5:30〜0:30",
+            "fee_text": "【自転車】6時間毎，もしくは12時間毎200円（駐輪区画により異なる） 【原付】2時間毎300円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:50",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都市銀閣寺観光駐車場",
+            "address": "左京区浄土寺石橋町62番地",
+            "coordinates": {
+                "latitude": 35.0265961039756,
+                "longitude": 135.794813398179
+            },
+            "hours_text": "08:00:00〜17:00:00",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:51",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "エコステーション21京阪三条",
+            "address": "東山区大和大路通三条下る大黒町",
+            "coordinates": {
+                "latitude": 35.0090644104253,
+                "longitude": 135.773299663825
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "【原付】8Ｈまで300円，以降8Ｈ毎100円，【バイク】8Ｈまで400円，以降8Ｈ毎150円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:52",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "エコステーション21三条東",
+            "address": "東山区大和大路通三条下る大黒町",
+            "coordinates": {
+                "latitude": 35.0087425324585,
+                "longitude": 135.773692647032
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "【自転車】8Ｈまで200円，以降8Ｈ毎50円，【原付】8Ｈまで300円，以降8Ｈ毎100円，【自動二輪】（125ｃｃ超）8Ｈまで400円，以降8Ｈ毎150円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:53",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "岡崎公園駐車場",
+            "address": "左京区岡崎最勝寺町63番地",
+            "coordinates": {
+                "latitude": 35.0137510428035,
+                "longitude": 135.782951358449
+            },
+            "hours_text": "7:30〜22:30:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:54",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "エコステーション21ろっくんプラザ",
+            "address": "中京区桜之町",
+            "coordinates": {
+                "latitude": 35.0073668635932,
+                "longitude": 135.767223613531
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "1Ｈまで50円，3Ｈまで100円，以降1Ｈ毎50円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:55",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "御池通まちかど駐輪場（河原町エリア）",
+            "address": "河原町御池交差点付近",
+            "coordinates": {
+                "latitude": 35.0107995262108,
+                "longitude": 135.769633413618
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "3Ｈまで100円，以降2Ｈ毎50円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:56",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "富小路六角自転車駐車場",
+            "address": "中京区六角通柳馬場東入る大黒町81番地",
+            "coordinates": {
+                "latitude": 35.0072569516373,
+                "longitude": 135.764992424284
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極 自転車 月2800円（障害者等・学生2500円） 原付・小型 月4700円 自動二輪 月6200円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:57",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "T-park桜之町駐輪場",
+            "address": "中京区桜之町414",
+            "coordinates": {
+                "latitude": 35.0081065029028,
+                "longitude": 135.768329536525
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:58",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "T-park 桜之町２駐輪場",
+            "address": "中京区桜之町414",
+            "coordinates": {
+                "latitude": 35.0081065029028,
+                "longitude": 135.76820514821
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "【バイク】1日300円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:59",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "エコステーション21 二条駅まちかど東駐輪場",
+            "address": "中京区西ノ京栂尾町",
+            "coordinates": {
+                "latitude": 35.0107397402413,
+                "longitude": 135.742093170561
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "6Ｈ150円，以降6Ｈ毎に100円，",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:6",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "北大路駅東駐車場",
+            "address": "北区小山上総町",
+            "coordinates": {
+                "latitude": 35.0450414481262,
+                "longitude": 135.758874157676
+            },
+            "hours_text": "5:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:60",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "エコステーション21 二条駅まちかど西駐輪場",
+            "address": "中京区西ノ京栂尾町",
+            "coordinates": {
+                "latitude": 35.0108096141597,
+                "longitude": 135.740801250984
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "6Ｈ毎100円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:61",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都市二条駅南自転車駐車場",
+            "address": "中京区西ノ京栂尾町2番地",
+            "coordinates": {
+                "latitude": 35.0098082019407,
+                "longitude": 135.741687819016
+            },
+            "hours_text": "5:00〜1:00",
+            "fee_text": "月極 月2,800円（障害者等・学生月2500円）",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:62",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都三条会商店街第一パーキング",
+            "address": "中京区壬生馬場町14－7",
+            "coordinates": {
+                "latitude": 35.0084646940499,
+                "longitude": 135.744565549046
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ 【自転車】3000円/月【原付】4300円/月【自動二輪（中型）】5400円/月【自動二輪（大型）6500円/月 ※税抜料金のため，別途消費税が必要となります。",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:63",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "二条城駐車場",
+            "address": "中京区二条通堀川西入る二条城町541番地",
+            "coordinates": {
+                "latitude": 35.0131664947318,
+                "longitude": 135.751411536884
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "【バイク】1日200円",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:64",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都市西大路御池駅自転車等駐車場",
+            "address": "中京区西ノ京下合町38番地の4",
+            "coordinates": {
+                "latitude": 35.0102139672283,
+                "longitude": 135.732307820676
+            },
+            "hours_text": "5:00〜1:00",
+            "fee_text": "月極 月2,800円（障害者等・学生月2500円），原付：月4700円",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:65",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都市太秦天神川駅自転車等駐車場",
+            "address": "右京区太秦下刑部町9番地の2",
+            "coordinates": {
+                "latitude": 35.0106910226913,
+                "longitude": 135.715309766399
+            },
+            "hours_text": "5:00〜1:00",
+            "fee_text": "月極 月2,800円（障害者等・学生月2500円），原付：月4700円",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:66",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "丹波口駅駐輪場",
+            "address": "下京区中堂寺北町",
+            "coordinates": {
+                "latitude": 34.9963936883381,
+                "longitude": 135.742237975356
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "12Ｈ100円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:67",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都市円町駅自転車等駐車場",
+            "address": "中京区西ノ京南円町42番地の1",
+            "coordinates": {
+                "latitude": 35.0181271448197,
+                "longitude": 135.730764122011
+            },
+            "hours_text": "5:00〜1:00",
+            "fee_text": "月極 月2,800円（障害者等・学生月2500円），原付：月4700円",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:68",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "円町駅西自転車駐車場",
+            "address": "中京区西ノ京円町42番地の1",
+            "coordinates": {
+                "latitude": 35.0182184149826,
+                "longitude": 135.73013260005
+            },
+            "hours_text": "5:00〜1:00",
+            "fee_text": "月極 月2,800円（障害者等・学生月2500円），原付：月4700円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:69",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都市花園駅自転車等駐車場",
+            "address": "右京区花園寺ノ内町5番地",
+            "coordinates": {
+                "latitude": 35.0185175775804,
+                "longitude": 135.717434055525
+            },
+            "hours_text": "5:00〜1:00",
+            "fee_text": "月極 月2,800円（障害者等・学生月2500円），原付：月4700円",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:7",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "北大路東月極駐輪場",
+            "address": "北区小山上総町5番2",
+            "coordinates": {
+                "latitude": 35.0443044274173,
+                "longitude": 135.758884341249
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ 自転車 月3500円，原付 月6000円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:70",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都市太秦自転車等駐車場",
+            "address": "右京区太秦上ノ段町19番地の2",
+            "coordinates": {
+                "latitude": 35.0171791754535,
+                "longitude": 135.700811255654
+            },
+            "hours_text": "5:00〜1:00",
+            "fee_text": "月極 月2,800円（障害者等・学生月2500円），原付：月4700円",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:71",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "トロッコ嵯峨駅駐輪場",
+            "address": "右京区嵯峨天竜寺車道町",
+            "coordinates": {
+                "latitude": 35.018410283267,
+                "longitude": 135.680021223756
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "料金前払で退出自由",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:72",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "JR嵯峨嵐山南駐輪場",
+            "address": "右京区嵯峨天竜寺車道町",
+            "coordinates": {
+                "latitude": 35.0185503232195,
+                "longitude": 135.681631647293
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:73",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都市嵯峨嵐山駅自転車駐車場",
+            "address": "右京区嵯峨天龍寺広道町20番地の7",
+            "coordinates": {
+                "latitude": 35.018943269865,
+                "longitude": 135.681623990763
+            },
+            "hours_text": "5:00〜1:00",
+            "fee_text": "月極 月2,800円（障害者等・学生月2500円）",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:74",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都市嵐山観光駐車場",
+            "address": "右京区嵯峨天竜寺造路町31番地の1",
+            "coordinates": {
+                "latitude": 35.0138473577906,
+                "longitude": 135.679957419337
+            },
+            "hours_text": "08:00:00〜17:00:00",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:75",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都駅ビル東駐輪場",
+            "address": "下京区東塩小路向畑町",
+            "coordinates": {
+                "latitude": 34.9857559056658,
+                "longitude": 135.76161704233
+            },
+            "hours_text": "6:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:76",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "コンセプト ライダーパーク",
+            "address": "下京区南不動堂町",
+            "coordinates": {
+                "latitude": 34.9868430475584,
+                "longitude": 135.75375606381
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "自転車・原付バイク・大型バイクの選別なし1Ｈ100円 入庫後24Ｈ最大400円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:77",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "わかば自転車駐輪場",
+            "address": "南区唐橋平垣町",
+            "coordinates": {
+                "latitude": 34.9808070040999,
+                "longitude": 135.732888359173
+            },
+            "hours_text": "6:00〜22:00:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:78",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都市西大路駅北自転車駐車場",
+            "address": "南区吉祥院西ノ庄門口町29番地",
+            "coordinates": {
+                "latitude": 34.9817774314896,
+                "longitude": 135.73215190385
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ 月2,800円（障害者等・学生月2500円）",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:79",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "西大路駅自転車駐車場",
+            "address": "南区唐橋西平垣町7番地の3",
+            "coordinates": {
+                "latitude": 34.9802222538379,
+                "longitude": 135.732087369105
+            },
+            "hours_text": "4:30〜01:30:00",
+            "fee_text": "月極 自転車 月2800円（学生2500円） 原付 月4700円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:8",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "鞍馬口ポート",
+            "address": "上京区烏丸通鞍馬口下ル東入ル上御霊中町",
+            "coordinates": {
+                "latitude": 35.0371638251002,
+                "longitude": 135.759783559916
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:80",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都市桂川駅東自転車等駐車場",
+            "address": "南区久世上久世町110番地の3",
+            "coordinates": {
+                "latitude": 34.9647088681414,
+                "longitude": 135.710720949631
+            },
+            "hours_text": "4:30〜01:30:00",
+            "fee_text": "月極 月2,800円（障害者等・学生月2500円）",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:81",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都市桂川駅西自転車等駐車場",
+            "address": "南区久世高田町126番地",
+            "coordinates": {
+                "latitude": 34.9645581199596,
+                "longitude": 135.709013025452
+            },
+            "hours_text": "4:30〜01:30:00",
+            "fee_text": "月極 月2,800円（障害者等・学生月2500円）",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:82",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "ｴｺｽﾃｰｼｮﾝ21東福寺駐輪場",
+            "address": "東山区本町",
+            "coordinates": {
+                "latitude": 34.9806929437306,
+                "longitude": 135.770267289269
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:83",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "JR藤森駅自転車駐輪場",
+            "address": "伏見区深草大亀谷大山町",
+            "coordinates": {
+                "latitude": 34.9480708053677,
+                "longitude": 135.775585175345
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極 月2,700円（障害者等・学生月2500円）",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:84",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "桃山駅自転車駐輪場",
+            "address": "伏見区桃山町鍋島",
+            "coordinates": {
+                "latitude": 34.9327260811279,
+                "longitude": 135.770897231176
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:85",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "船頭町屋内駐輪場",
+            "address": "下京区西木屋町四条下る船頭町",
+            "coordinates": {
+                "latitude": 35.002481,
+                "longitude": 135.770025
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:86",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "先斗町バイク駐車場",
+            "address": "中京区樵木町195番地の4",
+            "coordinates": {
+                "latitude": 35.0063570615475,
+                "longitude": 135.770595199733
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極 原付・小型 月4700円 自動二輪 月6200円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:87",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "先斗町自転車駐車場",
+            "address": "中京区備前島町310番地の2",
+            "coordinates": {
+                "latitude": 35.0053161258653,
+                "longitude": 135.770443481031
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "6Hまで150円，以降6H毎50円加算 月極 月2800円（障害者等・学生2500円）",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:88",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "新京極公園自転車駐車場",
+            "address": "中京区裏寺町538－9",
+            "coordinates": {
+                "latitude": 35.0048951626837,
+                "longitude": 135.767829032386
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ 月2600円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:89",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "イージー自転車パーク河原町",
+            "address": "中京区裏寺町584番地",
+            "coordinates": {
+                "latitude": 35.0067521303216,
+                "longitude": 135.768210017879
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "平日8Ｈ100円，ただし24Ｈ最大200円，土日祝8Ｈ150円，ただし24Ｈ300円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:9",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "鞍馬口駐輪場",
+            "address": "北区鞍馬口通室町東入る小山町",
+            "coordinates": {
+                "latitude": 35.0378051302079,
+                "longitude": 135.758606443729
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "月極のみ",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:90",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "SOZO+（ソゾクロス）駐輪場",
+            "address": "中京区柳馬場通蛸薬師下る十文字町437",
+            "coordinates": {
+                "latitude": 35.0059436548943,
+                "longitude": 135.764029198022
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:91",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "フルーツ自転車パーク四条河原町",
+            "address": "中京区新京極通四条上る中之町576番地",
+            "coordinates": {
+                "latitude": 35.0047033631129,
+                "longitude": 135.768380320609
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "8Ｈまで150円，8Ｈ以降24Ｈまで300円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:92",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "フルーツ自転車パーク四条麩屋町",
+            "address": "下京区麩屋町通四条下る八文字町345番地1",
+            "coordinates": {
+                "latitude": 35.0028805581193,
+                "longitude": 135.765535853659
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "平日8Ｈまで100円，24Ｈ毎最大150円，土日祝6Ｈ100円，24Ｈ毎最大200円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:93",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "ｴｺｽﾃｰｼｮﾝ21綾小路御幸町",
+            "address": "下京区綾小路御幸町西入ル足袋屋町",
+            "coordinates": {
+                "latitude": 35.0025524673921,
+                "longitude": 135.76589347698
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "【自転車】3Ｈ毎100円，【原付】3Ｈ毎150円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:94",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "GSパーク 俵屋町",
+            "address": "下京区俵屋町",
+            "coordinates": {
+                "latitude": 35.0023561982031,
+                "longitude": 135.765621683256
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "【原付】【バイク】12Ｈ毎300円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:95",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "七之舟入自転車駐車場",
+            "address": "中京区備前島町",
+            "coordinates": {
+                "latitude": 35.0062668462559,
+                "longitude": 135.770431716932
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "6Ｈまで150円，以降6Ｈ毎50円加算，",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:96",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "出町柳駐輪場",
+            "address": "左京区田中上柳町",
+            "coordinates": {
+                "latitude": 35.0303923607394,
+                "longitude": 135.77346700165
+            },
+            "hours_text": "0:00〜0:00",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:97",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "柳月堂出町柳駐輪場（一時利用専用）",
+            "address": "左京区田中下柳町",
+            "coordinates": {
+                "latitude": 35.0302054204368,
+                "longitude": 135.773634729718
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "6Ｈ毎100円",
+            "note": "民営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:98",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "京都市出町駐車場",
+            "address": "上京区河原町通今出川上る青龍町",
+            "coordinates": {
+                "latitude": 35.0303236888412,
+                "longitude": 135.770429259978
+            },
+            "hours_text": "04:30:00〜1900-01-01 01:00:00",
+            "fee_text": "【一時利用】＜自動二輪・原付＞昼間：（4時30分～21時）1回30分までごとに60円。上限500円。 夜間：（21時～翌4時30分）500円。 【月極】＜自転車＞ 月2,820円（障害者等・学生月2610円），＜原付＞ 5,760円，＜自動二輪＞ 9,420円",
+            "note": "公営"
+        },
+        {
+            "id": "kyoto-city-bicycle-parking:99",
+            "source_id": "kyoto-city-bicycle-parking",
+            "category": "bicycle_parking",
+            "name": "出町柳まちかど駐輪場",
+            "address": "左京区田中下柳町",
+            "coordinates": {
+                "latitude": 35.0301062274495,
+                "longitude": 135.772842680509
+            },
+            "hours_text": "0:00〜0:00",
+            "fee_text": "3時間まで100円，以降3時間毎50円加算，12時間超以降12時間毎50円",
+            "note": "民営"
+        }
+    ]
+}

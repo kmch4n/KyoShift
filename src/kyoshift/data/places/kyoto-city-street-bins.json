@@ -1,0 +1,2236 @@
+{
+    "source": {
+        "id": "kyoto-city-street-bins",
+        "title": "街頭ごみ容器一覧",
+        "publisher": "京都市",
+        "url": "https://data.city.kyoto.lg.jp/dataset/00693/",
+        "license_name": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "updated_on": "2026-07-06",
+        "retrieved_at": "2026-12-23T13:50:30Z",
+        "attribution": "京都市オープンデータ『街頭ごみ容器一覧』を利用",
+        "changes": "必要な項目を抜き出し、共通の形式に変換しています。"
+    },
+    "original_sha256": [
+        "47abf9db7ff151b8844bb3fd97735d0464aa0a5a88aefcd4c8283936c7485584"
+    ],
+    "places": [
+        {
+            "id": "kyoto-city-street-bins:044e341584ad",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "西京区大原野南春日町",
+            "coordinates": {
+                "latitude": 34.9572295406694,
+                "longitude": 135.658029616926
+            },
+            "note": "大原野、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:06698cf72906",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区浄土寺石橋町",
+            "coordinates": {
+                "latitude": 35.0266997060847,
+                "longitude": 135.795448864297
+            },
+            "note": "銀閣寺・哲学の道、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:0a89966839be",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区鹿ケ谷法然院町",
+            "coordinates": {
+                "latitude": 35.0222320660307,
+                "longitude": 135.794601286173
+            },
+            "note": "銀閣寺・哲学の道、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:0ba777864473",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "伏見区竹田鳥羽殿町",
+            "coordinates": {
+                "latitude": 34.9462821930021,
+                "longitude": 135.751533056407
+            },
+            "note": "油小路、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:0c9a6874e39c",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "南区九条町",
+            "coordinates": {
+                "latitude": 34.9814503552803,
+                "longitude": 135.749187491166
+            },
+            "note": "東寺、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:0cc264e80a9d",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区浄土寺石橋町",
+            "coordinates": {
+                "latitude": 35.0275078441115,
+                "longitude": 135.793178938173
+            },
+            "note": "銀閣寺・哲学の道、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:0e034b36b05c",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "東山区茶屋町",
+            "coordinates": {
+                "latitude": 34.9892156587816,
+                "longitude": 135.772026486005
+            },
+            "note": "豊国神社・三十三間堂、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:0eb16cfc6945",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区嵯峨小倉山田淵山町",
+            "coordinates": {
+                "latitude": 35.0164640613003,
+                "longitude": 135.670344745055
+            },
+            "note": "嵯峨野、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:143f93329110",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "伏見区竹田田中宮町",
+            "coordinates": {
+                "latitude": 34.9498638560769,
+                "longitude": 135.752209461647
+            },
+            "note": "油小路、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:1459017e6e63",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区大原草生町",
+            "coordinates": {
+                "latitude": 35.1235027029007,
+                "longitude": 135.82120696101
+            },
+            "note": "大原、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:1566cdf21a9a",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区梅ヶ畑西ノ畑町",
+            "coordinates": {
+                "latitude": 35.0562949515452,
+                "longitude": 135.673850794025
+            },
+            "note": "高雄・栂尾、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:15887e4c008e",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区嵯峨鳥居本深谷町",
+            "coordinates": {
+                "latitude": 35.0313048802437,
+                "longitude": 135.66159700419
+            },
+            "note": "保津峡・清滝、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:1880450464da",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "東山区三十三間堂廻り",
+            "coordinates": {
+                "latitude": 34.9890816156545,
+                "longitude": 135.771683163252
+            },
+            "note": "豊国神社・三十三間堂、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:19929a14f0b9",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "西京区松室地家町",
+            "coordinates": {
+                "latitude": 34.9922230775811,
+                "longitude": 135.686187748296
+            },
+            "note": "松尾、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:1ab1cd39f95f",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区嵯峨広沢町",
+            "coordinates": {
+                "latitude": 35.02548566938,
+                "longitude": 135.692344749168
+            },
+            "note": "嵯峨野、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:1c1c059bf8dd",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区嵯峨釈迦堂門前裏柳町",
+            "coordinates": {
+                "latitude": 35.0202158108793,
+                "longitude": 135.672308334029
+            },
+            "note": "嵯峨野、竹籠型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:2216f903db26",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区嵯峨天龍寺芒ノ馬場町",
+            "coordinates": {
+                "latitude": 35.0163738454087,
+                "longitude": 135.676941429672
+            },
+            "note": "嵐山、圧縮型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:27772845dd2f",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "伏見区竹田中内畑町",
+            "coordinates": {
+                "latitude": 34.953344472831,
+                "longitude": 135.752303626955
+            },
+            "note": "油小路、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:27da19c261a2",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "東山区法院前側町",
+            "coordinates": {
+                "latitude": 34.990211122865,
+                "longitude": 135.774514992116
+            },
+            "note": "豊国神社・三十三間堂、圧縮型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:2802d9c8845c",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "東山区清水二丁目",
+            "coordinates": {
+                "latitude": 34.9958221301255,
+                "longitude": 135.779443586975
+            },
+            "note": "粟田口・清水・古川町、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:2b050f1a63b4",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区嵯峨鳥居本仙翁町",
+            "coordinates": {
+                "latitude": 35.0271540147967,
+                "longitude": 135.664985221217
+            },
+            "note": "保津峡・清滝、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:2f3a5081f9da",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区嵯峨小倉山町",
+            "coordinates": {
+                "latitude": 35.0196289625006,
+                "longitude": 135.669835567893
+            },
+            "note": "嵯峨野、竹籠型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:2fad5f2a195d",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区北白川東久保田町",
+            "coordinates": {
+                "latitude": 35.0272859362019,
+                "longitude": 135.791438997371
+            },
+            "note": "吉田山・黒谷（錦林）、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:31baa1085df5",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区嵯峨釣殿町",
+            "coordinates": {
+                "latitude": 35.0257899586485,
+                "longitude": 135.688131635297
+            },
+            "note": "嵯峨野、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:33ccfeccc203",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区御室大内",
+            "coordinates": {
+                "latitude": 35.0284002371357,
+                "longitude": 135.71603627417
+            },
+            "note": "金閣寺・仁和寺、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:33dda5a1c561",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "伏見区中島鳥羽離宮町",
+            "coordinates": {
+                "latitude": 34.9504928756626,
+                "longitude": 135.746366677122
+            },
+            "note": "下鳥羽城南宮、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:387863bd4340",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区大原大長瀬町",
+            "coordinates": {
+                "latitude": 35.1168686595943,
+                "longitude": 135.829604973944
+            },
+            "note": "大原、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:3882cd9a1d45",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区上高野上荒蒔町",
+            "coordinates": {
+                "latitude": 35.0582287016706,
+                "longitude": 135.791954764684
+            },
+            "note": "宝ヶ池、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:39a3d2e4e346",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区大原草生町",
+            "coordinates": {
+                "latitude": 35.1184383181454,
+                "longitude": 135.825835112843
+            },
+            "note": "大原、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:39fef007da98",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区大原来迎院町",
+            "coordinates": {
+                "latitude": 35.1188755692434,
+                "longitude": 135.833482487098
+            },
+            "note": "大原、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:3b166aaf68f4",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区嵯峨野々宮町",
+            "coordinates": {
+                "latitude": 35.0176245263279,
+                "longitude": 135.6713229926
+            },
+            "note": "嵯峨野、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:3b1dcaa22591",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "西京区嵐山元録山町",
+            "coordinates": {
+                "latitude": 35.0117516807493,
+                "longitude": 135.676450855524
+            },
+            "note": "嵐山、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:3b234cf132e9",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区嵯峨水尾鳩ケ巣",
+            "coordinates": {
+                "latitude": 35.0306849625464,
+                "longitude": 135.649955621256
+            },
+            "note": "保津峡・清滝、原野型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:3deaf8319a8f",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区上高野東山",
+            "coordinates": {
+                "latitude": 35.0666589722982,
+                "longitude": 135.808384789424
+            },
+            "note": "八瀬、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:452b5ab0b48b",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区上高野東山",
+            "coordinates": {
+                "latitude": 35.0668763112238,
+                "longitude": 135.808390153841
+            },
+            "note": "八瀬、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:45cf088ad144",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区嵯峨二尊院門前長神町",
+            "coordinates": {
+                "latitude": 35.0222888510751,
+                "longitude": 135.669580949599
+            },
+            "note": "嵯峨野、竹籠型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:461b080318f9",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区北白川上終町",
+            "coordinates": {
+                "latitude": 35.037151831817,
+                "longitude": 135.791793462999
+            },
+            "note": "修学院・一条寺、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:4ba84d48db5b",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区御室小松野町",
+            "coordinates": {
+                "latitude": 35.0280167772155,
+                "longitude": 135.714135009095
+            },
+            "note": "金閣寺・仁和寺、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:4bbe575ad900",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区若王子町",
+            "coordinates": {
+                "latitude": 35.0161538754583,
+                "longitude": 135.795910897052
+            },
+            "note": "銀閣寺・哲学の道、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:4c71939e2a50",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "北区衣笠御所ノ内町",
+            "coordinates": {
+                "latitude": 35.0394105439875,
+                "longitude": 135.733356250777
+            },
+            "note": "金閣寺・仁和寺、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:4d0c8a70a044",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "南区九条町",
+            "coordinates": {
+                "latitude": 34.9801780314625,
+                "longitude": 135.749179686788
+            },
+            "note": "東寺、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:4f511d51c9b8",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区嵯峨天龍寺芒ノ馬場町",
+            "coordinates": {
+                "latitude": 35.0148270947563,
+                "longitude": 135.677429784993
+            },
+            "note": "嵐山、圧縮型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:4f70b0ca2c7e",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区御室大内",
+            "coordinates": {
+                "latitude": 35.0283163115445,
+                "longitude": 135.716038997709
+            },
+            "note": "金閣寺・仁和寺、筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:50f648a744ee",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "東山区辰巳町",
+            "coordinates": {
+                "latitude": 34.9980829803701,
+                "longitude": 135.777168268604
+            },
+            "note": "粟田口・清水・古川町、圧縮型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:54212468d363",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "西京区大原野南春日町",
+            "coordinates": {
+                "latitude": 34.9584896198777,
+                "longitude": 135.654770623692
+            },
+            "note": "大原野、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:54b6b95388a3",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区嵯峨小倉山山本町",
+            "coordinates": {
+                "latitude": 35.0186534818933,
+                "longitude": 135.670033453138
+            },
+            "note": "嵯峨野、竹籠型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:552b6d3834db",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区嵯峨天龍寺芒ノ馬場町",
+            "coordinates": {
+                "latitude": 35.0154235071646,
+                "longitude": 135.67723934815
+            },
+            "note": "嵐山、圧縮型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:560ceeccced9",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区嵯峨小倉山緋明神町",
+            "coordinates": {
+                "latitude": 35.0202696710559,
+                "longitude": 135.670525032389
+            },
+            "note": "嵯峨野、竹籠型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:5635e0e043a0",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区梅ケ畑引地町",
+            "coordinates": {
+                "latitude": 35.0579962110933,
+                "longitude": 135.677450880522
+            },
+            "note": "高雄・栂尾、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:574bbd64f40a",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "東山区中之町",
+            "coordinates": {
+                "latitude": 35.0039290589259,
+                "longitude": 135.772569998382
+            },
+            "note": "河原町・木屋町・四条、圧縮型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:576edb97e040",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "北区衣笠街道町",
+            "coordinates": {
+                "latitude": 35.0386016197801,
+                "longitude": 135.733333296628
+            },
+            "note": "金閣寺・仁和寺、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:57f7fc117794",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区浄土寺上南田町",
+            "coordinates": {
+                "latitude": 35.0251072861728,
+                "longitude": 135.796199882802
+            },
+            "note": "銀閣寺・哲学の道、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:594db2132495",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "伏見区下鳥羽東芹川町",
+            "coordinates": {
+                "latitude": 34.9404217557939,
+                "longitude": 135.751240052096
+            },
+            "note": "油小路、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:5c6e0f657cb6",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区永観堂町",
+            "coordinates": {
+                "latitude": 35.0147457766119,
+                "longitude": 135.79375305986
+            },
+            "note": "銀閣寺・哲学の道、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:5d5b6707f87e",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区嵯峨二尊院門前往生院町",
+            "coordinates": {
+                "latitude": 35.0233423685858,
+                "longitude": 135.667688155859
+            },
+            "note": "嵯峨野、竹籠型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:60bd4083ac46",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区鹿ケ谷上宮ノ前町",
+            "coordinates": {
+                "latitude": 35.0189734341545,
+                "longitude": 135.794444377071
+            },
+            "note": "銀閣寺・哲学の道、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:60df854d241c",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "北区雲ケ畑中津川町",
+            "coordinates": {
+                "latitude": 35.1112230465533,
+                "longitude": 135.72397748818
+            },
+            "note": "雲ケ畑・賀茂川上流、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:65ddaa185fdc",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "北区雲ケ畑中畑町",
+            "coordinates": {
+                "latitude": 35.1131605733159,
+                "longitude": 135.721983665554
+            },
+            "note": "雲ケ畑・賀茂川上流、原野型",
+            "features": {
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:66545fbd5ffa",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "北区雲ケ畑出谷町",
+            "coordinates": {
+                "latitude": 35.1245225633146,
+                "longitude": 135.71585921193
+            },
+            "note": "雲ケ畑・賀茂川上流、原野型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:66634eae88c6",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区浄土寺石橋町",
+            "coordinates": {
+                "latitude": 35.027634469647,
+                "longitude": 135.792654603178
+            },
+            "note": "銀閣寺・哲学の道、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:67000ef8dbdc",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区浄土寺東田町",
+            "coordinates": {
+                "latitude": 35.0278146691493,
+                "longitude": 135.791837519534
+            },
+            "note": "吉田山・黒谷（錦林）、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:6a2bb3c9fb8c",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "東山区祇園町北側",
+            "coordinates": {
+                "latitude": 35.0039069886162,
+                "longitude": 135.775315963714
+            },
+            "note": "河原町・木屋町・四条、圧縮型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:6a4aaf7f91f4",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区浄土寺下南田町",
+            "coordinates": {
+                "latitude": 35.0238860438379,
+                "longitude": 135.796355450919
+            },
+            "note": "銀閣寺・哲学の道、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:6cb08a1980dd",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区嵯峨小倉山田淵山町",
+            "coordinates": {
+                "latitude": 35.0174598323349,
+                "longitude": 135.670364812293
+            },
+            "note": "嵯峨野、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:706a72864bf3",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区嵯峨小倉山緋明神町",
+            "coordinates": {
+                "latitude": 35.0208665219727,
+                "longitude": 135.670176528008
+            },
+            "note": "嵯峨野、竹籠型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:70c82ae02978",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区嵯峨二尊院門前往生院町",
+            "coordinates": {
+                "latitude": 35.0232589011629,
+                "longitude": 135.668632293461
+            },
+            "note": "嵯峨野、竹籠型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:7112c43ea249",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区御室大内",
+            "coordinates": {
+                "latitude": 35.0280986347665,
+                "longitude": 135.713622966536
+            },
+            "note": "金閣寺・仁和寺、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:726da7975d66",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "東山区法院前側町",
+            "coordinates": {
+                "latitude": 34.9895995202561,
+                "longitude": 135.774901917547
+            },
+            "note": "豊国神社・三十三間堂、圧縮型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:72d5054c7d19",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "西京区松室地家町",
+            "coordinates": {
+                "latitude": 34.9932600841866,
+                "longitude": 135.685595550044
+            },
+            "note": "松尾、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:73b9b8c8e833",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区嵯峨清滝深谷町",
+            "coordinates": {
+                "latitude": 35.0362847164464,
+                "longitude": 135.658609467491
+            },
+            "note": "保津峡・清滝、原野型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:7440ad068dc1",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "東山区桝屋町",
+            "coordinates": {
+                "latitude": 34.9992466635416,
+                "longitude": 135.780177333487
+            },
+            "note": "粟田口・清水・古川町、竹籠型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:7490946ea4fb",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区浄土寺下南田町",
+            "coordinates": {
+                "latitude": 35.0231304459038,
+                "longitude": 135.795880699901
+            },
+            "note": "銀閣寺・哲学の道、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:74eef31b2a0e",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区浄土寺石橋町",
+            "coordinates": {
+                "latitude": 35.027342811913,
+                "longitude": 135.79399361317
+            },
+            "note": "銀閣寺・哲学の道、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:75a9686c7d18",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区浄土寺石橋町",
+            "coordinates": {
+                "latitude": 35.0269808473358,
+                "longitude": 135.795285249556
+            },
+            "note": "銀閣寺・哲学の道、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:75c4bdbb8b9a",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区大原来迎院町",
+            "coordinates": {
+                "latitude": 35.1196641707119,
+                "longitude": 135.829213340142
+            },
+            "note": "大原、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:76375fe82e7c",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "東山区桝屋町",
+            "coordinates": {
+                "latitude": 34.9987609750284,
+                "longitude": 135.780844905125
+            },
+            "note": "粟田口・清水・古川町、竹籠型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:7836ac8dd11b",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "上京区奈良物町",
+            "coordinates": {
+                "latitude": 35.0231814661083,
+                "longitude": 135.751677743125
+            },
+            "note": "堀川上長者町、圧縮型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:7a935f5ea1a3",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区龍安寺御陵ノ下町",
+            "coordinates": {
+                "latitude": 35.0330801253112,
+                "longitude": 135.721046851003
+            },
+            "note": "金閣寺・仁和寺、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:7ccba7db3e64",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区嵯峨広沢町",
+            "coordinates": {
+                "latitude": 35.0252660745172,
+                "longitude": 135.690229716919
+            },
+            "note": "嵯峨野、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:812efa5b842f",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "東山区遊行前町",
+            "coordinates": {
+                "latitude": 34.9964573120363,
+                "longitude": 135.776812416097
+            },
+            "note": "粟田口・清水・古川町、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:82b870c6b80b",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "西京区大原野南春日町",
+            "coordinates": {
+                "latitude": 34.9567991125021,
+                "longitude": 135.659070824025
+            },
+            "note": "大原野、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:82d5e1f5f47e",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区梅ケ畑殿畑町",
+            "coordinates": {
+                "latitude": 35.0564793550623,
+                "longitude": 135.676531268679
+            },
+            "note": "高雄・栂尾、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:84bff749d5c8",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "東山区祇園町北側",
+            "coordinates": {
+                "latitude": 35.003910191844,
+                "longitude": 135.774475874128
+            },
+            "note": "河原町・木屋町・四条、圧縮型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:84f81248c24e",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区嵯峨釈迦堂藤ノ木町",
+            "coordinates": {
+                "latitude": 35.0228809920223,
+                "longitude": 135.673742754665
+            },
+            "note": "嵯峨野、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:9098552fada6",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区嵯峨清滝深谷町",
+            "coordinates": {
+                "latitude": 35.0322884908774,
+                "longitude": 135.650847402199
+            },
+            "note": "保津峡・清滝、原野型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:932924891f3b",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "伏見区治部町",
+            "coordinates": {
+                "latitude": 34.93973629712,
+                "longitude": 135.751578010419
+            },
+            "note": "油小路、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:93c36769dd24",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区嵯峨小倉山緋明神町",
+            "coordinates": {
+                "latitude": 35.0197702161037,
+                "longitude": 135.670712402823
+            },
+            "note": "嵯峨野、竹籠型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:950ce1dec193",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区龍安寺御陵ノ下町",
+            "coordinates": {
+                "latitude": 35.0324427647648,
+                "longitude": 135.719717311116
+            },
+            "note": "金閣寺・仁和寺、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:95fbd9a48e51",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区嵯峨二尊院門前長神町",
+            "coordinates": {
+                "latitude": 35.0211701769543,
+                "longitude": 135.670005152397
+            },
+            "note": "嵯峨野、竹籠型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:961cadc2b23b",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区嵯峨広沢町",
+            "coordinates": {
+                "latitude": 35.0268748353056,
+                "longitude": 135.688086250995
+            },
+            "note": "嵯峨野、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:983986abf4d3",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区嵯峨二尊院門前長神町",
+            "coordinates": {
+                "latitude": 35.0217449749842,
+                "longitude": 135.669784680856
+            },
+            "note": "嵯峨野、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:9a006e63ac52",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区南禅寺北ノ坊町",
+            "coordinates": {
+                "latitude": 35.0171555659676,
+                "longitude": 135.79600209217
+            },
+            "note": "銀閣寺・哲学の道、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:9a70b4a8a96f",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区浄土寺西田町",
+            "coordinates": {
+                "latitude": 35.0268422613798,
+                "longitude": 135.791731358138
+            },
+            "note": "吉田山・黒谷（錦林）、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:9d0639a7290b",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区嵯峨天龍寺芒ノ馬場町",
+            "coordinates": {
+                "latitude": 35.0135069125655,
+                "longitude": 135.674137736154
+            },
+            "note": "嵐山、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:a34dde3723a8",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区鹿ケ谷上宮ノ前町",
+            "coordinates": {
+                "latitude": 35.019467673828,
+                "longitude": 135.794093007704
+            },
+            "note": "銀閣寺・哲学の道、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:a3d74070027f",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区鹿ケ谷御所ノ段町",
+            "coordinates": {
+                "latitude": 35.0223542621129,
+                "longitude": 135.796648262327
+            },
+            "note": "銀閣寺・哲学の道、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:a61d5c23f3b9",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区大原来迎院町",
+            "coordinates": {
+                "latitude": 35.1186744266263,
+                "longitude": 135.83344543566
+            },
+            "note": "大原、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:a68196bc4f15",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区鹿ケ谷法然院町",
+            "coordinates": {
+                "latitude": 35.0225615463394,
+                "longitude": 135.795059943918
+            },
+            "note": "銀閣寺・哲学の道、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:a838b68f87ed",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区北嵯峨山王町",
+            "coordinates": {
+                "latitude": 35.0319253839796,
+                "longitude": 135.678554146433
+            },
+            "note": "嵯峨野、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:abe94a751633",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区嵯峨清滝深谷町",
+            "coordinates": {
+                "latitude": 35.0396966553668,
+                "longitude": 135.658259383816
+            },
+            "note": "保津峡・清滝、原野型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:ac23fd0c2e17",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区鹿ケ谷宮ノ前町",
+            "coordinates": {
+                "latitude": 35.018241953955,
+                "longitude": 135.795037145245
+            },
+            "note": "銀閣寺・哲学の道、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:b13f213a38eb",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "伏見区竹田向代町",
+            "coordinates": {
+                "latitude": 34.9656143452071,
+                "longitude": 135.753278178887
+            },
+            "note": "新油小路、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:b43124bb9a37",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区嵯峨天龍寺立石町",
+            "coordinates": {
+                "latitude": 35.0174370510888,
+                "longitude": 135.674500496699
+            },
+            "note": "嵯峨野、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:b49bcc29d830",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区嵯峨水尾鳩ケ巣",
+            "coordinates": {
+                "latitude": 35.0233940670935,
+                "longitude": 135.639006416326
+            },
+            "note": "保津峡・清滝、原野型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:b69f10e2d0b2",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区大原草生町",
+            "coordinates": {
+                "latitude": 35.1198500487176,
+                "longitude": 135.827055417738
+            },
+            "note": "大原、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:b7a7dd692df6",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "東山区泉涌寺山内町",
+            "coordinates": {
+                "latitude": 34.9795918730629,
+                "longitude": 135.77911468622
+            },
+            "note": "泉涌寺・東福寺、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:b7eb0e087736",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区大原来迎院町",
+            "coordinates": {
+                "latitude": 35.1183750533385,
+                "longitude": 135.829442670567
+            },
+            "note": "大原、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:b814c4f3d47b",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "西京区大原野南春日町",
+            "coordinates": {
+                "latitude": 34.9583480393962,
+                "longitude": 135.655187572204
+            },
+            "note": "大原野、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:b8565ee3c604",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区下鴨半木町",
+            "coordinates": {
+                "latitude": 35.0511793173525,
+                "longitude": 135.765255905034
+            },
+            "note": "植物園、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:b966a89e51a9",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "東山区遊行前町",
+            "coordinates": {
+                "latitude": 34.9950685375205,
+                "longitude": 135.776355867403
+            },
+            "note": "粟田口・清水・古川町、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:b9dd60015d48",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区嵯峨天龍寺立石町",
+            "coordinates": {
+                "latitude": 35.0176103347449,
+                "longitude": 135.67441078909
+            },
+            "note": "嵯峨野、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:bcc88af66fca",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "西京区大原野南春日町",
+            "coordinates": {
+                "latitude": 34.9580650228256,
+                "longitude": 135.656266268819
+            },
+            "note": "大原野、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:bccf756c369c",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "東山区今熊野北日吉町",
+            "coordinates": {
+                "latitude": 34.9890768490203,
+                "longitude": 135.779027682782
+            },
+            "note": "豊国神社・三十三間堂、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:bd24a7e213c8",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "東山区中之町",
+            "coordinates": {
+                "latitude": 35.0037510725367,
+                "longitude": 135.77241526862
+            },
+            "note": "河原町・木屋町・四条、圧縮型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:c067f260210b",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "伏見区竹田鳥羽殿町",
+            "coordinates": {
+                "latitude": 34.947514425875,
+                "longitude": 135.751617493934
+            },
+            "note": "油小路、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:c48daf2fa6fe",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "中京区恵比須町",
+            "coordinates": {
+                "latitude": 35.0089541059661,
+                "longitude": 135.768879184583
+            },
+            "note": "河原町・木屋町・四条、圧縮型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:c5b1f45ab7d3",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区嵯峨釈迦堂藤ノ木町",
+            "coordinates": {
+                "latitude": 35.0257309824291,
+                "longitude": 135.673427564058
+            },
+            "note": "嵯峨野、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:cbdd1267df52",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区嵯峨野々宮町",
+            "coordinates": {
+                "latitude": 35.0175273860094,
+                "longitude": 135.673096746049
+            },
+            "note": "嵯峨野、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:d25672307fb6",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区八瀬野瀬町",
+            "coordinates": {
+                "latitude": 35.0654203098943,
+                "longitude": 135.808451144155
+            },
+            "note": "八瀬、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:d3c7d4b9397c",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "伏見区竹田向代町",
+            "coordinates": {
+                "latitude": 34.9662675443007,
+                "longitude": 135.752873518587
+            },
+            "note": "新油小路、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:d48abbfed827",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区嵯峨天龍寺立石町",
+            "coordinates": {
+                "latitude": 35.0173513809665,
+                "longitude": 135.674540729833
+            },
+            "note": "嵯峨野、圧縮型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:d52a43fff07b",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "伏見区竹田藁屋町",
+            "coordinates": {
+                "latitude": 34.9486288490564,
+                "longitude": 135.752111850159
+            },
+            "note": "油小路、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:d83cfffc6477",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区大原草生町",
+            "coordinates": {
+                "latitude": 35.1235449338415,
+                "longitude": 135.821461100322
+            },
+            "note": "大原、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:d9bd05e2d014",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区浄土寺石橋町",
+            "coordinates": {
+                "latitude": 35.0270709002034,
+                "longitude": 135.795183325639
+            },
+            "note": "銀閣寺・哲学の道、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:db6997a3ab72",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区浄土寺石橋町",
+            "coordinates": {
+                "latitude": 35.0271829170279,
+                "longitude": 135.795051897404
+            },
+            "note": "銀閣寺・哲学の道、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:db6fbfb8c851",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "東山区祇園町南側",
+            "coordinates": {
+                "latitude": 35.0037651318806,
+                "longitude": 135.775358730556
+            },
+            "note": "河原町・木屋町・四条、圧縮型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:db872ca9393d",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "東山区祇園町南側",
+            "coordinates": {
+                "latitude": 35.003424616853,
+                "longitude": 135.777250139771
+            },
+            "note": "粟田口・清水・古川町、圧縮型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:dbc6f7f78a81",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区浄土寺石橋町",
+            "coordinates": {
+                "latitude": 35.0274548336614,
+                "longitude": 135.793463378696
+            },
+            "note": "銀閣寺・哲学の道、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:ddad266571ce",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区下鴨半木町",
+            "coordinates": {
+                "latitude": 35.0510107646923,
+                "longitude": 135.763599335454
+            },
+            "note": "植物園、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:de728932c363",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "伏見区北端町",
+            "coordinates": {
+                "latitude": 34.9456149208883,
+                "longitude": 135.751963410952
+            },
+            "note": "油小路、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:de78594c1105",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "東山区清水５丁目",
+            "coordinates": {
+                "latitude": 34.9970200835454,
+                "longitude": 135.776794100442
+            },
+            "note": "粟田口・清水・古川町、圧縮型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:de8c5d8b9dda",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区嵯峨釈迦堂門前南中院町",
+            "coordinates": {
+                "latitude": 35.0224794714866,
+                "longitude": 135.673848757802
+            },
+            "note": "嵯峨野、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:dff05091e959",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "伏見区竹田浄菩提院町",
+            "coordinates": {
+                "latitude": 34.9506772967087,
+                "longitude": 135.751770376633
+            },
+            "note": "油小路、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:e0ded2f179a6",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "伏見区深草一ノ坪町",
+            "coordinates": {
+                "latitude": 34.9678573133319,
+                "longitude": 135.770071997491
+            },
+            "note": "稲荷・深草、圧縮型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:e186f7845678",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区嵯峨天龍寺立石町",
+            "coordinates": {
+                "latitude": 35.0191237025827,
+                "longitude": 135.673436538228
+            },
+            "note": "嵯峨野、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:e19d2d140b7e",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区嵯峨釣殿町",
+            "coordinates": {
+                "latitude": 35.0279556216269,
+                "longitude": 135.688079310822
+            },
+            "note": "嵯峨野、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:e3de63859174",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "北区小山上総町",
+            "coordinates": {
+                "latitude": 35.0431487199498,
+                "longitude": 135.759225917135
+            },
+            "note": "北大路、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:e619933922f9",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "東山区桝屋町",
+            "coordinates": {
+                "latitude": 34.9982902513761,
+                "longitude": 135.780830345182
+            },
+            "note": "粟田口・清水・古川町、竹籠型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:e7e70c07b41b",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区鹿ケ谷西寺ノ前町",
+            "coordinates": {
+                "latitude": 35.0214369147285,
+                "longitude": 135.794220412565
+            },
+            "note": "銀閣寺・哲学の道、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:eb02ac601b8f",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区嵯峨小倉山緋明神町",
+            "coordinates": {
+                "latitude": 35.0206127101061,
+                "longitude": 135.671497990776
+            },
+            "note": "嵯峨野、竹籠型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:ecaf936b8435",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区大原勝林院町",
+            "coordinates": {
+                "latitude": 35.1197087022344,
+                "longitude": 135.829576907888
+            },
+            "note": "大原、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:ed0e004a25c0",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "東山区祇園町北側",
+            "coordinates": {
+                "latitude": 35.004588218558,
+                "longitude": 135.777458010969
+            },
+            "note": "粟田口・清水・古川町、圧縮型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:ed1cea339756",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区浄土寺上南田町",
+            "coordinates": {
+                "latitude": 35.025867258709,
+                "longitude": 135.79562052567
+            },
+            "note": "銀閣寺・哲学の道、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:ee0017f96690",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区鹿ケ谷西寺ノ前町",
+            "coordinates": {
+                "latitude": 35.0207449949953,
+                "longitude": 135.794024611325
+            },
+            "note": "銀閣寺・哲学の道、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:efb1acb262c9",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区鹿ケ谷西寺ノ前町",
+            "coordinates": {
+                "latitude": 35.0204550459495,
+                "longitude": 135.793917322971
+            },
+            "note": "銀閣寺・哲学の道、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:f7c963c976c3",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "右京区嵯峨天龍寺立石町",
+            "coordinates": {
+                "latitude": 35.0192051167443,
+                "longitude": 135.673885091969
+            },
+            "note": "嵯峨野、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:f9225fc1c060",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "伏見区下鳥羽浄春ヶ前町",
+            "coordinates": {
+                "latitude": 34.9335505720076,
+                "longitude": 135.750942758358
+            },
+            "note": "油小路、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:fa15855f0496",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区八瀬野瀬町",
+            "coordinates": {
+                "latitude": 35.0651393009089,
+                "longitude": 135.8086764497
+            },
+            "note": "八瀬、原野型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:fb942cb1c0ab",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "左京区上高野上荒蒔町",
+            "coordinates": {
+                "latitude": 35.0583670226095,
+                "longitude": 135.791732141347
+            },
+            "note": "宝ヶ池、鉄筒型",
+            "features": {
+                "general_waste": true,
+                "recyclable_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:fc1477319aa7",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "伏見区竹田松林町",
+            "coordinates": {
+                "latitude": 34.9440918868458,
+                "longitude": 135.751439792044
+            },
+            "note": "油小路、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        },
+        {
+            "id": "kyoto-city-street-bins:fd3ab035a805",
+            "source_id": "kyoto-city-street-bins",
+            "category": "waste_bin",
+            "address": "伏見区中島北ノ口町",
+            "coordinates": {
+                "latitude": 34.9488881905447,
+                "longitude": 135.751681062084
+            },
+            "note": "油小路、鉄筒型",
+            "features": {
+                "general_waste": true
+            }
+        }
+    ]
+}

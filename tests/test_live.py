@@ -1,0 +1,231 @@
+"""Live data: conversion, reading, and exactly when it is withheld."""
+
+import json
+from datetime import datetime, timedelta
+from pathlib import Path
+from typing import Any
+
+import httpx2
+import pytest
+import update_live
+from fastapi.testclient import TestClient
+
+from kyoshift.adapters.live_feeds import (
+    TOKYO,
+    LiveFiles,
+    parse_forecast,
+    parse_ports,
+)
+from kyoshift.api.app import create_app
+from kyoshift.domain.live import still_ahead
+from kyoshift.settings import Settings
+
+SEEN = datetime(2026, 12, 23, 17, 30, tzinfo=TOKYO)
+INFORMATION = {
+    "data": {
+        "stations": [
+            {"station_id": "1", "name": "駅前", "lat": 35, "lon": 135.7, "capacity": 9},
+            {"station_id": "2", "name": "寺前", "lat": 35, "lon": 135.701}
+            | {"vehicle_capacity": "4", "rental_uris": {"web": "https://x.jp/2"}},
+            {"station_id": "3", "name": "東京", "lat": 35.7, "lon": 139.7},
+            {"station_id": "4", "name": "撤去済み", "lat": 35, "lon": 135.7},
+            {"station_id": "5", "name": "状態なし", "lat": 35, "lon": 135.7},
+        ]
+    }
+}
+
+
+def port_state(number: str, **changes: Any) -> dict[str, Any]:
+    return {
+        "station_id": number,
+        "is_renting": True,
+        "is_returning": True,
+        "is_installed": True,
+        "last_reported": int(SEEN.timestamp()),
+        "num_bikes_available": 3,
+        "num_docks_available": 6,
+    } | changes
+
+
+STATUS = {
+    "data": {
+        "stations": [
+            port_state("1"),
+            port_state("2", is_renting=False),
+            port_state("3"),
+            port_state("4", is_installed=False),
+        ]
+    }
+}
+
+
+def table(times: list[str], *areas: dict[str, Any]) -> dict[str, Any]:
+    return {"timeDefines": times, "areas": list(areas)}
+
+
+def at(day: int, hour: int = 0) -> str:
+    return f"2026-12-{day}T{hour:02}:00:00+09:00"
+
+
+SOUTH = {"area": {"name": "南部", "code": "260010"}}
+NORTH = {"area": {"name": "北部", "code": "260020"}}
+KYOTO = {"area": {"name": "京都", "code": "61286"}}
+FORECAST = [
+    {
+        "publishingOffice": "京都地方気象台",
+        "reportDatetime": "2026-12-23T11:00:00+09:00",
+        "timeSeries": [
+            table(
+                [at(23, 11), at(24)],
+                NORTH | {"weatherCodes": ["400", "400"], "weathers": ["雪", "雪"]},
+                SOUTH
+                | {"weatherCodes": ["214", "102"], "weathers": ["くもり　雨", "晴れ"]},
+            ),
+            table([at(23, 12), at(23, 18), at(24)], SOUTH | {"pops": ["0", "80", ""]}),
+            table(
+                [at(23, 9), at(23), at(24), at(24, 9)],
+                KYOTO | {"temps": ["12", "12", "7", "15"]},
+            ),
+        ],
+    },
+    {
+        "timeSeries": [
+            table(
+                [at(24), at(25)],
+                SOUTH | {"weatherCodes": ["999", "203"], "pops": ["", "80"]},
+            ),
+            table(
+                [at(24), at(25)],
+                KYOTO | {"tempsMin": ["", "7"], "tempsMax": ["", "11"]},
+            ),
+        ]
+    },
+]
+
+
+def test_ports_join_both_files() -> None:
+    ports = parse_ports("hello-cycling", INFORMATION, STATUS).ports
+    assert [port.id for port in ports] == ["hello-cycling:1", "hello-cycling:2"]
+    assert [port.capacity for port in ports] == [9, 4]
+    assert ports[1].renting is False and ports[1].url == "https://x.jp/2"
+    assert ports[0].observed_at == SEEN
+
+
+def test_forecast_by_day() -> None:
+    forecast = parse_forecast(FORECAST)
+    today, tomorrow, later = forecast.days
+    assert forecast.area == "南部"
+    assert (today.weather_text, today.low_c, today.high_c) == ("くもり 雨", None, 12)
+    assert [(one.start.hour, one.percent) for one in today.rain] == [(12, 0), (18, 80)]
+    assert today.rain[1].end == datetime(2026, 12, 24, tzinfo=TOKYO)
+    assert (tomorrow.weather_code, tomorrow.low_c, tomorrow.high_c) == ("102", 7, 15)
+    assert tomorrow.rain == [] and tomorrow.rain_percent is None
+    assert (later.weather_code, later.weather_text, later.rain_percent) == (
+        "203",
+        None,
+        80,
+    )
+
+
+def test_forecast_drops_what_is_over() -> None:
+    forecast = parse_forecast(FORECAST)
+    evening = still_ahead(forecast, datetime(2026, 12, 23, 18, tzinfo=TOKYO))
+    assert evening is not None
+    assert [one.percent for one in evening.days[0].rain] == [80]
+    morning = still_ahead(forecast, datetime(2026, 12, 24, 0, tzinfo=TOKYO))
+    assert morning is not None and morning.days[0].day.day == 24
+    limit = forecast.issued_at + timedelta(hours=24)
+    assert still_ahead(forecast, limit) is not None
+    assert still_ahead(forecast, limit + timedelta(seconds=1)) is None
+
+
+def answers(request: httpx2.Request) -> httpx2.Response:
+    path = request.url.path
+    if "forecast" in path:
+        return httpx2.Response(200, json=FORECAST)
+    if "docomo" in path:
+        return httpx2.Response(503)
+    return httpx2.Response(200, json=INFORMATION if "information" in path else STATUS)
+
+
+@pytest.fixture
+def folder(tmp_path: Path) -> Path:
+    """Files written by the script, with one operator failing."""
+    transport = httpx2.MockTransport(answers)
+    assert update_live.main(["--output", str(tmp_path / "live")], transport) == 1
+    return tmp_path / "live"
+
+
+def ask(folder: Path, path: str, moment: datetime) -> Any:
+    config = Settings(_env_file=None, live_dir=folder, rate_limits=False)
+    app = create_app(config, places=[], now=lambda: moment)
+    answer = TestClient(app).get(path)
+    assert answer.status_code == 200, answer.text
+    return answer.json()
+
+
+PORTS = "/v1/bicycles?lat=35&lon=135.7"
+
+
+@pytest.mark.parametrize(
+    ("later", "status", "count"),
+    [
+        (timedelta(minutes=15), "current", 3),
+        (timedelta(minutes=15, seconds=1), "stale", None),
+        (timedelta(minutes=-2), "current", 3),
+        (timedelta(minutes=-2, seconds=-1), "stale", None),
+    ],
+)
+def test_counts_are_withheld_when_old(
+    folder: Path, later: timedelta, status: str, count: int | None
+) -> None:
+    answer = ask(folder, PORTS, SEEN + later)
+    near = answer["data"][0]
+    assert (near["status"], near["bicycles"], near["free_docks"]) == (
+        status,
+        count,
+        None if count is None else 6,
+    )
+    assert near["renting"] is (None if count is None else True)
+    assert {one["source_id"]: one["status"] for one in answer["operators"]} == {
+        "docomo-bike-share": "unavailable",
+        "hello-cycling": status,
+    }
+
+
+def test_weather_status(folder: Path) -> None:
+    assert ask(folder, "/v1/weather", SEEN)["data"]["days"][0]["high_c"] == 12
+    old = ask(folder, "/v1/weather", SEEN + timedelta(days=2))
+    assert (old["status"], old["data"]) == ("stale", None)
+    none = ask(folder / "nowhere", "/v1/weather", SEEN)
+    assert (none["status"], none["data"]) == ("unavailable", None)
+
+
+def test_failure_keeps_the_previous_file(folder: Path) -> None:
+    before = (folder / "hello-cycling.json").read_bytes()
+    broken = httpx2.MockTransport(lambda _: httpx2.Response(200, json={"data": {}}))
+    assert update_live.main(["--output", str(folder)], broken) == 1
+    assert (folder / "hello-cycling.json").read_bytes() == before
+    assert {path.name for path in folder.iterdir()} == {
+        "hello-cycling.json",
+        "jma-forecast.json",
+    }
+
+
+def test_files_are_read_again_only_when_replaced(folder: Path) -> None:
+    files = LiveFiles(folder)
+    first = files.forecast()
+    assert first is not None and files.forecast() is first
+    path = folder / "jma-forecast.json"
+    record = json.loads(path.read_text(encoding="utf-8")) | {"office": "別の気象台"}
+    path.with_suffix(".new").write_text(json.dumps(record), encoding="utf-8")
+    path.with_suffix(".new").replace(path)
+    second = files.forecast()
+    assert second is not None and second.office == "別の気象台"
+    path.write_text("{", encoding="utf-8")
+    assert files.forecast() is None
+
+
+def test_too_frequent_updates_are_refused() -> None:
+    with pytest.raises(SystemExit):
+        update_live.main(["--every", "59"])

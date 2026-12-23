@@ -47,6 +47,8 @@ class SourceEntry(Record):
     feed: FeedStatus | None = None
     integration: Literal[
         "snapshot",
+        "place_snapshot",
+        "live_file",
         "local_feed",
         "unavailable_feed",
         "reference_only",

@@ -2,6 +2,8 @@
 
 Status: accepted by the user on 2026-12-22; not yet implemented. Checked against sources on 2026-12-22.
 
+Direction since 2026-12-23: the product is broader than route planning. The foundation is the [open data hub](open-data.md); the journeys below are one part of it.
+
 ## Intent
 
 A visitor arriving in Kyoto with a suitcase rarely asks "how do I get to Kiyomizu?" They ask "if I drop my bags first, when do I actually get there?" Route planners answer only the first question. KyoShift plans the trip **including the errands on the way**: the detour, the time spent there, and the next service that can really be caught afterwards.

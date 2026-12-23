@@ -19,6 +19,7 @@ from kyoshift.domain.models import (
 def no_local_feeds(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     """Tests never read feeds that a developer has downloaded."""
     monkeypatch.setenv("KYOSHIFT_GTFS_DIR", str(tmp_path / "no-feeds"))
+    monkeypatch.setenv("KYOSHIFT_LIVE_DIR", str(tmp_path / "no-live"))
 
 
 @pytest.fixture

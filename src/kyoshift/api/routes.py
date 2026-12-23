@@ -8,6 +8,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, HTTPException, Query
 
+from kyoshift.adapters.live_feeds import LIVE_SOURCES
 from kyoshift.api.journey_models import JourneyRequest, JourneyResponse
 from kyoshift.api.journeys import Places, plan
 from kyoshift.catalog import feed_source, source_catalog
@@ -23,6 +24,7 @@ from kyoshift.domain.models import (
     StopGroupRecord,
     StopResponse,
 )
+from kyoshift.domain.places import PlaceIndex
 from kyoshift.domain.stops import StopGroup
 from kyoshift.transit import TransitData, TransitUnavailable
 
@@ -32,7 +34,10 @@ SEARCH_WAIT_SECONDS = 5.0
 
 
 def build_router(
-    snapshot: FacilitySnapshot, transit: TransitData, today: Callable[[], date]
+    snapshot: FacilitySnapshot,
+    transit: TransitData,
+    today: Callable[[], date],
+    index: PlaceIndex,
 ) -> APIRouter:
     router = APIRouter(prefix="/v1")
     places = Places(transit, snapshot)
@@ -42,7 +47,9 @@ def build_router(
 
     @router.get("/sources", response_model=SourcesResponse)
     def sources() -> SourcesResponse:
-        return source_catalog(snapshot.source, transit, today())
+        return source_catalog(
+            snapshot.source, transit, today(), index.sources, LIVE_SOURCES.values()
+        )
 
     @router.get("/facilities", response_model=FacilityResponse)
     def facilities(
@@ -58,17 +65,7 @@ def build_router(
         limit: Annotated[int, Query(ge=1, le=100)] = 20,
         offset: Annotated[int, Query(ge=0)] = 0,
     ) -> FacilityResponse:
-        if q is not None and not q.strip():
-            raise HTTPException(422, detail="q must not be blank")
-        if (lat is None) != (lon is None):
-            raise HTTPException(422, detail="lat and lon must be provided together")
-        if radius_m is not None and lat is None:
-            raise HTTPException(422, detail="radius_m requires lat and lon")
-        origin = (
-            Coordinates(latitude=lat, longitude=lon)
-            if lat is not None and lon is not None
-            else None
-        )
+        origin = search_origin(q, lat, lon, radius_m)
         return search_facilities(
             snapshot,
             query=q.strip() if q else None,
@@ -103,6 +100,21 @@ def build_router(
             return plan(wanted, transit, places)
 
     return router
+
+
+def search_origin(
+    q: str | None, lat: float | None, lon: float | None, radius_m: float | None
+) -> Coordinates | None:
+    """Check the parts of a search that depend on each other."""
+    if q is not None and not q.strip():
+        raise HTTPException(422, detail="q must not be blank")
+    if (lat is None) != (lon is None):
+        raise HTTPException(422, detail="lat and lon must be provided together")
+    if radius_m is not None and lat is None:
+        raise HTTPException(422, detail="radius_m requires lat and lon")
+    if lat is None or lon is None:
+        return None
+    return Coordinates(latitude=lat, longitude=lon)
 
 
 @contextmanager

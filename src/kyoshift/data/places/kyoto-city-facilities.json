@@ -1,0 +1,2462 @@
+{
+    "source": {
+        "id": "kyoto-city-facilities",
+        "title": "京都市等の施設に関する情報（一覧表）",
+        "publisher": "京都市",
+        "url": "https://data.city.kyoto.lg.jp/dataset/00003/",
+        "license_name": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "updated_on": "2026-09-03",
+        "retrieved_at": "2026-12-23T13:50:30Z",
+        "attribution": "京都市オープンデータ『京都市等の施設に関する情報（一覧表）』を利用",
+        "changes": "必要な項目を抜き出し、共通の形式に変換しています。"
+    },
+    "original_sha256": [
+        "bd37bbcbc413751f8ae5e3e5c88b397a452f953aad1b330c326cbaba137715cc"
+    ],
+    "places": [
+        {
+            "id": "kyoto-city-facilities:1000000108",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "国際交流会館",
+            "name_reading": "こくさいこうりゅうかいかん",
+            "address": "京都市左京区粟田口鳥居町2-１",
+            "coordinates": {
+                "latitude": 35.01056,
+                "longitude": 135.78751
+            },
+            "hours_text": "9:00〜21:00",
+            "closed_text": "12/28〜1/4、月曜日（祝日のときは翌日）",
+            "fee_text": "詳細はホームページを御覧ください。",
+            "access_text": "地下鉄「蹴上」から徒歩６分",
+            "description": "会議室などの貸施設、図書・資料室、情報サービスコーナーなどがあり、国際交流の推進に役立つ情報の提供、外国籍市民の生活相談事業等を行っています。身近な国際交流の場として、市民の憩いの場として、どなたでも御利用いただけます。",
+            "url": "http://www.kcif.or.jp"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000109",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "歴史資料館",
+            "name_reading": "れきししりょうかん",
+            "address": "京都市上京区寺町通荒神口下る松蔭町138-1",
+            "coordinates": {
+                "latitude": 35.0191389,
+                "longitude": 135.7679822
+            },
+            "hours_text": "9:00〜17:00（ただし、2階閲覧室利用の受付は16:30まで）",
+            "closed_text": "月曜・祝休日、12/28〜1/4 展示替えに伴う臨時休館（年3〜4回）",
+            "fee_text": "無料（資料複写は実費）",
+            "access_text": "・市バス「河原町丸太町」から徒歩５分 ・地下鉄烏丸線「丸太町」から徒歩１０分 京阪電車「神宮丸太町」から徒歩１０分",
+            "description": "京都の歴史に関する資料展示・閲覧、歴史相談、歴史講座の開催",
+            "url": "http://www.city.kyoto.lg.jp/menu2/category/24-2-0-0-0-0-0-0-0-0.html"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000171",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "男女共同参画センター",
+            "name_reading": "だんじょきょうどうさんかくせんたー",
+            "address": "京都市中京区東洞院通六角下る御射山町262",
+            "coordinates": {
+                "latitude": 35.00683,
+                "longitude": 135.76132
+            },
+            "hours_text": "月〜土：9:00〜21:00 日・祝：9:00〜17:00",
+            "closed_text": "水曜日、12/29〜1/3",
+            "fee_text": "・図書情報室、相談室は無料です。 ・貸し施設についてはホームページを御覧ください。",
+            "access_text": "阪急烏丸駅・地下鉄四条駅（20番出口）から徒歩５分 地下鉄烏丸御池駅（5番出口）から徒歩５分",
+            "description": "男女共同参画の拠点施設として、情報提供、相談事業、各種講座の開催、施設の貸出など、様々な事業を実施しています。",
+            "url": "https://wings-kyoto.jp/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000173",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "動物園",
+            "name_reading": "どうぶつえん",
+            "address": "京都市左京区岡崎法勝寺町 岡崎公園内",
+            "coordinates": {
+                "latitude": 35.01285,
+                "longitude": 135.78521
+            },
+            "hours_text": "（ 3月〜11月）9:00〜17:00 （12月〜 2月）9:00〜16:30 ※ただし、入園は閉園の３０分前まで",
+            "closed_text": "12/28〜1/1、月曜日（祝日の場合は翌日）",
+            "fee_text": "大人：６２０円 団体（３０人以上）：５２０円 小学生以下無料",
+            "access_text": "地下鉄「東山」「蹴上」から徒歩約１０分市バス「岡崎公園動物園前」下車すぐ",
+            "description": "1903年開園の日本で2番目に歴史のある動物園。動物の生態を学べるわかりやすい展示が魅力です。",
+            "url": "https://www5.city.kyoto.jp/zoo/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000174",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "京都市京セラ美術館",
+            "name_reading": "きょうとしきょうせらびじゅつかん",
+            "address": "京都市左京区岡崎円勝寺町124番地",
+            "coordinates": {
+                "latitude": 35.01284507,
+                "longitude": 135.7835698
+            },
+            "hours_text": "10:00〜18:00※ただし、入場は17:30まで",
+            "closed_text": "月曜日（祝日の場合は開館）、12/28〜1/2",
+            "fee_text": "展覧会により異なります。",
+            "access_text": "地下鉄「東山」から徒歩8分",
+            "description": "近現代の日本美術や海外の美術館の企画展、所蔵品を紹介する常設展、美術団体の展覧会を開催しています。",
+            "url": "https://kyotocity-kyocera.museum/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000175",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "京都コンサートホール",
+            "name_reading": "きょうとこんさーとほーる",
+            "address": "京都市左京区下鴨半木町1-26",
+            "coordinates": {
+                "latitude": 35.04983,
+                "longitude": 135.76661
+            },
+            "hours_text": "9:00〜22:00",
+            "closed_text": "毎月第１・３月曜日（祝日の場合は翌平日）、12/28〜1/4",
+            "fee_text": "有料（詳細はホームページを御覧ください。）",
+            "access_text": "地下鉄「北山」から徒歩５分",
+            "description": "クラシック音楽の演奏と鑑賞の場として利用できる文化施設です。",
+            "url": "http://www.kyoto-ongeibun.jp/kyotoconcerthall/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000176",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "ロームシアター京都",
+            "name_reading": "ろーむしあたーきょうと",
+            "address": "京都市左京区岡崎最勝寺町13",
+            "coordinates": {
+                "latitude": 35.01467,
+                "longitude": 135.78075
+            },
+            "hours_text": "9:00〜22:00",
+            "closed_text": "無休（施設・設備保守点検等で臨時に休館する場合あり）",
+            "fee_text": "有料（詳細はホームページを御覧ください。）",
+            "access_text": "地下鉄東西線「東山｣ 下車 2号出入口より北へ徒歩8分、市バス 「岡崎公園 ロームシアター京都・みやこめっせ前」又は「岡崎公園 美術館・平安神宮前」（5・32・46・100系統）下車すぐ、市バス 「東山二条・岡崎公園口」（31・201・202・203・206系統）下車 東へ徒歩3分",
+            "description": "音楽、演劇、舞踊等の公演、研修、会議等に利用できる文化施設です。",
+            "url": "http://rohmtheatrekyoto.jp/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000177",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "円山公園音楽堂",
+            "name_reading": "まるやまこうえんおんがくどう",
+            "address": "京都市東山区円山町 円山公園内",
+            "coordinates": {
+                "latitude": 35.00242,
+                "longitude": 135.78086
+            },
+            "hours_text": "9:00〜20:30",
+            "closed_text": "12/26〜1/3（ただし、設備保守点検等のため、臨時休館あり）",
+            "fee_text": "有料（詳細はホームページを御覧ください。）",
+            "access_text": "市バス「祇園」下車 徒歩約5分、京阪「祇園四条」下車 徒歩約15分",
+            "description": "円山公園内にあり、音楽をはじめ各種の文化事業、慰楽事業、集会等に利用できる自然環境にめぐまれた野外施設です。",
+            "url": "http://kaiwai.city.kyoto.jp/search/view_sight.php?lang=ja&InforKindCode=1&ManageCode=4000048"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000179",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "東部文化会館",
+            "name_reading": "とうぶぶんかかいかん",
+            "address": "京都市山科区椥辻西浦町1-8",
+            "coordinates": {
+                "latitude": 34.97636,
+                "longitude": 135.81405
+            },
+            "hours_text": "9:00〜21:30",
+            "closed_text": "12/28〜1/4（ただし、設備保守点検等のため、臨時休館あり）。ホール・創造活動室は、毎週火曜（休日の場合はその翌日）。",
+            "fee_text": "有料（詳細はホームページを御覧ください。）",
+            "access_text": "地下鉄東西線「椥辻駅」（1番出口）下車より徒歩7分、京阪バス「八反畑」（22・22Ａ・24系統）下車徒歩2分",
+            "description": "音楽、演劇、舞踊等の公演、研修、会議等に利用できる文化施設です。",
+            "url": "http://www.kyoto-ongeibun.jp/toubu/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000180",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "呉竹文化センター",
+            "name_reading": "くれたけぶんかせんたー",
+            "address": "京都市伏見区京町南七丁目35-1",
+            "coordinates": {
+                "latitude": 34.93832,
+                "longitude": 135.76464
+            },
+            "hours_text": "9:00〜21:30",
+            "closed_text": "12/28〜1/4（ただし、設備保守点検等のため、臨時休館あり）。ホール・創造活動室は、毎週火曜（休日の場合はその翌日）。",
+            "fee_text": "有料（詳細はホームページを御覧ください。）",
+            "access_text": "京阪本線「丹波橋」西口前・近鉄京都線「丹波橋」西口前、市バス「板橋」（南8系統）下車徒歩8分、「西丹波橋」（南8・81系統）下車徒歩15分",
+            "description": "音楽、演劇、舞踊等の公演、研修、会議等に利用できる文化施設です。",
+            "url": "http://www.kyoto-ongeibun.jp/kuretake/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000181",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "西文化会館ウエスティ",
+            "name_reading": "にしぶんかかいかんうえすてぃ",
+            "address": "京都市西京区上桂森下町31-1",
+            "coordinates": {
+                "latitude": 34.98498,
+                "longitude": 135.69419
+            },
+            "hours_text": "9:00〜21:30",
+            "closed_text": "12/28〜1/4（ただし、設備保守点検等のため、臨時休館あり）。ホール・創造活動室は、毎週火曜（休日の場合はその翌日）。",
+            "fee_text": "有料（詳細はホームページを御覧ください。）",
+            "access_text": "阪急嵐山線「上桂」下車 徒歩15分、 市バス「千代原口」（嵯峨街道）又は「桂中学前」（嵯峨街道）（29・69系統）下車約6分、 市バス「平和台町」（国道9号）（73系統）下車約5分、市バス「千代原口」（国道9号）（73系統） 下車約10分、京阪京都交通バス「千代原口」（国道9号）下車約10分",
+            "description": "音楽、演劇、舞踊等の公演、研修、会議等に利用できる文化施設です。",
+            "url": "http://www.kyoto-ongeibun.jp/westy/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000182",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "北文化会館",
+            "name_reading": "きたぶんかかいかん",
+            "address": "京都市北区小山北上総町49-2 キタオオジタウン内",
+            "coordinates": {
+                "latitude": 35.04586,
+                "longitude": 135.75835
+            },
+            "hours_text": "9:00〜21:30（ただし、スポーツ使用の場合は9:00〜21:00)",
+            "closed_text": "12/28〜1/4（ただし、設備保守点検等のため、臨時休館あり）。ホール・創造活動室は、毎週火曜（休日の場合はその翌日）。",
+            "fee_text": "有料（詳細はホームページを御覧ください。）",
+            "access_text": "地下鉄「北大路」下車（出入口1番）、市バス「北大路バスターミナル」下車（出入口1番）、京都バス「北大路バスターミナル」下車（出入口1番）",
+            "description": "音楽、演劇、舞踊等の公演、研修、会議等に利用できる文化施設です。",
+            "url": "http://www.kyoto-ongeibun.jp/kita/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000183",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "右京ふれあい文化会館",
+            "name_reading": "うきょうふれあいぶんかかいかん",
+            "address": "京都市右京区太秦安井西裏町11-6",
+            "coordinates": {
+                "latitude": 35.01675,
+                "longitude": 135.71725
+            },
+            "hours_text": "9:00〜21:30",
+            "closed_text": "12/28〜1/4（ただし、設備保守点検等のため、臨時休館あり）。ホール・創造活動室は、毎週火曜（休日の場合はその翌日）。",
+            "fee_text": "有料（詳細はホームページを御覧ください。）",
+            "access_text": "市バス「右京ふれあい文化会館前」（27号系統)、「花園駅前」（91、93号系統）「黒橋」（8、75号系統）下車徒歩5分、京都バス「花園駅前」「花園黒橋」下車徒歩5分、JR山陰本線（嵯峨野線）「花園駅」下車徒歩5分、市営地下鉄（東西線）「太秦天神川駅」下車徒歩10分、京福電鉄（嵐山線）「嵐電天神川駅」下車徒歩12分",
+            "description": "音楽、演劇、舞踊等の公演、研修、会議等に利用できる文化施設です。",
+            "url": "http://www.kyoto-ongeibun.jp/ukyo/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000184",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "京都芸術センター",
+            "name_reading": "きょうとげいじゅつせんたー",
+            "address": "京都市中京区室町通蛸薬師下る山伏山町546−2",
+            "coordinates": {
+                "latitude": 35.00544,
+                "longitude": 135.75834
+            },
+            "hours_text": "ギャラリー、情報コーナー・談話室、図書室：10:00〜20:00 上記以外：10:00〜22:00",
+            "closed_text": "12/28〜1/4(その他臨時休所有り）",
+            "fee_text": "詳細はホームページを御覧ください。",
+            "access_text": "地下鉄「四条」、阪急「烏丸」、市バス「四条烏丸」下車徒歩5分",
+            "description": "(1) ジャンルを問わない若い世代の芸術家の制作活動の支援 (2) さまざまなメディアを用いた、芸術文化に関する情報の収集と発信 (3) アーティスト・イン・レジデンスの受け入れ (4)国内外から京都を訪れる芸術家を中心にした、芸術家同士また芸術家と市民の交流の場の提供 など、さまざまな事業を展開しています。",
+            "url": "https://www.kac.or.jp/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000185",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "久世ふれあいセンター",
+            "name_reading": "くぜふれあいせんたー",
+            "address": "京都市南区久世築山町328",
+            "coordinates": {
+                "latitude": 34.95838,
+                "longitude": 135.72431
+            },
+            "hours_text": "9:00〜21:00",
+            "closed_text": "毎週火曜（祝日の場合は翌平日）、12/27〜1/5まで",
+            "fee_text": "詳細はお問合せください。",
+            "access_text": "市バス「築山」（13・78系統）下車徒歩2分",
+            "description": "桂川・新川の久世橋以南の河川敷環境及びその周辺地域の生活環境の整備を目的、成果を市民に継承し、市民相互の交流促進、市民の教育及び文化の向上及び発展に資するための施設として設置。"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000186",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "無鄰菴",
+            "name_reading": "むりんあん",
+            "address": "京都市左京区南禅寺草川町31",
+            "coordinates": {
+                "latitude": 35.01165,
+                "longitude": 135.78691
+            },
+            "hours_text": "4月 − 9月午前9時 − 午後6時10月 − 3月午前9時 − 午後5時※最終入場は、閉場時間の30分前まで",
+            "closed_text": "12/29〜12/31",
+            "fee_text": "入園料金（1人1回） 600円（大人・こども同額） 小学生未満無料 母屋・茶室（1回） 午前9時〜正午 3,200円 正午〜午後5時 3,800円 午前9時〜午後5時 5,400円",
+            "access_text": "地下鉄東西線「蹴上」下車 徒歩北西約7分、市バス 「神宮道」下車 北東徒歩約10分",
+            "description": "無鄰菴の庭園は、東山を借景とし、疏水から引き入れた水の流れがゆったりとした曲線を描いている。東端には醍醐寺三宝院の滝を模した三段の滝。池、芝生を配した池泉廻遊式庭園。明治の代表的造園家・小川治兵衛（植治）の作。昭和26年に明治時代の名園として国の「名勝」に指定されている。",
+            "url": "http://murin-an.jp/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000187",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "文化財建造物保存技術研修センター",
+            "name_reading": "ぶんかざいけんぞうぶつほぞんぎじゅつけんしゅうせんたー",
+            "address": "京都市東山区清水二丁目205-5",
+            "coordinates": {
+                "latitude": 34.99741,
+                "longitude": 135.78036
+            },
+            "hours_text": "9:00〜17:00",
+            "closed_text": "日曜日、月曜日、祝日及び年末年始（12月28日〜1月4日）",
+            "fee_text": "会議室、資料室、研修室は有料（詳しくはホームページを御覧ください。）",
+            "access_text": "市バス「清水道」バス停から徒歩５分",
+            "description": "文化財保存技術研修及び普及啓発のための施設です。",
+            "url": "https://www.city.kyoto.lg.jp/bunshi/page/0000005595.html"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000188",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "考古資料館",
+            "name_reading": "こうこしりょうかん",
+            "address": "京都市上京区今出川通大宮東入元伊佐町265-1",
+            "coordinates": {
+                "latitude": 35.02992,
+                "longitude": 135.74963
+            },
+            "hours_text": "9:00〜17:00",
+            "closed_text": "月曜（月曜が祝日または振り替え休日の場合は翌日） 年末年始(12月28日〜1月3日)",
+            "fee_text": "入館無料",
+            "access_text": "市バス「今出川大宮」バス停すぐ",
+            "description": "市内の発掘調査で発見された各時代の考古資料を公開、展示しています。",
+            "url": "http://www.kyoto-arc.or.jp/museum"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000189",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "元離宮二条城",
+            "name_reading": "もとりきゅうにじょうじょう",
+            "address": "京都市中京区二条通堀川西入二条城町541",
+            "coordinates": {
+                "latitude": 35.01288,
+                "longitude": 135.75094
+            },
+            "hours_text": "8:45〜17:00（受付終了：16:00）",
+            "closed_text": "12月29日〜12月31日二の丸御殿休止日：1月、7月、8月、12月の毎週火曜日（休日の場合は翌日）、1月1日〜1月3日まで及び12月26日〜12月28日まで本丸御殿休止日：毎月第3水曜日とその翌日（当該日が休日の場合は観覧可）",
+            "fee_text": "入城料：一般800円（30名以上700円）、中高生400円、小学生300円二の丸御殿観覧料：一般500円、（30名以上400円）本丸御殿観覧料：1000円、中高生300円、小学生200円",
+            "access_text": "市バス「二条城前」から徒歩すぐ地下鉄「二条城前」から徒歩５分",
+            "description": "徳川家康の命により、１６０３年に京都御所の守護と将軍上洛時の宿泊所として築城された平城。春はライトアップ、秋はお城まつりなど、様々なイベントを開催。",
+            "url": "http://www2.city.kyoto.lg.jp/bunshi/nijojo/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000190",
+            "source_id": "kyoto-city-facilities",
+            "category": "park",
+            "name": "山村都市交流の森",
+            "name_reading": "さんそんとしこうりゅうのもり",
+            "address": "京都市左京区花脊八桝町250",
+            "coordinates": {
+                "latitude": 35.21981,
+                "longitude": 135.78166
+            },
+            "hours_text": "森林エリアは常時入園可能 センターエリア各施設はそれぞれ別途",
+            "closed_text": "12/28〜1/5、火曜日（火曜日が祝日の場合は翌日）",
+            "fee_text": "入園は無料施設利用は有料（詳細はホームページを御覧ください）",
+            "access_text": "バスの場合 京阪出町柳駅から京都バス３２号系統・広河原行きで約９０分「花脊・交流の森前」で下車すぐ お車の場合 北山通堀川から北へ約３０km、約１時間",
+            "description": "1、077haの広大な森林でハイキングやバードウオッチングが楽しめます。木工を体験できる工房や全天候型ホール、宿泊施設も完備しています。木の文化、山の文化を肌で感じることができます。",
+            "url": "http://dobanzy.com/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000191",
+            "source_id": "kyoto-city-facilities",
+            "category": "park",
+            "name": "森林文化交流センター",
+            "name_reading": "しんりんぶんかこうりゅうせんたー",
+            "address": "京都市左京区花脊八桝町250",
+            "coordinates": {
+                "latitude": 35.21981,
+                "longitude": 135.78166
+            },
+            "hours_text": "（11/1〜3/31）9:00〜17:00 （4/1〜10/31）9:00〜21:00",
+            "closed_text": "12/28〜1/5、火曜日（火曜日が祝日の場合は翌日）",
+            "fee_text": "ホール （土日、祝日） （その他の日） 午前 2,610円 2,090円 午後 3,560円 2,720円 夜間 4,500円 3,560円 ＊用具等付属設備の借料は別途研修室 １時間 520円",
+            "access_text": "バスの場合 京阪出町柳駅から京都バス３２号系統・広河原行きで約９０分「花脊・交流の森前」で下車すぐ お車の場合 北山通堀川から北へ約３０km、約１時間",
+            "description": "人工芝の全天候型ホールでは演奏会やテニス等のスポーツが楽しめます。研修室も併設されています。",
+            "url": "http://dobanzy.com/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000192",
+            "source_id": "kyoto-city-facilities",
+            "category": "park",
+            "name": "翠峰荘",
+            "name_reading": "すいほうそう",
+            "address": "京都市左京区花脊八桝町250",
+            "coordinates": {
+                "latitude": 35.21981,
+                "longitude": 135.78166
+            },
+            "hours_text": "食事 11:00〜15:30喫茶 10:00〜16:00（宿泊者は別）（都合により変更あり、詳細はホームページをご覧ください）",
+            "closed_text": "12/28〜1/5、火・水曜日（火・水曜日が祝日の場合は翌日）（都合により変更あり、詳細はホームページをご覧ください）",
+            "fee_text": "宿泊 大人 １泊２食付き 9,900円〜食事 うどん・そば 800円〜丼・カレー・御前 1000円〜（詳細はホームページを御覧ください）",
+            "access_text": "バスの場合 京阪出町柳駅から京都バス３２号系統・広河原行きで約９０分「花脊・交流の森前」で下車すぐ お車の場合 北山通堀川から北へ約３０km、約１時間",
+            "description": "地元産木材をふんだんに使った宿泊施設で、山の幸が中心の料理が好評です。喫茶や食事も楽しめます。",
+            "url": "http://dobanzy.com/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000194",
+            "source_id": "kyoto-city-facilities",
+            "category": "park",
+            "name": "木材需要促進センター",
+            "name_reading": "もくざいじゅようそくしんせんたー",
+            "address": "京都市左京区花脊八桝町250",
+            "coordinates": {
+                "latitude": 35.21981,
+                "longitude": 135.78166
+            },
+            "hours_text": "9:00〜17:00（工作受付 10:00〜16:00）",
+            "closed_text": "12/28〜1/5、火曜日（火曜日が祝日の場合は翌日）",
+            "fee_text": "木工体験 500円〜（各種） （材料費、指導料含む）",
+            "access_text": "バスの場合 京阪出町柳駅から京都バス３２号系統・広河原行きで約９０分「花脊・交流の森前」で下車すぐ お車の場合 北山通堀川から北へ約３０km、約１時間",
+            "description": "本格的な木工工具を備えた工房があり、専任スタッフのもと気軽に作品づくりに取り組めます。展示室や研修室もあります。",
+            "url": "http://dobanzy.com/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000195",
+            "source_id": "kyoto-city-facilities",
+            "category": "park",
+            "name": "宇多野ユースホステル",
+            "name_reading": "うたのゆーすほすてる",
+            "address": "京都市右京区太秦中山町29",
+            "coordinates": {
+                "latitude": 35.02716,
+                "longitude": 135.69977
+            },
+            "hours_text": "7:00〜24:00 （受付時間）",
+            "closed_text": "なし",
+            "fee_text": "3、4、6人部屋3,450円(4歳〜18歳 2,930円)、ツイン（バス・トイレ付き）4,190円(4歳〜18歳 3,660円)※4歳未満無料、集会室1人100円、テニスコート1時間1,360円、バーベキューコーナー無料",
+            "access_text": "・ＪＲ京都駅・四条大宮（市バス２６番）、三条京阪（市バス１０番・５９番）から「ユースホステル前」（約４５分）下車 徒歩１分 ・嵐山方面（市バス１１番）から「山越中町」下車 徒歩１０分",
+            "description": "平成２０年７月に全面リニューアルした誰でも利用できる施設です。京都市北西部に位置し、近くには嵯峨嵐山、仁和寺、龍安寺、金閣寺など数多くの名所があり、観光にも便利。青少年育成、国際交流、地域活動の場としても利用できる集会室や和室、テニスコートがあります。アットホームな雰囲気の中で世界の人々との交流も楽しめます。",
+            "url": "https://www.yh-kyoto.or.jp/utano_yh/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000196",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "京都市勧業館",
+            "name_reading": "きょうとしかんぎょうかん",
+            "address": "京都市左京区岡崎成勝寺町9-1",
+            "coordinates": {
+                "latitude": 35.01275,
+                "longitude": 135.78102
+            },
+            "hours_text": "展示場9:00〜17:00(20:00まで延長可)、会議室9:00〜21:00",
+            "closed_text": "12/29〜1/3",
+            "fee_text": "入館は無料。各展示場、会議室等、駐車場の利用は有料（詳細はホームページを御覧ください。）",
+            "access_text": "地下鉄東西線「東山」から徒歩10分、市バス5、32、46系統「岡崎公園 ロームシアター京都・みやこめっせ前」又は「岡崎公園 美術館・平安神宮前下車」、31、201、203、206系統「東山二条・岡崎公園口」下車",
+            "description": "伝統産業を始めとしたあらゆる産業界の展示、イベント等に利用できる催事機能を中心として、産業の経済的、創造的活動を支援する産業振興の拠点施設です。",
+            "url": "http://www.miyakomesse.jp/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000198",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "京都伝統産業ミュージアム",
+            "name_reading": "きょうとでんとうさんぎょうみゅーじあむ",
+            "address": "京都市左京区岡崎成勝寺町9-1 京都市勧業館内",
+            "coordinates": {
+                "latitude": 35.0128,
+                "longitude": 135.78135
+            },
+            "hours_text": "9:00〜17:00(入館は16:30まで)",
+            "closed_text": "12/29〜1/3、夏季休館日（2日間）",
+            "fee_text": "入館は無料。企画展は有料の場合あり（詳細はホームページを御覧ください。）",
+            "access_text": "地下鉄東西線「東山」駅1番出口より北へ徒歩約10分",
+            "description": "京都の伝統産業74品目を一堂に集め、その完成品だけでなく、制作工程や背景、使い方の提案など、様々な視点に基づく展示を行っています。",
+            "url": "https://kmtc.jp/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000199",
+            "source_id": "kyoto-city-facilities",
+            "category": "park",
+            "name": "宇津峡公園",
+            "name_reading": "うつきょうこうえん",
+            "address": "京都市右京区京北下宇津町向ヒ山1",
+            "coordinates": {
+                "latitude": 35.14535,
+                "longitude": 135.57379
+            },
+            "hours_text": "8:30〜17:00",
+            "closed_text": "12/28〜1/4、水曜（水曜日が祝日の場合は翌日、繁忙期は臨時営業。詳細はホームページを御覧ください。）",
+            "fee_text": "入園料310円（小学生以下200円）。施設使用料が別途必要（詳細はホームページを御覧ください。）",
+            "access_text": "詳細はホームページを御覧ください。",
+            "description": "豊かな緑と上桂川の清流を活かした、大人から子どもまでのんびりと余暇を楽しめる、大型アウトドア施設です。",
+            "url": "https://fuw.jp/utsukyoh/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000200",
+            "source_id": "kyoto-city-facilities",
+            "category": "park",
+            "name": "京都市京北森林公園",
+            "name_reading": "きょうとしけいほくしんりんこうえん",
+            "address": "京都市右京区京北塔町愛宕谷25-3",
+            "coordinates": {
+                "latitude": 35.18256,
+                "longitude": 135.66082
+            },
+            "hours_text": "9:00〜17:00",
+            "closed_text": "12/27〜1/5、月曜日（祝日開園、翌平日休園）",
+            "fee_text": "きのこ狩り、きのこ栽培施設、野外炉・野外卓等は有料（詳細は、ホームページをご覧ください）",
+            "access_text": "京北ふるさとバス「比賀江」から徒歩５分",
+            "description": "散策道や芝生広場、野外炉等があり、森林浴やバーベキューなど家族やグループで1日ゆっくり楽しんでいただけます。また、きのこ狩りや菌打ち体験もできる緑豊かな公園です。",
+            "url": "https://park.morimori.land/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000433",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "嵯峨鳥居本町並み保存館",
+            "name_reading": "さがとりいもとまちなみほぞんかん",
+            "address": "京都市右京区嵯峨鳥居本仙翁町8",
+            "coordinates": {
+                "latitude": 35.02778,
+                "longitude": 135.66389
+            },
+            "hours_text": "10:00〜16:00",
+            "closed_text": "月曜日（月曜日が祝日・振替休日のときは翌日）、12/26〜1/6",
+            "fee_text": "無料",
+            "access_text": "京都バス「鳥居本」バス停下車徒歩3分",
+            "description": "明治時代初期に建築された伝統的建造物の建物内部を公開するとともに、周辺の町並みや民家の模型、市内の伝統的建造物群保存地区の写真パネルを展示しています。",
+            "url": "https://www.city.kyoto.lg.jp/tokei/page/0000281308.html"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000434",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "京都市久我の杜生涯学習プラザ",
+            "name_reading": "きょうとしこがのもりしょうがいがくしゅうぷらざ",
+            "address": "京都市伏見区久我東町216 京都市久我のもり図書館2階",
+            "coordinates": {
+                "latitude": 34.93548,
+                "longitude": 135.7287
+            },
+            "hours_text": "午前9時〜午後9時",
+            "closed_text": "毎週火曜日及び祝日、年末年始（12月27日〜1月5日）",
+            "fee_text": "全施設、付属設備 有料（前払制）（直接施設にお問い合わせ願います。）",
+            "access_text": "○地下鉄「竹田駅」西口から市バス「南2号」、「特南2号」系統○京阪「中書島」駅から（JR「長岡京」駅東口から）市バス「22号」系統 それぞれ「久我の杜」バス停下車 東へ徒歩3分",
+            "description": "生涯学習にかかわる各種講座、サークル活動、会合等に御利用いただけます。",
+            "url": "https://www.city.kyoto.lg.jp/tokei/page/0000325336.html"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000435",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "醍醐交流会館",
+            "name_reading": "だいごこうりゅうかいかん",
+            "address": "京都市伏見区醍醐高畑町30-1",
+            "coordinates": {
+                "latitude": 34.95066,
+                "longitude": 135.81008
+            },
+            "hours_text": "9:00〜21:00 （夜間使用が無い場合は、17:30閉館）",
+            "closed_text": "年末年始 （12/28〜1/4） ホール・音楽スタジオ（毎週火曜日 定休）",
+            "fee_text": "各施設及び付属設備等は有料（京都市内の住民で組織する自治会が会議等で使用する場合や市民相互の間の交流を促進する活動のための使用の場合は、市の許可を得て、会館及び付属設備の使用料を減額・免除可）",
+            "access_text": "地下鉄東西線「ＴＯ３醍醐駅」2階",
+            "description": "音楽・演劇・舞踊等の公演や研修・会議等にご利用ください。また、交流ロビーは、パセオ・ダイゴロー内の公共施設、民間施設を含めたエントランスで、子どもからお年寄りまで気軽に集えるコミュニティ空間です。",
+            "url": "http://www.paseo-daigoro.co.jp"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000436",
+            "source_id": "kyoto-city-facilities",
+            "category": "park",
+            "name": "洛西竹林公園",
+            "name_reading": "らくさいちくりんこうえん",
+            "address": "京都市西京区大枝北福西町二丁目300-3",
+            "coordinates": {
+                "latitude": 34.95912,
+                "longitude": 135.68694
+            },
+            "hours_text": "９：００〜１７：００",
+            "closed_text": "１２/２９〜１/３、水曜日",
+            "fee_text": "無料",
+            "access_text": "市バス阪急桂駅より西３・西８系統、阪急洛西口駅・ＪＲ桂川駅より特西４系統「南福西町」下車徒歩５分",
+            "description": "竹の資料館と全国各地から集めた珍しい竹類を植栽した庭園からなる公園施設です。",
+            "url": "http://www.rakusai-nt.com/tikurin/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000437",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "景観・まちづくりセンター",
+            "name_reading": "けいかん・まちづくりせんたー",
+            "address": "京都市下京区西木屋町通上ノ口上る梅湊町83-1 ひと・まち交流館京都 地下１階",
+            "coordinates": {
+                "latitude": 34.99337,
+                "longitude": 135.76522
+            },
+            "hours_text": "月〜土 9:00〜21:30 日･祝日 9:00〜17:00",
+            "closed_text": "毎月第3火曜日 （国民の祝日にあたるときは翌日）、年末年始（12月29日〜1月4日）",
+            "fee_text": "無料",
+            "access_text": "市バス１７号系統、２０５系統「河原町正面」下車京阪電車「清水五条」から徒歩８分地下鉄烏丸線「五条」から徒歩１０分",
+            "description": "まちづくりに関する相談、交流、情報発信等の拠点施設です。印刷機等を備えたまちづくり工房や、まちづくりに関わる豊富な資料をそろえた図書コーナーもあります。",
+            "url": "http://machi.hitomachi-kyoto.jp"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000438",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "清水坂観光駐車場",
+            "name_reading": "きよみずざかかんこうちゅうしゃじょう",
+            "address": "京都市東山区清水四丁目161-5",
+            "coordinates": {
+                "latitude": 34.99629,
+                "longitude": 135.77964
+            },
+            "hours_text": "0:00〜24:00",
+            "closed_text": "なし",
+            "fee_text": "京都市都市整備公社ホームページをご覧ください。",
+            "access_text": "市バス「清水道」から徒歩５分",
+            "description": "バス、普通車、二輪車が駐車可能な駐車場です。",
+            "url": "http://www.kyotopublic.or.jp/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000439",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "嵐山観光駐車場",
+            "name_reading": "あらしやまかんこうちゅうしゃじょう",
+            "address": "京都市右京区嵯峨天竜寺造路町31-1",
+            "coordinates": {
+                "latitude": 35.01407,
+                "longitude": 135.67975
+            },
+            "hours_text": "8:00〜17:00",
+            "closed_text": "なし",
+            "fee_text": "京都市都市整備公社ホームページをご覧ください。",
+            "access_text": "京福電鉄嵐山線「嵐山駅」徒歩５分",
+            "description": "バス、普通車、二輪車が駐車可能な駐車場です。",
+            "url": "http://www.kyotopublic.or.jp/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000440",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "銀閣寺観光駐車場",
+            "name_reading": "ぎんかくじかんこうちゅうしゃじょう",
+            "address": "京都市左京区浄土寺石橋町62",
+            "coordinates": {
+                "latitude": 35.02664,
+                "longitude": 135.79502
+            },
+            "hours_text": "8:00〜17:00",
+            "closed_text": "なし",
+            "fee_text": "京都市都市整備公社ホームページをご覧ください。",
+            "access_text": "市バス「銀閣寺前」から徒歩１分",
+            "description": "バス、普通車、二輪車が駐車可能な駐車場です。",
+            "url": "http://www.kyotopublic.or.jp/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000441",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "高雄観光駐車場",
+            "name_reading": "たかおかんこうちゅうしゃじょう",
+            "address": "京都市右京区梅ヶ畑栂尾町1-1",
+            "coordinates": {
+                "latitude": 35.06049,
+                "longitude": 135.67913
+            },
+            "hours_text": "8:00〜17:00（11月のみ営業）",
+            "closed_text": "なし",
+            "fee_text": "京都市都市整備公社ホームページをご覧ください。",
+            "description": "バス、普通車、二輪車が駐車可能な駐車場です。",
+            "url": "http://www.kyotopublic.or.jp/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000442",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "鴨東駐車場",
+            "name_reading": "おうとうちゅうしゃじょう",
+            "address": "京都市東山区川端通四条上る川端町181",
+            "coordinates": {
+                "latitude": 35.00418,
+                "longitude": 135.77239
+            },
+            "hours_text": "0:00〜24:00",
+            "closed_text": "なし",
+            "fee_text": "京都市都市整備公社ホームページをご覧ください。",
+            "access_text": "京阪電車「祇園四条駅」すぐ",
+            "description": "普通車が駐車可能な駐車場です。",
+            "url": "http://www.kyotopublic.or.jp/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000443",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "円山駐車場",
+            "name_reading": "まるやまちゅうしゃじょう",
+            "address": "京都市東山区祇園町北側",
+            "coordinates": {
+                "latitude": 35.00433,
+                "longitude": 135.77805
+            },
+            "hours_text": "0:00〜24:00",
+            "closed_text": "なし",
+            "fee_text": "京都市都市整備公社ホームページをご覧ください。",
+            "access_text": "円山公園地下",
+            "description": "普通車、二輪車が駐車可能な駐車場です。",
+            "url": "http://www.park24.co.jp/japanese/index.cfm"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000445",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "出町駐車場",
+            "name_reading": "でまちちゅうしゃじょう",
+            "address": "京都市上京区河原町通今出川上る青龍町",
+            "coordinates": {
+                "latitude": 35.03027,
+                "longitude": 135.77001
+            },
+            "hours_text": "4:30〜1:00",
+            "closed_text": "なし",
+            "fee_text": "京都市都市整備公社のホームページをご覧ください。",
+            "access_text": "京都御所から約500ｍ",
+            "description": "自動車・自動二輪の駐車可能な地下５階自走式駐車場です。",
+            "url": "http://www.kyotopublic.or.jp/http://times-info.net/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000446",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "松ヶ崎駅自転車駐車場",
+            "name_reading": "まつがさきえきじてんしゃちゅうしゃじょう",
+            "address": "京都市左京区松ヶ崎井出ヶ海道町4-21",
+            "coordinates": {
+                "latitude": 35.05159,
+                "longitude": 135.7758
+            },
+            "hours_text": "5:00〜翌1:00",
+            "closed_text": "なし",
+            "fee_text": "上記ホームページをご覧ください。",
+            "access_text": "地下鉄「松ヶ崎駅」併設(地下)",
+            "description": "-",
+            "url": "https://kyoto-bicycle.com/parking/2"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000447",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "国際会館駅自転車等駐車場",
+            "name_reading": "こくさいかいかんえきじてんしゃとうちゅうしゃじょう",
+            "address": "京都市左京区岩倉大鷺町550",
+            "coordinates": {
+                "latitude": 35.06393,
+                "longitude": 135.78522
+            },
+            "hours_text": "5:00〜翌1:00",
+            "closed_text": "なし",
+            "fee_text": "上記ホームページをご覧ください。",
+            "access_text": "地下鉄「国際会館駅」併設(地下)",
+            "description": "-",
+            "url": "https://kyoto-bicycle.com/parking/1"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000448",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "御陵駅北自転車等駐車場",
+            "name_reading": "みささぎえききたじてんしゃとうちゅうしゃじょう",
+            "address": "京都市山科区御陵原西町12-12",
+            "coordinates": {
+                "latitude": 34.99582,
+                "longitude": 135.80265
+            },
+            "hours_text": "5:00〜翌1:00",
+            "closed_text": "なし",
+            "fee_text": "上記ホームページをご覧ください。",
+            "access_text": "地下鉄「御陵駅」併設",
+            "description": "-",
+            "url": "https://kyoto-bicycle.com/parking/50"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000449",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "御陵駅南自転車駐車場",
+            "name_reading": "みささぎえきみなみじてんしゃちゅうしゃじょう",
+            "address": "京都市山科区御陵鴨戸町51-7",
+            "coordinates": {
+                "latitude": 34.99571,
+                "longitude": 135.80208
+            },
+            "hours_text": "5:00〜翌1:00",
+            "closed_text": "なし",
+            "fee_text": "上記ホームページをご覧ください。",
+            "access_text": "地下鉄「御陵駅」併設",
+            "description": "-",
+            "url": "https://kyoto-bicycle.com/parking/51"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000450",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "東野駅自転車駐車場",
+            "name_reading": "ひがしのえきじてんしゃちゅうしゃじょう",
+            "address": "京都市山科区東野片下リ町27-4",
+            "coordinates": {
+                "latitude": 34.98161,
+                "longitude": 135.81668
+            },
+            "hours_text": "5:00〜翌1:00",
+            "closed_text": "なし",
+            "fee_text": "上記ホームページをご覧ください。",
+            "access_text": "地下鉄「東野駅」併設(地下)",
+            "description": "-",
+            "url": "https://kyoto-bicycle.com/parking/46"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000451",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "椥辻駅自転車駐車場",
+            "name_reading": "なぎつじえきじてんしゃちゅうしゃじょう",
+            "address": "京都市山科区椥辻池尻町14-4",
+            "coordinates": {
+                "latitude": 34.97217,
+                "longitude": 135.81415
+            },
+            "hours_text": "5:00〜翌1:00",
+            "closed_text": "なし",
+            "fee_text": "上記ホームページをご覧ください。",
+            "access_text": "地下鉄「椥辻駅」併設(地下)",
+            "description": "-",
+            "url": "https://kyoto-bicycle.com/parking/44"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000452",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "小野駅自転車等駐車場",
+            "name_reading": "おのえきじてんしゃとうちゅうしゃじょう",
+            "address": "京都市山科区小野鐘付田町120-2",
+            "coordinates": {
+                "latitude": 34.96133,
+                "longitude": 135.81241
+            },
+            "hours_text": "5:00〜翌1:00",
+            "closed_text": "なし",
+            "fee_text": "上記ホームページをご覧ください。",
+            "access_text": "地下鉄「小野駅」徒歩1分",
+            "description": "-",
+            "url": "https://kyoto-bicycle.com/parking/43"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000453",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "桂駅東口自転車駐車場",
+            "name_reading": "かつらえきひがしぐちじてんしゃちゅうしゃじょう",
+            "address": "京都市西京区桂野里町41-45",
+            "coordinates": {
+                "latitude": 34.97982,
+                "longitude": 135.7053
+            },
+            "hours_text": "4:30〜翌1:30",
+            "closed_text": "なし",
+            "fee_text": "上記ホームページをご覧ください。",
+            "access_text": "阪急「桂駅」徒歩3分",
+            "description": "-",
+            "url": "https://kyoto-bicycle.com/parking/129"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000454",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "桂駅南自転車等駐車場",
+            "name_reading": "かつらえきみなみじてんしゃとうちゅうしゃじょう",
+            "address": "京都市西京区川島北裏町116-7",
+            "coordinates": {
+                "latitude": 34.97727182,
+                "longitude": 135.7033423
+            },
+            "hours_text": "4:30〜翌1:30",
+            "closed_text": "なし",
+            "fee_text": "上記ホームページをご覧ください。",
+            "access_text": "阪急「桂駅」徒歩3分",
+            "description": "-",
+            "url": "https://kyoto-bicycle.com/parking/130"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000455",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "醍醐駅自転車駐車場",
+            "name_reading": "だいごえきじてんしゃちゅうしゃじょう",
+            "address": "京都市伏見区醍醐高畑町1-36",
+            "coordinates": {
+                "latitude": 34.95102,
+                "longitude": 135.81069
+            },
+            "hours_text": "5:00〜翌1:00",
+            "closed_text": "なし",
+            "fee_text": "上記ホームページをご覧ください。",
+            "access_text": "地下鉄「醍醐駅」併設(地下)",
+            "description": "-",
+            "url": "https://kyoto-bicycle.com/parking/40"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000456",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "桂駅西口自転車駐車場",
+            "name_reading": "かつらえきにしぐちじてんしゃちゅうしゃじょう",
+            "address": "京都市西京区川島有栖川町52",
+            "coordinates": {
+                "latitude": 34.9786,
+                "longitude": 135.70219
+            },
+            "hours_text": "4:30〜翌1:30",
+            "closed_text": "なし",
+            "fee_text": "上記ホームページをご覧ください。",
+            "access_text": "阪急「桂駅」徒歩2分",
+            "description": "-",
+            "url": "https://kyoto-bicycle.com/parking/128"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000457",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "西院自転車駐車場",
+            "name_reading": "さいいんじてんしゃちゅうしゃじょう",
+            "address": "京都市右京区西院高山寺町19",
+            "coordinates": {
+                "latitude": 35.004,
+                "longitude": 135.73281
+            },
+            "hours_text": "4:30〜翌1:30",
+            "closed_text": "なし",
+            "fee_text": "上記ホームページをご覧ください。",
+            "access_text": "阪急「西院駅」徒歩3分",
+            "description": "-",
+            "url": "https://kyoto-bicycle.com/parking/119"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000458",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "西京極自転車駐車場",
+            "name_reading": "にしきょうごくじてんしゃちゅうしゃじょう",
+            "address": "京都市右京区西京極西大丸町80",
+            "coordinates": {
+                "latitude": 34.99355,
+                "longitude": 135.71888
+            },
+            "hours_text": "4:30〜翌1:30",
+            "closed_text": "なし",
+            "fee_text": "上記ホームページをご覧ください。",
+            "access_text": "阪急「西京極駅」徒歩２分",
+            "description": "-",
+            "url": "https://kyoto-bicycle.com/parking/123"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000459",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "二条駅南自転車駐車場",
+            "name_reading": "にじょうえきみなみじてんしゃちゅうしゃじょう",
+            "address": "京都市中京区西ノ京栂尾町2",
+            "coordinates": {
+                "latitude": 35.01014,
+                "longitude": 135.74167
+            },
+            "hours_text": "5:00〜翌1:00",
+            "closed_text": "なし",
+            "fee_text": "上記ホームページをご覧ください。",
+            "access_text": "JR「二条駅」併設",
+            "description": "-",
+            "url": "https://kyoto-bicycle.com/parking/66"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000460",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "花園駅自転車等駐車場",
+            "name_reading": "はなぞのえきじてんしゃとうちゅうしゃじょう",
+            "address": "京都市右京区花園寺ノ内町5",
+            "coordinates": {
+                "latitude": 35.01847,
+                "longitude": 135.71672
+            },
+            "hours_text": "5:00〜翌1:00",
+            "closed_text": "なし",
+            "fee_text": "上記ホームページをご覧ください。",
+            "access_text": "JR「花園駅」併設",
+            "description": "-",
+            "url": "https://kyoto-bicycle.com/parking/74"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000461",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "西大路駅北自転車駐車場",
+            "name_reading": "にしおおじえききたじてんしゃちゅうしゃじょう",
+            "address": "京都市南区吉祥院西ノ庄門口町29",
+            "coordinates": {
+                "latitude": 34.98148,
+                "longitude": 135.7317
+            },
+            "hours_text": "4:30〜翌1:30",
+            "closed_text": "なし",
+            "fee_text": "上記ホームページをご覧ください。",
+            "access_text": "JR「西大路駅」徒歩3分",
+            "description": "-",
+            "url": "https://kyoto-bicycle.com/parking/83"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000462",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "円町駅自転車等駐車場",
+            "name_reading": "えんまちえきじてんしゃとうちゅうしゃじょう",
+            "address": "京都市中京区西ノ京円町42-1",
+            "coordinates": {
+                "latitude": 35.01818,
+                "longitude": 135.73072
+            },
+            "hours_text": "5:00〜翌1:00",
+            "closed_text": "なし",
+            "fee_text": "上記ホームページをご覧ください。",
+            "access_text": "JR「円町駅」併設",
+            "description": "-",
+            "url": "https://kyoto-bicycle.com/parking/72"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000463",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "上鳥羽口駅自転車等駐車場",
+            "name_reading": "かみとばぐちえきじてんしゃとうちゅうしゃじょう",
+            "address": "京都市伏見区竹田向代町110-1",
+            "coordinates": {
+                "latitude": 34.96509,
+                "longitude": 135.75253
+            },
+            "hours_text": "5:00〜翌1:00",
+            "closed_text": "なし",
+            "fee_text": "上記ホームページをご覧ください。",
+            "access_text": "近鉄「上鳥羽口駅」併設",
+            "description": "-",
+            "url": "https://kyoto-bicycle.com/parking/139"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000464",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "近鉄十条駅自転車等駐車場",
+            "name_reading": "きんてつじゅうじょうえきじてんしゃとうちゅうしゃじょう",
+            "address": "京都市南区西九条西柳ノ内町91",
+            "coordinates": {
+                "latitude": 34.97432,
+                "longitude": 135.75247
+            },
+            "hours_text": "5:00〜翌1:00",
+            "closed_text": "なし",
+            "fee_text": "上記ホームページをご覧ください。",
+            "access_text": "近鉄「十条駅」併設",
+            "description": "-",
+            "url": "https://kyoto-bicycle.com/parking/138"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000465",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "太秦自転車等駐車場",
+            "name_reading": "うずまさじてんしゃとうちゅうしゃじょう",
+            "address": "京都市右京区太秦上ノ段町19-2",
+            "coordinates": {
+                "latitude": 35.01712,
+                "longitude": 135.701
+            },
+            "hours_text": "5:00〜翌1:00",
+            "closed_text": "なし",
+            "fee_text": "上記ホームページをご覧ください。",
+            "access_text": "JR「太秦駅」併設",
+            "description": "-",
+            "url": "https://kyoto-bicycle.com/parking/75"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000466",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "石田駅自転車等駐車場",
+            "name_reading": "いしだえきじてんしゃとうちゅうしゃじょう",
+            "address": "京都市伏見区石田森東町46",
+            "coordinates": {
+                "latitude": 34.94086,
+                "longitude": 135.80394
+            },
+            "hours_text": "5:00〜翌1:00",
+            "closed_text": "なし",
+            "fee_text": "上記ホームページをご覧ください。",
+            "access_text": "地下鉄「石田駅」併設",
+            "description": "-",
+            "url": "https://kyoto-bicycle.com/parking/39"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000467",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "東寺駅自転車等駐車場",
+            "name_reading": "とうじえきじてんしゃとうちゅうしゃじょう",
+            "address": "京都市南区西九条島町66-1",
+            "coordinates": {
+                "latitude": 34.97889,
+                "longitude": 135.75255
+            },
+            "hours_text": "5:00〜翌1:00",
+            "closed_text": "なし",
+            "fee_text": "上記ホームページをご覧ください。",
+            "access_text": "近鉄「東寺駅」併設",
+            "description": "-",
+            "url": "https://kyoto-bicycle.com/parking/137"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000469",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "山科駅前駐車場",
+            "name_reading": "やましなえきまえちゅうしゃじょう",
+            "address": "京都市山科区竹鼻竹ノ街道町91",
+            "coordinates": {
+                "latitude": 34.99012,
+                "longitude": 135.81676
+            },
+            "hours_text": "5:00〜翌1:00",
+            "closed_text": "なし",
+            "fee_text": "昼間(5::00〜25:00)30分毎170円、平日のみ上限1,360円、夜間(21:00〜9:00)1,250円、１か月定期平日(5:00〜25:00)15,710円、１か月定期平日（00:00〜24:00)25,140円、１か月定期全日(17:00〜10:00)9,420円、1か月定期全日(5:00〜25:00)23,560円、1か月定期全日(00:00〜24:00)37,710円上記記載の平日は、土曜日を除く。",
+            "access_text": "地下鉄「山科」から徒歩２分",
+            "description": "ラクト山科B棟内にある自動車駐車場です。"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000470",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "山科駅自転車等駐車場",
+            "name_reading": "やましなえきじてんしゃとうちゅうしゃじょう",
+            "address": "京都市山科区安朱桟敷町200-2",
+            "coordinates": {
+                "latitude": 34.99164383,
+                "longitude": 135.81651
+            },
+            "hours_text": "5:00〜翌1:00",
+            "closed_text": "なし",
+            "fee_text": "自転車一時預かり150円、1か月定期(一般)2,700円、1か月定期（学生、障害者等）2,500円、原動機付自転車一時預かり250円、1か月定期4,700円、プリペイドカード2,700円(自転車・原付共用／3,000円分)",
+            "access_text": "地下鉄「山科」から徒歩２分",
+            "description": "地下鉄山科駅前に接続する地下道に接した自転車等駐車場です。"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000471",
+            "source_id": "kyoto-city-facilities",
+            "category": "park",
+            "name": "梅小路公園",
+            "name_reading": "うめこうじこうえん",
+            "address": "京都市下京区観喜寺町他",
+            "coordinates": {
+                "latitude": 34.98654,
+                "longitude": 135.74537
+            },
+            "hours_text": "年中無休",
+            "fee_text": "日本庭園、イベント室、和室、茶室、チンチン電車、駐車場は有料（詳細はホームページを御覧ください。）",
+            "access_text": "市バス「梅小路公園・ＪＲ梅小路京都西駅前」「七条大宮・京都水族館前」「梅小路公園・京都鉄道博物館前」から徒歩１分",
+            "description": "都市の中心に設置した13.7haの規模の都市公園です。 公園内には日本庭園や貸会議室等の有料施設を設けています。",
+            "url": "http://www.kyoto-ga.jp/umekouji/index.html"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000472",
+            "source_id": "kyoto-city-facilities",
+            "category": "park",
+            "name": "大宮交通公園",
+            "name_reading": "おおみやこうつうこうえん",
+            "address": "京都市北区大宮西脇台町",
+            "coordinates": {
+                "latitude": 35.05348,
+                "longitude": 135.74359
+            },
+            "hours_text": "終日ただし、管理事務所受付は、9:00〜16:00",
+            "closed_text": "なしただし、管理事務所は、毎週月曜日（祝日の場合は翌日）及び12/29〜1/3休館",
+            "fee_text": "コミュニティルーム、駐車場、おもしろ自転車は有料。（詳細はホームページを御覧ください。）",
+            "access_text": "市バス４６号系統、特３７号系統「大宮交通公園前」下車すぐ１号系統、６号系統、北１号系統「玄琢下」下車 徒歩約５分",
+            "description": "自転車を通じて学び、楽しみ、交流する場、また市民憩いの場となる交通公園",
+            "url": "http://omiya-trafficpark.com"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000474",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "京都市学校歴史博物館",
+            "name_reading": "きょうとしがっこうれきしはくぶつかん",
+            "address": "京都市下京区御幸町通仏光寺下る橘町437",
+            "coordinates": {
+                "latitude": 35.00086,
+                "longitude": 135.76584
+            },
+            "hours_text": "9:00〜17:00（入館は16:30まで）",
+            "closed_text": "12/28〜1/4、水曜日（祝日の場合は翌平日）",
+            "fee_text": "常設展のみの期間 大人300円 子ども（小・中・高）150円企画展開催中 大人400円 子ども（小・中・高）150円◆企画展・特別展期間中は、大人（個人・団体）の入館料が変更になる場合があります◆京都市内の小・中学生は土曜・日曜入館無料◆20名以上の団体は2割引き",
+            "access_text": "市バス「四条河原町」から徒歩１０分地下鉄「四条」から徒歩１２分阪急「京都河原町」から徒歩１０分京阪「祇園四条」から徒歩１５分",
+            "description": "京都の学校の歴史と、学校創設・経営に尽くされた人々の情熱を数多くの学校文化財（美術工芸品）や歴史資料によって伝える全国に例を見ない博物館です。",
+            "url": "https://www.edu.city.kyoto.jp/rekihaku/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000478",
+            "source_id": "kyoto-city-facilities",
+            "category": "park",
+            "name": "日野野外活動施設",
+            "name_reading": "ひのやがいかつどうしせつ",
+            "address": "京都市伏見区日野船尾2",
+            "coordinates": {
+                "latitude": 34.93453,
+                "longitude": 135.82032
+            },
+            "hours_text": "9:00〜17:00",
+            "closed_text": "年末年始",
+            "fee_text": "無料（ただし、炊事用まき代は使用者負担）",
+            "access_text": "地下鉄東西線「石田」から徒歩30分、 醍醐コミュニティバス「恵福寺前」から徒歩10分",
+            "description": "学校をはじめ、学校教育の発展に関わる様々な市民の団体が、豊かな自然の中でスポーツ活動や飯盒炊さん等の野外活動を行う場として開設している施設です。"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000489",
+            "source_id": "kyoto-city-facilities",
+            "category": "library",
+            "name": "中央図書館",
+            "name_reading": "ちゅうおうとしょかん",
+            "address": "京都市中京区聚楽廻松下町9-2",
+            "coordinates": {
+                "latitude": 35.01872,
+                "longitude": 135.73836
+            },
+            "hours_text": "9:30〜20:00(土日祝・12/28 9:30〜17:00）児童図書室17:00まで",
+            "closed_text": "火曜日（祝日の場合はその翌平日）、年末年始",
+            "access_text": "JR嵯峨野線「円町駅」、地下鉄東西線・JR嵯峨野線「二条駅」、市バス・京都バス・JRバス「丸太町七本松」",
+            "description": "-",
+            "url": "https://www2.kyotocitylib.jp/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000490",
+            "source_id": "kyoto-city-facilities",
+            "category": "library",
+            "name": "コミュニティプラザ深草図書館",
+            "name_reading": "こみゅにてぃぷらざふかくさとしょかん",
+            "address": "京都市伏見区深草西伊達町82-3 京都市立深草小学校内",
+            "coordinates": {
+                "latitude": 34.95621,
+                "longitude": 135.77249
+            },
+            "hours_text": "水木16:00〜19:00 (祝日の場合10:00〜16:00）土日10:00〜16:00",
+            "closed_text": "月・火・金曜日、年末年始",
+            "access_text": "京阪電車「藤森駅」",
+            "description": "-",
+            "url": "https://www2.kyotocitylib.jp/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000491",
+            "source_id": "kyoto-city-facilities",
+            "category": "library",
+            "name": "伏見中央図書館",
+            "name_reading": "ふしみちゅうおうとしょかん",
+            "address": "京都市伏見区今町659-1",
+            "coordinates": {
+                "latitude": 34.93548,
+                "longitude": 135.76175
+            },
+            "hours_text": "9:30〜20:00(土日祝・12/28 9:30〜17:00）児童だけの利用17:00まで",
+            "closed_text": "火曜日（祝日の場合はその翌平日）、年末年始",
+            "access_text": "京阪電車「伏見桃山駅」、近鉄電車「桃山御陵前駅」、市バス「肥後町」",
+            "description": "-",
+            "url": "https://www2.kyotocitylib.jp/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000492",
+            "source_id": "kyoto-city-facilities",
+            "category": "library",
+            "name": "醍醐中央図書館",
+            "name_reading": "だいごちゅうおうとしょかん",
+            "address": "京都市伏見区醍醐高畑町30-1 パセオ・ダイゴロー西館4階",
+            "coordinates": {
+                "latitude": 34.95061,
+                "longitude": 135.81031
+            },
+            "hours_text": "9:30〜20:00(土日祝・12/28 9:30〜17:00）児童だけの利用17:00まで",
+            "closed_text": "火曜日（祝日の場合はその翌平日）、年末年始",
+            "access_text": "地下鉄東西線「醍醐駅」、京阪バス「醍醐駅」",
+            "description": "-",
+            "url": "https://www2.kyotocitylib.jp/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000493",
+            "source_id": "kyoto-city-facilities",
+            "category": "library",
+            "name": "北図書館",
+            "name_reading": "きたとしょかん",
+            "address": "京都市北区紫野雲林院町44-1 北合同福祉センター2階",
+            "coordinates": {
+                "latitude": 35.04102,
+                "longitude": 135.74965
+            },
+            "hours_text": "9:30〜19:00 (土日祝・12/28 9:30〜17:00）児童だけの利用17:00まで",
+            "closed_text": "火曜日（祝日の場合はその翌平日）、年末年始",
+            "access_text": "地下鉄「北大路駅」下車：西へ徒歩約15分、市バス「大徳寺前」または「北大路堀川」",
+            "description": "-",
+            "url": "https://www2.kyotocitylib.jp/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000494",
+            "source_id": "kyoto-city-facilities",
+            "category": "library",
+            "name": "左京図書館",
+            "name_reading": "さきょうとしょかん",
+            "address": "京都市左京区高野西開町5 左京合同福祉センター2階",
+            "coordinates": {
+                "latitude": 35.03808,
+                "longitude": 135.77808
+            },
+            "hours_text": "9:30〜19:00(土日祝・12/28 9:30〜17:00）児童だけの利用17:00まで",
+            "closed_text": "火曜日（祝日の場合はその翌平日）、年末年始",
+            "access_text": "京阪電車「出町柳駅」から京都バス「蓼倉橋（たてくらばし）」下車：東へ約100m",
+            "description": "-",
+            "url": "https://www2.kyotocitylib.jp/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000495",
+            "source_id": "kyoto-city-facilities",
+            "category": "library",
+            "name": "岩倉図書館",
+            "name_reading": "いわくらとしょかん",
+            "address": "京都市左京区岩倉下在地町16",
+            "coordinates": {
+                "latitude": 35.07457,
+                "longitude": 135.78587
+            },
+            "hours_text": "月水金土日祝・12/28 9:30〜17:00 木 11:30〜19:00児童だけの利用17：00まで",
+            "closed_text": "火曜日（祝日の場合はその翌平日）、年末年始",
+            "access_text": "叡山電鉄「岩倉駅」下車：徒歩約10分、地下鉄「国際会館駅」から京都バス「岩倉農協前」下車：南へ徒歩約1分",
+            "description": "-",
+            "url": "https://www2.kyotocitylib.jp/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000496",
+            "source_id": "kyoto-city-facilities",
+            "category": "library",
+            "name": "東山図書館",
+            "name_reading": "ひがしやまとしょかん",
+            "address": "京都市東山区清水五丁目130-8 東山区総合庁舎南館2階",
+            "coordinates": {
+                "latitude": 34.99704,
+                "longitude": 135.77619
+            },
+            "hours_text": "月水金土日祝・12/28 9:30〜17:00 木 11:30〜19:00児童だけの利用17：00まで",
+            "closed_text": "火曜日（祝日の場合はその翌平日）、年末年始",
+            "access_text": "市バス・京阪バス「清水道」",
+            "description": "-",
+            "url": "https://www2.kyotocitylib.jp/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000497",
+            "source_id": "kyoto-city-facilities",
+            "category": "library",
+            "name": "山科図書館",
+            "name_reading": "やましなとしょかん",
+            "address": "京都市山科区竹鼻四丁野町34-1 山科合同福祉センター4階",
+            "coordinates": {
+                "latitude": 34.98658,
+                "longitude": 135.81637
+            },
+            "hours_text": "9:30〜19:00 (土日祝・12/28 9:30〜17:00）児童だけの利用17:00まで",
+            "closed_text": "火曜日（祝日の場合はその翌平日）、年末年始",
+            "access_text": "JR・地下鉄東西線「山科駅」・京阪電車「京阪山科駅」：外環状線を南へ行き渋谷街道を西へ徒歩約15分、京阪バス「竹鼻」または「地蔵寺」",
+            "description": "-",
+            "url": "https://www2.kyotocitylib.jp/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000498",
+            "source_id": "kyoto-city-facilities",
+            "category": "library",
+            "name": "下京図書館",
+            "name_reading": "しもぎょうとしょかん",
+            "address": "京都市下京区新町通松原下る富永町110-1 下京修徳ふれあい福祉会館4階",
+            "coordinates": {
+                "latitude": 34.9978,
+                "longitude": 135.75687
+            },
+            "hours_text": "9:30〜19:00 (土日祝・12/28 9:30〜17:00）児童だけの利用17:00まで",
+            "closed_text": "火曜日（祝日の場合はその翌平日）、年末年始",
+            "access_text": "地下鉄「五条駅」下車：西へ徒歩約5分、市バス「五条西洞院」下車：東へ徒歩約5分",
+            "description": "-",
+            "url": "https://www2.kyotocitylib.jp/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000499",
+            "source_id": "kyoto-city-facilities",
+            "category": "library",
+            "name": "南図書館",
+            "name_reading": "みなみとしょかん",
+            "address": "京都市南区東九条南山王町5-5",
+            "coordinates": {
+                "latitude": 34.98108,
+                "longitude": 135.76151
+            },
+            "hours_text": "9:30〜19:00 (土日祝・12/28 9:30〜17:00）児童だけの利用17:00まで",
+            "closed_text": "火曜日（祝日の場合はその翌平日）、年末年始",
+            "access_text": "地下鉄「九条駅」、市バス「大石橋」、JR・近鉄電車「京都駅」",
+            "description": "-",
+            "url": "https://www2.kyotocitylib.jp/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000500",
+            "source_id": "kyoto-city-facilities",
+            "category": "library",
+            "name": "吉祥院図書館",
+            "name_reading": "きっしょういんとしょかん",
+            "address": "京都市南区吉祥院池田町1",
+            "coordinates": {
+                "latitude": 34.96808,
+                "longitude": 135.73439
+            },
+            "hours_text": "月水金土日祝・12/28 9:30〜17:00 木 11:30〜19:00児童だけの利用17：00まで",
+            "closed_text": "火曜日（祝日の場合はその翌平日）、年末年始",
+            "access_text": "JR東海道本線「西大路駅」下車：南へ徒歩約20分、市バス「吉祥院前田町」",
+            "description": "-",
+            "url": "https://www2.kyotocitylib.jp/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000501",
+            "source_id": "kyoto-city-facilities",
+            "category": "library",
+            "name": "久世ふれあいセンター図書館",
+            "name_reading": "くぜふれあいせんたーとしょかん",
+            "address": "京都市南区久世築山町328 久世ふれあいセンター1階",
+            "coordinates": {
+                "latitude": 34.95824,
+                "longitude": 135.72442
+            },
+            "hours_text": "月水金土日祝・12/28 9:30〜17:00 木 11:30〜19:00児童だけの利用17：00まで",
+            "closed_text": "火曜日（祝日の場合はその翌平日）、年末年始",
+            "access_text": "市バス「築山」、市バス「久世橋西詰」：南へ徒歩約15分",
+            "description": "-",
+            "url": "https://www2.kyotocitylib.jp/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000502",
+            "source_id": "kyoto-city-facilities",
+            "category": "library",
+            "name": "右京中央図書館",
+            "name_reading": "うきょうちゅうおうとしょかん",
+            "address": "京都市右京区太秦下刑部町12 サンサ右京3階",
+            "coordinates": {
+                "latitude": 35.01039,
+                "longitude": 135.71593
+            },
+            "hours_text": "月水金土日祝・12/28 9:30〜17:00 木 11:30〜19:00児童だけの利用17：00まで",
+            "closed_text": "火曜日（祝日の場合はその翌平日）、年末年始",
+            "access_text": "地下鉄東西線「太秦天神川駅」、市バス「太秦天神川駅前」、京福電車「嵐電天神川駅」",
+            "description": "-",
+            "url": "https://www2.kyotocitylib.jp/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000503",
+            "source_id": "kyoto-city-facilities",
+            "category": "library",
+            "name": "西京図書館",
+            "name_reading": "にしきょうとしょかん",
+            "address": "京都市西京区山田大吉見町20-3",
+            "coordinates": {
+                "latitude": 34.98124,
+                "longitude": 135.69059
+            },
+            "hours_text": "9:30〜19:00 (土日祝・12/28 9:30〜17:00）児童だけの利用17:00まで",
+            "closed_text": "火曜日（祝日の場合はその翌平日）、年末年始",
+            "access_text": "市バス・京阪京都交通バス「千代原口」、阪急京都線「桂駅」下車：徒歩約20分",
+            "description": "-",
+            "url": "https://www2.kyotocitylib.jp/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000504",
+            "source_id": "kyoto-city-facilities",
+            "category": "library",
+            "name": "洛西図書館",
+            "name_reading": "らくさいとしょかん",
+            "address": "京都市西京区大原野東境谷町2-1-2 洛西総合庁舎1階",
+            "coordinates": {
+                "latitude": 34.96417,
+                "longitude": 135.67486
+            },
+            "hours_text": "9:30〜19:00 (土日祝・12/28 9:30〜17:00）児童だけの利用17:00まで",
+            "closed_text": "火曜日（祝日の場合はその翌平日）、年末年始",
+            "access_text": "阪急京都本線「桂駅」から市バスまたはJR京都線「桂川駅」からヤサカバス・市バス「境谷大橋」",
+            "description": "-",
+            "url": "https://www2.kyotocitylib.jp/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000505",
+            "source_id": "kyoto-city-facilities",
+            "category": "library",
+            "name": "向島図書館",
+            "name_reading": "むかいじまとしょかん",
+            "address": "京都市伏見区向島二ノ丸町151-35",
+            "coordinates": {
+                "latitude": 34.9173,
+                "longitude": 135.77306
+            },
+            "hours_text": "月水金土日祝・12/28 9:30〜17:00 木 11:30〜19:00児童だけの利用17：00まで",
+            "closed_text": "火曜日（祝日の場合はその翌平日）、年末年始",
+            "access_text": "近鉄電車「向島駅」、京阪電車「観月橋駅」",
+            "description": "-",
+            "url": "https://www2.kyotocitylib.jp/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000506",
+            "source_id": "kyoto-city-facilities",
+            "category": "library",
+            "name": "醍醐図書館",
+            "name_reading": "だいごとしょかん",
+            "address": "京都市伏見区石田西ノ坪1-2",
+            "coordinates": {
+                "latitude": 34.93866,
+                "longitude": 135.80096
+            },
+            "hours_text": "月水金土日祝・12/28 9:30〜17:00 木 11:30〜19:00児童だけの利用17：00まで",
+            "closed_text": "火曜日（祝日の場合はその翌平日）、年末年始",
+            "access_text": "地下鉄東西線「石田駅」、JR・京阪電車「六地蔵駅」、京阪バス「武田総合病院」",
+            "description": "-",
+            "url": "https://www2.kyotocitylib.jp/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000507",
+            "source_id": "kyoto-city-facilities",
+            "category": "library",
+            "name": "久我のもり図書館",
+            "name_reading": "こがのもりとしょかん",
+            "address": "京都市伏見区久我東町216",
+            "coordinates": {
+                "latitude": 34.93526,
+                "longitude": 135.72873
+            },
+            "hours_text": "月水金土日祝・12/28 9:30〜17:00 木 11:30〜19:00児童だけの利用17：00まで",
+            "closed_text": "火曜日（祝日の場合はその翌平日）、年末年始",
+            "access_text": "地下鉄・近鉄「竹田駅」またはJR「長岡京駅」または京阪「中書島駅」から市バス「久我の杜」",
+            "description": "-",
+            "url": "https://www2.kyotocitylib.jp/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000508",
+            "source_id": "kyoto-city-facilities",
+            "category": "park",
+            "name": "野外活動施設 花背山の家",
+            "name_reading": "やがいかつどうしせつ はなせやまのいえ",
+            "address": "京都市左京区花脊別所町399",
+            "coordinates": {
+                "latitude": 35.17229,
+                "longitude": 135.78569
+            },
+            "hours_text": "詳細はホームページを御覧ください",
+            "closed_text": "詳細はホームページを御覧ください",
+            "fee_text": "詳細はホームページを御覧ください。",
+            "access_text": "京都バス「出町柳」から３２系統広河原行「花背山の家前」下車徒歩５分",
+            "description": "豊かな自然の中で野外活動を通して、健康で調和のとれた児童・生徒の人間形成を図るとともに、市民の野外活動の普及振興を図るための野外活動の拠点です。",
+            "url": "http://web.kyoto-inet.or.jp/org/hanasell/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000510",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "生涯学習総合センター",
+            "name_reading": "しょうがいがくしゅうそうごうせんたー",
+            "address": "京都市中京区聚楽廻松下町9-2",
+            "coordinates": {
+                "latitude": 35.01898,
+                "longitude": 135.73839
+            },
+            "hours_text": "（月〜土曜日）9:00〜21:00 （日・祝日）9:00〜17:00",
+            "closed_text": "火曜日（祝日の場合は翌平日）、年末年始（12/29〜1/3）",
+            "fee_text": "研修室等及び駐車場は有料（詳しくはホームページを御覧ください。）",
+            "access_text": "・市バス、京都バス、JRバス「丸太町七本松」すぐ又は「千本丸太町」西ヘ400m・JR、地下鉄東西線「二条駅」徒歩約15分・JR「円町駅」徒歩約10分",
+            "description": "京都市の生涯学習機関の中核として設置され、最新の研究結果を「わかりやすく」をモットーに京都の歴史や文化などに関する教養講座を開催。また、市民の自主的な学習活動拠点として貸館事業を行っている。",
+            "url": "https://asny.ne.jp"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000511",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "生涯学習総合センター山科",
+            "name_reading": "しょうがいがくしゅうそうごうせんたーやましな",
+            "address": "京都市山科区竹鼻竹ノ街道町92ラクト山科C棟2階",
+            "coordinates": {
+                "latitude": 34.99007,
+                "longitude": 135.81765
+            },
+            "hours_text": "平日AM9:00〜PM9:00 日祝日AM9:00〜PM5:00",
+            "closed_text": "第２・４火曜日（祝日の場合は翌日）・年末年始",
+            "fee_text": "詳細はホームページをご覧下さい。",
+            "access_text": "地下鉄東西線「山科駅」下車 ＪＲ東海道線「山科駅」下車 京阪電鉄京津線「京阪山科駅」下車",
+            "description": "無料講演会や有料講座を開催するとともに貸館事業を行っている。",
+            "url": "https://yamashina.asny.ne.jp"
+        },
+        {
+            "id": "kyoto-city-facilities:1000000735",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "京都万華鏡ミュージアム姉小路館",
+            "name_reading": "きょうとまんげきょうみゅーじあむあねやこうじかん",
+            "address": "京都市中京区姉小路通東洞院東入曇華院前町706-3",
+            "coordinates": {
+                "latitude": 35.00973,
+                "longitude": 135.7619
+            },
+            "hours_text": "10:00 〜 18:00 (最終入館 17:30）",
+            "closed_text": "毎週月曜日（祝日の場合は開館、翌日閉館）、年末年始",
+            "fee_text": "ホームページを御覧ください。",
+            "access_text": "地下鉄「烏丸御池」から徒歩３分 市バス・京都バス「烏丸御池」から徒歩３分",
+            "description": "万華鏡を専門に収集・展示しているミュージアムです。万華鏡の展示・販売の他、万華鏡の手作り体験教室等も実施しています。",
+            "url": "http://k-kaleido.org/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001031",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "中央卸売市場第一市場",
+            "name_reading": "ちゅうおうおろしうりしじょうだいいちしじょう",
+            "address": "京都市下京区朱雀分木町80",
+            "coordinates": {
+                "latitude": 34.99491,
+                "longitude": 135.74208
+            },
+            "url": "http://www.city.kyoto.lg.jp/sankan/soshiki/7-1-7-0-0_17.html"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001032",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "中央卸売市場第二市場",
+            "name_reading": "ちゅうおうおろしうりしじょう だいにしじょう",
+            "address": "京都市南区吉祥院石原東之口町2",
+            "coordinates": {
+                "latitude": 34.96395,
+                "longitude": 135.732
+            },
+            "url": "https://www.city.kyoto.lg.jp/menu2/category/34-0-0-0-0-0-0-0-0-0.html"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001034",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "京都市産業技術研究所",
+            "name_reading": "きょうとしさんぎょうぎじゅつけんきゅうしょ",
+            "address": "京都市下京区中堂寺粟田町91 京都リサーチパーク9号館南棟",
+            "coordinates": {
+                "latitude": 34.99544517,
+                "longitude": 135.737071
+            },
+            "hours_text": "8:30〜17:00（12:00〜13:00を除く。）",
+            "closed_text": "土曜・日曜日、国民の祝日及び年末年始（12/29〜1/3）",
+            "fee_text": "機器・設備の利用料金については、ご相談時に担当研究員にお問合わせください。",
+            "access_text": "・ＪＲ嵯峨野線「丹波口駅」下車、西へ徒歩約6分・市バス「市立病院前」下車、東へ徒歩約4分・市バス「京都リサーチパーク前」下車、西へ徒歩約6分・市バス「西大路五条」下車、東へ徒歩約8分",
+            "description": "ものづくり中小企業の皆様が、研究開発や製造工程の改善等により直面する課題や問題を解決し、新商品や新技術をより創出できるよう、技術面からの支援に取り組む産業支援機関です。また、伝統産業技術後継者の育成や、ものづくり中小企業技術者の技術力向上を図るため、様々な人材育成研修やセミナーを開催しています。",
+            "url": "http://tc-kyoto.or.jp/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001036",
+            "source_id": "kyoto-city-facilities",
+            "category": "park",
+            "name": "北部農業振興センター",
+            "name_reading": "ほくぶのうぎょうしんこうせんたー",
+            "address": "京都市北区紫野東御所田町33-1 北区総合庁舎内",
+            "coordinates": {
+                "latitude": 35.04097,
+                "longitude": 135.75398
+            }
+        },
+        {
+            "id": "kyoto-city-facilities:1000001037",
+            "source_id": "kyoto-city-facilities",
+            "category": "park",
+            "name": "南部農業振興センター",
+            "name_reading": "なんぶのうぎょうしんこうせんたー",
+            "address": "京都市伏見区鷹匠町39-2",
+            "coordinates": {
+                "latitude": 34.93593496,
+                "longitude": 135.7612646
+            }
+        },
+        {
+            "id": "kyoto-city-facilities:1000001038",
+            "source_id": "kyoto-city-facilities",
+            "category": "park",
+            "name": "南部農業振興センター洛西分室",
+            "name_reading": "なんぶのうぎょうしんこうせんたーらくさいぶんしつ",
+            "address": "京都市西京区大原野東境谷町二丁目1-2 洛西総合庁舎内",
+            "coordinates": {
+                "latitude": 34.96433,
+                "longitude": 135.67465
+            }
+        },
+        {
+            "id": "kyoto-city-facilities:1000001039",
+            "source_id": "kyoto-city-facilities",
+            "category": "park",
+            "name": "京北・左京山間部農林業振興センター",
+            "name_reading": "けいほくさきょうさんかんぶのうりんぎょうしんこうせんたー",
+            "address": "京都市右京区京北周山町上寺田1-1 京北合同庁舎内",
+            "coordinates": {
+                "latitude": 35.15532,
+                "longitude": 135.63344
+            }
+        },
+        {
+            "id": "kyoto-city-facilities:1000001109",
+            "source_id": "kyoto-city-facilities",
+            "category": "park",
+            "name": "農業委員会事務局",
+            "name_reading": "のうぎょういいんかいじむきょく",
+            "address": "京都市中京区寺町通御池上る上本能寺前町488番地",
+            "coordinates": {
+                "latitude": 35.0129,
+                "longitude": 135.76817
+            },
+            "hours_text": "午前8時45分〜12時午後1時〜5時30分",
+            "closed_text": "土、日、祝休日、年末年始",
+            "description": "-",
+            "url": "http://www.city.kyoto.lg.jp/menu2/category/32-11-0-0-0-0-0-0-0-0.html"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001110",
+            "source_id": "kyoto-city-facilities",
+            "category": "park",
+            "name": "農業委員会事務局京北窓口",
+            "name_reading": "のうぎょういいんかいじむきょくけいほくまどぐち",
+            "address": "京都市右京区京北周山町上寺田1-1 京北合同庁舎内",
+            "coordinates": {
+                "latitude": 35.15524,
+                "longitude": 135.63334
+            },
+            "description": "-",
+            "url": "http://www.city.kyoto.lg.jp/menu2/category/32-11-0-0-0-0-0-0-0-0.html"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001217",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "京都国際マンガミュージアム",
+            "name_reading": "きょうとこくさいまんがみゅーじあむ",
+            "address": "京都市中京区烏丸通御池上ル（元龍池小学校）",
+            "coordinates": {
+                "latitude": 35.01168,
+                "longitude": 135.75897
+            },
+            "url": "http://www.kyotomm.com/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001218",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "京都まなびの街生き方探究館",
+            "name_reading": "きょうとまなびのまちいきかたたんきゅうかん",
+            "address": "京都市上京区西洞院通下立売下る東裏辻町402（元滋野中学校内）",
+            "coordinates": {
+                "latitude": 35.01969,
+                "longitude": 135.75454
+            },
+            "access_text": "地下鉄「丸太町駅」から徒歩８分市バス「文化庁前・府庁前」から徒歩３分市バス「堀川下立売」から徒歩５分",
+            "description": "市立学校の児童・生徒が産学公連携による生き方探究（キャリア）教育に係る様々な体験学習を行う教育施設です。（通常一般公開はしておりません。）",
+            "url": "http://www.edu.city.kyoto.jp/scfp/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001356",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "京都市人権資料展示施設 ツラッティ千本",
+            "name_reading": "きょうとしじんけんしりょうてんじしせつつらってぃせんぼん",
+            "address": "京都市北区紫野西舟岡町2ふれあい共生館内",
+            "coordinates": {
+                "latitude": 35.039954,
+                "longitude": 135.73981
+            },
+            "hours_text": "10:00〜16:30",
+            "closed_text": "日曜、火曜日、祝・休日、年末年始（12月29日〜1月4日）",
+            "fee_text": "無料",
+            "access_text": "市バス「千本北大路」「ライトハウス前」バス停下車・地下鉄北大路駅・北大路バスターミナルから市バス1、25、102、204、205、206、北8、Ｍ1で約10分・地下鉄・ＪＲ二条駅から市バス6、46、206で約15分・阪急大宮駅から市バス6、46、206で約20分・京阪出町柳駅から市バス1で約25分・ＪＲ京都駅から市バス6、206で約35分",
+            "description": "ツラッティ千本では、同和問題をはじめ広く人権問題を学習する場として、千本地域(北区)の歴史や住民主体のまちづくりの様子などを紹介しています。",
+            "url": "http://www.city.kyoto.lg.jp/bunshi/page/0000049462.html"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001357",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "京都市人権資料展示施設 柳原銀行記念資料館",
+            "name_reading": "きょうとしじんけんしりょうてんじしせつやなぎはらぎんこうきねんしりょうかん",
+            "address": "京都市下京区下之町6-3",
+            "coordinates": {
+                "latitude": 34.9860277,
+                "longitude": 135.7646687
+            },
+            "hours_text": "10:00〜16:30",
+            "closed_text": "月曜日、火曜日、祝・休日、年末年始（12月29日〜1月3日）",
+            "fee_text": "無料",
+            "access_text": "・ＪＲ京都駅及び地下鉄京都駅から徒歩約8分・京阪七条駅から徒歩約10分・市バス「塩小路高倉・京都市立芸術大学前」下車",
+            "description": "柳原銀行記念資料館は、地元の方々から寄贈された貴重な資料をはじめ、地域の歴史、文化、生活等にふれる展示を通じて、同和問題への正しい理解と人権意識の普及・高揚を図る啓発拠点として多くの皆さんに親しまれています。",
+            "url": "http://www.city.kyoto.lg.jp/bunshi/page/0000061457.html"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001358",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "西大路御池駅自転車等駐車場",
+            "name_reading": "にしおおじおいけえきじてんしゃとうちゅうしゃじょう",
+            "address": "京都市中京区西ノ京下合町38-4",
+            "coordinates": {
+                "latitude": 35.01016329,
+                "longitude": 135.7323343
+            },
+            "hours_text": "5:00〜翌1:00",
+            "closed_text": "なし",
+            "fee_text": "上記ホームページをご覧ください。",
+            "access_text": "地下鉄「西大路御池駅」併設",
+            "description": "地下鉄「西大路御池駅」のご利用に便利な駐輪場です。",
+            "url": "https://kyoto-bicycle.com/parking/69"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001359",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "太秦天神川駅自転車等駐車場",
+            "name_reading": "うずまさてんじんがわえきじてんしゃとうちゅうしゃじょう",
+            "address": "京都市右京区太秦下刑部町9-2",
+            "coordinates": {
+                "latitude": 35.01048183,
+                "longitude": 135.71549
+            },
+            "hours_text": "5:00〜翌1:00",
+            "closed_text": "なし",
+            "fee_text": "上記ホームページをご覧ください。",
+            "access_text": "地下鉄「太秦天神川駅」併設",
+            "description": "地下鉄「太秦天神川駅」のご利用に便利な駐輪場です。",
+            "url": "https://kyoto-bicycle.com/parking/70"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001435",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "御池駐車場",
+            "name_reading": "おいけちゅうしゃじょう",
+            "address": "京都市中京区御池通高倉西入高宮町",
+            "coordinates": {
+                "latitude": 35.01080697,
+                "longitude": 135.7620692
+            },
+            "hours_text": "0：00〜24：00",
+            "closed_text": "なし",
+            "fee_text": "ゼスト御池のホームページをご覧ください。",
+            "access_text": "地下鉄「京都市役所前駅」下車すぐ、「烏丸御池駅」下車 東へ約200m",
+            "description": "ゼスト御池と直結している、都心部でのお買い物等にも便利な駐車場です。",
+            "url": "http://zestoike.com/?page_id=60"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001436",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "三条千本保管所",
+            "name_reading": "さんじょうせんぼんほかんしょ",
+            "address": "京都市中京区壬生天池町5-2",
+            "coordinates": {
+                "latitude": 35.00819707,
+                "longitude": 135.7418561
+            },
+            "hours_text": "12：00〜21：00",
+            "closed_text": "12月29日〜1月3日",
+            "fee_text": "○撤去・保管の費用…自転車1台3,500円、原動機付自転車1台5,000円",
+            "access_text": "○地下鉄「二条駅」下車 南へ約350ｍ ○市バス「千本三条」下車 西へ約150ｍ ○JR「二条駅」下車 南へ約300m",
+            "description": "-",
+            "url": "https://kyoto-bicycle.com/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001439",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "国際会館駅保管所",
+            "name_reading": "こくさいかいかんえきほかんしょ",
+            "address": "京都市左京区岩倉大鷺町550番地（地階）",
+            "coordinates": {
+                "latitude": 35.06417292,
+                "longitude": 135.7853615
+            },
+            "hours_text": "5:00〜翌日1:00",
+            "closed_text": "なし",
+            "fee_text": "○撤去・保管の費用…自転車1台3,500円、原動機付自転車1台5,000円",
+            "access_text": "国際会館駅自転車等駐車場内○地下鉄「国際会館駅」下車、４−１番出口横",
+            "description": "-",
+            "url": "https://kyoto-bicycle.com/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001441",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "石田保管所",
+            "name_reading": "いしだほかんしょ",
+            "address": "京都市伏見区石田森東町46（石田駅自転車等駐車場内）",
+            "coordinates": {
+                "latitude": 34.940989,
+                "longitude": 135.803782
+            },
+            "hours_text": "5:00〜翌日1:00",
+            "closed_text": "なし",
+            "fee_text": "○撤去・保管の費用…自転車1台3,500円、原動機付自転車1台5,000円",
+            "access_text": "石田駅自転車等駐車場内地下鉄「石田駅」下車 1番出口から北東へ約10m",
+            "description": "-",
+            "url": "https://kyoto-bicycle.com/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001444",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "桂川駅東自転車等駐車場",
+            "name_reading": "かつらがわえきひがしじてんしゃとうちゅうしゃじょう",
+            "address": "京都市南区久世上久世町110-3",
+            "coordinates": {
+                "latitude": 34.96485361,
+                "longitude": 135.71078
+            },
+            "hours_text": "4：30〜翌1：30",
+            "closed_text": "なし",
+            "fee_text": "上記ホームページをご覧ください。",
+            "access_text": "JR[桂川駅」下車すぐ",
+            "description": "JR[桂川駅]のご利用に便利な駐輪場です。",
+            "url": "https://kyoto-bicycle.com/parking/85"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001445",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "桂川駅西自転車等駐車場",
+            "name_reading": "かつらがわえきにしじてんしゃとうちゅうしゃじょう",
+            "address": "京都市南区久世高田町126",
+            "coordinates": {
+                "latitude": 34.96459808,
+                "longitude": 135.7089005
+            },
+            "hours_text": "4：30〜翌1：30",
+            "closed_text": "なし",
+            "fee_text": "上記ホームページをご覧ください。",
+            "access_text": "JR[桂川駅」下車徒歩1分",
+            "description": "JR[桂川駅]のご利用に便利な駐輪場です。",
+            "url": "https://kyoto-bicycle.com/parking/86"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001451",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "嵯峨嵐山駅自転車駐車場",
+            "name_reading": "さがあらしやまえきじてんしゃちゅうしゃじょう",
+            "address": "京都市右京区嵯峨天龍寺広道町20-7",
+            "coordinates": {
+                "latitude": 35.01901398,
+                "longitude": 135.6815037
+            },
+            "hours_text": "5:00〜翌1:00",
+            "closed_text": "なし",
+            "fee_text": "上記ホームページをご覧ください。",
+            "access_text": "JR「嵯峨嵐山駅」下車すぐ",
+            "description": "JR「嵯峨嵐山駅」のご利用に便利な駐輪場です。",
+            "url": "https://kyoto-bicycle.com/parking/78"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001459",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "京都市美術館別館",
+            "name_reading": "きょうとしびじゅつかんべっかん",
+            "address": "京都市左京区岡崎最勝寺町13番地",
+            "coordinates": {
+                "latitude": 35.01457118,
+                "longitude": 135.7813959
+            },
+            "hours_text": "10:00〜18:00※ただし、入場は17:30まで",
+            "closed_text": "月曜日（祝日の場合は開館）、12/28〜1/2",
+            "fee_text": "展覧会により異なります。",
+            "access_text": "地下鉄「東山」から徒歩10分",
+            "description": "京都市美術館の別館です。主に美術団体の展覧会を開催しています。",
+            "url": "https://kyotocity-kyocera.museum/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001584",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "岩倉具視幽棲旧宅",
+            "name_reading": "いわくらともみゆうせいきゅうたく",
+            "address": "京都市左京区岩倉上蔵町100",
+            "coordinates": {
+                "latitude": 35.07835844,
+                "longitude": 135.7830709
+            },
+            "hours_text": "9:00〜17:00（入場は16:30まで）",
+            "closed_text": "12/29〜1/3、水曜日（祝日の場合は開館、翌平日休館）",
+            "fee_text": "一般 400円、中学・高校生及び高等専門学校生 200円、小学生 100円",
+            "access_text": "・京都バス21・23・24系統で「岩倉実相院」下車南へ徒歩3分 ・叡山電車岩倉駅から北へ徒歩20分",
+            "description": "幕末〜明治期の代表的な政治家である岩倉具視（文政8-明治16、1825-1883）が、佐幕派と見なされ攘夷運動の高まりの中で一時失脚して岩倉村に隠棲、当旧宅は文久４年（1864）から慶応３年（1867）までの３年間住居としたもので、昭和７年(1932)に国の史跡に指定された。また、対岳文庫は展示・収蔵施設として昭和３年(1928)に建てられ、平成１９年(2007)に国の登録有形文化財となっている。",
+            "url": "http://iwakura-tomomi.jp/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001673",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "動物愛護センター",
+            "name_reading": "どうぶつあいごせんたー",
+            "address": "京都市南区上鳥羽仏現寺町11番地",
+            "coordinates": {
+                "latitude": 34.97096404,
+                "longitude": 135.7505035
+            },
+            "hours_text": "午前9時〜午後5時",
+            "closed_text": "12/29〜1/3、木曜日（木曜日が祝日の場合は翌平日）",
+            "fee_text": "○ドッグラン 共用ゾーン：300円／時間（1時間延長につき300円） 個別ゾーン：3,050円／時間（5頭まで※） ※５頭を超える場合は一頭につき300円の追加料金",
+            "access_text": "○近鉄十条駅から徒歩5分○京都市営地下鉄烏丸線十条駅から徒歩15分○京都市営バス十条大宮停留所から徒歩5分",
+            "description": "収容している動物の譲渡事業や動物に係る様々な情報を発信しています。また、広大なドッグランも御使用いただけます。",
+            "url": "https://kyoto-ani-love.com/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001755",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "西賀茂自転車駐車場",
+            "name_reading": "にしがもじてんしゃちゅうしゃじょう",
+            "address": "京都市北区西賀茂大道口町65",
+            "coordinates": {
+                "latitude": 35.0641243,
+                "longitude": 135.7445225
+            },
+            "hours_text": "24時間",
+            "closed_text": "なし",
+            "fee_text": "上記ホームページをご覧ください。",
+            "access_text": "市バス「西加茂車庫」",
+            "description": "-",
+            "url": "https://kyoto-bicycle.com/parking/190"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001756",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "御射山自転車等駐車場",
+            "name_reading": "みさやまじてんしゃとうちゅうしゃじょう",
+            "address": "京都府京都市中京区東洞院六角下御射山280",
+            "coordinates": {
+                "latitude": 35.00660084,
+                "longitude": 135.7611873
+            },
+            "hours_text": "24時間",
+            "closed_text": "なし",
+            "fee_text": "上記ホームページをご覧ください。",
+            "description": "-",
+            "url": "https://kyoto-bicycle.com/parking/21"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001757",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "松尾大社自転車等駐車場",
+            "name_reading": "まつおたいしゃじてんしゃとうちゅうしゃじょう",
+            "address": "京都市西京区嵐山宮ノ前町47-3",
+            "coordinates": {
+                "latitude": 35.000311,
+                "longitude": 135.687928
+            },
+            "hours_text": "24時間",
+            "closed_text": "なし",
+            "fee_text": "上記ホームページをご覧ください。",
+            "access_text": "阪急「松尾大社駅」下車すぐ",
+            "description": "-",
+            "url": "https://kyoto-bicycle.com/parking/134"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001758",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "京都駅八条口西自転車駐車場",
+            "name_reading": "きょうとえきはちじょうぐちにしじてんしゃちゅうしゃじょう",
+            "address": "京都市南区西九条北ノ内町",
+            "coordinates": {
+                "latitude": 34.98407196,
+                "longitude": 135.7609398
+            },
+            "hours_text": "24時間",
+            "closed_text": "なし",
+            "fee_text": "上記ホームページをご覧ください。",
+            "description": "-",
+            "url": "https://kyoto-bicycle.com/parking/24"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001759",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "京都駅八条口東自転車駐車場",
+            "name_reading": "きょうとえきはちじょうぐちひがしじてんしゃちゅうしゃじょう",
+            "address": "京都市南区西九条北ノ内町",
+            "coordinates": {
+                "latitude": 34.98407196,
+                "longitude": 135.7609398
+            },
+            "hours_text": "24時間",
+            "closed_text": "なし",
+            "fee_text": "上記ホームページをご覧ください。",
+            "description": "-",
+            "url": "https://kyoto-bicycle.com/parking/25"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001760",
+            "source_id": "kyoto-city-facilities",
+            "category": "parking",
+            "name": "京都市市役所前広場自転車駐車場",
+            "name_reading": "きょうとししやくしょまえひろばじてんしゃちゅうしゃじょう",
+            "address": "京都市中京区寺町通御池上る上本能寺前町488番地",
+            "coordinates": {
+                "latitude": 35.01130047,
+                "longitude": 135.7675007
+            },
+            "hours_text": "24時間",
+            "closed_text": "なし",
+            "fee_text": "上記ホームページをご覧ください。",
+            "description": "-",
+            "url": "https://kyoto-bicycle.com/parking/215"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001762",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "京都高度技術研究所",
+            "name_reading": "きょうとこうどぎじゅつけんきゅうしょ",
+            "address": "京都市下京区中堂寺南町134番地",
+            "coordinates": {
+                "latitude": 34.99474974,
+                "longitude": 135.7401737
+            },
+            "access_text": "・電車 JR嵯峨野線 丹波口駅から徒歩5分・バス 市バス、京阪京都交通バス 京都リサーチパーク前、京都バス 五条千本 下車 徒歩2分",
+            "url": "https://www.astem.or.jp/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001763",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "京都市成長産業創造センター",
+            "name_reading": "きょうとしせいちょうさんぎょうそうぞうせんたー",
+            "address": "京都市伏見区治部町105番地",
+            "coordinates": {
+                "latitude": 34.93920679,
+                "longitude": 135.7519224
+            },
+            "access_text": "・電車 京阪／近鉄 丹波橋駅から徒歩17分・バス 市バス、らくなんエクスプレス、京阪バス 油小路丹波橋・アクト京都前 下車すぐ",
+            "url": "https://www.aｃｔ-kyoto.jp/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001772",
+            "source_id": "kyoto-city-facilities",
+            "category": "smoking_area",
+            "name": "四条西木屋町喫煙場所",
+            "name_reading": "しじょうにしきやまちきつえんばしょ",
+            "address": "京都市下京区真町96番地",
+            "coordinates": {
+                "latitude": 35.00408873,
+                "longitude": 135.7704163
+            },
+            "url": "http://www.city.kyoto.lg.jp/bunshi/page/0000027498.html"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001773",
+            "source_id": "kyoto-city-facilities",
+            "category": "smoking_area",
+            "name": "新京極公園内喫煙場所",
+            "name_reading": "しんきょうごくこうえんないきつえんばしょ",
+            "address": "京都市中京区新京極東裏通蛸薬師下る",
+            "coordinates": {
+                "latitude": 35.00490163,
+                "longitude": 135.7676482
+            },
+            "url": "http://www.city.kyoto.lg.jp/bunshi/page/0000027498.html"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001774",
+            "source_id": "kyoto-city-facilities",
+            "category": "smoking_area",
+            "name": "清水坂観光駐車場（北側緑地帯内）喫煙場所",
+            "name_reading": "きよみずざかかんこうちゅうしゃじょう（きたがわりょくちたいない）きつえんばしょ",
+            "address": "京都市東山区清水坂観光駐車場北側緑地帯内",
+            "coordinates": {
+                "latitude": 34.99652622,
+                "longitude": 135.7800078
+            },
+            "url": "http://www.city.kyoto.lg.jp/bunshi/page/0000027498.html"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001775",
+            "source_id": "kyoto-city-facilities",
+            "category": "smoking_area",
+            "name": "清水坂観光駐車場（休憩所内）喫煙場所",
+            "name_reading": "きよみずざかかんこうちゅうしゃじょう（きゅうけいじょない）きつえんばしょ",
+            "address": "京都市東山区清水坂観光駐車場休憩所内",
+            "coordinates": {
+                "latitude": 34.99611314,
+                "longitude": 135.7800025
+            },
+            "url": "http://www.city.kyoto.lg.jp/bunshi/page/0000027498.html"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001776",
+            "source_id": "kyoto-city-facilities",
+            "category": "smoking_area",
+            "name": "京都駅北口広場（バスターミナル東）喫煙場所",
+            "name_reading": "きょうとえききたぐちひろば（ばすたーみなるひがし）きつえんばしょ",
+            "address": "京都市下京区東塩小路町京都駅北口広場内バスターミナル東",
+            "coordinates": {
+                "latitude": 34.9869743,
+                "longitude": 135.7593951
+            },
+            "url": "http://www.city.kyoto.lg.jp/bunshi/page/0000027498.html"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001777",
+            "source_id": "kyoto-city-facilities",
+            "category": "smoking_area",
+            "name": "東塩小路公園内喫煙場所",
+            "name_reading": "ひがししおこうじこうえんないきつえんばしょ",
+            "address": "京都市下京区西洞院通塩小路下る",
+            "coordinates": {
+                "latitude": 34.98588764,
+                "longitude": 135.7552175
+            },
+            "url": "http://www.city.kyoto.lg.jp/bunshi/page/0000027498.html"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001778",
+            "source_id": "kyoto-city-facilities",
+            "category": "smoking_area",
+            "name": "山科駅前（バスロータリー北側）喫煙場所",
+            "name_reading": "やましなえきまえ（ばすろーたりーきたがわ）きつえんばしょ",
+            "address": "京都市山科区山科駅前バスロータリー北側",
+            "coordinates": {
+                "latitude": 34.99197013,
+                "longitude": 135.8171631
+            },
+            "url": "http://www.city.kyoto.lg.jp/bunshi/page/0000027498.html"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001779",
+            "source_id": "kyoto-city-facilities",
+            "category": "smoking_area",
+            "name": "京都駅八条東口喫煙場所",
+            "name_reading": "きょうとえきはちじょうひがしぐちきつえんばしょ",
+            "address": "京都市下京区東塩小路高倉町３３−１",
+            "coordinates": {
+                "latitude": 34.98443067,
+                "longitude": 135.7602815
+            },
+            "url": "http://www.city.kyoto.lg.jp/bunshi/page/0000027498.html"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001780",
+            "source_id": "kyoto-city-facilities",
+            "category": "smoking_area",
+            "name": "ＪＲ山科駅前北広場喫煙場所",
+            "name_reading": "じぇいあーるやましなえきまえきたひろばきつえんばしょ",
+            "address": "京都市山科区山科駅前北広場",
+            "coordinates": {
+                "latitude": 34.99215141,
+                "longitude": 135.8168694
+            },
+            "url": "http://www.city.kyoto.lg.jp/bunshi/page/0000027498.html"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001781",
+            "source_id": "kyoto-city-facilities",
+            "category": "smoking_area",
+            "name": "ＪＲ西大路駅南側喫煙場所",
+            "name_reading": "じぇいあーるにしおおじえきみなみがわきつえんばしょ",
+            "address": "京都市南区唐橋西平垣町１９番地",
+            "coordinates": {
+                "latitude": 34.9806857,
+                "longitude": 135.7326174
+            },
+            "url": "http://www.city.kyoto.lg.jp/bunshi/page/0000027498.html"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001782",
+            "source_id": "kyoto-city-facilities",
+            "category": "smoking_area",
+            "name": "高台寺公園内喫煙場所",
+            "name_reading": "こうだいじこうえんないきつえんばしょ",
+            "address": "京都市東山区下河原高台寺門前下河原町５２６−１",
+            "coordinates": {
+                "latitude": 34.99958031,
+                "longitude": 135.7800508
+            },
+            "url": "http://www.city.kyoto.lg.jp/bunshi/page/0000027498.html"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001783",
+            "source_id": "kyoto-city-facilities",
+            "category": "smoking_area",
+            "name": "ＪＲ桂川駅前喫煙場所",
+            "name_reading": "じぇいあーるかつらがわえきまえきつえんばしょ",
+            "address": "京都市南区久世高田町６−７",
+            "coordinates": {
+                "latitude": 34.96455687,
+                "longitude": 135.7101068
+            },
+            "url": "http://www.city.kyoto.lg.jp/bunshi/page/0000027498.html"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001784",
+            "source_id": "kyoto-city-facilities",
+            "category": "smoking_area",
+            "name": "京阪中書島駅前喫煙場所",
+            "name_reading": "けいはんちゅうしょじまえきまえきつえんばしょ",
+            "address": "京都市伏見区葭島矢倉町５７−３",
+            "coordinates": {
+                "latitude": 34.92698513,
+                "longitude": 135.7600629
+            },
+            "url": "http://www.city.kyoto.lg.jp/bunshi/page/0000027498.html"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001785",
+            "source_id": "kyoto-city-facilities",
+            "category": "smoking_area",
+            "name": "京都駅八条西洞院喫煙場所",
+            "name_reading": "きょうとえきはちじょうにしのとういんきつえんばしょ",
+            "address": "京都市南区西九条北ノ内町４１",
+            "coordinates": {
+                "latitude": 34.98440759,
+                "longitude": 135.7552055
+            },
+            "url": "http://www.city.kyoto.lg.jp/bunshi/page/0000027498.html"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001886",
+            "source_id": "kyoto-city-facilities",
+            "category": "smoking_area",
+            "name": "京都駅みやこ夢てらす喫煙場所",
+            "name_reading": "きょうとえきみやこゆめてらすきつえんばしょ",
+            "address": "京都市南区東九条上殿田町他 地先 みやこ夢てらす",
+            "coordinates": {
+                "latitude": 34.98430901,
+                "longitude": 135.7581363
+            },
+            "url": "http://www.city.kyoto.lg.jp/bunshi/page/0000027498.html"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001887",
+            "source_id": "kyoto-city-facilities",
+            "category": "smoking_area",
+            "name": "京都駅八条西口喫煙場所",
+            "name_reading": "きょうとえきはちじょうにしぐちきつえんばしょ",
+            "address": "京都市南区東九条上殿田町他 地先 拠点広場下",
+            "coordinates": {
+                "latitude": 34.98432879,
+                "longitude": 135.7581041
+            },
+            "url": "http://www.city.kyoto.lg.jp/bunshi/page/0000027498.html"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001888",
+            "source_id": "kyoto-city-facilities",
+            "category": "smoking_area",
+            "name": "京都駅サンクンガーデン前喫煙場所",
+            "name_reading": "きょうとえきさんくんがーでんまえきつえんばしょ",
+            "address": "京都市南区東九条西山王町３１ 地先 貸切バス乗降場西",
+            "coordinates": {
+                "latitude": 34.9840958,
+                "longitude": 135.7603905
+            },
+            "url": "http://www.city.kyoto.lg.jp/bunshi/page/0000027498.html"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001889",
+            "source_id": "kyoto-city-facilities",
+            "category": "smoking_area",
+            "name": "京都駅北口広場（タクシープール東）喫煙場所",
+            "name_reading": "きょうとえききたぐちひろば（たくしーぷーるひがし）きつえんばしょ",
+            "address": "京都市下京区東塩小路町 京都駅北口広場内タクシープール東",
+            "coordinates": {
+                "latitude": 34.98665782,
+                "longitude": 135.760116
+            },
+            "url": "http://www.city.kyoto.lg.jp/bunshi/page/0000027498.html"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001890",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "旧三井家下鴨別邸",
+            "name_reading": "きゅうみついけしもがもべってい",
+            "address": "京都市左京区下鴨宮河町58-2",
+            "coordinates": {
+                "latitude": 35.032072,
+                "longitude": 135.771968
+            },
+            "hours_text": "9:00〜17:00（入場は16:30まで）",
+            "closed_text": "12/29〜12/31、水曜日（祝日の場合は開館、翌平日休館）",
+            "fee_text": "一般 500円、中学・高校生及び高等専門学校生 300円、小学生 200円貸室の利用料は、HPをご確認ください。",
+            "access_text": "・市バス1・37・205系統「葵橋西詰」下車、徒歩約5分・市バス1・3・4・17・201・203・102系統「出町柳駅前」下車、徒歩約5分・京阪電車・叡山電鉄「出町柳」駅下車、徒歩約5分",
+            "description": "旧三井家下鴨別邸は、下鴨神社の南に位置し、三井家11家の共有の別邸として三井北家（総領家）第10代の三井八郎右衞門高棟（たかみね）によって建築されました。この地には明治42年（1909）に三井家の祖霊社である顕名霊社（あきなれいしゃ）が遷座され、その参拝の際の休憩所とするため、大正14年（1925）に建築されたのが現在の旧邸です。建築に際しては、木屋町三条上るにあった三井家の木屋町別邸が主屋として移築されました。近代京都で初期に建設された主屋を中心として、大正期までに整えられた大規模別邸の屋敷構えが良好に保存されており、高い歴史的価値を有していることから平成23年に重要文化財に指定されました。",
+            "url": "https://ja.kyoto.travel/tourism/article/mitsuike/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000001893",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "堀川御池ギャラリー",
+            "name_reading": "ほりかわおいけぎゃらりー",
+            "address": "京都市中京区油小路通御池押油小路町238-１",
+            "coordinates": {
+                "latitude": 35.011776,
+                "longitude": 135.752757
+            },
+            "url": "http://hall-gallery.horion.ed.jp/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000002030",
+            "source_id": "kyoto-city-facilities",
+            "category": "culture",
+            "name": "京の食文化ミュージアム・あじわい館",
+            "name_reading": "きょうのしょくぶんかみゅーじあむ・あじわいかん",
+            "address": "京都市下京区中堂寺南町１３０番地 京都青果センタービル3階",
+            "coordinates": {
+                "latitude": 34.995436,
+                "longitude": 135.741144
+            },
+            "hours_text": "・展示資料室午前８時半〜午後５時・調理実習室午前９時〜午後９時",
+            "closed_text": "水曜日（祝日除く）及び年末年始（１２月３１日〜１月４日）",
+            "fee_text": "展示資料室は無料。調理実習室の利用は有料（詳細はホームページを御覧ください。）",
+            "access_text": "JR嵯峨野線「丹波口」駅より徒歩3分、市バス「京都リサーチパーク前」から徒歩2分",
+            "description": "「京都の四季を五感で味わい、京都の食文化に親しむ！」をコンセプトに、「みる、つくる、あじわう」の３つの機能を持たせた展示資料室、調理実習室、試食室を備えた施設で、市場の新鮮な食材を活かした料理教室や、食文化について学んでいただける講演会などを実施しています。",
+            "url": "https://www.kyo-ajiwaikan.com/"
+        },
+        {
+            "id": "kyoto-city-facilities:1000002132",
+            "source_id": "kyoto-city-facilities",
+            "category": "smoking_area",
+            "name": "ＪＲ西大路駅北側喫煙場所",
+            "name_reading": "じぇいあーるにしおおじえききたがわきつえんばしょ",
+            "address": "京都市南区吉祥院西ノ庄門口町 地先 JR西大路駅北側",
+            "coordinates": {
+                "latitude": 34.98192219,
+                "longitude": 135.7326058
+            },
+            "url": "http://www.city.kyoto.lg.jp/bunshi/page/0000027498.html"
+        }
+    ]
+}

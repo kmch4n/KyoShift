@@ -1,0 +1,204 @@
+"""One record type for everything with a location, and its searches."""
+
+import unicodedata
+from collections import Counter
+from collections.abc import Collection, Iterable, Mapping
+from datetime import date
+from functools import cached_property
+from typing import Literal
+
+from pydantic import Field
+
+from kyoshift.domain.geo import straight_line_m
+from kyoshift.domain.models import Coordinates, Name, Record, SourceMetadata
+
+Category = Literal[
+    "sight",
+    "monument",
+    "culture",
+    "park",
+    "viewpoint",
+    "toilet",
+    "baby_care",
+    "waste_bin",
+    "drinking_water",
+    "bench",
+    "rest_shelter",
+    "luggage_locker",
+    "wifi",
+    "shop",
+    "library",
+    "smoking_area",
+    "parking",
+    "bicycle_parking",
+    "aed",
+    "shelter",
+]
+CATEGORIES: Mapping[Category, str] = {
+    "sight": "観光地・観光施設",
+    "monument": "石碑・道標",
+    "culture": "文化・交流施設",
+    "park": "公園・野外施設",
+    "viewpoint": "展望地点",
+    "toilet": "トイレ",
+    "baby_care": "おむつ替え・授乳",
+    "waste_bin": "街頭ごみ箱",
+    "drinking_water": "給水・水飲み場",
+    "bench": "ベンチ",
+    "rest_shelter": "屋根のある休憩所",
+    "luggage_locker": "荷物ロッカー",
+    "wifi": "公衆Wi-Fi",
+    "shop": "子連れにやさしい店舗",
+    "library": "図書館",
+    "smoking_area": "喫煙場所",
+    "parking": "駐車場",
+    "bicycle_parking": "駐輪場",
+    "aed": "AED",
+    "shelter": "指定避難所",
+}
+Feature = Literal[
+    "wheelchair",
+    "wheelchair_toilet",
+    "ostomate",
+    "baby_support",
+    "diaper_changing",
+    "nursing_room",
+    "customer_toilet",
+    "stroller",
+    "child_seat",
+    "kids_space",
+    "general_waste",
+    "recyclable_waste",
+]
+
+
+class Place(Record):
+    id: Name
+    source_id: Name
+    category: Category
+    name: Name | None = None
+    name_reading: str | None = None
+    name_en: str | None = None
+    address: str | None = None
+    coordinates: Coordinates | None = None
+    hours_text: str | None = None
+    closed_text: str | None = None
+    fee_text: str | None = None
+    access_text: str | None = None
+    note: str | None = None
+    description: str | None = None
+    url: str | None = None
+    # A missing feature is unknown, not absent.
+    features: dict[Feature, bool] = Field(default_factory=dict)
+    recorded_on: date | None = None
+
+
+class PlaceSnapshot(Record):
+    source: SourceMetadata
+    original_sha256: list[str]
+    places: list[Place] = Field(min_length=1)
+
+
+class FoundPlace(Place):
+    distance_m: float | None = None
+
+
+def folded(text: str) -> str:
+    """Ignore width, case and spaces, which vary with the input method."""
+    return "".join(unicodedata.normalize("NFKC", text).casefold().split())
+
+
+class PlaceIndex:
+    """Every loaded place; immutable after loading."""
+
+    def __init__(self, snapshots: Iterable[PlaceSnapshot]) -> None:
+        self._sources: dict[str, SourceMetadata] = {}
+        self._places: dict[str, Place] = {}
+        for snapshot in snapshots:
+            if snapshot.source.id in self._sources:
+                raise ValueError(f"Source {snapshot.source.id} is loaded twice")
+            self._sources[snapshot.source.id] = snapshot.source
+            for place in snapshot.places:
+                if place.source_id != snapshot.source.id:
+                    raise ValueError(f"{place.id} names another source")
+                if place.id in self._places:
+                    raise ValueError(f"Place ID {place.id} is used twice")
+                self._places[place.id] = place
+
+    @cached_property
+    def _text(self) -> dict[str, str]:
+        return {
+            place.id: folded(
+                " ".join(
+                    filter(
+                        None,
+                        (place.name, place.name_reading, place.name_en, place.address),
+                    )
+                )
+            )
+            for place in self._places.values()
+        }
+
+    @property
+    def sources(self) -> list[SourceMetadata]:
+        return list(self._sources.values())
+
+    def get(self, identifier: str) -> Place | None:
+        return self._places.get(identifier)
+
+    def sources_of(self, places: Iterable[Place]) -> list[SourceMetadata]:
+        used = {place.source_id for place in places}
+        return [source for key, source in self._sources.items() if key in used]
+
+    def counts(self) -> dict[Category, Counter[str]]:
+        """How many places each source has, per category."""
+        counts: dict[Category, Counter[str]] = {key: Counter() for key in CATEGORIES}
+        for place in self._places.values():
+            counts[place.category][place.source_id] += 1
+        return counts
+
+    def search(
+        self,
+        *,
+        categories: Collection[Category] = (),
+        features: Collection[Feature] = (),
+        source: str | None = None,
+        query: str | None = None,
+        origin: Coordinates | None = None,
+        radius_m: float = 1000,
+    ) -> list[FoundPlace]:
+        """Nearest first when there is an origin, otherwise by ID."""
+        wanted = folded(query) if query else None
+        found: list[tuple[float, str, Place]] = []
+        for place in self._places.values():
+            if categories and place.category not in categories:
+                continue
+            if source is not None and place.source_id != source:
+                continue
+            if any(place.features.get(feature) is not True for feature in features):
+                continue
+            distance = 0.0
+            if origin is not None:
+                point = place.coordinates
+                if point is None or not _may_be_near(origin, point, radius_m):
+                    continue
+                distance = straight_line_m(
+                    origin.latitude, origin.longitude, point.latitude, point.longitude
+                )
+                if distance > radius_m:
+                    continue
+            if wanted is not None and wanted not in self._text[place.id]:
+                continue
+            found.append((distance, place.id, place))
+        found.sort(key=lambda entry: entry[:2])
+        return [
+            FoundPlace.model_construct(
+                **dict(place), distance_m=distance if origin is not None else None
+            )
+            for distance, _, place in found
+        ]
+
+
+def _may_be_near(origin: Coordinates, point: Coordinates, radius_m: float) -> bool:
+    """Rule out most places cheaply. One degree of latitude is over 111 km."""
+    return abs(origin.latitude - point.latitude) * 111_000 <= radius_m

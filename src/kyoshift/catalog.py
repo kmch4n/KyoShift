@@ -1,5 +1,6 @@
 """Integration status is distinct from source reachability and availability."""
 
+from collections.abc import Iterable
 from datetime import date
 
 from kyoshift.domain.models import (
@@ -49,7 +50,11 @@ def _feed_entry(loaded: LoadedFeed, today: date) -> SourceEntry:
 
 
 def source_catalog(
-    toilets: SourceMetadata, transit: TransitData, today: date
+    toilets: SourceMetadata,
+    transit: TransitData,
+    today: date,
+    places: Iterable[SourceMetadata] = (),
+    live: Iterable[SourceMetadata] = (),
 ) -> SourcesResponse:
     return SourcesResponse(
         data=[
@@ -62,6 +67,26 @@ def source_catalog(
                 ],
             ),
             *(_feed_entry(loaded, today) for loaded in transit.feeds),
+            *(
+                SourceEntry(
+                    source=source,
+                    integration="place_snapshot",
+                    limitations=[
+                        "Published snapshot; current opening and availability unknown.",
+                        "A feature that is not listed is unknown, not absent.",
+                    ],
+                )
+                for source in places
+                if source.id != toilets.id
+            ),
+            *(
+                SourceEntry(
+                    source=source,
+                    integration="live_file",
+                    limitations=["Withheld when it is too old; see its status."],
+                )
+                for source in live
+            ),
             SourceEntry(
                 source=SourceMetadata(
                     id="kyoto-luggage-guidance",
