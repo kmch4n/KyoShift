@@ -29,7 +29,7 @@ def source(origin: CityFile | CatalogFile) -> PlaceSource:
 
 
 CITY = source(CityFile("00001", r"一覧.*csv"))
-PAGE = "".join(
+PAGE = "https://creativecommons.org/licenses/by/4.0/" + "".join(
     f"<form action='../../resource/?id={number}' method='POST'>"
     f"<input name='upload_file' type='hidden' value='{name}'></form> 更新：{day} 10:00"
     for number, name, day in (
@@ -76,7 +76,9 @@ def test_the_newest_matching_file_is_used(tmp_path: Path) -> None:
 
 
 @pytest.mark.parametrize(
-    "content", [b"", b"<html>", b"NAME\n1", b"ID\n1\n1", b"ID", numbers(6)]
+    "content",
+    [b"", b"<html>", b"NAME\n1", b"ID\n1\n1", b"ID", numbers(6)]
+    + [b"PK\x03\x04xx", b"ID\n" + b"1" * 200_000, "ID\n閉".encode("euc-jp")],
 )
 def test_doubtful_files_change_nothing(tmp_path: Path, content: bytes) -> None:
     run(tmp_path, numbers(10))
@@ -84,6 +86,14 @@ def test_doubtful_files_change_nothing(tmp_path: Path, content: bytes) -> None:
     assert run(tmp_path, content) == 1
     assert stored(tmp_path) == before
     assert [path.name for path in tmp_path.iterdir()] == ["made.json"]
+
+
+def test_a_changed_license_changes_nothing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setitem(globals(), "PAGE", PAGE.replace("/by/", "/by-nc/"))
+    assert run(tmp_path, numbers(3)) == 1
+    assert list(tmp_path.iterdir()) == []
 
 
 def test_shrinking_within_the_limit_or_on_purpose(tmp_path: Path) -> None:

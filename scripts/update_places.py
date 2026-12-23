@@ -14,7 +14,6 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 
 import httpx2
-from pydantic import ValidationError
 
 from kyoshift.adapters.place_sources import (
     CITY_PORTAL,
@@ -62,6 +61,8 @@ def fetch(
 def from_city(cl: httpx2.Client, wanted: CityFile) -> Download:
     """The portal lists the newest file first and serves files through a form."""
     page = fetch(cl, "GET", f"{CITY_PORTAL}/dataset/{wanted.dataset}/").decode()
+    if "creativecommons.org/licenses/by/4.0/" not in page:
+        raise UpdateError(f"dataset {wanted.dataset} does not name its license")
     pattern = (
         r"resource/\?id=(\d+)' method.*?name='upload_file' type='hidden' "
         r"value='([^']*)'.*?更新：(\d{4}-\d\d-\d\d)"
@@ -140,9 +141,10 @@ def update(
         downloads = [get(cl, wanted) for wanted in source.files]
         snapshot = convert(source, downloads, datetime.now(UTC).replace(microsecond=0))
         before = install(snapshot, folder, allow_shrink)
-    except (KeyError, ValueError, httpx2.HTTPError, OSError) as error:
-        known = isinstance(error, TableError) and not isinstance(error, ValidationError)
-        raise UpdateError(str(error) if known else type(error).__name__) from error
+    except (UpdateError, TableError) as error:
+        raise UpdateError(str(error)) from error
+    except Exception as error:  # A published file can be wrong in any way.
+        raise UpdateError(type(error).__name__) from error
     lost = sum(place.coordinates is None for place in snapshot.places)
     return f"{len(snapshot.places)} places (before {before}), {lost} without a position"
 

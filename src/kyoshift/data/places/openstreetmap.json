@@ -6,7 +6,7 @@
         "url": "https://www.openstreetmap.org/copyright",
         "license_name": "ODbL 1.0",
         "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
-        "retrieved_at": "2026-12-23T13:50:33Z",
+        "retrieved_at": "2026-12-23T14:10:52Z",
         "attribution": "© OpenStreetMap contributors",
         "changes": "必要な項目を抜き出し、共通の形式に変換しています。",
         "notices": [
@@ -14,7 +14,7 @@
         ]
     },
     "original_sha256": [
-        "360d1bcd7b1ea0b290b3fdf17edd8e04d1e3afa6857df57c7fbf44fbdc642d7e"
+        "3053118267d1d3ba26395c808fd8a4626781e78d4f450a3605721c58f3396473"
     ],
     "places": [
         {
@@ -906,16 +906,6 @@
                 "longitude": 135.6347506
             },
             "url": "https://www.openstreetmap.org/node/10220817817"
-        },
-        {
-            "id": "openstreetmap:node-10220838075",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0005015,
-                "longitude": 135.7622147
-            },
-            "url": "https://www.openstreetmap.org/node/10220838075"
         },
         {
             "id": "openstreetmap:node-10220890318",
@@ -1979,30 +1969,6 @@
             "url": "https://www.openstreetmap.org/node/1056798373"
         },
         {
-            "id": "openstreetmap:node-10591142731",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9843966,
-                "longitude": 135.7456079
-            },
-            "url": "https://www.openstreetmap.org/node/10591142731"
-        },
-        {
-            "id": "openstreetmap:node-10591153105",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9847278,
-                "longitude": 135.7458422
-            },
-            "url": "https://www.openstreetmap.org/node/10591153105",
-            "features": {
-                "wheelchair": false,
-                "diaper_changing": false
-            }
-        },
-        {
             "id": "openstreetmap:node-10600200832",
             "source_id": "openstreetmap",
             "category": "bench",
@@ -2041,16 +2007,6 @@
                 "longitude": 135.7032752
             },
             "url": "https://www.openstreetmap.org/node/10603593164"
-        },
-        {
-            "id": "openstreetmap:node-10651101105",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0104525,
-                "longitude": 135.7906331
-            },
-            "url": "https://www.openstreetmap.org/node/10651101105"
         },
         {
             "id": "openstreetmap:node-10689209468",
@@ -2170,6 +2126,7 @@
                 "latitude": 35.0052507,
                 "longitude": 135.7443272
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/10698527405"
         },
         {
@@ -2290,6 +2247,7 @@
                 "latitude": 35.0132358,
                 "longitude": 135.7822572
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/10744329174"
         },
         {
@@ -2435,16 +2393,6 @@
                 "longitude": 135.7824108
             },
             "url": "https://www.openstreetmap.org/node/10813940039"
-        },
-        {
-            "id": "openstreetmap:node-10813968906",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0789231,
-                "longitude": 135.7813818
-            },
-            "url": "https://www.openstreetmap.org/node/10813968906"
         },
         {
             "id": "openstreetmap:node-10823292088",
@@ -2814,6 +2762,7 @@
                 "latitude": 34.8826047,
                 "longitude": 135.7372521
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/10895103238"
         },
         {
@@ -3647,16 +3596,6 @@
             "url": "https://www.openstreetmap.org/node/11026637795"
         },
         {
-            "id": "openstreetmap:node-11026936415",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9890119,
-                "longitude": 135.6659687
-            },
-            "url": "https://www.openstreetmap.org/node/11026936415"
-        },
-        {
             "id": "openstreetmap:node-11043259991",
             "source_id": "openstreetmap",
             "category": "bench",
@@ -3906,16 +3845,6 @@
                 "longitude": 135.6613154
             },
             "url": "https://www.openstreetmap.org/node/11147753008"
-        },
-        {
-            "id": "openstreetmap:node-11147757606",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0312258,
-                "longitude": 135.6614663
-            },
-            "url": "https://www.openstreetmap.org/node/11147757606"
         },
         {
             "id": "openstreetmap:node-11164230318",
@@ -6776,6 +6705,7 @@
                 "latitude": 34.9144944,
                 "longitude": 135.7335587
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/11409093244"
         },
         {
@@ -7286,6 +7216,7 @@
                 "latitude": 34.9905429,
                 "longitude": 135.7583792
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/11536144859",
             "features": {
                 "wheelchair": true
@@ -7882,16 +7813,6 @@
             "url": "https://www.openstreetmap.org/node/11586192838"
         },
         {
-            "id": "openstreetmap:node-11607746753",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0280548,
-                "longitude": 135.6780772
-            },
-            "url": "https://www.openstreetmap.org/node/11607746753"
-        },
-        {
             "id": "openstreetmap:node-11618248479",
             "source_id": "openstreetmap",
             "category": "bench",
@@ -8010,20 +7931,6 @@
                 "longitude": 135.7782771
             },
             "url": "https://www.openstreetmap.org/node/11633864140"
-        },
-        {
-            "id": "openstreetmap:node-11634796609",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9148868,
-                "longitude": 135.7694371
-            },
-            "url": "https://www.openstreetmap.org/node/11634796609",
-            "features": {
-                "wheelchair": true,
-                "diaper_changing": true
-            }
         },
         {
             "id": "openstreetmap:node-11639482657",
@@ -8796,19 +8703,6 @@
             "url": "https://www.openstreetmap.org/node/11751807963"
         },
         {
-            "id": "openstreetmap:node-11758338971",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0292255,
-                "longitude": 135.6793224
-            },
-            "url": "https://www.openstreetmap.org/node/11758338971",
-            "features": {
-                "wheelchair": true
-            }
-        },
-        {
             "id": "openstreetmap:node-11773507468",
             "source_id": "openstreetmap",
             "category": "bench",
@@ -8847,16 +8741,6 @@
                 "longitude": 135.7077727
             },
             "url": "https://www.openstreetmap.org/node/11775111076"
-        },
-        {
-            "id": "openstreetmap:node-11799708900",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.8917602,
-                "longitude": 135.6818151
-            },
-            "url": "https://www.openstreetmap.org/node/11799708900"
         },
         {
             "id": "openstreetmap:node-11807039444",
@@ -9056,6 +8940,7 @@
                 "latitude": 34.9830994,
                 "longitude": 135.7151815
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/11816256805",
             "features": {
                 "wheelchair": false
@@ -9789,6 +9674,7 @@
                 "latitude": 35.0268293,
                 "longitude": 135.795264
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/11927300269"
         },
         {
@@ -10840,6 +10726,7 @@
                 "latitude": 34.8704456,
                 "longitude": 135.69098
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/12073045055"
         },
         {
@@ -10850,6 +10737,7 @@
                 "latitude": 34.9893541,
                 "longitude": 135.7526331
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/12076083350"
         },
         {
@@ -11070,6 +10958,7 @@
                 "latitude": 35.0651901,
                 "longitude": 135.8294602
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/12123656883"
         },
         {
@@ -11080,6 +10969,7 @@
                 "latitude": 35.0668569,
                 "longitude": 135.8087657
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/12123679313"
         },
         {
@@ -11150,6 +11040,7 @@
                 "latitude": 35.0394547,
                 "longitude": 135.731301
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/1215101356",
             "features": {
                 "wheelchair": true,
@@ -11788,19 +11679,6 @@
             "url": "https://www.openstreetmap.org/node/12227803390"
         },
         {
-            "id": "openstreetmap:node-12227803400",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9182067,
-                "longitude": 135.7774889
-            },
-            "url": "https://www.openstreetmap.org/node/12227803400",
-            "features": {
-                "wheelchair": true
-            }
-        },
-        {
             "id": "openstreetmap:node-12227807801",
             "source_id": "openstreetmap",
             "category": "bench",
@@ -11965,29 +11843,6 @@
             "url": "https://www.openstreetmap.org/node/12306589517"
         },
         {
-            "id": "openstreetmap:node-12306630236",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0246575,
-                "longitude": 135.7681485
-            },
-            "url": "https://www.openstreetmap.org/node/12306630236"
-        },
-        {
-            "id": "openstreetmap:node-12306630237",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0246555,
-                "longitude": 135.7681753
-            },
-            "url": "https://www.openstreetmap.org/node/12306630237",
-            "features": {
-                "wheelchair": false
-            }
-        },
-        {
             "id": "openstreetmap:node-12306962698",
             "source_id": "openstreetmap",
             "category": "bench",
@@ -12075,6 +11930,7 @@
                 "latitude": 34.9839014,
                 "longitude": 135.7602953
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/12347101993"
         },
         {
@@ -12505,6 +12361,7 @@
                 "latitude": 35.0069892,
                 "longitude": 135.7693881
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/12404341392"
         },
         {
@@ -12535,17 +12392,8 @@
                 "latitude": 35.0078471,
                 "longitude": 135.7592517
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/12404379008"
-        },
-        {
-            "id": "openstreetmap:node-12406046764",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0275064,
-                "longitude": 135.7838114
-            },
-            "url": "https://www.openstreetmap.org/node/12406046764"
         },
         {
             "id": "openstreetmap:node-12412046380",
@@ -12555,6 +12403,7 @@
                 "latitude": 35.0095207,
                 "longitude": 135.760346
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/12412046380"
         },
         {
@@ -12585,6 +12434,7 @@
                 "latitude": 35.0107835,
                 "longitude": 135.7430571
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/12422063271"
         },
         {
@@ -12605,6 +12455,7 @@
                 "latitude": 35.0713108,
                 "longitude": 135.7865573
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/12423546655"
         },
         {
@@ -12645,6 +12496,7 @@
                 "latitude": 35.1059698,
                 "longitude": 135.7636704
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/12428178448"
         },
         {
@@ -12656,27 +12508,6 @@
                 "longitude": 135.7636404
             },
             "url": "https://www.openstreetmap.org/node/12428178458"
-        },
-        {
-            "id": "openstreetmap:node-12428993215",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0103366,
-                "longitude": 135.6817542
-            },
-            "url": "https://www.openstreetmap.org/node/12428993215"
-        },
-        {
-            "id": "openstreetmap:node-12428993216",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0111514,
-                "longitude": 135.7417354
-            },
-            "url": "https://www.openstreetmap.org/node/12428993216",
-            "recorded_on": "2025-12-21"
         },
         {
             "id": "openstreetmap:node-12428993217",
@@ -12706,6 +12537,7 @@
                 "latitude": 35.0120973,
                 "longitude": 135.7401846
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/12428993220"
         },
         {
@@ -12857,6 +12689,7 @@
                 "latitude": 34.9900028,
                 "longitude": 135.7640389
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/12462520602",
             "recorded_on": "2026-09-06"
         },
@@ -13083,16 +12916,6 @@
                 "longitude": 135.7393
             },
             "url": "https://www.openstreetmap.org/node/12520189881"
-        },
-        {
-            "id": "openstreetmap:node-12528018512",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0003845,
-                "longitude": 135.7813345
-            },
-            "url": "https://www.openstreetmap.org/node/12528018512"
         },
         {
             "id": "openstreetmap:node-12536075118",
@@ -13507,6 +13330,7 @@
                 "latitude": 35.0111551,
                 "longitude": 135.7478059
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/12649037231",
             "features": {
                 "wheelchair": false
@@ -13793,16 +13617,6 @@
                 "longitude": 135.7011938
             },
             "url": "https://www.openstreetmap.org/node/12712677035"
-        },
-        {
-            "id": "openstreetmap:node-12716562451",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9334805,
-                "longitude": 135.8159615
-            },
-            "url": "https://www.openstreetmap.org/node/12716562451"
         },
         {
             "id": "openstreetmap:node-12736197046",
@@ -14397,16 +14211,6 @@
             "url": "https://www.openstreetmap.org/node/12787366473"
         },
         {
-            "id": "openstreetmap:node-12793772514",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.8732431,
-                "longitude": 135.7800487
-            },
-            "url": "https://www.openstreetmap.org/node/12793772514"
-        },
-        {
             "id": "openstreetmap:node-12803538462",
             "source_id": "openstreetmap",
             "category": "bench",
@@ -14754,6 +14558,7 @@
                 "latitude": 34.9695029,
                 "longitude": 135.7758213
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/12840883658",
             "features": {
                 "wheelchair": false
@@ -14767,6 +14572,7 @@
                 "latitude": 34.9954565,
                 "longitude": 135.7639265
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/12841071859",
             "features": {
                 "diaper_changing": false
@@ -15011,6 +14817,7 @@
                 "latitude": 34.9859408,
                 "longitude": 135.7568802
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/12865918230"
         },
         {
@@ -15061,6 +14868,7 @@
                 "latitude": 34.9812376,
                 "longitude": 135.7545876
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/12878295191"
         },
         {
@@ -15111,6 +14919,7 @@
                 "latitude": 35.004145,
                 "longitude": 135.7544846
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/12925505296",
             "features": {
                 "diaper_changing": false
@@ -15214,6 +15023,7 @@
                 "latitude": 34.981381,
                 "longitude": 135.769917
             },
+            "fee_text": "有料",
             "url": "https://www.openstreetmap.org/node/12960691042"
         },
         {
@@ -15783,6 +15593,7 @@
                 "latitude": 34.9845961,
                 "longitude": 135.755964
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/13146738440",
             "recorded_on": "2025-09-16"
         },
@@ -15794,6 +15605,7 @@
                 "latitude": 34.9847226,
                 "longitude": 135.7567621
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/13146738459",
             "recorded_on": "2025-09-16"
         },
@@ -15805,6 +15617,7 @@
                 "latitude": 34.9843405,
                 "longitude": 135.7581175
             },
+            "fee_text": "400-1000 JPN",
             "url": "https://www.openstreetmap.org/node/13146802490",
             "recorded_on": "2025-09-16"
         },
@@ -15816,6 +15629,7 @@
                 "latitude": 34.984572,
                 "longitude": 135.7592346
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/13146802494",
             "recorded_on": "2025-09-16"
         },
@@ -15827,6 +15641,7 @@
                 "latitude": 34.9853739,
                 "longitude": 135.7602073
             },
+            "fee_text": "有料",
             "url": "https://www.openstreetmap.org/node/13146830807",
             "recorded_on": "2025-09-16"
         },
@@ -16149,6 +15964,7 @@
                 "latitude": 35.0055586,
                 "longitude": 135.7833055
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/13253563377",
             "features": {
                 "wheelchair": false
@@ -16486,6 +16302,7 @@
                 "latitude": 34.9357588,
                 "longitude": 135.7193115
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/13312714025"
         },
         {
@@ -16976,6 +16793,7 @@
                 "latitude": 34.9993786,
                 "longitude": 135.7078946
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/13363080489"
         },
         {
@@ -17006,6 +16824,7 @@
                 "latitude": 35.0010792,
                 "longitude": 135.7116153
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/13363098318"
         },
         {
@@ -17037,6 +16856,7 @@
                 "longitude": 135.776368
             },
             "hours_text": "07:30-16:20",
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/13373009272",
             "features": {
                 "wheelchair": true
@@ -17051,30 +16871,11 @@
                 "longitude": 135.7764282
             },
             "hours_text": "07:30-16:20",
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/13373009273",
             "features": {
                 "wheelchair": true
             }
-        },
-        {
-            "id": "openstreetmap:node-13373014377",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9886968,
-                "longitude": 135.7715362
-            },
-            "url": "https://www.openstreetmap.org/node/13373014377"
-        },
-        {
-            "id": "openstreetmap:node-13373014378",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9886961,
-                "longitude": 135.7715623
-            },
-            "url": "https://www.openstreetmap.org/node/13373014378"
         },
         {
             "id": "openstreetmap:node-13375784421",
@@ -17094,6 +16895,7 @@
                 "latitude": 35.0064086,
                 "longitude": 135.7830999
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/13375795223",
             "features": {
                 "wheelchair": false
@@ -17978,6 +17780,7 @@
                 "latitude": 35.0083116,
                 "longitude": 135.7133399
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/13640419843"
         },
         {
@@ -17988,6 +17791,7 @@
                 "latitude": 35.0094664,
                 "longitude": 135.7301306
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/13640434373"
         },
         {
@@ -18148,6 +17952,7 @@
                 "latitude": 34.8750661,
                 "longitude": 135.8050881
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/13667974439",
             "features": {
                 "wheelchair": false
@@ -18214,6 +18019,7 @@
                 "latitude": 35.0058547,
                 "longitude": 135.7673952
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/13778826597",
             "features": {
                 "wheelchair": true
@@ -18228,6 +18034,7 @@
                 "latitude": 35.0058541,
                 "longitude": 135.7674497
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/13778826598",
             "features": {
                 "wheelchair": true
@@ -18334,6 +18141,7 @@
                 "latitude": 35.0077445,
                 "longitude": 135.768768
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/13825885546"
         },
         {
@@ -19148,6 +18956,7 @@
                 "latitude": 34.9385854,
                 "longitude": 135.7176314
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/14019036425"
         },
         {
@@ -19178,6 +18987,7 @@
                 "latitude": 34.9376804,
                 "longitude": 135.7180869
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/14019036441"
         },
         {
@@ -19208,6 +19018,7 @@
                 "latitude": 34.9369959,
                 "longitude": 135.7187887
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/14019036452"
         },
         {
@@ -19288,6 +19099,7 @@
                 "latitude": 34.9357951,
                 "longitude": 135.7172478
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/14019194363"
         },
         {
@@ -19919,6 +19731,7 @@
                 "latitude": 34.8946978,
                 "longitude": 135.6792173
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/14156533508",
             "recorded_on": "2026-09-06"
         },
@@ -19930,6 +19743,7 @@
                 "latitude": 34.8925426,
                 "longitude": 135.6748401
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/14156533510",
             "recorded_on": "2026-09-06"
         },
@@ -20171,6 +19985,7 @@
                 "latitude": 34.8786002,
                 "longitude": 135.6252096
             },
+            "fee_text": "100 JPY",
             "url": "https://www.openstreetmap.org/node/14203231508"
         },
         {
@@ -20703,6 +20518,7 @@
                 "latitude": 34.9375753,
                 "longitude": 135.7203602
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/14285419564"
         },
         {
@@ -21482,6 +21298,7 @@
                 "latitude": 35.0037523,
                 "longitude": 135.7592361
             },
+            "fee_text": "有料",
             "url": "https://www.openstreetmap.org/node/14379526308",
             "recorded_on": "2026-11-15"
         },
@@ -21856,19 +21673,6 @@
             "url": "https://www.openstreetmap.org/node/14398833412"
         },
         {
-            "id": "openstreetmap:node-14405001784",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9129135,
-                "longitude": 135.8036738
-            },
-            "url": "https://www.openstreetmap.org/node/14405001784",
-            "features": {
-                "diaper_changing": true
-            }
-        },
-        {
             "id": "openstreetmap:node-14405248185",
             "source_id": "openstreetmap",
             "category": "toilet",
@@ -21929,6 +21733,7 @@
                 "latitude": 35.0171693,
                 "longitude": 135.6723873
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/14434851289",
             "features": {
                 "wheelchair": true,
@@ -22233,6 +22038,7 @@
                 "latitude": 35.0160227,
                 "longitude": 135.7810754
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/14491438462"
         },
         {
@@ -22246,6 +22052,7 @@
                 "longitude": 135.7593295
             },
             "hours_text": "Mo-Su 10:00-21:00",
+            "fee_text": "有料",
             "url": "https://www.openstreetmap.org/node/1494857741"
         },
         {
@@ -22287,6 +22094,7 @@
                 "latitude": 35.0601165,
                 "longitude": 135.7478979
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/1694763707",
             "features": {
                 "wheelchair": false
@@ -22300,6 +22108,7 @@
                 "latitude": 35.0663327,
                 "longitude": 135.7402818
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/1708306009"
         },
         {
@@ -22310,6 +22119,7 @@
                 "latitude": 35.0705068,
                 "longitude": 135.7410384
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/1708306565"
         },
         {
@@ -22320,6 +22130,7 @@
                 "latitude": 35.0441248,
                 "longitude": 135.761847
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/1716954465"
         },
         {
@@ -22363,6 +22174,7 @@
                 "latitude": 35.0598389,
                 "longitude": 135.7401288
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/1975216918"
         },
         {
@@ -22388,6 +22200,7 @@
                 "latitude": 35.0660147,
                 "longitude": 135.743707
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/2007458472"
         },
         {
@@ -22398,6 +22211,7 @@
                 "latitude": 35.0629004,
                 "longitude": 135.7451019
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/2008250309"
         },
         {
@@ -22714,6 +22528,7 @@
                 "latitude": 35.0268137,
                 "longitude": 135.7976972
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/2504790506",
             "features": {
                 "wheelchair": true
@@ -22727,6 +22542,7 @@
                 "latitude": 35.0058547,
                 "longitude": 135.7674101
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/2548425867",
             "recorded_on": "2026-04-30"
         },
@@ -22738,6 +22554,7 @@
                 "latitude": 35.0064353,
                 "longitude": 135.7706229
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/2548425892",
             "recorded_on": "2024-10-15"
         },
@@ -22780,6 +22597,7 @@
                 "longitude": 135.7606494
             },
             "hours_text": "Mo-Su 09:00-16:00",
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/2686810076",
             "features": {
                 "wheelchair": true
@@ -22794,6 +22612,7 @@
                 "latitude": 35.0219644,
                 "longitude": 135.7609971
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/2686810101",
             "features": {
                 "wheelchair": true
@@ -22853,6 +22672,7 @@
                 "latitude": 34.9932619,
                 "longitude": 135.7571609
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/2772258169",
             "recorded_on": "2025-07-03"
         },
@@ -22864,6 +22684,7 @@
                 "latitude": 34.9941136,
                 "longitude": 135.7663131
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/2772258183"
         },
         {
@@ -22885,6 +22706,7 @@
                 "latitude": 34.9960947,
                 "longitude": 135.7675919
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/2772258189"
         },
         {
@@ -22895,6 +22717,7 @@
                 "latitude": 35.0025371,
                 "longitude": 135.6876736
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/2772258190"
         },
         {
@@ -22905,6 +22728,7 @@
                 "latitude": 35.0052977,
                 "longitude": 135.78142
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/2772258191"
         },
         {
@@ -22927,16 +22751,6 @@
                 "longitude": 135.7000706
             },
             "url": "https://www.openstreetmap.org/node/2784781505"
-        },
-        {
-            "id": "openstreetmap:node-2784781520",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.8844639,
-                "longitude": 135.6995861
-            },
-            "url": "https://www.openstreetmap.org/node/2784781520"
         },
         {
             "id": "openstreetmap:node-2785639940",
@@ -22986,6 +22800,7 @@
                 "latitude": 34.9123617,
                 "longitude": 135.8108995
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/2850593674"
         },
         {
@@ -23206,6 +23021,7 @@
                 "latitude": 34.9675047,
                 "longitude": 135.7731212
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/3004487858",
             "features": {
                 "wheelchair": true,
@@ -23221,6 +23037,7 @@
                 "latitude": 34.9929702,
                 "longitude": 135.7631614
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/3004515960"
         },
         {
@@ -23231,6 +23048,7 @@
                 "latitude": 34.9947655,
                 "longitude": 135.7624865
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/3004515977",
             "recorded_on": "2024-12-30"
         },
@@ -23242,6 +23060,7 @@
                 "latitude": 35.0031518,
                 "longitude": 135.7813445
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/3004516133",
             "features": {
                 "wheelchair": false
@@ -23256,6 +23075,7 @@
                 "latitude": 35.0032954,
                 "longitude": 135.783341
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/3004516134",
             "features": {
                 "wheelchair": false
@@ -23270,6 +23090,7 @@
                 "latitude": 35.0042721,
                 "longitude": 135.780857
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/3004516155",
             "features": {
                 "wheelchair": true,
@@ -23284,6 +23105,7 @@
                 "latitude": 35.0045551,
                 "longitude": 135.7828438
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/3004516156"
         },
         {
@@ -23294,6 +23116,7 @@
                 "latitude": 35.0095533,
                 "longitude": 135.7448124
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/3004516170"
         },
         {
@@ -23304,6 +23127,7 @@
                 "latitude": 35.0108793,
                 "longitude": 135.7912679
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/3004516171"
         },
         {
@@ -23327,16 +23151,6 @@
                 "longitude": 135.6690225
             },
             "url": "https://www.openstreetmap.org/node/3004516173"
-        },
-        {
-            "id": "openstreetmap:node-3006452092",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9533138,
-                "longitude": 135.7045708
-            },
-            "url": "https://www.openstreetmap.org/node/3006452092"
         },
         {
             "id": "openstreetmap:node-3039152245",
@@ -23951,6 +23765,7 @@
                 "latitude": 35.0106894,
                 "longitude": 135.7592196
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/3188024861",
             "recorded_on": "2025-05-02"
         },
@@ -23972,6 +23787,7 @@
                 "latitude": 35.017364,
                 "longitude": 135.772062
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/3196931561",
             "features": {
                 "wheelchair": false
@@ -24153,6 +23969,7 @@
                 "latitude": 35.013325,
                 "longitude": 135.672953
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/3259208363",
             "features": {
                 "wheelchair": true
@@ -24198,19 +24015,6 @@
                 "longitude": 135.672612
             },
             "url": "https://www.openstreetmap.org/node/3259294862"
-        },
-        {
-            "id": "openstreetmap:node-3259375961",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.1145373,
-                "longitude": 135.7724971
-            },
-            "url": "https://www.openstreetmap.org/node/3259375961",
-            "features": {
-                "wheelchair": true
-            }
         },
         {
             "id": "openstreetmap:node-3259424261",
@@ -24611,6 +24415,7 @@
                 "latitude": 34.8887739,
                 "longitude": 135.8087963
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/3406565578",
             "features": {
                 "wheelchair": true
@@ -25109,6 +24914,7 @@
                 "latitude": 35.112842,
                 "longitude": 135.7724752
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/3502279993",
             "features": {
                 "diaper_changing": true
@@ -25514,17 +25320,6 @@
                 "longitude": 135.6566147
             },
             "url": "https://www.openstreetmap.org/node/3519903805"
-        },
-        {
-            "id": "openstreetmap:node-3519905539",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "name": "職員用トイレ",
-            "coordinates": {
-                "latitude": 34.8805099,
-                "longitude": 135.656435
-            },
-            "url": "https://www.openstreetmap.org/node/3519905539"
         },
         {
             "id": "openstreetmap:node-3519908729",
@@ -27062,19 +26857,6 @@
             "url": "https://www.openstreetmap.org/node/3645593271"
         },
         {
-            "id": "openstreetmap:node-3646719608",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.934533,
-                "longitude": 135.7671057
-            },
-            "url": "https://www.openstreetmap.org/node/3646719608",
-            "features": {
-                "wheelchair": false
-            }
-        },
-        {
             "id": "openstreetmap:node-3646719627",
             "source_id": "openstreetmap",
             "category": "drinking_water",
@@ -27687,21 +27469,8 @@
                 "latitude": 35.0089588,
                 "longitude": 135.7620823
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/3730624161"
-        },
-        {
-            "id": "openstreetmap:node-3740232605",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0134837,
-                "longitude": 135.7509045
-            },
-            "url": "https://www.openstreetmap.org/node/3740232605",
-            "features": {
-                "wheelchair": true
-            },
-            "recorded_on": "2025-10-19"
         },
         {
             "id": "openstreetmap:node-3740880957",
@@ -27772,16 +27541,6 @@
                 "longitude": 135.779392
             },
             "url": "https://www.openstreetmap.org/node/3752885628"
-        },
-        {
-            "id": "openstreetmap:node-3752885631",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0005913,
-                "longitude": 135.7797552
-            },
-            "url": "https://www.openstreetmap.org/node/3752885631"
         },
         {
             "id": "openstreetmap:node-3752885713",
@@ -29003,6 +28762,7 @@
                 "latitude": 34.9572163,
                 "longitude": 135.7693526
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/3812545632"
         },
         {
@@ -30272,45 +30032,6 @@
             "url": "https://www.openstreetmap.org/node/3888717286"
         },
         {
-            "id": "openstreetmap:node-3889014817",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.8990381,
-                "longitude": 135.806283
-            },
-            "url": "https://www.openstreetmap.org/node/3889014817",
-            "features": {
-                "wheelchair": true
-            }
-        },
-        {
-            "id": "openstreetmap:node-3889014818",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9126102,
-                "longitude": 135.8037731
-            },
-            "url": "https://www.openstreetmap.org/node/3889014818",
-            "features": {
-                "wheelchair": true
-            }
-        },
-        {
-            "id": "openstreetmap:node-3889014819",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9141026,
-                "longitude": 135.8024367
-            },
-            "url": "https://www.openstreetmap.org/node/3889014819",
-            "features": {
-                "wheelchair": true
-            }
-        },
-        {
             "id": "openstreetmap:node-3889973455",
             "source_id": "openstreetmap",
             "category": "bench",
@@ -30389,16 +30110,6 @@
                 "longitude": 135.6833686
             },
             "url": "https://www.openstreetmap.org/node/3906044519"
-        },
-        {
-            "id": "openstreetmap:node-3906173590",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9921024,
-                "longitude": 135.683148
-            },
-            "url": "https://www.openstreetmap.org/node/3906173590"
         },
         {
             "id": "openstreetmap:node-3906173591",
@@ -30971,6 +30682,7 @@
                 "latitude": 34.9492443,
                 "longitude": 135.6996042
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/3993484119"
         },
         {
@@ -31531,6 +31243,7 @@
                 "latitude": 34.9843785,
                 "longitude": 135.7671315
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/4045618905"
         },
         {
@@ -32191,6 +31904,7 @@
                 "latitude": 35.0257494,
                 "longitude": 135.7598621
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/4082352769",
             "features": {
                 "wheelchair": true,
@@ -32344,6 +32058,7 @@
                 "longitude": 135.6800147
             },
             "hours_text": "24/7",
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/4109239993",
             "recorded_on": "2025-05-07"
         },
@@ -32562,19 +32277,6 @@
             "url": "https://www.openstreetmap.org/node/4202210319"
         },
         {
-            "id": "openstreetmap:node-4213490017",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9895356,
-                "longitude": 135.7433333
-            },
-            "url": "https://www.openstreetmap.org/node/4213490017",
-            "features": {
-                "diaper_changing": false
-            }
-        },
-        {
             "id": "openstreetmap:node-4213649143",
             "source_id": "openstreetmap",
             "category": "bench",
@@ -32662,6 +32364,7 @@
                 "latitude": 34.9832473,
                 "longitude": 135.6502138
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/4215040362"
         },
         {
@@ -32783,16 +32486,6 @@
                 "longitude": 135.8500538
             },
             "url": "https://www.openstreetmap.org/node/4249862043"
-        },
-        {
-            "id": "openstreetmap:node-4250565929",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0963959,
-                "longitude": 135.8489996
-            },
-            "url": "https://www.openstreetmap.org/node/4250565929"
         },
         {
             "id": "openstreetmap:node-4252283723",
@@ -33653,19 +33346,6 @@
             "url": "https://www.openstreetmap.org/node/4290952216"
         },
         {
-            "id": "openstreetmap:node-4292649585",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0158315,
-                "longitude": 135.6737563
-            },
-            "url": "https://www.openstreetmap.org/node/4292649585",
-            "features": {
-                "wheelchair": true
-            }
-        },
-        {
             "id": "openstreetmap:node-4297194448",
             "source_id": "openstreetmap",
             "category": "bench",
@@ -34336,6 +34016,7 @@
                 "latitude": 34.9182023,
                 "longitude": 135.7007045
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/4361647046"
         },
         {
@@ -35166,6 +34847,7 @@
                 "latitude": 34.9355291,
                 "longitude": 135.7800395
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/4464452395"
         },
         {
@@ -35226,6 +34908,7 @@
                 "latitude": 34.9548051,
                 "longitude": 135.6235817
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/4523480419"
         },
         {
@@ -36800,37 +36483,6 @@
             "url": "https://www.openstreetmap.org/node/4791179123"
         },
         {
-            "id": "openstreetmap:node-4796205145",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0011707,
-                "longitude": 135.7735506
-            },
-            "url": "https://www.openstreetmap.org/node/4796205145"
-        },
-        {
-            "id": "openstreetmap:node-4796205146",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0011542,
-                "longitude": 135.774144
-            },
-            "url": "https://www.openstreetmap.org/node/4796205146",
-            "recorded_on": "2024-04-14"
-        },
-        {
-            "id": "openstreetmap:node-4796205147",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.000993,
-                "longitude": 135.774032
-            },
-            "url": "https://www.openstreetmap.org/node/4796205147"
-        },
-        {
             "id": "openstreetmap:node-4796544323",
             "source_id": "openstreetmap",
             "category": "drinking_water",
@@ -36869,16 +36521,6 @@
                 "longitude": 135.6993642
             },
             "url": "https://www.openstreetmap.org/node/4802621912"
-        },
-        {
-            "id": "openstreetmap:node-4802622333",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.911031,
-                "longitude": 135.6993675
-            },
-            "url": "https://www.openstreetmap.org/node/4802622333"
         },
         {
             "id": "openstreetmap:node-4804188165",
@@ -36958,6 +36600,7 @@
                 "latitude": 35.0160456,
                 "longitude": 135.6715175
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/4808582622",
             "features": {
                 "wheelchair": true
@@ -37002,6 +36645,7 @@
                 "latitude": 34.8883696,
                 "longitude": 135.6686012
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/4809176739",
             "features": {
                 "wheelchair": false,
@@ -37526,6 +37170,7 @@
                 "latitude": 34.871707,
                 "longitude": 135.8051803
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/4891166917",
             "features": {
                 "wheelchair": false
@@ -37540,6 +37185,7 @@
                 "latitude": 34.8738228,
                 "longitude": 135.8061293
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/4891166918",
             "features": {
                 "wheelchair": false
@@ -37576,6 +37222,7 @@
                 "latitude": 34.9831341,
                 "longitude": 135.6697275
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/4908583452"
         },
         {
@@ -37958,6 +37605,7 @@
                 "latitude": 34.9881697,
                 "longitude": 135.6563193
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/5037161426"
         },
         {
@@ -37968,6 +37616,7 @@
                 "latitude": 34.9808884,
                 "longitude": 135.6648958
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/5043931811",
             "features": {
                 "wheelchair": false
@@ -38141,6 +37790,7 @@
                 "latitude": 34.9846098,
                 "longitude": 135.6549069
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/5044904401",
             "features": {
                 "wheelchair": false
@@ -38587,16 +38237,6 @@
             "url": "https://www.openstreetmap.org/node/5116548762"
         },
         {
-            "id": "openstreetmap:node-5116548763",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9130459,
-                "longitude": 135.6887196
-            },
-            "url": "https://www.openstreetmap.org/node/5116548763"
-        },
-        {
             "id": "openstreetmap:node-5116548768",
             "source_id": "openstreetmap",
             "category": "toilet",
@@ -38725,6 +38365,7 @@
                 "longitude": 135.7508927
             },
             "hours_text": "09:00-22:00",
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/5135296452"
         },
         {
@@ -38895,6 +38536,7 @@
                 "latitude": 35.0187381,
                 "longitude": 135.7616644
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/5177367029",
             "features": {
                 "wheelchair": true
@@ -38909,6 +38551,7 @@
                 "latitude": 35.0195741,
                 "longitude": 135.7634642
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/5177374422",
             "features": {
                 "wheelchair": true
@@ -38932,6 +38575,7 @@
                 "latitude": 35.0254262,
                 "longitude": 135.7611186
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/5177389827",
             "features": {
                 "wheelchair": true
@@ -39039,6 +38683,7 @@
                 "latitude": 35.0197875,
                 "longitude": 135.6728242
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/5179420837",
             "features": {
                 "wheelchair": true
@@ -39052,6 +38697,7 @@
                 "latitude": 34.983011,
                 "longitude": 135.7545294
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/5181179021",
             "features": {
                 "wheelchair": true,
@@ -39086,6 +38732,7 @@
                 "latitude": 35.0181192,
                 "longitude": 135.7656489
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/5183169621",
             "features": {
                 "wheelchair": true
@@ -39100,6 +38747,7 @@
                 "latitude": 35.0193654,
                 "longitude": 135.7668537
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/5183169622",
             "recorded_on": "2024-01-28"
         },
@@ -39152,6 +38800,7 @@
                 "latitude": 34.9641584,
                 "longitude": 135.7872196
             },
+            "fee_text": "有料",
             "url": "https://www.openstreetmap.org/node/5185152421",
             "features": {
                 "wheelchair": false,
@@ -39177,6 +38826,7 @@
                 "latitude": 34.9851835,
                 "longitude": 135.7586126
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/5185621322",
             "features": {
                 "wheelchair": true
@@ -39787,6 +39437,7 @@
                 "latitude": 35.0031429,
                 "longitude": 135.7484423
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/5289474248"
         },
         {
@@ -39798,6 +39449,7 @@
                 "latitude": 35.0186515,
                 "longitude": 135.681383
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/5289801100"
         },
         {
@@ -40764,16 +40416,6 @@
             "url": "https://www.openstreetmap.org/node/5336318430"
         },
         {
-            "id": "openstreetmap:node-5336354721",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0074957,
-                "longitude": 135.7599952
-            },
-            "url": "https://www.openstreetmap.org/node/5336354721"
-        },
-        {
             "id": "openstreetmap:node-5336393221",
             "source_id": "openstreetmap",
             "category": "bench",
@@ -41164,6 +40806,7 @@
                 "latitude": 35.0050785,
                 "longitude": 135.7678467
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/5424144956",
             "features": {
                 "wheelchair": false
@@ -41178,6 +40821,7 @@
                 "latitude": 35.0041724,
                 "longitude": 135.7722852
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/5424144958",
             "recorded_on": "2023-10-03"
         },
@@ -42079,16 +41723,6 @@
             "url": "https://www.openstreetmap.org/node/5712873282"
         },
         {
-            "id": "openstreetmap:node-5714832835",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9951853,
-                "longitude": 135.7901043
-            },
-            "url": "https://www.openstreetmap.org/node/5714832835"
-        },
-        {
             "id": "openstreetmap:node-5715282466",
             "source_id": "openstreetmap",
             "category": "bench",
@@ -42573,6 +42207,7 @@
                 "latitude": 34.9672698,
                 "longitude": 135.7722308
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/5912935245",
             "features": {
                 "wheelchair": true
@@ -42598,6 +42233,7 @@
                 "latitude": 35.0220313,
                 "longitude": 135.7634117
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/5915120740",
             "features": {
                 "wheelchair": false
@@ -42672,26 +42308,6 @@
                 "longitude": 135.777077
             },
             "url": "https://www.openstreetmap.org/node/5950937287"
-        },
-        {
-            "id": "openstreetmap:node-5977421577",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9108905,
-                "longitude": 135.6993197
-            },
-            "url": "https://www.openstreetmap.org/node/5977421577"
-        },
-        {
-            "id": "openstreetmap:node-5977421578",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9108234,
-                "longitude": 135.6994015
-            },
-            "url": "https://www.openstreetmap.org/node/5977421578"
         },
         {
             "id": "openstreetmap:node-6010264587",
@@ -43254,16 +42870,6 @@
             "recorded_on": "2026-03-17"
         },
         {
-            "id": "openstreetmap:node-6017305629",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0252939,
-                "longitude": 135.7677881
-            },
-            "url": "https://www.openstreetmap.org/node/6017305629"
-        },
-        {
             "id": "openstreetmap:node-6124570084",
             "source_id": "openstreetmap",
             "category": "toilet",
@@ -43353,6 +42959,7 @@
                 "latitude": 35.0087161,
                 "longitude": 135.7707587
             },
+            "fee_text": "有料",
             "url": "https://www.openstreetmap.org/node/6139859848"
         },
         {
@@ -43418,6 +43025,7 @@
                 "latitude": 34.9995611,
                 "longitude": 135.7810157
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/6237279354",
             "features": {
                 "wheelchair": true,
@@ -43692,6 +43300,7 @@
                 "latitude": 35.0171608,
                 "longitude": 135.6701908
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/6341312585"
         },
         {
@@ -43724,20 +43333,6 @@
                 "longitude": 135.6440021
             },
             "url": "https://www.openstreetmap.org/node/6342496039"
-        },
-        {
-            "id": "openstreetmap:node-6342496389",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9377472,
-                "longitude": 135.6447796
-            },
-            "url": "https://www.openstreetmap.org/node/6342496389",
-            "features": {
-                "wheelchair": false,
-                "diaper_changing": false
-            }
         },
         {
             "id": "openstreetmap:node-6342496398",
@@ -43978,6 +43573,7 @@
                 "latitude": 35.0089888,
                 "longitude": 135.674694
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/6401753705",
             "recorded_on": "2026-05-19"
         },
@@ -44012,16 +43608,6 @@
             "url": "https://www.openstreetmap.org/node/6404546187"
         },
         {
-            "id": "openstreetmap:node-6408944419",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0130908,
-                "longitude": 135.8594451
-            },
-            "url": "https://www.openstreetmap.org/node/6408944419"
-        },
-        {
             "id": "openstreetmap:node-6410537222",
             "source_id": "openstreetmap",
             "category": "toilet",
@@ -44029,6 +43615,7 @@
                 "latitude": 34.9857769,
                 "longitude": 135.7580677
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/6410537222",
             "features": {
                 "wheelchair": true
@@ -44417,6 +44004,7 @@
                 "longitude": 135.7345867
             },
             "hours_text": "24/7",
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/6550402085",
             "recorded_on": "2026-05-05"
         },
@@ -44681,6 +44269,7 @@
                 "latitude": 35.0151065,
                 "longitude": 135.6777594
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/6702423816"
         },
         {
@@ -44701,21 +44290,12 @@
                 "latitude": 34.9869827,
                 "longitude": 135.7586869
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/6702423821",
             "features": {
                 "wheelchair": true
             },
             "recorded_on": "2023-10-03"
-        },
-        {
-            "id": "openstreetmap:node-6702423828",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0181651,
-                "longitude": 135.7303683
-            },
-            "url": "https://www.openstreetmap.org/node/6702423828"
         },
         {
             "id": "openstreetmap:node-6702423832",
@@ -44725,6 +44305,7 @@
                 "latitude": 35.0398368,
                 "longitude": 135.7308633
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/6702423832"
         },
         {
@@ -45126,19 +44707,6 @@
                 "longitude": 135.8345392
             },
             "url": "https://www.openstreetmap.org/node/7099108001"
-        },
-        {
-            "id": "openstreetmap:node-7108561658",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0014959,
-                "longitude": 135.7737281
-            },
-            "url": "https://www.openstreetmap.org/node/7108561658",
-            "features": {
-                "wheelchair": false
-            }
         },
         {
             "id": "openstreetmap:node-7112312121",
@@ -45563,6 +45131,7 @@
                 "latitude": 35.0186126,
                 "longitude": 135.6815704
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/727603019",
             "features": {
                 "wheelchair": true
@@ -45826,6 +45395,7 @@
                 "latitude": 35.0049775,
                 "longitude": 135.7612321
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/7312190285",
             "features": {
                 "wheelchair": false
@@ -45861,6 +45431,7 @@
                 "latitude": 35.0502733,
                 "longitude": 135.7642529
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/7312417418"
         },
         {
@@ -46280,16 +45851,6 @@
             "url": "https://www.openstreetmap.org/node/7553110585"
         },
         {
-            "id": "openstreetmap:node-7617963033",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0240216,
-                "longitude": 135.6747814
-            },
-            "url": "https://www.openstreetmap.org/node/7617963033"
-        },
-        {
             "id": "openstreetmap:node-7629482811",
             "source_id": "openstreetmap",
             "category": "bench",
@@ -46528,16 +46089,6 @@
                 "longitude": 135.8188844
             },
             "url": "https://www.openstreetmap.org/node/7878264352"
-        },
-        {
-            "id": "openstreetmap:node-7881176101",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0111442,
-                "longitude": 135.7946547
-            },
-            "url": "https://www.openstreetmap.org/node/7881176101"
         },
         {
             "id": "openstreetmap:node-7903790787",
@@ -46812,16 +46363,6 @@
             "url": "https://www.openstreetmap.org/node/7927546488"
         },
         {
-            "id": "openstreetmap:node-7930796019",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0011059,
-                "longitude": 135.774103
-            },
-            "url": "https://www.openstreetmap.org/node/7930796019"
-        },
-        {
             "id": "openstreetmap:node-7944018159",
             "source_id": "openstreetmap",
             "category": "bench",
@@ -47042,16 +46583,6 @@
             "url": "https://www.openstreetmap.org/node/8173742687"
         },
         {
-            "id": "openstreetmap:node-8284454437",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9770086,
-                "longitude": 135.7744262
-            },
-            "url": "https://www.openstreetmap.org/node/8284454437"
-        },
-        {
             "id": "openstreetmap:node-8307797830",
             "source_id": "openstreetmap",
             "category": "bench",
@@ -47200,42 +46731,6 @@
                 "longitude": 135.7044036
             },
             "url": "https://www.openstreetmap.org/node/8354095721"
-        },
-        {
-            "id": "openstreetmap:node-8364468871",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9568015,
-                "longitude": 135.7700508
-            },
-            "url": "https://www.openstreetmap.org/node/8364468871",
-            "features": {
-                "wheelchair": true
-            }
-        },
-        {
-            "id": "openstreetmap:node-8364468872",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9568115,
-                "longitude": 135.7700357
-            },
-            "url": "https://www.openstreetmap.org/node/8364468872",
-            "features": {
-                "diaper_changing": false
-            }
-        },
-        {
-            "id": "openstreetmap:node-8364468873",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9568123,
-                "longitude": 135.7700677
-            },
-            "url": "https://www.openstreetmap.org/node/8364468873"
         },
         {
             "id": "openstreetmap:node-8364468875",
@@ -47792,19 +47287,6 @@
             "url": "https://www.openstreetmap.org/node/8940212163"
         },
         {
-            "id": "openstreetmap:node-8971455923",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0422282,
-                "longitude": 135.7461255
-            },
-            "url": "https://www.openstreetmap.org/node/8971455923",
-            "features": {
-                "wheelchair": false
-            }
-        },
-        {
             "id": "openstreetmap:node-8993716101",
             "source_id": "openstreetmap",
             "category": "viewpoint",
@@ -47892,6 +47374,7 @@
                 "latitude": 34.9792766,
                 "longitude": 135.7185316
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/node/906555876",
             "recorded_on": "2026-09-11"
         },
@@ -48409,52 +47892,6 @@
             "url": "https://www.openstreetmap.org/node/9367028007"
         },
         {
-            "id": "openstreetmap:node-9367028237",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9425989,
-                "longitude": 135.7060171
-            },
-            "url": "https://www.openstreetmap.org/node/9367028237"
-        },
-        {
-            "id": "openstreetmap:node-9367028238",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9425835,
-                "longitude": 135.7060168
-            },
-            "url": "https://www.openstreetmap.org/node/9367028238"
-        },
-        {
-            "id": "openstreetmap:node-9367028239",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9425574,
-                "longitude": 135.7058495
-            },
-            "url": "https://www.openstreetmap.org/node/9367028239",
-            "features": {
-                "wheelchair": false
-            }
-        },
-        {
-            "id": "openstreetmap:node-9367028240",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9425159,
-                "longitude": 135.7060664
-            },
-            "url": "https://www.openstreetmap.org/node/9367028240",
-            "features": {
-                "wheelchair": true
-            }
-        },
-        {
             "id": "openstreetmap:node-9371943643",
             "source_id": "openstreetmap",
             "category": "bench",
@@ -48483,19 +47920,6 @@
                 "longitude": 135.7763272
             },
             "url": "https://www.openstreetmap.org/node/9383238779"
-        },
-        {
-            "id": "openstreetmap:node-9385059761",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9889198,
-                "longitude": 135.7753148
-            },
-            "url": "https://www.openstreetmap.org/node/9385059761",
-            "features": {
-                "wheelchair": false
-            }
         },
         {
             "id": "openstreetmap:node-9518278117",
@@ -48978,16 +48402,6 @@
                 "longitude": 135.8005715
             },
             "url": "https://www.openstreetmap.org/node/9676264783"
-        },
-        {
-            "id": "openstreetmap:node-9689158964",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0166603,
-                "longitude": 135.6843844
-            },
-            "url": "https://www.openstreetmap.org/node/9689158964"
         },
         {
             "id": "openstreetmap:node-9696458556",
@@ -49985,19 +49399,6 @@
             "url": "https://www.openstreetmap.org/node/9836607418"
         },
         {
-            "id": "openstreetmap:node-985319071",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.940544,
-                "longitude": 135.7029545
-            },
-            "url": "https://www.openstreetmap.org/node/985319071",
-            "features": {
-                "wheelchair": true
-            }
-        },
-        {
             "id": "openstreetmap:node-9856958699",
             "source_id": "openstreetmap",
             "category": "bench",
@@ -50156,16 +49557,6 @@
                 "longitude": 135.8225393
             },
             "url": "https://www.openstreetmap.org/node/9858641601"
-        },
-        {
-            "id": "openstreetmap:node-9858641608",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0642805,
-                "longitude": 135.8225681
-            },
-            "url": "https://www.openstreetmap.org/node/9858641608"
         },
         {
             "id": "openstreetmap:node-9858654721",
@@ -51685,6 +51076,7 @@
                 "latitude": 35.0156732,
                 "longitude": 135.7816249
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/100602508",
             "features": {
                 "wheelchair": true,
@@ -51712,16 +51104,6 @@
             "url": "https://www.openstreetmap.org/way/1008898557"
         },
         {
-            "id": "openstreetmap:way-1013438826",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0791837,
-                "longitude": 135.7821839
-            },
-            "url": "https://www.openstreetmap.org/way/1013438826"
-        },
-        {
             "id": "openstreetmap:way-102164607",
             "source_id": "openstreetmap",
             "category": "toilet",
@@ -51729,6 +51111,7 @@
                 "latitude": 34.9941218,
                 "longitude": 135.7850871
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/102164607",
             "features": {
                 "wheelchair": false
@@ -51744,6 +51127,7 @@
                 "longitude": 135.7846551
             },
             "hours_text": "Mo-Su 06:00-18:30",
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/102164627",
             "features": {
                 "wheelchair": true,
@@ -51760,6 +51144,7 @@
                 "longitude": 135.7429561
             },
             "hours_text": "24/7",
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/103385612"
         },
         {
@@ -51771,16 +51156,6 @@
                 "longitude": 135.7303639
             },
             "url": "https://www.openstreetmap.org/way/1052022894"
-        },
-        {
-            "id": "openstreetmap:way-1052963372",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9445573,
-                "longitude": 135.7341985
-            },
-            "url": "https://www.openstreetmap.org/way/1052963372"
         },
         {
             "id": "openstreetmap:way-1056348051",
@@ -51801,6 +51176,7 @@
                 "latitude": 35.0540979,
                 "longitude": 135.672889
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/1063014128",
             "features": {
                 "wheelchair": false
@@ -51815,16 +51191,6 @@
                 "longitude": 135.7684833
             },
             "url": "https://www.openstreetmap.org/way/1063926379"
-        },
-        {
-            "id": "openstreetmap:way-1066193484",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0198401,
-                "longitude": 135.8005688
-            },
-            "url": "https://www.openstreetmap.org/way/1066193484"
         },
         {
             "id": "openstreetmap:way-1068221530",
@@ -51903,16 +51269,6 @@
             "url": "https://www.openstreetmap.org/way/1106976824"
         },
         {
-            "id": "openstreetmap:way-1107969838",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9906634,
-                "longitude": 135.7627859
-            },
-            "url": "https://www.openstreetmap.org/way/1107969838"
-        },
-        {
             "id": "openstreetmap:way-1112066904",
             "source_id": "openstreetmap",
             "category": "toilet",
@@ -51950,6 +51306,7 @@
                 "latitude": 34.8837064,
                 "longitude": 135.6861474
             },
+            "fee_text": "有料",
             "url": "https://www.openstreetmap.org/way/1121646487"
         },
         {
@@ -51970,20 +51327,8 @@
                 "latitude": 34.884464,
                 "longitude": 135.700858
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/1122039605"
-        },
-        {
-            "id": "openstreetmap:way-1126060121",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0230526,
-                "longitude": 135.7198409
-            },
-            "url": "https://www.openstreetmap.org/way/1126060121",
-            "features": {
-                "wheelchair": false
-            }
         },
         {
             "id": "openstreetmap:way-1127818661",
@@ -51993,17 +51338,8 @@
                 "latitude": 35.0322742,
                 "longitude": 135.7491626
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/1127818661"
-        },
-        {
-            "id": "openstreetmap:way-1130866547",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9396817,
-                "longitude": 135.8018326
-            },
-            "url": "https://www.openstreetmap.org/way/1130866547"
         },
         {
             "id": "openstreetmap:way-1131122284",
@@ -52053,6 +51389,7 @@
                 "latitude": 34.9101408,
                 "longitude": 135.7247677
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/1173363233"
         },
         {
@@ -52063,6 +51400,7 @@
                 "latitude": 34.8726467,
                 "longitude": 135.7519454
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/1178115322",
             "features": {
                 "wheelchair": false
@@ -52076,6 +51414,7 @@
                 "latitude": 35.0242141,
                 "longitude": 135.7899196
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/1179753634"
         },
         {
@@ -52086,6 +51425,7 @@
                 "latitude": 34.9564496,
                 "longitude": 135.7753161
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/1180691305"
         },
         {
@@ -52116,6 +51456,7 @@
                 "latitude": 34.9600796,
                 "longitude": 135.7652277
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/1189289576"
         },
         {
@@ -52126,6 +51467,7 @@
                 "latitude": 34.9333998,
                 "longitude": 135.7756682
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/1191398655"
         },
         {
@@ -52166,6 +51508,7 @@
                 "latitude": 34.9342915,
                 "longitude": 135.7614206
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/1196725113"
         },
         {
@@ -52177,16 +51520,6 @@
                 "longitude": 135.7441246
             },
             "url": "https://www.openstreetmap.org/way/1204585459"
-        },
-        {
-            "id": "openstreetmap:way-1204588299",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9488638,
-                "longitude": 135.7441955
-            },
-            "url": "https://www.openstreetmap.org/way/1204588299"
         },
         {
             "id": "openstreetmap:way-1207773982",
@@ -52209,6 +51542,7 @@
                 "latitude": 34.8800653,
                 "longitude": 135.8272603
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/1208678042",
             "features": {
                 "wheelchair": true
@@ -52252,6 +51586,7 @@
                 "latitude": 35.0364075,
                 "longitude": 135.7852448
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/1214482211"
         },
         {
@@ -52262,6 +51597,7 @@
                 "latitude": 34.950444,
                 "longitude": 135.7603874
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/1218946210"
         },
         {
@@ -52272,6 +51608,7 @@
                 "latitude": 35.0317372,
                 "longitude": 135.7548395
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/1219766848"
         },
         {
@@ -52282,6 +51619,7 @@
                 "latitude": 34.927841,
                 "longitude": 135.7403304
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/1225643253"
         },
         {
@@ -52292,6 +51630,7 @@
                 "latitude": 34.9442245,
                 "longitude": 135.786506
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/1237680608"
         },
         {
@@ -52312,20 +51651,8 @@
                 "latitude": 35.0417684,
                 "longitude": 135.7840201
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/1239352103",
-            "features": {
-                "wheelchair": true
-            }
-        },
-        {
-            "id": "openstreetmap:way-1239574500",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9901876,
-                "longitude": 135.7594648
-            },
-            "url": "https://www.openstreetmap.org/way/1239574500",
             "features": {
                 "wheelchair": true
             }
@@ -52483,6 +51810,7 @@
                 "latitude": 34.9916118,
                 "longitude": 135.7429745
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/1268171395"
         },
         {
@@ -52503,6 +51831,7 @@
                 "latitude": 34.9739996,
                 "longitude": 135.7734952
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/1275222614"
         },
         {
@@ -52523,6 +51852,7 @@
                 "latitude": 34.8968108,
                 "longitude": 135.6832578
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/1295565609"
         },
         {
@@ -52543,6 +51873,7 @@
                 "latitude": 35.0611045,
                 "longitude": 135.7854108
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/1299907604",
             "features": {
                 "wheelchair": true,
@@ -52892,6 +52223,7 @@
                 "latitude": 34.9667629,
                 "longitude": 135.7612908
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/1339367620"
         },
         {
@@ -52913,19 +52245,6 @@
                 "longitude": 135.7613571
             },
             "url": "https://www.openstreetmap.org/way/1339756726"
-        },
-        {
-            "id": "openstreetmap:way-1341451268",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9454114,
-                "longitude": 135.8403753
-            },
-            "url": "https://www.openstreetmap.org/way/1341451268",
-            "features": {
-                "wheelchair": false
-            }
         },
         {
             "id": "openstreetmap:way-1342574987",
@@ -52976,6 +52295,7 @@
                 "latitude": 34.9583876,
                 "longitude": 135.6553248
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/1356108645",
             "features": {
                 "wheelchair": true
@@ -52989,6 +52309,7 @@
                 "latitude": 34.9592497,
                 "longitude": 135.6560311
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/1356110066"
         },
         {
@@ -53054,16 +52375,6 @@
             "url": "https://www.openstreetmap.org/way/1377671397"
         },
         {
-            "id": "openstreetmap:way-1383682374",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9344769,
-                "longitude": 135.8215082
-            },
-            "url": "https://www.openstreetmap.org/way/1383682374"
-        },
-        {
             "id": "openstreetmap:way-1384657391",
             "source_id": "openstreetmap",
             "category": "bench",
@@ -53091,6 +52402,7 @@
                 "latitude": 35.0490539,
                 "longitude": 135.7689645
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/1386390900"
         },
         {
@@ -53181,6 +52493,7 @@
                 "latitude": 34.9349252,
                 "longitude": 135.8171564
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/1420326622"
         },
         {
@@ -53191,6 +52504,7 @@
                 "latitude": 34.9589084,
                 "longitude": 135.7119977
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/1425967888",
             "recorded_on": "2025-07-20"
         },
@@ -53293,6 +52607,7 @@
                 "latitude": 34.9710544,
                 "longitude": 135.753918
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/1435307407"
         },
         {
@@ -53313,6 +52628,7 @@
                 "latitude": 34.9702007,
                 "longitude": 135.8259128
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/1451589136"
         },
         {
@@ -53323,6 +52639,7 @@
                 "latitude": 35.0510222,
                 "longitude": 135.7660945
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/1453330352",
             "features": {
                 "wheelchair": true
@@ -53346,6 +52663,7 @@
                 "latitude": 35.0239678,
                 "longitude": 135.715066
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/1454625249"
         },
         {
@@ -53356,6 +52674,7 @@
                 "latitude": 34.8769916,
                 "longitude": 135.6886689
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/1454888698"
         },
         {
@@ -53386,6 +52705,7 @@
                 "latitude": 35.0322448,
                 "longitude": 135.7459321
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/1458435547"
         },
         {
@@ -53396,6 +52716,7 @@
                 "latitude": 34.9429608,
                 "longitude": 135.7608985
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/1467988885"
         },
         {
@@ -53416,6 +52737,7 @@
                 "latitude": 34.9606214,
                 "longitude": 135.7304376
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/1472135614"
         },
         {
@@ -53437,6 +52759,7 @@
                 "latitude": 34.9298426,
                 "longitude": 135.7600436
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/149171912",
             "features": {
                 "wheelchair": true
@@ -53705,6 +53028,7 @@
                 "latitude": 35.0150083,
                 "longitude": 135.7543022
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/1570968824"
         },
         {
@@ -53716,6 +53040,7 @@
                 "latitude": 35.012217,
                 "longitude": 135.7473121
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/157258321",
             "features": {
                 "wheelchair": true,
@@ -53730,6 +53055,7 @@
                 "latitude": 35.0579771,
                 "longitude": 135.7449973
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/157266035"
         },
         {
@@ -53750,6 +53076,7 @@
                 "latitude": 35.0166669,
                 "longitude": 135.7456474
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/157514902"
         },
         {
@@ -53761,6 +53088,7 @@
                 "latitude": 35.0043996,
                 "longitude": 135.7778081
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/1576938767"
         },
         {
@@ -53781,6 +53109,7 @@
                 "latitude": 35.0701134,
                 "longitude": 135.7884204
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/157850185"
         },
         {
@@ -53811,6 +53140,7 @@
                 "latitude": 35.016509,
                 "longitude": 135.7811672
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/1594515058",
             "recorded_on": "2026-10-15"
         },
@@ -53822,6 +53152,7 @@
                 "latitude": 35.0510278,
                 "longitude": 135.7459147
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/159586225",
             "features": {
                 "wheelchair": false
@@ -53835,6 +53166,7 @@
                 "latitude": 35.0420406,
                 "longitude": 135.7389267
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/159683919"
         },
         {
@@ -53845,6 +53177,7 @@
                 "latitude": 34.993747,
                 "longitude": 135.7124301
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/159972852"
         },
         {
@@ -53865,6 +53198,7 @@
                 "latitude": 34.9946149,
                 "longitude": 135.7155358
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/159972861"
         },
         {
@@ -53875,6 +53209,7 @@
                 "latitude": 35.0119184,
                 "longitude": 135.677366
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/162150743"
         },
         {
@@ -53886,6 +53221,7 @@
                 "latitude": 35.0031566,
                 "longitude": 135.7485718
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/162566012"
         },
         {
@@ -53896,6 +53232,7 @@
                 "latitude": 35.0400784,
                 "longitude": 135.7295794
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/180453977",
             "features": {
                 "wheelchair": false
@@ -53920,6 +53257,7 @@
                 "latitude": 35.0451743,
                 "longitude": 135.7408881
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/188344430"
         },
         {
@@ -53930,6 +53268,7 @@
                 "latitude": 35.0072161,
                 "longitude": 135.6870158
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/188517825",
             "features": {
                 "wheelchair": true
@@ -53956,6 +53295,7 @@
                 "latitude": 34.9599361,
                 "longitude": 135.7501257
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/189939307"
         },
         {
@@ -53966,6 +53306,7 @@
                 "latitude": 34.9869636,
                 "longitude": 135.7462093
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/191035013",
             "features": {
                 "wheelchair": true
@@ -53980,6 +53321,7 @@
                 "longitude": 135.7441398
             },
             "hours_text": "24/7",
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/191035023",
             "features": {
                 "wheelchair": true
@@ -53993,6 +53335,7 @@
                 "latitude": 34.9870114,
                 "longitude": 135.746155
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/191035060",
             "features": {
                 "wheelchair": true
@@ -54007,6 +53350,7 @@
                 "longitude": 135.7441121
             },
             "hours_text": "24/7",
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/191035067",
             "features": {
                 "wheelchair": true
@@ -54040,6 +53384,7 @@
                 "latitude": 35.0208248,
                 "longitude": 135.703541
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/198767139"
         },
         {
@@ -54050,6 +53395,7 @@
                 "latitude": 35.034005,
                 "longitude": 135.7386513
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/199150388"
         },
         {
@@ -54060,6 +53406,7 @@
                 "latitude": 35.0301138,
                 "longitude": 135.7730323
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/199469547"
         },
         {
@@ -54070,6 +53417,7 @@
                 "latitude": 35.0835512,
                 "longitude": 135.7868646
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/199484360"
         },
         {
@@ -54080,6 +53428,7 @@
                 "latitude": 35.083596,
                 "longitude": 135.7848631
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/199614294"
         },
         {
@@ -54120,6 +53469,7 @@
                 "latitude": 34.9439086,
                 "longitude": 135.6977919
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/201865521",
             "features": {
                 "wheelchair": false
@@ -54133,6 +53483,7 @@
                 "latitude": 35.0501182,
                 "longitude": 135.7735298
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/202071443"
         },
         {
@@ -54143,6 +53494,7 @@
                 "latitude": 35.0570991,
                 "longitude": 135.7680277
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/202071453"
         },
         {
@@ -54193,6 +53545,7 @@
                 "latitude": 34.9660427,
                 "longitude": 135.6908401
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/204081665"
         },
         {
@@ -54224,6 +53577,7 @@
                 "latitude": 35.0252677,
                 "longitude": 135.772517
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/206233696"
         },
         {
@@ -54254,6 +53608,7 @@
                 "latitude": 35.0229888,
                 "longitude": 135.7468507
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/218058793"
         },
         {
@@ -54264,6 +53619,7 @@
                 "latitude": 35.0508488,
                 "longitude": 135.7490373
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/218436506"
         },
         {
@@ -54294,17 +53650,8 @@
                 "latitude": 35.0327529,
                 "longitude": 135.7614626
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/220210602"
-        },
-        {
-            "id": "openstreetmap:way-221472745",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9600863,
-                "longitude": 135.8164468
-            },
-            "url": "https://www.openstreetmap.org/way/221472745"
         },
         {
             "id": "openstreetmap:way-222291575",
@@ -54314,6 +53661,7 @@
                 "latitude": 34.9253968,
                 "longitude": 135.7590201
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/222291575"
         },
         {
@@ -54335,6 +53683,7 @@
                 "latitude": 34.976406,
                 "longitude": 135.7729581
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/223970398",
             "features": {
                 "wheelchair": true
@@ -54349,6 +53698,7 @@
                 "latitude": 35.0140155,
                 "longitude": 135.7828157
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/228653810",
             "features": {
                 "wheelchair": true
@@ -54382,6 +53732,7 @@
                 "latitude": 35.016279,
                 "longitude": 135.7174944
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/228963377"
         },
         {
@@ -54392,6 +53743,7 @@
                 "latitude": 35.0248431,
                 "longitude": 135.7519252
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/229155098"
         },
         {
@@ -54417,6 +53769,7 @@
                 "latitude": 35.0714911,
                 "longitude": 135.7569519
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/242496461"
         },
         {
@@ -54427,17 +53780,8 @@
                 "latitude": 34.9821096,
                 "longitude": 135.6792726
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/252132895"
-        },
-        {
-            "id": "openstreetmap:way-261812110",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0013723,
-                "longitude": 135.7436043
-            },
-            "url": "https://www.openstreetmap.org/way/261812110"
         },
         {
             "id": "openstreetmap:way-263490393",
@@ -54558,19 +53902,6 @@
             }
         },
         {
-            "id": "openstreetmap:way-286827025",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9883752,
-                "longitude": 135.7748625
-            },
-            "url": "https://www.openstreetmap.org/way/286827025",
-            "features": {
-                "wheelchair": true
-            }
-        },
-        {
             "id": "openstreetmap:way-288051705",
             "source_id": "openstreetmap",
             "category": "toilet",
@@ -54578,6 +53909,7 @@
                 "latitude": 35.0034194,
                 "longitude": 135.7775249
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/288051705",
             "features": {
                 "wheelchair": true,
@@ -54618,6 +53950,7 @@
                 "latitude": 35.0148812,
                 "longitude": 135.7833092
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/292391657",
             "features": {
                 "wheelchair": false,
@@ -54632,6 +53965,7 @@
                 "latitude": 35.0278914,
                 "longitude": 135.7465039
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/292612566",
             "features": {
                 "wheelchair": true
@@ -54646,20 +53980,6 @@
                 "longitude": 135.8086266
             },
             "url": "https://www.openstreetmap.org/way/297202293"
-        },
-        {
-            "id": "openstreetmap:way-297324565",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "name": "修学院駅トイレ",
-            "coordinates": {
-                "latitude": 35.0501092,
-                "longitude": 135.7902274
-            },
-            "url": "https://www.openstreetmap.org/way/297324565",
-            "features": {
-                "wheelchair": false
-            }
         },
         {
             "id": "openstreetmap:way-301527730",
@@ -54692,19 +54012,6 @@
             "url": "https://www.openstreetmap.org/way/303263443"
         },
         {
-            "id": "openstreetmap:way-303325473",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0692149,
-                "longitude": 135.8384898
-            },
-            "url": "https://www.openstreetmap.org/way/303325473",
-            "features": {
-                "wheelchair": true
-            }
-        },
-        {
             "id": "openstreetmap:way-303325495",
             "source_id": "openstreetmap",
             "category": "toilet",
@@ -54712,6 +54019,7 @@
                 "latitude": 35.0652438,
                 "longitude": 135.8308821
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/303325495",
             "features": {
                 "wheelchair": false
@@ -54751,6 +54059,7 @@
                 "latitude": 34.9679339,
                 "longitude": 135.7700183
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/305213547"
         },
         {
@@ -54772,17 +54081,6 @@
                 "longitude": 135.6800575
             },
             "url": "https://www.openstreetmap.org/way/319185065"
-        },
-        {
-            "id": "openstreetmap:way-319336279",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "name": "東司",
-            "coordinates": {
-                "latitude": 35.0151453,
-                "longitude": 135.6734094
-            },
-            "url": "https://www.openstreetmap.org/way/319336279"
         },
         {
             "id": "openstreetmap:way-319336283",
@@ -54845,6 +54143,7 @@
                 "latitude": 34.8898944,
                 "longitude": 135.8074828
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/332883367",
             "features": {
                 "wheelchair": true
@@ -54871,22 +54170,8 @@
                 "latitude": 34.9947415,
                 "longitude": 135.7828038
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/339184174"
-        },
-        {
-            "id": "openstreetmap:way-346839836",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.03985,
-                "longitude": 135.731429
-            },
-            "url": "https://www.openstreetmap.org/way/346839836",
-            "features": {
-                "wheelchair": true,
-                "diaper_changing": true
-            },
-            "recorded_on": "2026-03-03"
         },
         {
             "id": "openstreetmap:way-350320096",
@@ -54920,6 +54205,7 @@
                 "latitude": 35.027337,
                 "longitude": 135.7946384
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/353969979",
             "features": {
                 "wheelchair": false
@@ -54960,6 +54246,7 @@
                 "latitude": 35.0011047,
                 "longitude": 135.7725987
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/356686427",
             "features": {
                 "wheelchair": true
@@ -54988,6 +54275,7 @@
                 "latitude": 34.9819814,
                 "longitude": 135.7481377
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/359832418",
             "features": {
                 "wheelchair": true
@@ -55034,21 +54322,8 @@
                 "latitude": 35.0594399,
                 "longitude": 135.7517639
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/366134663"
-        },
-        {
-            "id": "openstreetmap:way-366670322",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "name": "閉鎖",
-            "coordinates": {
-                "latitude": 35.0585642,
-                "longitude": 135.7533657
-            },
-            "url": "https://www.openstreetmap.org/way/366670322",
-            "features": {
-                "wheelchair": true
-            }
         },
         {
             "id": "openstreetmap:way-367106715",
@@ -55084,48 +54359,6 @@
             "url": "https://www.openstreetmap.org/way/368703900"
         },
         {
-            "id": "openstreetmap:way-368703903",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0147877,
-                "longitude": 135.7510225
-            },
-            "url": "https://www.openstreetmap.org/way/368703903",
-            "features": {
-                "wheelchair": true
-            }
-        },
-        {
-            "id": "openstreetmap:way-368703908",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "name": "本丸便所",
-            "name_en": "Restroom",
-            "coordinates": {
-                "latitude": 35.0142576,
-                "longitude": 135.7461644
-            },
-            "url": "https://www.openstreetmap.org/way/368703908",
-            "features": {
-                "diaper_changing": true
-            }
-        },
-        {
-            "id": "openstreetmap:way-369615134",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "name_en": "Restroom",
-            "coordinates": {
-                "latitude": 35.0148159,
-                "longitude": 135.7490727
-            },
-            "url": "https://www.openstreetmap.org/way/369615134",
-            "features": {
-                "wheelchair": true
-            }
-        },
-        {
             "id": "openstreetmap:way-370379143",
             "source_id": "openstreetmap",
             "category": "toilet",
@@ -55139,16 +54372,6 @@
             }
         },
         {
-            "id": "openstreetmap:way-371717420",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9984035,
-                "longitude": 135.7794146
-            },
-            "url": "https://www.openstreetmap.org/way/371717420"
-        },
-        {
             "id": "openstreetmap:way-371725891",
             "source_id": "openstreetmap",
             "category": "toilet",
@@ -55156,6 +54379,7 @@
                 "latitude": 34.9995253,
                 "longitude": 135.7800194
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/371725891",
             "features": {
                 "wheelchair": true
@@ -55172,19 +54396,6 @@
             "url": "https://www.openstreetmap.org/way/371739389"
         },
         {
-            "id": "openstreetmap:way-372535177",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0300761,
-                "longitude": 135.7129714
-            },
-            "url": "https://www.openstreetmap.org/way/372535177",
-            "features": {
-                "wheelchair": true
-            }
-        },
-        {
             "id": "openstreetmap:way-372535182",
             "source_id": "openstreetmap",
             "category": "toilet",
@@ -55192,6 +54403,7 @@
                 "latitude": 35.0282447,
                 "longitude": 135.7134863
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/372535182"
         },
         {
@@ -55202,6 +54414,7 @@
                 "latitude": 35.0330501,
                 "longitude": 135.7197756
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/374567313"
         },
         {
@@ -55213,6 +54426,7 @@
                 "latitude": 35.0330673,
                 "longitude": 135.7196703
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/374567354",
             "features": {
                 "wheelchair": true,
@@ -55251,19 +54465,6 @@
             "url": "https://www.openstreetmap.org/way/377457449"
         },
         {
-            "id": "openstreetmap:way-384167658",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9922095,
-                "longitude": 135.6837918
-            },
-            "url": "https://www.openstreetmap.org/way/384167658",
-            "features": {
-                "wheelchair": false
-            }
-        },
-        {
             "id": "openstreetmap:way-388051550",
             "source_id": "openstreetmap",
             "category": "toilet",
@@ -55292,6 +54493,7 @@
                 "latitude": 34.9504215,
                 "longitude": 135.8203642
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/390069704",
             "features": {
                 "wheelchair": true
@@ -55315,6 +54517,7 @@
                 "latitude": 34.9447915,
                 "longitude": 135.8373121
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/390380450",
             "features": {
                 "wheelchair": false
@@ -55341,26 +54544,6 @@
             "url": "https://www.openstreetmap.org/way/394044704"
         },
         {
-            "id": "openstreetmap:way-398998090",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9523136,
-                "longitude": 135.8188215
-            },
-            "url": "https://www.openstreetmap.org/way/398998090"
-        },
-        {
-            "id": "openstreetmap:way-398998091",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9523559,
-                "longitude": 135.8188282
-            },
-            "url": "https://www.openstreetmap.org/way/398998091"
-        },
-        {
             "id": "openstreetmap:way-399479069",
             "source_id": "openstreetmap",
             "category": "toilet",
@@ -55369,6 +54552,7 @@
                 "latitude": 34.9506371,
                 "longitude": 135.8180222
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/399479069",
             "features": {
                 "wheelchair": false
@@ -55458,59 +54642,6 @@
             "url": "https://www.openstreetmap.org/way/404708613"
         },
         {
-            "id": "openstreetmap:way-407495745",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.027118,
-                "longitude": 135.6777227
-            },
-            "url": "https://www.openstreetmap.org/way/407495745"
-        },
-        {
-            "id": "openstreetmap:way-407712175",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0536906,
-                "longitude": 135.6690029
-            },
-            "url": "https://www.openstreetmap.org/way/407712175",
-            "features": {
-                "wheelchair": false
-            }
-        },
-        {
-            "id": "openstreetmap:way-408605265",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.055183,
-                "longitude": 135.6703682
-            },
-            "url": "https://www.openstreetmap.org/way/408605265"
-        },
-        {
-            "id": "openstreetmap:way-413375925",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0544256,
-                "longitude": 135.6710165
-            },
-            "url": "https://www.openstreetmap.org/way/413375925"
-        },
-        {
-            "id": "openstreetmap:way-413893265",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0548979,
-                "longitude": 135.6720848
-            },
-            "url": "https://www.openstreetmap.org/way/413893265"
-        },
-        {
             "id": "openstreetmap:way-415264607",
             "source_id": "openstreetmap",
             "category": "toilet",
@@ -55518,6 +54649,7 @@
                 "latitude": 35.0589082,
                 "longitude": 135.7893923
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/415264607"
         },
         {
@@ -55551,20 +54683,6 @@
             "url": "https://www.openstreetmap.org/way/425699910"
         },
         {
-            "id": "openstreetmap:way-426155021",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0166697,
-                "longitude": 135.7812707
-            },
-            "url": "https://www.openstreetmap.org/way/426155021",
-            "features": {
-                "wheelchair": true,
-                "wheelchair_toilet": true
-            }
-        },
-        {
             "id": "openstreetmap:way-427947755",
             "source_id": "openstreetmap",
             "category": "rest_shelter",
@@ -55573,16 +54691,6 @@
                 "longitude": 135.8147505
             },
             "url": "https://www.openstreetmap.org/way/427947755"
-        },
-        {
-            "id": "openstreetmap:way-429329453",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0166023,
-                "longitude": 135.7839096
-            },
-            "url": "https://www.openstreetmap.org/way/429329453"
         },
         {
             "id": "openstreetmap:way-431339953",
@@ -55603,6 +54711,7 @@
                 "latitude": 35.0282761,
                 "longitude": 135.7352946
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/431616675"
         },
         {
@@ -55653,6 +54762,7 @@
                 "latitude": 35.0141588,
                 "longitude": 135.7643605
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/440395225",
             "features": {
                 "wheelchair": true
@@ -55696,6 +54806,7 @@
                 "latitude": 34.9135667,
                 "longitude": 135.8061519
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/447944302"
         },
         {
@@ -55799,6 +54910,7 @@
                 "latitude": 34.9871526,
                 "longitude": 135.7489691
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/465561150",
             "features": {
                 "wheelchair": true
@@ -55812,6 +54924,7 @@
                 "latitude": 34.9235937,
                 "longitude": 135.6868538
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/465834604"
         },
         {
@@ -55822,6 +54935,7 @@
                 "latitude": 34.9222757,
                 "longitude": 135.6867182
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/465835326"
         },
         {
@@ -55832,6 +54946,7 @@
                 "latitude": 34.9886635,
                 "longitude": 135.7723322
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/466943450"
         },
         {
@@ -55873,6 +54988,7 @@
                 "latitude": 35.0037153,
                 "longitude": 135.7820721
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/479716127",
             "features": {
                 "wheelchair": false
@@ -56182,16 +55298,6 @@
             "url": "https://www.openstreetmap.org/way/486592933"
         },
         {
-            "id": "openstreetmap:way-486888469",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.8923056,
-                "longitude": 135.6800083
-            },
-            "url": "https://www.openstreetmap.org/way/486888469"
-        },
-        {
             "id": "openstreetmap:way-486888470",
             "source_id": "openstreetmap",
             "category": "toilet",
@@ -56210,19 +55316,6 @@
                 "longitude": 135.7777327
             },
             "url": "https://www.openstreetmap.org/way/493183277"
-        },
-        {
-            "id": "openstreetmap:way-502413213",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.016604,
-                "longitude": 135.7072349
-            },
-            "url": "https://www.openstreetmap.org/way/502413213",
-            "features": {
-                "wheelchair": true
-            }
         },
         {
             "id": "openstreetmap:way-510240675",
@@ -56298,6 +55391,7 @@
                 "latitude": 34.8778561,
                 "longitude": 135.6689904
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/525516683"
         },
         {
@@ -56321,19 +55415,6 @@
             "url": "https://www.openstreetmap.org/way/534193981"
         },
         {
-            "id": "openstreetmap:way-541086556",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0009664,
-                "longitude": 135.7806983
-            },
-            "url": "https://www.openstreetmap.org/way/541086556",
-            "features": {
-                "wheelchair": false
-            }
-        },
-        {
             "id": "openstreetmap:way-544999423",
             "source_id": "openstreetmap",
             "category": "toilet",
@@ -56341,6 +55422,7 @@
                 "latitude": 34.9905941,
                 "longitude": 135.7748015
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/544999423"
         },
         {
@@ -56421,6 +55503,7 @@
                 "latitude": 35.0176742,
                 "longitude": 135.7672424
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/547674083"
         },
         {
@@ -56454,19 +55537,6 @@
             "url": "https://www.openstreetmap.org/way/548311338"
         },
         {
-            "id": "openstreetmap:way-548363254",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0002669,
-                "longitude": 135.7746433
-            },
-            "url": "https://www.openstreetmap.org/way/548363254",
-            "features": {
-                "wheelchair": false
-            }
-        },
-        {
             "id": "openstreetmap:way-548632062",
             "source_id": "openstreetmap",
             "category": "toilet",
@@ -56485,6 +55555,7 @@
                 "longitude": 135.765378
             },
             "hours_text": "24/7",
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/549174082",
             "features": {
                 "wheelchair": true,
@@ -56529,6 +55600,7 @@
                 "latitude": 35.0074493,
                 "longitude": 135.7602101
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/550021966",
             "features": {
                 "wheelchair": false
@@ -56738,17 +55810,8 @@
                 "latitude": 35.0556138,
                 "longitude": 135.8016774
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/552538584"
-        },
-        {
-            "id": "openstreetmap:way-552767322",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0492109,
-                "longitude": 135.8027925
-            },
-            "url": "https://www.openstreetmap.org/way/552767322"
         },
         {
             "id": "openstreetmap:way-554180539",
@@ -56838,6 +55901,7 @@
                 "latitude": 35.0314603,
                 "longitude": 135.7714539
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/554742916",
             "recorded_on": "2026-04-29"
         },
@@ -56932,16 +55996,6 @@
             "url": "https://www.openstreetmap.org/way/576164388"
         },
         {
-            "id": "openstreetmap:way-576805923",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0003599,
-                "longitude": 135.7628157
-            },
-            "url": "https://www.openstreetmap.org/way/576805923"
-        },
-        {
             "id": "openstreetmap:way-582142514",
             "source_id": "openstreetmap",
             "category": "rest_shelter",
@@ -56989,6 +56043,7 @@
                 "latitude": 35.0422907,
                 "longitude": 135.774104
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/588415394"
         },
         {
@@ -57142,20 +56197,6 @@
             "url": "https://www.openstreetmap.org/way/600439568"
         },
         {
-            "id": "openstreetmap:way-600881367",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.8783002,
-                "longitude": 135.6258851
-            },
-            "url": "https://www.openstreetmap.org/way/600881367",
-            "features": {
-                "wheelchair": false,
-                "diaper_changing": false
-            }
-        },
-        {
             "id": "openstreetmap:way-609354592",
             "source_id": "openstreetmap",
             "category": "viewpoint",
@@ -57193,6 +56234,7 @@
                 "latitude": 34.9827456,
                 "longitude": 135.7657564
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/616916370",
             "recorded_on": "2026-09-15"
         },
@@ -57224,6 +56266,7 @@
                 "latitude": 34.9850933,
                 "longitude": 135.7467525
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/616920885"
         },
         {
@@ -57264,6 +56307,7 @@
                 "latitude": 35.0023207,
                 "longitude": 135.7442162
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/627324546"
         },
         {
@@ -57344,6 +56388,7 @@
                 "latitude": 34.9393552,
                 "longitude": 135.6435666
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/656685725"
         },
         {
@@ -57364,6 +56409,7 @@
                 "latitude": 34.9916128,
                 "longitude": 135.7156561
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/660645628"
         },
         {
@@ -57376,6 +56422,7 @@
                 "latitude": 35.0394992,
                 "longitude": 135.6583543
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/661172383"
         },
         {
@@ -57386,6 +56433,7 @@
                 "latitude": 35.0081942,
                 "longitude": 135.748683
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/680327770"
         },
         {
@@ -57399,16 +56447,6 @@
             "url": "https://www.openstreetmap.org/way/682198538"
         },
         {
-            "id": "openstreetmap:way-685013407",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9130289,
-                "longitude": 135.6529122
-            },
-            "url": "https://www.openstreetmap.org/way/685013407"
-        },
-        {
             "id": "openstreetmap:way-685013417",
             "source_id": "openstreetmap",
             "category": "toilet",
@@ -57416,6 +56454,7 @@
                 "latitude": 34.9144982,
                 "longitude": 135.6533577
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/685013417",
             "features": {
                 "wheelchair": false
@@ -57429,6 +56468,7 @@
                 "latitude": 35.0454678,
                 "longitude": 135.7424734
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/688098928"
         },
         {
@@ -57439,20 +56479,8 @@
                 "latitude": 34.9140767,
                 "longitude": 135.6526338
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/689419641"
-        },
-        {
-            "id": "openstreetmap:way-690832140",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9390991,
-                "longitude": 135.6786523
-            },
-            "url": "https://www.openstreetmap.org/way/690832140",
-            "features": {
-                "wheelchair": true
-            }
         },
         {
             "id": "openstreetmap:way-690832155",
@@ -57463,20 +56491,6 @@
                 "longitude": 135.6777023
             },
             "url": "https://www.openstreetmap.org/way/690832155"
-        },
-        {
-            "id": "openstreetmap:way-690832222",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "name": "洗面所",
-            "coordinates": {
-                "latitude": 34.938236,
-                "longitude": 135.6755427
-            },
-            "url": "https://www.openstreetmap.org/way/690832222",
-            "features": {
-                "wheelchair": false
-            }
         },
         {
             "id": "openstreetmap:way-692147734",
@@ -57527,27 +56541,6 @@
                 "longitude": 135.6987395
             },
             "url": "https://www.openstreetmap.org/way/700272365"
-        },
-        {
-            "id": "openstreetmap:way-702181670",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "name": "清凉寺 境内 公衆トイレ",
-            "coordinates": {
-                "latitude": 35.0230578,
-                "longitude": 135.6737457
-            },
-            "url": "https://www.openstreetmap.org/way/702181670"
-        },
-        {
-            "id": "openstreetmap:way-702183705",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0239879,
-                "longitude": 135.6744398
-            },
-            "url": "https://www.openstreetmap.org/way/702183705"
         },
         {
             "id": "openstreetmap:way-703311083",
@@ -57627,6 +56620,7 @@
                 "latitude": 35.0108565,
                 "longitude": 135.7943467
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/759592321"
         },
         {
@@ -57647,6 +56641,7 @@
                 "latitude": 35.0117936,
                 "longitude": 135.6762031
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/779017398",
             "features": {
                 "wheelchair": false
@@ -57660,6 +56655,7 @@
                 "latitude": 35.0480753,
                 "longitude": 135.7633326
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/782901511",
             "features": {
                 "wheelchair": true,
@@ -57744,24 +56740,12 @@
                 "latitude": 35.1188188,
                 "longitude": 135.7625027
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/844450748",
             "features": {
                 "wheelchair": false
             },
             "recorded_on": "2025-10-28"
-        },
-        {
-            "id": "openstreetmap:way-844450780",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.1173332,
-                "longitude": 135.7712236
-            },
-            "url": "https://www.openstreetmap.org/way/844450780",
-            "features": {
-                "wheelchair": false
-            }
         },
         {
             "id": "openstreetmap:way-844471180",
@@ -57883,6 +56867,7 @@
                 "latitude": 35.0147384,
                 "longitude": 135.7944871
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/860261790",
             "features": {
                 "wheelchair": false
@@ -57896,6 +56881,7 @@
                 "latitude": 35.0071972,
                 "longitude": 135.7677653
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/862871838",
             "features": {
                 "wheelchair": false
@@ -57932,32 +56918,6 @@
             "url": "https://www.openstreetmap.org/way/878532659"
         },
         {
-            "id": "openstreetmap:way-878532660",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9781496,
-                "longitude": 135.779204
-            },
-            "url": "https://www.openstreetmap.org/way/878532660",
-            "features": {
-                "wheelchair": true
-            }
-        },
-        {
-            "id": "openstreetmap:way-880956254",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0199787,
-                "longitude": 135.6686088
-            },
-            "url": "https://www.openstreetmap.org/way/880956254",
-            "features": {
-                "wheelchair": false
-            }
-        },
-        {
             "id": "openstreetmap:way-880956255",
             "source_id": "openstreetmap",
             "category": "rest_shelter",
@@ -57975,6 +56935,7 @@
                 "latitude": 35.0041493,
                 "longitude": 135.779411
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/88108409"
         },
         {
@@ -58009,6 +56970,7 @@
                 "latitude": 34.9964333,
                 "longitude": 135.7802587
             },
+            "fee_text": "無料",
             "url": "https://www.openstreetmap.org/way/893851295",
             "features": {
                 "wheelchair": false
@@ -58045,29 +57007,6 @@
             "url": "https://www.openstreetmap.org/way/937479766"
         },
         {
-            "id": "openstreetmap:way-963356411",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0217739,
-                "longitude": 135.6681845
-            },
-            "url": "https://www.openstreetmap.org/way/963356411"
-        },
-        {
-            "id": "openstreetmap:way-969458746",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0427476,
-                "longitude": 135.7468045
-            },
-            "url": "https://www.openstreetmap.org/way/969458746",
-            "features": {
-                "wheelchair": true
-            }
-        },
-        {
             "id": "openstreetmap:way-986494743",
             "source_id": "openstreetmap",
             "category": "viewpoint",
@@ -58088,32 +57027,6 @@
             "url": "https://www.openstreetmap.org/way/986494744"
         },
         {
-            "id": "openstreetmap:way-99130308",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9913504,
-                "longitude": 135.7594565
-            },
-            "url": "https://www.openstreetmap.org/way/99130308",
-            "features": {
-                "wheelchair": true
-            }
-        },
-        {
-            "id": "openstreetmap:way-99359813",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 34.9911583,
-                "longitude": 135.7619991
-            },
-            "url": "https://www.openstreetmap.org/way/99359813",
-            "features": {
-                "wheelchair": true
-            }
-        },
-        {
             "id": "openstreetmap:way-99408302",
             "source_id": "openstreetmap",
             "category": "toilet",
@@ -58132,19 +57045,6 @@
                 "longitude": 135.720801
             },
             "url": "https://www.openstreetmap.org/way/99493084"
-        },
-        {
-            "id": "openstreetmap:way-99543963",
-            "source_id": "openstreetmap",
-            "category": "toilet",
-            "coordinates": {
-                "latitude": 35.0218863,
-                "longitude": 135.7203847
-            },
-            "url": "https://www.openstreetmap.org/way/99543963",
-            "features": {
-                "wheelchair": true
-            }
         }
     ]
 }

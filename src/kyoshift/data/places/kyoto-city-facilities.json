@@ -7,7 +7,7 @@
         "license_name": "CC BY 4.0",
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "updated_on": "2026-09-03",
-        "retrieved_at": "2026-12-23T13:50:30Z",
+        "retrieved_at": "2026-12-23T14:10:49Z",
         "attribution": "京都市オープンデータ『京都市等の施設に関する情報（一覧表）』を利用",
         "changes": "必要な項目を抜き出し、共通の形式に変換しています。"
     },
@@ -303,24 +303,6 @@
             "url": "http://murin-an.jp/"
         },
         {
-            "id": "kyoto-city-facilities:1000000187",
-            "source_id": "kyoto-city-facilities",
-            "category": "culture",
-            "name": "文化財建造物保存技術研修センター",
-            "name_reading": "ぶんかざいけんぞうぶつほぞんぎじゅつけんしゅうせんたー",
-            "address": "京都市東山区清水二丁目205-5",
-            "coordinates": {
-                "latitude": 34.99741,
-                "longitude": 135.78036
-            },
-            "hours_text": "9:00〜17:00",
-            "closed_text": "日曜日、月曜日、祝日及び年末年始（12月28日〜1月4日）",
-            "fee_text": "会議室、資料室、研修室は有料（詳しくはホームページを御覧ください。）",
-            "access_text": "市バス「清水道」バス停から徒歩５分",
-            "description": "文化財保存技術研修及び普及啓発のための施設です。",
-            "url": "https://www.city.kyoto.lg.jp/bunshi/page/0000005595.html"
-        },
-        {
             "id": "kyoto-city-facilities:1000000188",
             "source_id": "kyoto-city-facilities",
             "category": "culture",
@@ -409,42 +391,6 @@
             "access_text": "バスの場合 京阪出町柳駅から京都バス３２号系統・広河原行きで約９０分「花脊・交流の森前」で下車すぐ お車の場合 北山通堀川から北へ約３０km、約１時間",
             "description": "地元産木材をふんだんに使った宿泊施設で、山の幸が中心の料理が好評です。喫茶や食事も楽しめます。",
             "url": "http://dobanzy.com/"
-        },
-        {
-            "id": "kyoto-city-facilities:1000000194",
-            "source_id": "kyoto-city-facilities",
-            "category": "park",
-            "name": "木材需要促進センター",
-            "name_reading": "もくざいじゅようそくしんせんたー",
-            "address": "京都市左京区花脊八桝町250",
-            "coordinates": {
-                "latitude": 35.21981,
-                "longitude": 135.78166
-            },
-            "hours_text": "9:00〜17:00（工作受付 10:00〜16:00）",
-            "closed_text": "12/28〜1/5、火曜日（火曜日が祝日の場合は翌日）",
-            "fee_text": "木工体験 500円〜（各種） （材料費、指導料含む）",
-            "access_text": "バスの場合 京阪出町柳駅から京都バス３２号系統・広河原行きで約９０分「花脊・交流の森前」で下車すぐ お車の場合 北山通堀川から北へ約３０km、約１時間",
-            "description": "本格的な木工工具を備えた工房があり、専任スタッフのもと気軽に作品づくりに取り組めます。展示室や研修室もあります。",
-            "url": "http://dobanzy.com/"
-        },
-        {
-            "id": "kyoto-city-facilities:1000000195",
-            "source_id": "kyoto-city-facilities",
-            "category": "park",
-            "name": "宇多野ユースホステル",
-            "name_reading": "うたのゆーすほすてる",
-            "address": "京都市右京区太秦中山町29",
-            "coordinates": {
-                "latitude": 35.02716,
-                "longitude": 135.69977
-            },
-            "hours_text": "7:00〜24:00 （受付時間）",
-            "closed_text": "なし",
-            "fee_text": "3、4、6人部屋3,450円(4歳〜18歳 2,930円)、ツイン（バス・トイレ付き）4,190円(4歳〜18歳 3,660円)※4歳未満無料、集会室1人100円、テニスコート1時間1,360円、バーベキューコーナー無料",
-            "access_text": "・ＪＲ京都駅・四条大宮（市バス２６番）、三条京阪（市バス１０番・５９番）から「ユースホステル前」（約４５分）下車 徒歩１分 ・嵐山方面（市バス１１番）から「山越中町」下車 徒歩１０分",
-            "description": "平成２０年７月に全面リニューアルした誰でも利用できる施設です。京都市北西部に位置し、近くには嵯峨嵐山、仁和寺、龍安寺、金閣寺など数多くの名所があり、観光にも便利。青少年育成、国際交流、地域活動の場としても利用できる集会室や和室、テニスコートがあります。アットホームな雰囲気の中で世界の人々との交流も楽しめます。",
-            "url": "https://www.yh-kyoto.or.jp/utano_yh/"
         },
         {
             "id": "kyoto-city-facilities:1000000196",
@@ -1629,128 +1575,6 @@
             "url": "http://k-kaleido.org/"
         },
         {
-            "id": "kyoto-city-facilities:1000001031",
-            "source_id": "kyoto-city-facilities",
-            "category": "culture",
-            "name": "中央卸売市場第一市場",
-            "name_reading": "ちゅうおうおろしうりしじょうだいいちしじょう",
-            "address": "京都市下京区朱雀分木町80",
-            "coordinates": {
-                "latitude": 34.99491,
-                "longitude": 135.74208
-            },
-            "url": "http://www.city.kyoto.lg.jp/sankan/soshiki/7-1-7-0-0_17.html"
-        },
-        {
-            "id": "kyoto-city-facilities:1000001032",
-            "source_id": "kyoto-city-facilities",
-            "category": "culture",
-            "name": "中央卸売市場第二市場",
-            "name_reading": "ちゅうおうおろしうりしじょう だいにしじょう",
-            "address": "京都市南区吉祥院石原東之口町2",
-            "coordinates": {
-                "latitude": 34.96395,
-                "longitude": 135.732
-            },
-            "url": "https://www.city.kyoto.lg.jp/menu2/category/34-0-0-0-0-0-0-0-0-0.html"
-        },
-        {
-            "id": "kyoto-city-facilities:1000001034",
-            "source_id": "kyoto-city-facilities",
-            "category": "culture",
-            "name": "京都市産業技術研究所",
-            "name_reading": "きょうとしさんぎょうぎじゅつけんきゅうしょ",
-            "address": "京都市下京区中堂寺粟田町91 京都リサーチパーク9号館南棟",
-            "coordinates": {
-                "latitude": 34.99544517,
-                "longitude": 135.737071
-            },
-            "hours_text": "8:30〜17:00（12:00〜13:00を除く。）",
-            "closed_text": "土曜・日曜日、国民の祝日及び年末年始（12/29〜1/3）",
-            "fee_text": "機器・設備の利用料金については、ご相談時に担当研究員にお問合わせください。",
-            "access_text": "・ＪＲ嵯峨野線「丹波口駅」下車、西へ徒歩約6分・市バス「市立病院前」下車、東へ徒歩約4分・市バス「京都リサーチパーク前」下車、西へ徒歩約6分・市バス「西大路五条」下車、東へ徒歩約8分",
-            "description": "ものづくり中小企業の皆様が、研究開発や製造工程の改善等により直面する課題や問題を解決し、新商品や新技術をより創出できるよう、技術面からの支援に取り組む産業支援機関です。また、伝統産業技術後継者の育成や、ものづくり中小企業技術者の技術力向上を図るため、様々な人材育成研修やセミナーを開催しています。",
-            "url": "http://tc-kyoto.or.jp/"
-        },
-        {
-            "id": "kyoto-city-facilities:1000001036",
-            "source_id": "kyoto-city-facilities",
-            "category": "park",
-            "name": "北部農業振興センター",
-            "name_reading": "ほくぶのうぎょうしんこうせんたー",
-            "address": "京都市北区紫野東御所田町33-1 北区総合庁舎内",
-            "coordinates": {
-                "latitude": 35.04097,
-                "longitude": 135.75398
-            }
-        },
-        {
-            "id": "kyoto-city-facilities:1000001037",
-            "source_id": "kyoto-city-facilities",
-            "category": "park",
-            "name": "南部農業振興センター",
-            "name_reading": "なんぶのうぎょうしんこうせんたー",
-            "address": "京都市伏見区鷹匠町39-2",
-            "coordinates": {
-                "latitude": 34.93593496,
-                "longitude": 135.7612646
-            }
-        },
-        {
-            "id": "kyoto-city-facilities:1000001038",
-            "source_id": "kyoto-city-facilities",
-            "category": "park",
-            "name": "南部農業振興センター洛西分室",
-            "name_reading": "なんぶのうぎょうしんこうせんたーらくさいぶんしつ",
-            "address": "京都市西京区大原野東境谷町二丁目1-2 洛西総合庁舎内",
-            "coordinates": {
-                "latitude": 34.96433,
-                "longitude": 135.67465
-            }
-        },
-        {
-            "id": "kyoto-city-facilities:1000001039",
-            "source_id": "kyoto-city-facilities",
-            "category": "park",
-            "name": "京北・左京山間部農林業振興センター",
-            "name_reading": "けいほくさきょうさんかんぶのうりんぎょうしんこうせんたー",
-            "address": "京都市右京区京北周山町上寺田1-1 京北合同庁舎内",
-            "coordinates": {
-                "latitude": 35.15532,
-                "longitude": 135.63344
-            }
-        },
-        {
-            "id": "kyoto-city-facilities:1000001109",
-            "source_id": "kyoto-city-facilities",
-            "category": "park",
-            "name": "農業委員会事務局",
-            "name_reading": "のうぎょういいんかいじむきょく",
-            "address": "京都市中京区寺町通御池上る上本能寺前町488番地",
-            "coordinates": {
-                "latitude": 35.0129,
-                "longitude": 135.76817
-            },
-            "hours_text": "午前8時45分〜12時午後1時〜5時30分",
-            "closed_text": "土、日、祝休日、年末年始",
-            "description": "-",
-            "url": "http://www.city.kyoto.lg.jp/menu2/category/32-11-0-0-0-0-0-0-0-0.html"
-        },
-        {
-            "id": "kyoto-city-facilities:1000001110",
-            "source_id": "kyoto-city-facilities",
-            "category": "park",
-            "name": "農業委員会事務局京北窓口",
-            "name_reading": "のうぎょういいんかいじむきょくけいほくまどぐち",
-            "address": "京都市右京区京北周山町上寺田1-1 京北合同庁舎内",
-            "coordinates": {
-                "latitude": 35.15524,
-                "longitude": 135.63334
-            },
-            "description": "-",
-            "url": "http://www.city.kyoto.lg.jp/menu2/category/32-11-0-0-0-0-0-0-0-0.html"
-        },
-        {
             "id": "kyoto-city-facilities:1000001217",
             "source_id": "kyoto-city-facilities",
             "category": "culture",
@@ -2013,24 +1837,6 @@
             "url": "http://iwakura-tomomi.jp/"
         },
         {
-            "id": "kyoto-city-facilities:1000001673",
-            "source_id": "kyoto-city-facilities",
-            "category": "culture",
-            "name": "動物愛護センター",
-            "name_reading": "どうぶつあいごせんたー",
-            "address": "京都市南区上鳥羽仏現寺町11番地",
-            "coordinates": {
-                "latitude": 34.97096404,
-                "longitude": 135.7505035
-            },
-            "hours_text": "午前9時〜午後5時",
-            "closed_text": "12/29〜1/3、木曜日（木曜日が祝日の場合は翌平日）",
-            "fee_text": "○ドッグラン 共用ゾーン：300円／時間（1時間延長につき300円） 個別ゾーン：3,050円／時間（5頭まで※） ※５頭を超える場合は一頭につき300円の追加料金",
-            "access_text": "○近鉄十条駅から徒歩5分○京都市営地下鉄烏丸線十条駅から徒歩15分○京都市営バス十条大宮停留所から徒歩5分",
-            "description": "収容している動物の譲渡事業や動物に係る様々な情報を発信しています。また、広大なドッグランも御使用いただけます。",
-            "url": "https://kyoto-ani-love.com/"
-        },
-        {
             "id": "kyoto-city-facilities:1000001755",
             "source_id": "kyoto-city-facilities",
             "category": "parking",
@@ -2133,34 +1939,6 @@
             "fee_text": "上記ホームページをご覧ください。",
             "description": "-",
             "url": "https://kyoto-bicycle.com/parking/215"
-        },
-        {
-            "id": "kyoto-city-facilities:1000001762",
-            "source_id": "kyoto-city-facilities",
-            "category": "culture",
-            "name": "京都高度技術研究所",
-            "name_reading": "きょうとこうどぎじゅつけんきゅうしょ",
-            "address": "京都市下京区中堂寺南町134番地",
-            "coordinates": {
-                "latitude": 34.99474974,
-                "longitude": 135.7401737
-            },
-            "access_text": "・電車 JR嵯峨野線 丹波口駅から徒歩5分・バス 市バス、京阪京都交通バス 京都リサーチパーク前、京都バス 五条千本 下車 徒歩2分",
-            "url": "https://www.astem.or.jp/"
-        },
-        {
-            "id": "kyoto-city-facilities:1000001763",
-            "source_id": "kyoto-city-facilities",
-            "category": "culture",
-            "name": "京都市成長産業創造センター",
-            "name_reading": "きょうとしせいちょうさんぎょうそうぞうせんたー",
-            "address": "京都市伏見区治部町105番地",
-            "coordinates": {
-                "latitude": 34.93920679,
-                "longitude": 135.7519224
-            },
-            "access_text": "・電車 京阪／近鉄 丹波橋駅から徒歩17分・バス 市バス、らくなんエクスプレス、京阪バス 油小路丹波橋・アクト京都前 下車すぐ",
-            "url": "https://www.aｃｔ-kyoto.jp/"
         },
         {
             "id": "kyoto-city-facilities:1000001772",

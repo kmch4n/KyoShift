@@ -1,13 +1,14 @@
 """Live data: conversion, reading, and exactly when it is withheld."""
 
 import json
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
 import httpx2
 import pytest
 import update_live
+import update_places
 from fastapi.testclient import TestClient
 
 from kyoshift.adapters.live_feeds import (
@@ -17,7 +18,7 @@ from kyoshift.adapters.live_feeds import (
     parse_ports,
 )
 from kyoshift.api.app import create_app
-from kyoshift.domain.live import still_ahead
+from kyoshift.domain.live import BicycleFile, operator_status, still_ahead
 from kyoshift.settings import Settings
 
 SEEN = datetime(2026, 12, 23, 17, 30, tzinfo=TOKYO)
@@ -81,7 +82,9 @@ FORECAST = [
                 SOUTH
                 | {"weatherCodes": ["214", "102"], "weathers": ["くもり　雨", "晴れ"]},
             ),
-            table([at(23, 12), at(23, 18), at(24)], SOUTH | {"pops": ["0", "80", ""]}),
+            table(
+                [at(23, 12), at(23, 18), at(24)], SOUTH | {"pops": ["0", "80", "30"]}
+            ),
             table(
                 [at(23, 9), at(23), at(24), at(24, 9)],
                 KYOTO | {"temps": ["12", "12", "7", "15"]},
@@ -89,16 +92,17 @@ FORECAST = [
         ],
     },
     {
+        "reportDatetime": "2026-12-22T17:00:00+09:00",
         "timeSeries": [
             table(
                 [at(24), at(25)],
-                SOUTH | {"weatherCodes": ["999", "203"], "pops": ["", "80"]},
+                SOUTH | {"weatherCodes": ["999", "203"], "pops": ["70", "80"]},
             ),
             table(
                 [at(24), at(25)],
-                KYOTO | {"tempsMin": ["", "7"], "tempsMax": ["", "11"]},
+                KYOTO | {"tempsMin": ["1", "7"], "tempsMax": ["2", "11"]},
             ),
-        ]
+        ],
     },
 ]
 
@@ -119,7 +123,11 @@ def test_forecast_by_day() -> None:
     assert [(one.start.hour, one.percent) for one in today.rain] == [(12, 0), (18, 80)]
     assert today.rain[1].end == datetime(2026, 12, 24, tzinfo=TOKYO)
     assert (tomorrow.weather_code, tomorrow.low_c, tomorrow.high_c) == ("102", 7, 15)
-    assert tomorrow.rain == [] and tomorrow.rain_percent is None
+    # The older weekly value must not stand beside the near one.
+    assert tomorrow.rain[0].percent == 30 and tomorrow.rain_percent is None
+    assert tomorrow.from_weekly == []
+    assert later.from_weekly == ["weather_code", "rain_percent", "low_c", "high_c"]
+    assert forecast.weekly_issued_at == datetime(2026, 12, 22, 17, tzinfo=TOKYO)
     assert (later.weather_code, later.weather_text, later.rain_percent) == (
         "203",
         None,
@@ -129,14 +137,51 @@ def test_forecast_by_day() -> None:
 
 def test_forecast_drops_what_is_over() -> None:
     forecast = parse_forecast(FORECAST)
+    forecast = forecast.model_copy(update={"weekly_issued_at": forecast.issued_at})
     evening = still_ahead(forecast, datetime(2026, 12, 23, 18, tzinfo=TOKYO))
     assert evening is not None
     assert [one.percent for one in evening.days[0].rain] == [80]
     morning = still_ahead(forecast, datetime(2026, 12, 24, 0, tzinfo=TOKYO))
     assert morning is not None and morning.days[0].day.day == 24
+    utc = still_ahead(forecast, datetime(2026, 12, 23, 15, tzinfo=UTC))
+    assert utc is not None and utc.days[0].day.day == 24
     limit = forecast.issued_at + timedelta(hours=24)
     assert still_ahead(forecast, limit) is not None
     assert still_ahead(forecast, limit + timedelta(seconds=1)) is None
+
+
+def test_forecast_is_withheld_when_its_weekly_part_is_old() -> None:
+    forecast = parse_forecast(FORECAST)
+    limit = forecast.weekly_issued_at + timedelta(hours=24)
+    assert still_ahead(forecast, limit) is not None
+    assert still_ahead(forecast, limit + timedelta(seconds=1)) is None
+
+
+def test_one_odd_port_does_not_stop_the_others() -> None:
+    def feeds(odd: int) -> tuple[Any, Any]:
+        stations = [
+            {"station_id": str(n), "name": "p", "lat": 35, "lon": 135.7}
+            | {"rental_uris": {"web": "javascript:alert(1)"} if n else None}
+            for n in range(40)
+        ]
+        states = [
+            port_state(str(n), num_bikes_available=-1 if n < odd else 1)
+            for n in range(40)
+        ]
+        return {"data": {"stations": stations}}, {"data": {"stations": states}}
+
+    ports = parse_ports("hello-cycling", *feeds(1)).ports
+    assert len(ports) == 39 and {port.url for port in ports} == {None}
+    with pytest.raises(ValueError, match="cannot be read"):
+        parse_ports("hello-cycling", *feeds(3))
+
+
+def test_operator_is_current_while_any_port_is() -> None:
+    [first, second] = parse_ports("hello-cycling", INFORMATION, STATUS).ports
+    for other in (timedelta(hours=1), timedelta(hours=-1)):
+        odd = second.model_copy(update={"observed_at": SEEN + other})
+        file = BicycleFile(source_id="hello-cycling", ports=[first, odd])
+        assert operator_status(file, SEEN) == "current"
 
 
 def answers(request: httpx2.Request) -> httpx2.Response:
@@ -186,15 +231,53 @@ def test_counts_are_withheld_when_old(
         count,
         None if count is None else 6,
     )
-    assert near["renting"] is (None if count is None else True)
+    expected = None if count is None else True
+    assert (near["renting"], near["returning"]) == (expected, expected)
+    assert [one["id"] for one in answer["sources"]] == [
+        "docomo-bike-share",
+        "hello-cycling",
+    ]
     assert {one["source_id"]: one["status"] for one in answer["operators"]} == {
         "docomo-bike-share": "unavailable",
         "hello-cycling": status,
     }
 
 
+def test_ports_nearest_first_within_the_radius(folder: Path) -> None:
+    def names(query: str) -> list[str]:
+        answer = ask(folder, f"/v1/bicycles?{query}", SEEN)
+        return [one["name"] for one in answer["data"]]
+
+    assert names("lat=35&lon=135.701") == ["寺前", "駅前"]
+    assert names("lat=35&lon=135.7&radius_m=91") == ["駅前"]
+    assert names("lat=35&lon=135.7&radius_m=92") == ["駅前", "寺前"]
+
+
+def test_files_can_be_read_by_the_service_group(folder: Path) -> None:
+    assert (folder / "hello-cycling.json").stat().st_mode & 0o777 == 0o640
+
+
+@pytest.mark.parametrize("script", [update_live, update_places])
+def test_downloads_have_a_size_limit(
+    script: Any, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(script, "MAX_DOWNLOAD_BYTES", 9)
+    transport = httpx2.MockTransport(lambda _: httpx2.Response(200, content=b"1" * 10))
+    fetch = (
+        (lambda cl: update_live.fetch(cl, "https://x.jp"))
+        if script is update_live
+        else (lambda cl: update_places.fetch(cl, "GET", "https://x.jp"))
+    )
+    with (
+        httpx2.Client(transport=transport) as cl,
+        pytest.raises(Exception, match="limit"),
+    ):
+        fetch(cl)
+
+
 def test_weather_status(folder: Path) -> None:
-    assert ask(folder, "/v1/weather", SEEN)["data"]["days"][0]["high_c"] == 12
+    earlier = SEEN - timedelta(hours=1)
+    assert ask(folder, "/v1/weather", earlier)["data"]["days"][0]["high_c"] == 12
     old = ask(folder, "/v1/weather", SEEN + timedelta(days=2))
     assert (old["status"], old["data"]) == ("stale", None)
     none = ask(folder / "nowhere", "/v1/weather", SEEN)

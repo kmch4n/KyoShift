@@ -2,6 +2,7 @@
 
 import csv
 import io
+import re
 import unicodedata
 import warnings
 from collections.abc import Collection
@@ -17,7 +18,9 @@ class TableError(ValueError):
 
 def clean(value: object) -> str:
     """One line of text; publishers mix line breaks, wide spaces and tabs."""
-    return " ".join(str(value).replace("\\n", " ").split()) if value is not None else ""
+    if value is None:
+        return ""
+    return " ".join(re.sub(r"\\n|<br\s*/?>?", " ", str(value)).split())
 
 
 def cells(raw: bytes) -> list[list[str]]:

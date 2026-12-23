@@ -1,8 +1,10 @@
 """One record type for everything with a location, and its searches."""
 
 import unicodedata
+from bisect import bisect_left, bisect_right
 from collections import Counter
 from collections.abc import Collection, Iterable, Mapping
+from dataclasses import dataclass
 from datetime import date
 from functools import cached_property
 from typing import Literal
@@ -108,6 +110,19 @@ def folded(text: str) -> str:
     return "".join(unicodedata.normalize("NFKC", text).casefold().split())
 
 
+@dataclass(frozen=True, slots=True)
+class Match:
+    """A found place before it is turned into an answer, which costs far more."""
+
+    place: Place
+    distance_m: float | None
+
+    def record(self) -> FoundPlace:
+        return FoundPlace.model_construct(
+            **dict(self.place), distance_m=self.distance_m
+        )
+
+
 class PlaceIndex:
     """Every loaded place; immutable after loading."""
 
@@ -124,6 +139,15 @@ class PlaceIndex:
                 if place.id in self._places:
                     raise ValueError(f"Place ID {place.id} is used twice")
                 self._places[place.id] = place
+        self._by_id = sorted(self._places.values(), key=lambda place: place.id)
+        located = [
+            (place.coordinates.latitude, place)
+            for place in self._by_id
+            if place.coordinates
+        ]
+        located.sort(key=lambda entry: entry[0])
+        self._latitudes = [latitude for latitude, _ in located]
+        self._by_latitude = [place for _, place in located]
 
     @cached_property
     def _text(self) -> dict[str, str]:
@@ -166,39 +190,39 @@ class PlaceIndex:
         query: str | None = None,
         origin: Coordinates | None = None,
         radius_m: float = 1000,
-    ) -> list[FoundPlace]:
+    ) -> list[Match]:
         """Nearest first when there is an origin, otherwise by ID."""
         wanted = folded(query) if query else None
-        found: list[tuple[float, str, Place]] = []
-        for place in self._places.values():
+        found = []
+        for place in self._candidates(origin, radius_m):
             if categories and place.category not in categories:
                 continue
             if source is not None and place.source_id != source:
                 continue
             if any(place.features.get(feature) is not True for feature in features):
                 continue
-            distance = 0.0
-            if origin is not None:
-                point = place.coordinates
-                if point is None or not _may_be_near(origin, point, radius_m):
-                    continue
+            distance = None
+            if origin is not None and place.coordinates is not None:
                 distance = straight_line_m(
-                    origin.latitude, origin.longitude, point.latitude, point.longitude
+                    origin.latitude,
+                    origin.longitude,
+                    place.coordinates.latitude,
+                    place.coordinates.longitude,
                 )
                 if distance > radius_m:
                     continue
             if wanted is not None and wanted not in self._text[place.id]:
                 continue
-            found.append((distance, place.id, place))
-        found.sort(key=lambda entry: entry[:2])
-        return [
-            FoundPlace.model_construct(
-                **dict(place), distance_m=distance if origin is not None else None
-            )
-            for distance, _, place in found
-        ]
+            found.append(Match(place, distance))
+        if origin is not None:
+            found.sort(key=lambda match: (match.distance_m, match.place.id))
+        return found
 
-
-def _may_be_near(origin: Coordinates, point: Coordinates, radius_m: float) -> bool:
-    """Rule out most places cheaply. One degree of latitude is over 111 km."""
-    return abs(origin.latitude - point.latitude) * 111_000 <= radius_m
+    def _candidates(self, origin: Coordinates | None, radius_m: float) -> list[Place]:
+        """All places by ID, or those in the band of latitude that the circle covers."""
+        if origin is None:
+            return self._by_id
+        reach = radius_m / 111_000  # One degree of latitude is over 111 km.
+        start = bisect_left(self._latitudes, origin.latitude - reach)
+        end = bisect_right(self._latitudes, origin.latitude + reach)
+        return self._by_latitude[start:end]

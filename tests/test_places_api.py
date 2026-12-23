@@ -7,7 +7,15 @@ from fastapi.testclient import TestClient
 
 from kyoshift.api.app import create_app
 from kyoshift.domain.models import Coordinates, FacilitySnapshot, SourceMetadata
-from kyoshift.domain.places import Category, Feature, Place, PlaceIndex, PlaceSnapshot
+from kyoshift.domain.places import (
+    Category,
+    Feature,
+    FoundPlace,
+    Match,
+    Place,
+    PlaceIndex,
+    PlaceSnapshot,
+)
 from kyoshift.settings import Settings
 from kyoshift.transit import load_transit
 
@@ -57,6 +65,54 @@ def ids(cl: TestClient, query: str) -> list[str]:
     answer = cl.get(f"/v1/places?{query}")
     assert answer.status_code == 200, answer.text
     return [one["id"].partition(":")[2] for one in answer.json()["data"]]
+
+
+def test_answers_name_every_counted_source_and_their_limits(cl: TestClient) -> None:
+    query = "lat=35&lon=135&radius_m=1000"
+    page = cl.get(f"/v1/places?{query}&limit=1&offset=50").json()
+    assert page["data"] == [] and page["total"] > 0
+    assert [one["id"] for one in page["sources"]] == ["kyoto-city-toilets", "made"]
+    assert page["distance_kind"] == "straight_line"
+    assert len(page["notices"]) == 2
+    assert cl.get("/v1/places").json()["distance_kind"] is None
+    around = cl.get("/v1/around?lat=35&lon=135&each=1").json()
+    assert [one["id"] for one in around["sources"]] == [
+        "kyoto-city-toilets",
+        "made",
+        "docomo-bike-share",
+        "hello-cycling",
+    ]
+
+
+def test_sources_list_places_and_live_data_apart_from_the_page(cl: TestClient) -> None:
+    entries = cl.get("/v1/sources").json()["data"]
+    kinds = {one["source"]["id"]: one["integration"] for one in entries}
+    assert kinds["made"] == "place_snapshot"
+    assert kinds["kyoto-city-toilets"] == "snapshot"
+    assert {name for name, kind in kinds.items() if kind == "live_file"} == {
+        "docomo-bike-share",
+        "hello-cycling",
+        "jma-forecast",
+    }
+
+
+def test_only_the_page_is_turned_into_records(
+    cl: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Turning every match into a record made one client slow down all others."""
+    made: list[str] = []
+    record = Match.record
+
+    def counted(match: Match) -> FoundPlace:
+        made.append(match.place.id)
+        return record(match)
+
+    monkeypatch.setattr(Match, "record", counted)
+    cl.get("/v1/places?limit=1")
+    assert len(made) == 1
+    made.clear()
+    cl.get("/v1/around?lat=35&lon=135&radius_m=2000&each=1")
+    assert made == ["fixture:A", "made:c", "made:a"]  # One per category.
 
 
 def test_filters(cl: TestClient) -> None:

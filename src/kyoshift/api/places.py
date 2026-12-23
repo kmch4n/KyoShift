@@ -32,6 +32,7 @@ from kyoshift.domain.places import (
     Category,
     Feature,
     FoundPlace,
+    Match,
     Place,
     PlaceIndex,
 )
@@ -157,13 +158,13 @@ def build_place_router(
         )
         page = found[offset : offset + limit]
         return PlacesResponse(
-            data=page,
+            data=[match.record() for match in page],
             total=len(found),
             offset=offset,
             limit=limit,
             distance_kind="straight_line" if origin else None,
             notices=[EMPTY_NOTICE, UNKNOWN_NOTICE],
-            sources=index.sources_of(page),
+            sources=index.sources_of(match.place for match in found),
         )
 
     @router.get("/places/{identifier}", response_model=PlaceResponse)
@@ -249,10 +250,10 @@ def build_place_router(
     ) -> AroundResponse:
         origin = Coordinates(latitude=lat, longitude=lon)
         moment = now()
-        groups: dict[Category, list[FoundPlace]] = {key: [] for key in CATEGORIES}
-        for found in index.search(origin=origin, radius_m=radius_m):
-            groups[found.category].append(found)
-        shown = [one for group in groups.values() for one in group[:each]]
+        groups: dict[Category, list[Match]] = {key: [] for key in CATEGORIES}
+        matches = index.search(origin=origin, radius_m=radius_m)
+        for match in matches:
+            groups[match.place.category].append(match)
         ports, operators = ports_near(origin, radius_m, moment)
         stops = stops_near(origin, radius_m, each)
         return AroundResponse(
@@ -263,7 +264,7 @@ def build_place_router(
                     id=category,
                     name=CATEGORIES[category],
                     total=len(group),
-                    nearest=group[:each],
+                    nearest=[match.record() for match in group[:each]],
                 )
                 for category, group in groups.items()
             ],
@@ -274,7 +275,7 @@ def build_place_router(
             weather=forecast(moment),
             notices=[EMPTY_NOTICE, UNKNOWN_NOTICE],
             sources=[
-                *index.sources_of(shown),
+                *index.sources_of(match.place for match in matches),
                 *(LIVE_SOURCES[one.source_id] for one in operators),
                 *(
                     [feed_source(loaded) for loaded in transit.feeds]

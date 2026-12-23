@@ -17,7 +17,7 @@ One record type for everything with a location. Values are copied from the sourc
 | --- | --- |
 | `id`, `source_id`, `category` | The ID is `<source_id>:<key>`. The key is the publisher's ID, or a digest of the record when there is none; such an ID changes when the record does. City toilets keep the IDs of `/v1/facilities`. |
 | `name`, `name_reading`, `name_en`, `address`, `coordinates`, `url` | `null` when the source has none. Many benches have no name. |
-| `hours_text`, `closed_text`, `fee_text`, `access_text`, `note`, `description` | The publisher's own words. There is no open-now judgement. |
+| `hours_text`, `closed_text`, `fee_text`, `access_text`, `note`, `description` | The publisher's own words, without mail addresses. Hours that cannot be read, such as damaged spreadsheet values or unexplained day codes, are left out. There is no open-now judgement. |
 | `features` | Only what the source states, as `true` or `false`. A missing key means unknown, not "no". |
 | `recorded_on` | When the publisher last changed this record, if stated. |
 
@@ -37,7 +37,7 @@ The same real place may appear once per source. Records are not merged, because 
 | Kyoto City public Wi-Fi | `wifi` | CC BY 4.0 |
 | Kyoto Prefecture AEDs | `aed` | CC BY 4.0 |
 | Kyoto Prefecture child-friendly shops, visitor categories | `shop` | CC BY 4.0 |
-| OpenStreetMap | `toilet`, `drinking_water`, `bench`, `rest_shelter`, `luggage_locker`, `viewpoint` | ODbL 1.0 |
+| OpenStreetMap, without private, customer-only and closed facilities | `toilet`, `drinking_water`, `bench`, `rest_shelter`, `luggage_locker`, `viewpoint` | ODbL 1.0 |
 
 Water refill points have no coordinates in the source. A point gets them only when its name equals exactly one facility in the city's facility list; the others stay `null`.
 
@@ -46,6 +46,7 @@ Water refill points have no coordinates in the source. A point gets them only wh
 - Shared bicycles: docomo bike share and HELLO CYCLING, through the center's public GBFS (CC BY 4.0).
 - Weather: the Japan Meteorological Agency's forecast for southern Kyoto Prefecture, under the Public Data License 1.0. Its values are passed on with the issuing office and time. KyoShift makes no forecast or warning of its own.
 - `scripts/update_live.py` fetches both and writes files. **The API only reads those files**: the public service has no outgoing network, and a slow provider must not slow an answer.
+- Values of a day that only the weekly forecast has are named in `from_weekly`, with their time in `weekly_issued_at`. If either part is too old, the whole forecast is withheld.
 - One provider failing keeps the others up to date. A failed fetch keeps the previous file, whose own time then shows its age.
 - Bicycle counts older than 15 minutes, or more than 2 minutes in the future, are withheld: `status` is `stale` and counts are `null`. A forecast issued more than 24 hours ago is withheld the same way. With no file the `status` is `unavailable`. Neither is ever reported as zero.
 - A port that does not rent reports `renting: false`, whatever its count.
@@ -61,7 +62,7 @@ Water refill points have no coordinates in the source. A point gets them only wh
 | `GET /v1/weather` | The forecast by day, without days and periods that are over |
 | `GET /v1/around` | Everything near one point in one answer: per category the total and the nearest few, bicycle ports, stops, weather |
 
-Every answer names the sources it used. `/v1/facilities`, `/v1/stops`, `/v1/journeys` do not change.
+Every answer names the sources of all records it counted. Only the records on the page are built, because one client must not slow down the others. `/v1/facilities`, `/v1/stops`, `/v1/journeys` do not change.
 
 An empty category near a point means that no source lists one, not that none exists; `/v1/around` therefore lists such categories with `total: 0` and a notice says so.
 

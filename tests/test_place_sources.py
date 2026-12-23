@@ -47,7 +47,8 @@ def test_table_refuses_changed_headings(head: list[str]) -> None:
 
 @pytest.mark.parametrize(
     ("lat", "lon"),
-    [("", ""), ("x", "135"), ("nan", "135"), ("35", "13.5"), ("135.7", "35.0")],
+    [("34.59", "135"), ("35.91", "135"), ("35", "134.79"), ("35", "136.11")]
+    + [("", ""), ("x", "135"), ("nan", "135"), ("35", "13.5"), ("135.7", "35.0")],
 )
 def test_impossible_positions_are_unknown(lat: str, lon: str) -> None:
     assert ps.point(lat, lon) is None
@@ -66,6 +67,12 @@ def test_impossible_positions_are_unknown(lat: str, lon: str) -> None:
             {"wheelchair": True, "wheelchair_toilet": False},
         ),
         ("車椅子可（要介助）車椅子対応トイレ有り", {"wheelchair_toilet": True}),
+        (
+            "車椅子対応トイレ無し（近くに車椅子対応トイレ有り）",
+            {"wheelchair_toilet": False},
+        ),
+        ("車椅子対応トイレ有り（ただし、別の建物）", {}),
+        ("車椅子対応トイレ有り（別棟）車椅子対応トイレ無し", {}),
     ],
 )
 def test_wheelchair_conditions_are_not_promises(
@@ -101,7 +108,7 @@ def test_sights_keep_the_publishers_words() -> None:
 
 AED_HEAD = (
     "全国地方公共団体コード ID 名称 所在地_連結表記 緯度 経度 設置位置 "
-    "利用可能曜日 開始時間 終了時間 利用可能日時特記事項"
+    "利用可能曜日 開始時間 終了時間 利用可能日時特記事項 備考"
 )
 
 
@@ -120,6 +127,43 @@ def test_aeds_without_a_number_stay_apart() -> None:
     assert places[0].id == "kyoto-pref-aeds:262013-7"
     assert places[0].hours_text == "9:00〜17:00"
     assert len({place.id for place in places}) == 3
+
+
+@pytest.mark.parametrize(
+    ("days", "start", "end", "remark", "expected"),
+    [
+        ("月火", "09:00", "0.708333333", "祝日休み", "月火 09:00〜17:00 祝日休み"),
+        ("", "25569.35417", "25569.89583", "", "08:30〜21:30"),
+        ("", "9時", "19:00（土17：00）", "", "9時〜19:00（土17：00）"),
+        ("月火", "09:00", "0.7077", "", "月火"),
+        ("月火", "9", "17:00", "", "月火"),
+        ("123456", "09:00", "17:00", "祝日休み", "祝日休み"),
+        ("-", "-", "-", "", None),
+    ],
+)
+def test_aed_hours_are_readable_or_missing(
+    days: str, start: str, end: str, remark: str, expected: str | None
+) -> None:
+    row = {
+        "利用可能曜日": days,
+        "開始時間": start,
+        "終了時間": end,
+        "利用可能日時特記事項": remark,
+        "備考": "2020年3月閉校",
+    }
+    [place] = ps.parse_aeds([records(AED_HEAD, row)])
+    assert place.hours_text == expected
+    assert place.note == "2020年3月閉校"
+
+
+def test_opening_past_midnight() -> None:
+    assert ps.opening("04:30:00", "1900-01-01 01:00:00") == "04:30〜翌01:00"
+
+
+def test_mail_addresses_and_markup_are_removed() -> None:
+    row = {"NO": "1", "名称": "店", "利用可能曜日": "予約はa.b@example.comへ<br>どうぞ"}
+    [place] = ps.parse_sights([records(SIGHT_HEAD, row)])
+    assert place.closed_text == "予約は（メールアドレス省略）へ どうぞ"
 
 
 SHOP_HEAD = (
@@ -178,6 +222,8 @@ FACILITY_CSV = records(
     facility("3", "市民 センター", "102"),
     facility("4", "分館", "102"),
     facility("5", "分館", "102"),
+    facility("1000001109", "農業委員会事務局", "130"),
+    facility("1000001031", "卸売市場", "131"),
 )
 
 
@@ -242,7 +288,7 @@ def test_closed_bicycle_parking_is_left_out() -> None:
     row = {"施設名": "駐輪場", "経度": "135.7", "緯度": "35.0", "営業_開始": "5:00"}
     raw = records(head, {**row, "ID": "1"}, {**row, "ID": "2", "閉鎖": "2020/3"})
     [place] = ps.parse_bicycle_parking([raw])
-    assert place.id.endswith(":1") and place.hours_text == "5:00"
+    assert place.id.endswith(":1") and place.hours_text == "5:00〜"
 
 
 def test_shelters_and_wifi() -> None:
@@ -285,12 +331,16 @@ def test_openstreetmap_leaves_private_and_bus_shelters_out() -> None:
         "type": "way",
         "id": 9,
         "center": {"lat": 35, "lon": 135.7},
-        "tags": {"amenity": "toilets", "wheelchair": "limited", "changing_table": "no"},
+        "tags": {"amenity": "toilets", "wheelchair": "limited", "changing_table": "no"}
+        | {"fee": "yes", "access": "yes"},
     }
     answer = {
         "elements": [
             node(1, amenity="bench"),
             node(2, amenity="toilets", access="private"),
+            node(4, amenity="toilets", access="customers"),
+            node(5, amenity="toilets", name="閉鎖"),
+            node(6, amenity="toilets", disused="yes"),
             node(3, amenity="shelter", shelter_type="public_transport"),
             way,
         ]
@@ -298,6 +348,7 @@ def test_openstreetmap_leaves_private_and_bus_shelters_out() -> None:
     bench, toilet = ps.parse_osm([json.dumps(answer).encode()])
     assert (bench.id, bench.name, bench.features) == ("openstreetmap:node-1", None, {})
     assert toilet.features == {"diaper_changing": False}
+    assert toilet.fee_text == "有料"
     with pytest.raises(TableError):
         ps.parse_osm([json.dumps({**answer, "remark": "timed out"}).encode()])
 

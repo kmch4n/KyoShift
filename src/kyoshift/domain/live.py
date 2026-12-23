@@ -77,6 +77,9 @@ class RainPeriod(Record):
     percent: Percent
 
 
+WeeklyField = Literal["weather_code", "rain_percent", "low_c", "high_c"]
+
+
 class ForecastDay(Record):
     day: date
     weather_code: str | None = None
@@ -85,6 +88,8 @@ class ForecastDay(Record):
     rain_percent: Percent | None = None
     low_c: int | None = None
     high_c: int | None = None
+    # Values that the near forecast lacks; they were issued at weekly_issued_at.
+    from_weekly: list[WeeklyField] = Field(default_factory=list)
 
 
 class Forecast(Record):
@@ -92,6 +97,7 @@ class Forecast(Record):
     area: Name
     temperature_station: Name
     issued_at: AwareDatetime
+    weekly_issued_at: AwareDatetime
     days: list[ForecastDay] = Field(min_length=1)
 
 
@@ -138,16 +144,18 @@ def nearest_ports(
 
 
 def operator_status(file: BicycleFile | None, now: datetime) -> Status:
-    """An operator is current while its most recent report is."""
+    """An operator is current while any of its ports is."""
     if file is None:
         return "unavailable"
-    return status(max(port.observed_at for port in file.ports), now, BICYCLES_LAST)
+    states = {status(port.observed_at, now, BICYCLES_LAST) for port in file.ports}
+    return "current" if "current" in states else "stale"
 
 
 def still_ahead(forecast: Forecast, now: datetime) -> Forecast | None:
     """The forecast without days and periods that are over, or None when too old."""
-    if status(forecast.issued_at, now, FORECAST_LASTS) != "current":
-        return None
+    for issued in (forecast.issued_at, forecast.weekly_issued_at):
+        if status(issued, now, FORECAST_LASTS) != "current":
+            return None
     today = now.astimezone(forecast.issued_at.tzinfo).date()
     days = [
         day.model_copy(update={"rain": [one for one in day.rain if one.end > now]})

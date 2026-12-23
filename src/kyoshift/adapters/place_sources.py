@@ -99,6 +99,26 @@ def joined(*parts: str | None, by: str = " ") -> str | None:
     return by.join(part for part in parts if part) or None
 
 
+def clock(text: str) -> str | None:
+    """A published time; spreadsheets leak some as fractions of a day."""
+    if re.fullmatch(r"\d+\.\d+", text):
+        minutes = float(text) % 1 * 1440
+        if abs(minutes - round(minutes)) > 0.05:
+            return None
+        return f"{round(minutes) // 60:02}:{round(minutes) % 60:02}"
+    if match := re.fullmatch(r"(1900-01-01 )?(\d\d:\d\d):00", text):
+        return f"翌{match[2]}" if match[1] else match[2]
+    return text if re.search(r"\d[:：時]|[^\d\W]", text) else None
+
+
+def opening(start: str, end: str) -> str | None:
+    """Both ends as published, or nothing when one of them cannot be read."""
+    ends = [clock(text) if text else "" for text in (start, end)]
+    if None in ends or not any(ends):
+        return None
+    return "〜".join(text or "" for text in ends)
+
+
 def web(url: str) -> str | None:
     return url if re.match(r"https?://\S+$", url) else None
 
@@ -127,11 +147,18 @@ def wheelchair(text: str) -> dict[Feature, bool]:
         found["wheelchair"] = False
     elif re.match(r"車椅子可(?![(（])", text):
         found["wheelchair"] = True
-    if "車椅子対応トイレ有り" in text:
-        found["wheelchair_toilet"] = True
-    elif "車椅子対応トイレ無し" in text:
-        found["wheelchair_toilet"] = False
+    # The first statement is about the place itself; later ones may be elsewhere.
+    toilet = re.search(r"車椅子対応トイレ(有り(?![(（])|無し|)", text)
+    if toilet and toilet[1]:
+        found["wheelchair_toilet"] = toilet[1] == "有り"
     return found
+
+
+def without_mail(text: str) -> str:
+    """Mail addresses can belong to a person and are not needed here."""
+    return re.sub(
+        r"[\w.+-]+@[\w-]+(\.[\w-]+)+", "（メールアドレス省略）", text, flags=re.A
+    )
 
 
 def parse_sights(raw: Sequence[bytes]) -> list[Place]:
@@ -151,11 +178,11 @@ def parse_sights(raw: Sequence[bytes]) -> list[Place]:
             address=row["住所"] or None,
             coordinates=point(row["緯度"], row["経度"]),
             hours_text=row["利用可能日時特記事項"] or None,
-            closed_text=row["利用可能曜日"] or None,
+            closed_text=without_mail(row["利用可能曜日"]) or None,
             fee_text=row["料金(詳細)"] or None,
             access_text=row["アクセス方法"] or None,
             note=row["バリアフリー情報"] or None,
-            description=row["説明"] or None,
+            description=without_mail(row["説明"]) or None,
             url=web(row["URL"]),
             features=wheelchair(row["バリアフリー情報"]),
             recorded_on=day(row["情報更新日"]),
@@ -171,13 +198,21 @@ def parse_aeds(raw: Sequence[bytes]) -> list[Place]:
     rows = read_table(
         raw[0],
         ("全国地方公共団体コード", "ID", "名称", "所在地_連結表記", "緯度", "経度")
-        + ("設置位置", "利用可能曜日", "開始時間", "終了時間", "利用可能日時特記事項"),
+        + ("設置位置", "利用可能曜日", "開始時間", "終了時間", "利用可能日時特記事項")
+        + ("備考",),
     )
 
     def key(row: Row) -> str:
         """Some towns number nothing."""
         where = (row["緯度"], row["経度"])
         return row["ID"] or digest(row["名称"], row["設置位置"], *where)
+
+    def hours(row: Row) -> str | None:
+        """Without days that can be read, the times would seem to hold every day."""
+        days, remark = row["利用可能曜日"], row["利用可能日時特記事項"]
+        if re.fullmatch(r"\d+|-", days):
+            return remark or None
+        return joined(days, opening(row["開始時間"], row["終了時間"]), remark)
 
     return [
         Place(
@@ -187,12 +222,8 @@ def parse_aeds(raw: Sequence[bytes]) -> list[Place]:
             name=row["名称"] or None,
             address=row["所在地_連結表記"] or None,
             coordinates=point(row["緯度"], row["経度"]),
-            hours_text=joined(
-                row["利用可能曜日"],
-                joined(row["開始時間"], row["終了時間"], by="〜"),
-                row["利用可能日時特記事項"],
-            ),
-            note=row["設置位置"] or None,
+            hours_text=hours(row),
+            note=joined(row["設置位置"], row["備考"], by="、"),
         )
         for row in rows
     ]
@@ -273,11 +304,31 @@ FACILITY_CATEGORIES: Mapping[str, Category] = {
     "131": "culture",  # Museums, halls
     "133": "culture",  # Townscape museums
     "128": "park",
-    "130": "park",  # Forest and farm facilities
+    "130": "park",  # Forest facilities; the rest are offices for farmers
     "125": "library",
     "135": "parking",
     "138": "smoking_area",
 }
+
+
+FOREST_PLACES = ("1000000190", "1000000191", "1000000192")
+NOT_FOR_VISITORS = (
+    "1000000187",  # Training center for conservation technicians
+    "1000000195",  # Youth hostel
+    "1000001031",  # Wholesale markets
+    "1000001032",
+    "1000001034",  # Research and industry centers
+    "1000001762",
+    "1000001763",
+    "1000001673",  # Animal shelter
+)
+
+
+def is_for_visitors(row: Row) -> bool:
+    number, category = row["ID番号(id)"], row["カテゴリ(cate_id)"]
+    if category == "130":
+        return number in FOREST_PLACES
+    return category in FACILITY_CATEGORIES and number not in NOT_FOR_VISITORS
 
 
 def facility_rows(raw: bytes) -> list[Row]:
@@ -308,7 +359,7 @@ def parse_facilities(raw: Sequence[bytes]) -> list[Place]:
             url=web(row["HPリンク(url)"]),
         )
         for row in facility_rows(raw[0])
-        if row["カテゴリ(cate_id)"] in FACILITY_CATEGORIES
+        if is_for_visitors(row)
     ]
 
 
@@ -430,7 +481,7 @@ def parse_bicycle_parking(raw: Sequence[bytes]) -> list[Place]:
             name=row["施設名"],
             address=row["所在地"] or None,
             coordinates=point(row["緯度"], row["経度"]),
-            hours_text=joined(row["営業_開始"], row["営業_終了"], by="〜"),
+            hours_text=opening(row["営業_開始"], row["営業_終了"]),
             fee_text=row["料金(詳細説明)"] or None,
             note=row["公営・民営"] or None,
         )
@@ -557,10 +608,13 @@ def parse_osm(raw: Sequence[bytes]) -> list[Place]:
         category = next(
             (kind for (k, v), kind in OSM_CATEGORIES.items() if tags.get(k) == v), None
         )
-        # Bus stop roofs are not places to rest at length.
+        # Bus stop roofs are not places to rest at length, and a toilet for customers
+        # would look like one for everybody.
         if (
             category is None
-            or tags.get("access") in ("no", "private")
+            or tags.get("access") in ("no", "private", "customers", "permit")
+            or tags.get("disused") == "yes"
+            or re.search("閉鎖|職員", tags.get("name", ""))
             or tags.get("shelter_type") == "public_transport"
         ):
             continue
@@ -575,6 +629,8 @@ def parse_osm(raw: Sequence[bytes]) -> list[Place]:
                 name_en=tags.get("name:en") or None,
                 coordinates=point(str(where.get("lat")), str(where.get("lon"))),
                 hours_text=tags.get("opening_hours") or None,
+                fee_text=tags.get("charge")
+                or {"yes": "有料", "no": "無料"}.get(tags.get("fee", "")),
                 url=f"https://www.openstreetmap.org/{key}",
                 features=flags(tags, OSM_FEATURES, "yes", "no"),
                 recorded_on=day(tags.get("check_date", "")),

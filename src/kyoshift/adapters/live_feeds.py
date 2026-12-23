@@ -9,15 +9,16 @@ from zoneinfo import ZoneInfo
 
 from pydantic import BaseModel, ValidationError
 
-from kyoshift.adapters.place_sources import CC_BY, CHANGES, point
+from kyoshift.adapters.place_sources import CC_BY, CHANGES, point, web
 from kyoshift.domain.live import (
     BicycleFile,
     Forecast,
     ForecastDay,
     Port,
     RainPeriod,
+    WeeklyField,
 )
-from kyoshift.domain.models import SourceMetadata
+from kyoshift.domain.models import Coordinates, SourceMetadata
 
 logger = logging.getLogger(__name__)
 
@@ -27,6 +28,7 @@ FORECAST_URL = "https://www.jma.go.jp/bosai/forecast/data/forecast/260000.json"
 AREA = "260010"  # Southern Kyoto Prefecture
 STATION = "61286"  # Kyoto
 WEATHER = "jma-forecast"
+MOST_UNREADABLE = 0.05
 RAIN_PERIOD = timedelta(hours=6)
 
 # Our name for each operator, and the name in the feed's address.
@@ -78,27 +80,35 @@ def parse_ports(source_id: str, information: Any, status: Any) -> BicycleFile:
     """Join the two GBFS files. Ports outside the area or without a state are left."""
     states = {one["station_id"]: one for one in status["data"]["stations"]}
     ports = []
+    unreadable = 0
     for one in information["data"]["stations"]:
         where = point(str(one["lat"]), str(one["lon"]))
         state = states.get(one["station_id"])
         if where is None or state is None or not state["is_installed"]:
             continue
-        capacity = one.get("capacity", one.get("vehicle_capacity"))
-        ports.append(
-            Port(
-                id=f"{source_id}:{one['station_id']}",
-                name=one["name"],
-                coordinates=where,
-                url=one.get("rental_uris", {}).get("web"),
-                capacity=int(capacity) if capacity is not None else None,
-                observed_at=datetime.fromtimestamp(state["last_reported"], TOKYO),
-                renting=state["is_renting"],
-                returning=state["is_returning"],
-                bicycles=state["num_bikes_available"],
-                free_docks=state.get("num_docks_available"),
-            )
-        )
+        try:
+            ports.append(_port(source_id, one, where, state))
+        except KeyError, TypeError, ValueError:
+            unreadable += 1
+    if unreadable > len(ports) * MOST_UNREADABLE:
+        raise ValueError(f"{unreadable} ports cannot be read")
     return BicycleFile(source_id=source_id, ports=ports)
+
+
+def _port(source_id: str, one: Any, where: Coordinates, state: Any) -> Port:
+    capacity = one.get("capacity", one.get("vehicle_capacity"))
+    return Port(
+        id=f"{source_id}:{one['station_id']}",
+        name=one["name"],
+        coordinates=where,
+        url=web((one.get("rental_uris") or {}).get("web") or ""),
+        capacity=int(capacity) if capacity is not None else None,
+        observed_at=datetime.fromtimestamp(state["last_reported"], TOKYO),
+        renting=state["is_renting"],
+        returning=state["is_returning"],
+        bicycles=state["num_bikes_available"],
+        free_docks=state.get("num_docks_available"),
+    )
 
 
 def parse_forecast(answer: Any) -> Forecast:
@@ -142,27 +152,35 @@ def parse_forecast(answer: Any) -> Forecast:
         elif value and moment.hour == 0 and moment.date() > issued.date():
             of(time)["low_c"] = int(value)
 
+    def fill(text: str, field: WeeklyField, value: str | int) -> None:
+        """The near forecast wins; what it lacks is marked as weekly."""
+        day = of(text)
+        if field not in day and not (field == "rain_percent" and "rain" in day):
+            day[field] = value
+            day.setdefault("from_weekly", []).append(field)
+
     times, weather = series(week, 0, AREA)
     for time, kind, percent in zip(
         times, weather["weatherCodes"], weather["pops"], strict=True
     ):
-        of(time).setdefault("weather_code", kind)
+        fill(time, "weather_code", kind)
         if percent:
-            of(time)["rain_percent"] = int(percent)
+            fill(time, "rain_percent", int(percent))
     times, weekly = series(week, 1, STATION)
     for time, low, high in zip(
         times, weekly["tempsMin"], weekly["tempsMax"], strict=True
     ):
         if low:
-            of(time).setdefault("low_c", int(low))
+            fill(time, "low_c", int(low))
         if high:
-            of(time).setdefault("high_c", int(high))
+            fill(time, "high_c", int(high))
 
     return Forecast(
         office=near["publishingOffice"],
         area=area_name,
         temperature_station=near_temperatures["area"]["name"],
         issued_at=issued,
+        weekly_issued_at=datetime.fromisoformat(week["reportDatetime"]),
         days=[ForecastDay(day=day, **values) for day, values in sorted(days.items())],
     )
 
