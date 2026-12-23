@@ -18,7 +18,7 @@ API は複数の利用場面に対応する汎用性を持たせます。上の�
 
 ## 現在の状態
 
-公衆トイレの検索、市バス・地下鉄の停留所検索、時刻表に基づく移動案の検索を行う API と、それを使う Web 画面を実装しています。画面では、荷物預けやトイレの寄り道を入れた移動案を調べ、直接行く場合との差を確認できます。まだ公開はしていません。施設検索には京都市の公開データ136件を使用します。荷物預かりと混雑予測は、データの取得・再利用条件を確認してから追加します。
+公衆トイレの検索、市バス・地下鉄の停留所検索、時刻表に基づく移動案の検索を行う API と、それを使う Web 画面を実装しています。画面では、荷物預けやトイレの寄り道を入れた移動案を調べ、直接行く場合との差を確認できます。まだ公開はしていません。公開用の設定と手順は [公開の仕様](docs/specs/hosting.md) にまとめています。施設検索には京都市の公開データ136件を使用します。荷物預かりと混雑予測は、データの取得・再利用条件を確認してから追加します。
 
 開発は24時間稼働する Ubuntu Server 上で進めます。通常の自動テストには外部 API や実際の認証情報を使いません。
 
@@ -46,12 +46,14 @@ uv run --locked --no-env-file ruff format .
 ## ローカルで API を起動する
 
 ```bash
-uv run --locked --no-env-file uvicorn kyoshift.api.app:create_app --factory --reload --host 127.0.0.1 --port 8092
+KYOSHIFT_API_DOCS=true uv run --locked --no-env-file uvicorn kyoshift.api.app:create_app --factory --reload --host 127.0.0.1 --port 8092
 ```
 
 - 動作確認：`http://127.0.0.1:8092/health`。正常時は `{"status": "ok"}` を返します。
 - API ドキュメント：`http://127.0.0.1:8092/docs`。
 - OpenAPI：`http://127.0.0.1:8092/openapi.json`。
+
+API ドキュメントと OpenAPI は、`KYOSHIFT_API_DOCS=true` を付けて起動したときだけ表示します。他サイトからの呼び出しの拒否、同じ接続元からの回数制限、本文の大きさの制限は常に有効です。詳しくは[公開時の制限](docs/specs/hosting.md#limits)を参照してください。
 
 health check はプロセスの応答確認です。外部データの取得状況や鮮度は確認しません。
 

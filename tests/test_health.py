@@ -6,6 +6,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from kyoshift.api.app import create_app
+from kyoshift.settings import Settings
 
 
 def test_health_without_configuration(
@@ -24,7 +25,8 @@ def test_health_without_configuration(
 
 
 def test_health_contract_is_published_in_openapi() -> None:
-    with TestClient(create_app()) as cl:
+    settings = Settings(_env_file=None, api_docs=True)
+    with TestClient(create_app(settings)) as cl:
         response = cl.get("/openapi.json")
 
     assert response.status_code == 200

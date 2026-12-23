@@ -18,3 +18,6 @@ class Settings(BaseSettings):
     gtfs_dir: Path = DEFAULT_FEED_DIR
     web_dir: Path = Path(__file__).resolve().parents[2] / "web" / "dist"
     contact: str | None = None
+    # Off unless asked for, so that a public installation cannot forget it.
+    api_docs: bool = False
+    rate_limits: bool = True
