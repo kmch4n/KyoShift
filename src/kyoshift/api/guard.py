@@ -11,6 +11,7 @@ from ipaddress import IPv6Address, IPv6Network, ip_address
 from typing import Any
 
 from starlette.datastructures import Headers, MutableHeaders
+from starlette.requests import ClientDisconnect
 from starlette.responses import JSONResponse
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
@@ -134,7 +135,10 @@ class Guard:
             if wait:
                 return await refuse(429, "rate_limited", wait)
 
-        body = await read_body(receive)
+        try:
+            body = await read_body(receive)
+        except ClientDisconnect:
+            return
         if body is None:
             return await refuse(413, "request_too_large")
         waiting: list[Message] = [{"type": "http.request", "body": body}]
@@ -157,8 +161,8 @@ async def read_body(receive: Receive) -> bytes | None:
     body = bytearray()
     while True:
         message = await receive()
-        if message["type"] != "http.request":  # The sender is gone.
-            return bytes(body)
+        if message["type"] != "http.request":
+            raise ClientDisconnect
         body += message.get("body", b"")
         if len(body) > MAX_BODY:
             return None

@@ -1,5 +1,6 @@
 """What the application refuses, limits and leaves unsaid once it is public."""
 
+import asyncio
 import logging
 from functools import partial
 from pathlib import Path
@@ -7,6 +8,7 @@ from pathlib import Path
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
+from starlette.types import Message
 
 from kyoshift.api.app import create_app
 from kyoshift.api.guard import LOOKUPS, MAX_BODY, SEARCHES, Allowance, Guard, sender
@@ -153,6 +155,27 @@ def test_large_bodies_are_refused_whether_or_not_announced(cl: TestClient) -> No
     )
     assert answer.status_code == 422
     assert ["body", "origin"] in [p["loc"] for p in answer.json()["detail"]]
+
+
+def test_an_unfinished_request_is_dropped() -> None:
+    async def app(*_: object) -> None:
+        raise AssertionError("must not run")
+
+    messages: list[Message] = [
+        {"type": "http.request", "body": b'{"a":1}', "more_body": True},
+        {"type": "http.disconnect"},
+    ]
+    sent: list[Message] = []
+
+    async def receive() -> Message:
+        return messages.pop(0)
+
+    async def send(message: Message) -> None:
+        sent.append(message)
+
+    scope = {"type": "http", "path": JOURNEYS, "headers": [], "client": ("a", 1)}
+    asyncio.run(Guard(app)(scope, receive, send))
+    assert sent == []
 
 
 def test_a_fault_reveals_nothing_to_anyone(caplog: pytest.LogCaptureFixture) -> None:
