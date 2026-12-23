@@ -1,0 +1,5206 @@
+{
+    "source": {
+        "id": "kyoto-city-shelters",
+        "title": "指定避難所",
+        "publisher": "京都市",
+        "url": "https://data.city.kyoto.lg.jp/dataset/00030/",
+        "license_name": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "updated_on": "2026-10-01",
+        "retrieved_at": "2026-12-23T14:10:49Z",
+        "attribution": "京都市オープンデータ『指定避難所』を利用",
+        "changes": "必要な項目を抜き出し、共通の形式に変換しています。",
+        "notices": [
+            "災害時に開設される避難所は、京都市の発表で確認してください。"
+        ]
+    },
+    "original_sha256": [
+        "f3795f55bb8f77444128a8e95618696a0d8c0166af6389b9c50304072846bd47"
+    ],
+    "places": [
+        {
+            "id": "kyoto-city-shelters:1",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "紫明小学校",
+            "address": "京都市北区小山東大野町55",
+            "coordinates": {
+                "latitude": 35.04289379,
+                "longitude": 135.75676882
+            },
+            "note": "最大収容人数 1427人"
+        },
+        {
+            "id": "kyoto-city-shelters:10",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "紫竹小学校",
+            "address": "京都市北区紫竹下園生町26",
+            "coordinates": {
+                "latitude": 35.05353703,
+                "longitude": 135.75035812
+            },
+            "note": "最大収容人数 1370人"
+        },
+        {
+            "id": "kyoto-city-shelters:100",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "府立洛北高等学校・洛北高等学校附属中学校",
+            "address": "京都市左京区下鴨梅ノ木町59",
+            "coordinates": {
+                "latitude": 35.04599881,
+                "longitude": 135.77145406
+            },
+            "note": "最大収容人数 429人"
+        },
+        {
+            "id": "kyoto-city-shelters:101",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "府立北稜高等学校",
+            "address": "京都市左京区岩倉幡枝町2105",
+            "coordinates": {
+                "latitude": 35.07049346,
+                "longitude": 135.77318892
+            },
+            "note": "最大収容人数 641人"
+        },
+        {
+            "id": "kyoto-city-shelters:102",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都工芸繊維大学",
+            "address": "京都市左京区松ケ崎橋上町",
+            "coordinates": {
+                "latitude": 35.05004017,
+                "longitude": 135.78293304
+            },
+            "note": "最大収容人数 1103人"
+        },
+        {
+            "id": "kyoto-city-shelters:103",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都精華大学",
+            "address": "京都市左京区岩倉木野町137",
+            "coordinates": {
+                "latitude": 35.0731376,
+                "longitude": 135.770978
+            },
+            "note": "最大収容人数 1552人"
+        },
+        {
+            "id": "kyoto-city-shelters:104",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都ノートルダム女子大学",
+            "address": "京都市左京区下鴨南野々神町1",
+            "coordinates": {
+                "latitude": 35.05042058,
+                "longitude": 135.77247318
+            },
+            "note": "最大収容人数 817人"
+        },
+        {
+            "id": "kyoto-city-shelters:105",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "白河総合支援学校",
+            "address": "京都市左京区岡崎東福ノ川町9-2",
+            "coordinates": {
+                "latitude": 35.0205796,
+                "longitude": 135.78451881
+            },
+            "note": "最大収容人数 1217人"
+        },
+        {
+            "id": "kyoto-city-shelters:106",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都市久多いきいきセンター",
+            "address": "京都市左京区久多下の町203",
+            "coordinates": {
+                "latitude": 35.2640559,
+                "longitude": 135.8231143
+            },
+            "note": "最大収容人数 44人"
+        },
+        {
+            "id": "kyoto-city-shelters:107",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都市国際交流会館",
+            "address": "京都市左京区粟田口鳥居町2-1",
+            "coordinates": {
+                "latitude": 35.01070829,
+                "longitude": 135.78747714
+            },
+            "note": "最大収容人数 580人"
+        },
+        {
+            "id": "kyoto-city-shelters:108",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都市武道センター",
+            "address": "京都市左京区聖護院円頓美町46-2",
+            "coordinates": {
+                "latitude": 35.01700769,
+                "longitude": 135.78081092
+            },
+            "note": "最大収容人数 1019人"
+        },
+        {
+            "id": "kyoto-city-shelters:109",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "天理教河原町大教会",
+            "address": "京都市左京区東丸太町1-1",
+            "coordinates": {
+                "latitude": 35.01811866,
+                "longitude": 135.77341162
+            },
+            "note": "最大収容人数 1324人"
+        },
+        {
+            "id": "kyoto-city-shelters:11",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "衣笠小学校",
+            "address": "京都市北区平野宮本町19-6",
+            "coordinates": {
+                "latitude": 35.03004771,
+                "longitude": 135.73277374
+            },
+            "note": "最大収容人数 1310人"
+        },
+        {
+            "id": "kyoto-city-shelters:110",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "市原野会館",
+            "address": "京都市左京区静市市原町254-2",
+            "coordinates": {
+                "latitude": 35.086111,
+                "longitude": 135.759973
+            },
+            "note": "最大収容人数 72人"
+        },
+        {
+            "id": "kyoto-city-shelters:111",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "別所自治会館",
+            "address": "京都市左京区花脊別所町249",
+            "coordinates": {
+                "latitude": 35.170391,
+                "longitude": 135.782709
+            },
+            "note": "最大収容人数 20人"
+        },
+        {
+            "id": "kyoto-city-shelters:112",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "鞍馬山修養道場",
+            "address": "京都市左京区鞍馬本町1074",
+            "coordinates": {
+                "latitude": 35.1139201,
+                "longitude": 135.7727888
+            },
+            "note": "最大収容人数 124人"
+        },
+        {
+            "id": "kyoto-city-shelters:113",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "正圓寺",
+            "address": "京都市左京区大原小出石町1168",
+            "coordinates": {
+                "latitude": 35.1470407,
+                "longitude": 135.8420267
+            },
+            "note": "最大収容人数 51人"
+        },
+        {
+            "id": "kyoto-city-shelters:114",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "公益財団法人龍池教育財団大原郊外学舎",
+            "address": "京都市左京区大原井出町",
+            "coordinates": {
+                "latitude": 35.11098462961,
+                "longitude": 135.819436297049
+            },
+            "note": "最大収容人数 115人"
+        },
+        {
+            "id": "kyoto-city-shelters:115",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "真正極楽寺 真如堂 研修道場",
+            "address": "京都市左京区浄土寺真如町82-3",
+            "coordinates": {
+                "latitude": 35.02213373,
+                "longitude": 135.78978759
+            },
+            "note": "最大収容人数 85人"
+        },
+        {
+            "id": "kyoto-city-shelters:116",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "御所南小学校",
+            "address": "京都市中京区柳馬場通夷川上る五丁目242",
+            "coordinates": {
+                "latitude": 35.01595222,
+                "longitude": 135.76446527
+            },
+            "note": "最大収容人数 1935人"
+        },
+        {
+            "id": "kyoto-city-shelters:117",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "高倉小学校",
+            "address": "京都市中京区高倉通六角下る和久屋町343",
+            "coordinates": {
+                "latitude": 35.00681685,
+                "longitude": 135.76184911
+            },
+            "note": "最大収容人数 1971人"
+        },
+        {
+            "id": "kyoto-city-shelters:118",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "洛中小学校",
+            "address": "京都市中京区壬生坊城町57-1",
+            "coordinates": {
+                "latitude": 35.0059912,
+                "longitude": 135.7475116
+            },
+            "note": "最大収容人数 976人"
+        },
+        {
+            "id": "kyoto-city-shelters:119",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "朱雀第一小学校",
+            "address": "京都市中京区壬生朱雀町8-2",
+            "coordinates": {
+                "latitude": 35.0076266,
+                "longitude": 135.7435836
+            },
+            "note": "最大収容人数 1829人"
+        },
+        {
+            "id": "kyoto-city-shelters:12",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "金閣小学校",
+            "address": "京都市北区平野上柳町61-1",
+            "coordinates": {
+                "latitude": 35.0358831,
+                "longitude": 135.72832965
+            },
+            "note": "最大収容人数 1422人"
+        },
+        {
+            "id": "kyoto-city-shelters:120",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "朱雀第二小学校",
+            "address": "京都市中京区西ノ京左馬寮町3-1",
+            "coordinates": {
+                "latitude": 35.01801282,
+                "longitude": 135.73649576
+            },
+            "note": "最大収容人数 1523人"
+        },
+        {
+            "id": "kyoto-city-shelters:121",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "朱雀第三小学校",
+            "address": "京都市中京区壬生松原町81",
+            "coordinates": {
+                "latitude": 34.99824231,
+                "longitude": 135.74000139
+            },
+            "note": "最大収容人数 1902人"
+        },
+        {
+            "id": "kyoto-city-shelters:122",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "朱雀第四小学校",
+            "address": "京都市中京区西ノ京笠殿町164",
+            "coordinates": {
+                "latitude": 35.0140604,
+                "longitude": 135.7338766
+            },
+            "note": "最大収容人数 1583人"
+        },
+        {
+            "id": "kyoto-city-shelters:123",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "朱雀第六小学校",
+            "address": "京都市中京区西ノ京車坂町15-5",
+            "coordinates": {
+                "latitude": 35.0164963,
+                "longitude": 135.7384789
+            },
+            "note": "最大収容人数 1252人"
+        },
+        {
+            "id": "kyoto-city-shelters:124",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "朱雀第七小学校",
+            "address": "京都市中京区壬生東土居ノ内町20",
+            "coordinates": {
+                "latitude": 35.00300575,
+                "longitude": 135.73562945
+            },
+            "note": "最大収容人数 1556人"
+        },
+        {
+            "id": "kyoto-city-shelters:125",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "朱雀第八小学校",
+            "address": "京都市中京区西ノ京中御門西町25",
+            "coordinates": {
+                "latitude": 35.01664614,
+                "longitude": 135.72876594
+            },
+            "note": "最大収容人数 1535人"
+        },
+        {
+            "id": "kyoto-city-shelters:126",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "元教業小学校",
+            "address": "京都市中京区大宮通御池下る三坊大宮町121-2",
+            "coordinates": {
+                "latitude": 35.0100498,
+                "longitude": 135.74842533
+            },
+            "note": "最大収容人数 372人"
+        },
+        {
+            "id": "kyoto-city-shelters:127",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "元生祥小学校",
+            "address": "京都市中+AI130京区富小路通六角下る骨屋之町549",
+            "coordinates": {
+                "latitude": 35.0068252,
+                "longitude": 135.76513768
+            },
+            "note": "最大収容人数 495人"
+        },
+        {
+            "id": "kyoto-city-shelters:128",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "北野中学校",
+            "address": "京都市中京区西ノ京中保町1-4",
+            "coordinates": {
+                "latitude": 35.02159294,
+                "longitude": 135.73110177
+            },
+            "note": "最大収容人数 2425人"
+        },
+        {
+            "id": "kyoto-city-shelters:129",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "朱雀中学校",
+            "address": "京都市中京区壬生中川町20-1",
+            "coordinates": {
+                "latitude": 35.00700822,
+                "longitude": 135.73710702
+            },
+            "note": "最大収容人数 1574人"
+        },
+        {
+            "id": "kyoto-city-shelters:13",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "大将軍小学校",
+            "address": "京都市北区大将軍南一条町48-2",
+            "coordinates": {
+                "latitude": 35.02442317,
+                "longitude": 135.72846031
+            },
+            "note": "最大収容人数 1117人"
+        },
+        {
+            "id": "kyoto-city-shelters:130",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都御池中学校",
+            "address": "京都市中京区柳馬場通御池上る虎石町45-3",
+            "coordinates": {
+                "latitude": 35.01171091,
+                "longitude": 135.76428761
+            },
+            "note": "最大収容人数 3809人"
+        },
+        {
+            "id": "kyoto-city-shelters:131",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "中京中学校",
+            "address": "京都市中京区西ノ京北聖町51",
+            "coordinates": {
+                "latitude": 35.01289672,
+                "longitude": 135.7438396
+            },
+            "note": "最大収容人数 1601人"
+        },
+        {
+            "id": "kyoto-city-shelters:132",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "松原中学校",
+            "address": "京都市中京区壬生相合町1",
+            "coordinates": {
+                "latitude": 34.99985617,
+                "longitude": 135.74782013
+            },
+            "note": "最大収容人数 1623人"
+        },
+        {
+            "id": "kyoto-city-shelters:133",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "西ノ京中学校",
+            "address": "京都市中京区西ノ京永本町7-1",
+            "coordinates": {
+                "latitude": 35.01267999,
+                "longitude": 135.73820958
+            },
+            "note": "最大収容人数 1917人"
+        },
+        {
+            "id": "kyoto-city-shelters:134",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "西京高等学校",
+            "address": "京都市中京区西ノ京東中合町1",
+            "coordinates": {
+                "latitude": 35.01140222,
+                "longitude": 135.73081584
+            },
+            "note": "最大収容人数 5508人"
+        },
+        {
+            "id": "kyoto-city-shelters:135",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "元銅駝美術工芸高等学校",
+            "address": "京都市中京区土手町通竹屋町下る鉾田町542",
+            "coordinates": {
+                "latitude": 35.01463843,
+                "longitude": 135.77015366
+            },
+            "note": "最大収容人数 2417人"
+        },
+        {
+            "id": "kyoto-city-shelters:136",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都堀川音楽高等学校",
+            "address": "京都市中京区油小路通御池押油小路町238-1",
+            "coordinates": {
+                "latitude": 35.0119283,
+                "longitude": 135.7527582
+            },
+            "note": "最大収容人数 1310人"
+        },
+        {
+            "id": "kyoto-city-shelters:137",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "堀川高等学校",
+            "address": "京都市中京区東堀川通錦小路上る四坊堀川町622-2",
+            "coordinates": {
+                "latitude": 35.00533356,
+                "longitude": 135.75273061
+            },
+            "note": "最大収容人数 3374人"
+        },
+        {
+            "id": "kyoto-city-shelters:138",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "府立朱雀高等学校",
+            "address": "京都市中京区西ノ京式部町1",
+            "coordinates": {
+                "latitude": 35.01449104,
+                "longitude": 135.74470059
+            },
+            "note": "最大収容人数 431人"
+        },
+        {
+            "id": "kyoto-city-shelters:139",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都両洋高等学校",
+            "address": "京都市中京区壬生上大竹町13",
+            "coordinates": {
+                "latitude": 35.00757201,
+                "longitude": 135.73346012
+            },
+            "note": "最大収容人数 475人"
+        },
+        {
+            "id": "kyoto-city-shelters:14",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "鷹峯小学校",
+            "address": "京都市北区鷹峯北鷹峯町12",
+            "coordinates": {
+                "latitude": 35.0544756,
+                "longitude": 135.73078768
+            },
+            "note": "最大収容人数 1235人"
+        },
+        {
+            "id": "kyoto-city-shelters:140",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "洛陽総合高等学校",
+            "address": "京都市中京区西ノ京春日町8",
+            "coordinates": {
+                "latitude": 35.01790435,
+                "longitude": 135.72790489
+            },
+            "note": "最大収容人数 599人"
+        },
+        {
+            "id": "kyoto-city-shelters:141",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "花園大学",
+            "address": "京都市中京区西ノ京壺ノ内町8-1",
+            "coordinates": {
+                "latitude": 35.016485,
+                "longitude": 135.7265967
+            },
+            "note": "最大収容人数 805人"
+        },
+        {
+            "id": "kyoto-city-shelters:142",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "中京もえぎ幼稚園",
+            "address": "京都市中京区間之町通竹屋町下る楠町601-1",
+            "coordinates": {
+                "latitude": 35.0155273,
+                "longitude": 135.7612184
+            },
+            "note": "最大収容人数 330人"
+        },
+        {
+            "id": "kyoto-city-shelters:143",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都芸術センター",
+            "address": "京都市中京区室町通蛸薬師下る山伏山町546-2",
+            "coordinates": {
+                "latitude": 35.00543361,
+                "longitude": 135.75834395
+            },
+            "note": "最大収容人数 748人"
+        },
+        {
+            "id": "kyoto-city-shelters:144",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都国際マンガミュージアム",
+            "address": "京都市中京区烏丸通御池上る金吹町452",
+            "coordinates": {
+                "latitude": 35.01173867,
+                "longitude": 135.75902145
+            },
+            "note": "最大収容人数 409人"
+        },
+        {
+            "id": "kyoto-city-shelters:145",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都市教育相談総合センター こどもパトナ",
+            "address": "京都市中京区姉小路通東洞院東入曇華院前町706-3",
+            "coordinates": {
+                "latitude": 35.0094741,
+                "longitude": 135.7614613
+            },
+            "note": "最大収容人数 745人"
+        },
+        {
+            "id": "kyoto-city-shelters:146",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都市子育て支援総合センター こどもみらい館",
+            "address": "京都市中京区間之町通竹屋町下る楠町601-1",
+            "coordinates": {
+                "latitude": 35.0155273,
+                "longitude": 135.7612184
+            },
+            "note": "最大収容人数 983人"
+        },
+        {
+            "id": "kyoto-city-shelters:147",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都市子ども保健医療相談・事故防止センター 京あんしんこども館",
+            "address": "京都市中京区釜座通丸太町上る梅屋町174-3",
+            "coordinates": {
+                "latitude": 35.01781037,
+                "longitude": 135.75587993
+            },
+            "note": "最大収容人数 172人"
+        },
+        {
+            "id": "kyoto-city-shelters:148",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都市生涯学習総合センター 京都アスニー",
+            "address": "京都市中京区聚楽廻松下町9-2",
+            "coordinates": {
+                "latitude": 35.0189961,
+                "longitude": 135.73842611
+            },
+            "note": "最大収容人数 1287人"
+        },
+        {
+            "id": "kyoto-city-shelters:149",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都市男女共同参画センター ウィングス京都",
+            "address": "京都市中京区東洞院通六角下る御射山町262",
+            "coordinates": {
+                "latitude": 35.0069474,
+                "longitude": 135.76132972
+            },
+            "note": "最大収容人数 400人"
+        },
+        {
+            "id": "kyoto-city-shelters:15",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "中川小学校(休校中)",
+            "address": "京都市北区中川北山町46",
+            "coordinates": {
+                "latitude": 35.08930431,
+                "longitude": 135.68784331
+            },
+            "note": "最大収容人数 293人"
+        },
+        {
+            "id": "kyoto-city-shelters:150",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "堀川高等学校本能館及び本能自治会館",
+            "address": "京都市中京区元本能寺南町346",
+            "coordinates": {
+                "latitude": 35.0058977,
+                "longitude": 135.7540374
+            },
+            "note": "最大収容人数 1143人"
+        },
+        {
+            "id": "kyoto-city-shelters:151",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "真如苑京都四条",
+            "address": "京都市中京区壬生森町29-1",
+            "coordinates": {
+                "latitude": 35.00379461,
+                "longitude": 135.73802922
+            },
+            "note": "最大収容人数 156人"
+        },
+        {
+            "id": "kyoto-city-shelters:152",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "両洋学園両洋高等学校 第二体育館",
+            "address": "京都市中京区西ノ京南原町58",
+            "coordinates": {
+                "latitude": 35.010154,
+                "longitude": 135.733982
+            },
+            "note": "最大収容人数 360人"
+        },
+        {
+            "id": "kyoto-city-shelters:153",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "立命館朱雀キャンパス",
+            "address": "京都市中京区西ノ京朱雀町１",
+            "coordinates": {
+                "latitude": 35.009285,
+                "longitude": 135.742192
+            },
+            "note": "最大収容人数 144人"
+        },
+        {
+            "id": "kyoto-city-shelters:154",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "立誠ガーデン ヒューリック京都",
+            "address": "京都市中京区蛸薬師通河原町東入備前前島町310-2",
+            "coordinates": {
+                "latitude": 35.005985,
+                "longitude": 135.770272
+            },
+            "note": "最大収容人数 154人"
+        },
+        {
+            "id": "kyoto-city-shelters:155",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "元今熊野小学校",
+            "address": "京都市東山区今熊野南日吉町27-3",
+            "coordinates": {
+                "latitude": 34.98462735,
+                "longitude": 135.77768419
+            },
+            "note": "最大収容人数 717人"
+        },
+        {
+            "id": "kyoto-city-shelters:156",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "ザ・ホテル青龍 京都清水",
+            "address": "京都市東山区清水二丁目204-2",
+            "coordinates": {
+                "latitude": 34.997476,
+                "longitude": 135.779675
+            },
+            "note": "最大収容人数 210人"
+        },
+        {
+            "id": "kyoto-city-shelters:157",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "新道自治会館",
+            "address": "京都市東山区宮川筋四丁目306番地",
+            "coordinates": {
+                "latitude": 34.9996924,
+                "longitude": 135.7713156
+            },
+            "note": "最大収容人数 211人"
+        },
+        {
+            "id": "kyoto-city-shelters:158",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "元月輪小学校",
+            "address": "京都市東山区本町通三ノ橋上る本町十七丁目358",
+            "coordinates": {
+                "latitude": 34.97789182,
+                "longitude": 135.77185165
+            },
+            "note": "最大収容人数 388人"
+        },
+        {
+            "id": "kyoto-city-shelters:159",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "元有済小学校",
+            "address": "京都市東山区大和大路通三条下る東入若松町393",
+            "coordinates": {
+                "latitude": 35.00789458,
+                "longitude": 135.77390623
+            },
+            "note": "最大収容人数 347人"
+        },
+        {
+            "id": "kyoto-city-shelters:16",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "中川小学校真弓分校(休校中)",
+            "address": "京都市北区真弓八幡町195",
+            "coordinates": {
+                "latitude": 35.12142331,
+                "longitude": 135.7022532
+            },
+            "note": "最大収容人数 22人"
+        },
+        {
+            "id": "kyoto-city-shelters:160",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "開睛小中学校",
+            "address": "京都市東山区六波羅裏門通東入多門町155",
+            "coordinates": {
+                "latitude": 34.99634282,
+                "longitude": 135.77417317
+            },
+            "note": "最大収容人数 4271人"
+        },
+        {
+            "id": "kyoto-city-shelters:161",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "東山泉小中学校 西学舎",
+            "address": "京都市東山区大和大路通七条下る5丁目下池田町527",
+            "coordinates": {
+                "latitude": 34.98393285,
+                "longitude": 135.7707961
+            },
+            "note": "最大収容人数 2233人"
+        },
+        {
+            "id": "kyoto-city-shelters:162",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "東山泉小中学校 東学舎",
+            "address": "京都市東山区泉涌寺山内町5",
+            "coordinates": {
+                "latitude": 34.97963903,
+                "longitude": 135.77825087
+            },
+            "note": "最大収容人数 2203人"
+        },
+        {
+            "id": "kyoto-city-shelters:163",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "大谷中学高等学校",
+            "address": "京都市東山区今熊野池田町12",
+            "coordinates": {
+                "latitude": 34.98404398,
+                "longitude": 135.77205429
+            },
+            "note": "最大収容人数 1350人"
+        },
+        {
+            "id": "kyoto-city-shelters:164",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "華頂女子中学高等学校",
+            "address": "京都市東山区林下町3-456",
+            "coordinates": {
+                "latitude": 35.0068558,
+                "longitude": 135.7807445
+            },
+            "note": "最大収容人数 630人"
+        },
+        {
+            "id": "kyoto-city-shelters:165",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都女子中学・高等学校",
+            "address": "京都市東山区今熊野北日吉町17",
+            "coordinates": {
+                "latitude": 34.99009621,
+                "longitude": 135.77701747
+            },
+            "note": "最大収容人数 1423人"
+        },
+        {
+            "id": "kyoto-city-shelters:166",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "日吉ケ丘高等学校",
+            "address": "京都市東山区今熊野悲田院山町5-22",
+            "coordinates": {
+                "latitude": 34.97882517,
+                "longitude": 135.77593727
+            },
+            "note": "最大収容人数 3570人"
+        },
+        {
+            "id": "kyoto-city-shelters:167",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都華頂大学・華頂短期大学",
+            "address": "京都市東山区林下町3-456",
+            "coordinates": {
+                "latitude": 35.00680356,
+                "longitude": 135.77987597
+            },
+            "note": "最大収容人数 692人"
+        },
+        {
+            "id": "kyoto-city-shelters:168",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都女子大学",
+            "address": "京都市東山区今熊野北日吉町35",
+            "coordinates": {
+                "latitude": 34.9886047,
+                "longitude": 135.7798422
+            },
+            "note": "最大収容人数 1193人"
+        },
+        {
+            "id": "kyoto-city-shelters:169",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "東山総合支援学校",
+            "address": "京都市東山区東大路渋谷下る妙法院前側町441",
+            "coordinates": {
+                "latitude": 34.99201268,
+                "longitude": 135.77563979
+            },
+            "note": "最大収容人数 1323人"
+        },
+        {
+            "id": "kyoto-city-shelters:17",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "元小野郷小学校大森分校",
+            "address": "京都市北区大森中町157",
+            "coordinates": {
+                "latitude": 35.14183,
+                "longitude": 135.6836
+            },
+            "note": "最大収容人数 32人"
+        },
+        {
+            "id": "kyoto-city-shelters:170",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "府立陶工高等技術専門校",
+            "address": "京都市東山区今熊野阿弥陀ケ峰町17-2",
+            "coordinates": {
+                "latitude": 34.99069342,
+                "longitude": 135.78199468
+            },
+            "note": "最大収容人数 107人"
+        },
+        {
+            "id": "kyoto-city-shelters:171",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "東山地域体育館",
+            "address": "京都市東山区清水五丁目130-6 東山区総合庁舎3階",
+            "coordinates": {
+                "latitude": 34.99702887,
+                "longitude": 135.77633958
+            },
+            "note": "最大収容人数 417人"
+        },
+        {
+            "id": "kyoto-city-shelters:172",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "大谷本廟",
+            "address": "京都市東山区五条橋東六丁目514",
+            "coordinates": {
+                "latitude": 34.99342088,
+                "longitude": 135.77723402
+            },
+            "note": "最大収容人数 172人"
+        },
+        {
+            "id": "kyoto-city-shelters:173",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "建仁寺",
+            "address": "京都市東山区大和大路通四条下る四丁目小松町584",
+            "coordinates": {
+                "latitude": 34.99972307,
+                "longitude": 135.77443139
+            },
+            "note": "最大収容人数 160人"
+        },
+        {
+            "id": "kyoto-city-shelters:174",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "知恩院 和順会館",
+            "address": "京都市東山区林下町400-2",
+            "coordinates": {
+                "latitude": 35.00456153,
+                "longitude": 135.78036681
+            },
+            "note": "最大収容人数 249人"
+        },
+        {
+            "id": "kyoto-city-shelters:175",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "東福寺",
+            "address": "京都市東山区本町十五丁目778",
+            "coordinates": {
+                "latitude": 34.9767345,
+                "longitude": 135.7742716
+            },
+            "note": "最大収容人数 364人"
+        },
+        {
+            "id": "kyoto-city-shelters:176",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "妙法院",
+            "address": "京都市東山区妙法院前側町447",
+            "coordinates": {
+                "latitude": 34.9904045,
+                "longitude": 135.77556207
+            },
+            "note": "最大収容人数 167人"
+        },
+        {
+            "id": "kyoto-city-shelters:177",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "立正佼成会 京都教会",
+            "address": "京都市東山区三条白川橋東入ル5丁目東町230",
+            "coordinates": {
+                "latitude": 35.00988889,
+                "longitude": 135.78594117
+            },
+            "note": "最大収容人数 740人"
+        },
+        {
+            "id": "kyoto-city-shelters:178",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "弥栄自治会館",
+            "address": "京都市東山区祇園町南側",
+            "coordinates": {
+                "latitude": 35.0032,
+                "longitude": 135.77691
+            },
+            "note": "最大収容人数 75人"
+        },
+        {
+            "id": "kyoto-city-shelters:179",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "弥栄ふれあいサロン",
+            "address": "京都市東山区祇園町南側551",
+            "coordinates": {
+                "latitude": 35.00318,
+                "longitude": 135.77636
+            },
+            "note": "最大収容人数 102人"
+        },
+        {
+            "id": "kyoto-city-shelters:18",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "雲ケ畑小・中学校(休校中)",
+            "address": "京都市北区雲ケ畑中畑町76",
+            "coordinates": {
+                "latitude": 35.1129245,
+                "longitude": 135.7199187
+            },
+            "note": "最大収容人数 688人"
+        },
+        {
+            "id": "kyoto-city-shelters:180",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都国立博物館 平成知新館",
+            "address": "京都市東山区茶屋町526",
+            "coordinates": {
+                "latitude": 34.990581,
+                "longitude": 135.772377
+            },
+            "note": "最大収容人数 322人"
+        },
+        {
+            "id": "kyoto-city-shelters:181",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都美術工芸大学京都東山キャンパス",
+            "address": "京都市東山区鞘町通正面下る上堀詰町272",
+            "coordinates": {
+                "latitude": 34.991177,
+                "longitude": 135.768758
+            },
+            "note": "最大収容人数 495人"
+        },
+        {
+            "id": "kyoto-city-shelters:182",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "地域交流施設あわた",
+            "address": "京都市東山区三条通白川橋東入三丁目夷町175-2",
+            "coordinates": {
+                "latitude": 35.0092241,
+                "longitude": 135.783657
+            },
+            "note": "最大収容人数 499人"
+        },
+        {
+            "id": "kyoto-city-shelters:183",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "東山いきいき市民活動センター",
+            "address": "京都市東山区三条通大橋東入2丁目下る巽町442-9",
+            "coordinates": {
+                "latitude": 35.0078416,
+                "longitude": 135.7765761
+            },
+            "note": "最大収容人数 215人"
+        },
+        {
+            "id": "kyoto-city-shelters:184",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "山階小学校",
+            "address": "京都市山科区西野大手先町21",
+            "coordinates": {
+                "latitude": 34.98379514,
+                "longitude": 135.81318279
+            },
+            "note": "最大収容人数 1830人"
+        },
+        {
+            "id": "kyoto-city-shelters:185",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "西野小学校",
+            "address": "京都市山科区西野櫃川町34",
+            "coordinates": {
+                "latitude": 34.98227836,
+                "longitude": 135.80320059
+            },
+            "note": "最大収容人数 1758人"
+        },
+        {
+            "id": "kyoto-city-shelters:186",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "山階南小学校",
+            "address": "京都市山科区東野八代10",
+            "coordinates": {
+                "latitude": 34.9774939,
+                "longitude": 135.8073671
+            },
+            "note": "最大収容人数 2061人"
+        },
+        {
+            "id": "kyoto-city-shelters:187",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "安朱小学校",
+            "address": "京都市山科区安朱山川町17",
+            "coordinates": {
+                "latitude": 34.99621324,
+                "longitude": 135.81826042
+            },
+            "note": "最大収容人数 1280人"
+        },
+        {
+            "id": "kyoto-city-shelters:188",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "鏡山小学校",
+            "address": "京都市山科区御陵血洗町18",
+            "coordinates": {
+                "latitude": 34.9905767,
+                "longitude": 135.8063185
+            },
+            "note": "最大収容人数 2048人"
+        },
+        {
+            "id": "kyoto-city-shelters:189",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "陵ケ岡小学校",
+            "address": "京都市山科区御陵岡町45",
+            "coordinates": {
+                "latitude": 34.99274901,
+                "longitude": 135.8029676
+            },
+            "note": "最大収容人数 1644人"
+        },
+        {
+            "id": "kyoto-city-shelters:19",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "小野郷小・中学校(休校中)",
+            "address": "京都市北区小野中ノ町30",
+            "coordinates": {
+                "latitude": 35.11092948,
+                "longitude": 135.67386038
+            },
+            "note": "最大収容人数 1047人"
+        },
+        {
+            "id": "kyoto-city-shelters:190",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "音羽小学校",
+            "address": "京都市山科区音羽森廻り町32",
+            "coordinates": {
+                "latitude": 34.98582572,
+                "longitude": 135.82500953
+            },
+            "note": "最大収容人数 1860人"
+        },
+        {
+            "id": "kyoto-city-shelters:191",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "音羽川小学校",
+            "address": "京都市山科区音羽西林36",
+            "coordinates": {
+                "latitude": 34.98282045,
+                "longitude": 135.82082095
+            },
+            "note": "最大収容人数 1744人"
+        },
+        {
+            "id": "kyoto-city-shelters:192",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "大塚小学校",
+            "address": "京都市山科区大塚野溝町59",
+            "coordinates": {
+                "latitude": 34.98303443,
+                "longitude": 135.82991463
+            },
+            "note": "最大収容人数 1908人"
+        },
+        {
+            "id": "kyoto-city-shelters:193",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "勧修小学校",
+            "address": "京都市山科区勧修寺東栗栖野町42",
+            "coordinates": {
+                "latitude": 34.96994958,
+                "longitude": 135.80836378
+            },
+            "note": "最大収容人数 2042人"
+        },
+        {
+            "id": "kyoto-city-shelters:194",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "小野小学校",
+            "address": "京都市山科区小野蚊ケ瀬町2",
+            "coordinates": {
+                "latitude": 34.96371694,
+                "longitude": 135.81188011
+            },
+            "note": "最大収容人数 1586人"
+        },
+        {
+            "id": "kyoto-city-shelters:195",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "百々小学校",
+            "address": "京都市山科区西野山百々町173-1",
+            "coordinates": {
+                "latitude": 34.9767456,
+                "longitude": 135.7960682
+            },
+            "note": "最大収容人数 2347人"
+        },
+        {
+            "id": "kyoto-city-shelters:196",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "大宅小学校",
+            "address": "京都市山科区大宅五反畑町69-2",
+            "coordinates": {
+                "latitude": 34.9742901,
+                "longitude": 135.8236303
+            },
+            "note": "最大収容人数 2314人"
+        },
+        {
+            "id": "kyoto-city-shelters:197",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "山科中学校",
+            "address": "京都市山科区東野八反畑町50-1",
+            "coordinates": {
+                "latitude": 34.97665715,
+                "longitude": 135.81022453
+            },
+            "note": "最大収容人数 2369人"
+        },
+        {
+            "id": "kyoto-city-shelters:198",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "勧修中学校",
+            "address": "京都市山科区勧修寺平田町92",
+            "coordinates": {
+                "latitude": 34.9661167,
+                "longitude": 135.81267167
+            },
+            "note": "最大収容人数 2512人"
+        },
+        {
+            "id": "kyoto-city-shelters:199",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "大宅中学校",
+            "address": "京都市山科区大宅山田113",
+            "coordinates": {
+                "latitude": 34.96717227,
+                "longitude": 135.82154299
+            },
+            "note": "最大収容人数 2343人"
+        },
+        {
+            "id": "kyoto-city-shelters:2",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "元町小学校",
+            "address": "京都市北区小山西元町14",
+            "coordinates": {
+                "latitude": 35.05044293,
+                "longitude": 135.75418841
+            },
+            "note": "最大収容人数 998人"
+        },
+        {
+            "id": "kyoto-city-shelters:20",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都教育大学附属京都小中学校(中・高等部)",
+            "address": "京都市北区小山南大野町1",
+            "coordinates": {
+                "latitude": 35.0397275,
+                "longitude": 135.75524669
+            },
+            "note": "最大収容人数 757人"
+        },
+        {
+            "id": "kyoto-city-shelters:200",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "安祥寺中学校",
+            "address": "京都市山科区西野今屋敷町9-6",
+            "coordinates": {
+                "latitude": 34.98579764,
+                "longitude": 135.81264958
+            },
+            "note": "最大収容人数 2198人"
+        },
+        {
+            "id": "kyoto-city-shelters:201",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "音羽中学校",
+            "address": "京都市山科区大塚野溝町86",
+            "coordinates": {
+                "latitude": 34.98288443,
+                "longitude": 135.82842309
+            },
+            "note": "最大収容人数 2592人"
+        },
+        {
+            "id": "kyoto-city-shelters:202",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "花山中学校",
+            "address": "京都市山科区北花山横田町27-1",
+            "coordinates": {
+                "latitude": 34.98848574,
+                "longitude": 135.80273972
+            },
+            "note": "最大収容人数 2202人"
+        },
+        {
+            "id": "kyoto-city-shelters:203",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "府立洛東高等学校",
+            "address": "京都市山科区安朱川向町10",
+            "coordinates": {
+                "latitude": 34.99708256,
+                "longitude": 135.81746884
+            },
+            "note": "最大収容人数 806人"
+        },
+        {
+            "id": "kyoto-city-shelters:204",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都橘大学",
+            "address": "京都市山科区大宅山田町34",
+            "coordinates": {
+                "latitude": 34.96853602,
+                "longitude": 135.82612872
+            },
+            "note": "最大収容人数 277人"
+        },
+        {
+            "id": "kyoto-city-shelters:205",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都薬科大学",
+            "address": "京都市山科区御陵中内町5",
+            "coordinates": {
+                "latitude": 34.99111628,
+                "longitude": 135.80922231
+            },
+            "note": "最大収容人数 810人"
+        },
+        {
+            "id": "kyoto-city-shelters:206",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "東総合支援学校",
+            "address": "京都市山科区大塚高岩3",
+            "coordinates": {
+                "latitude": 34.97894044,
+                "longitude": 135.83187552
+            },
+            "note": "最大収容人数 1856人"
+        },
+        {
+            "id": "kyoto-city-shelters:207",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "一燈園小学校・中学校・高等学校",
+            "address": "京都市山科区四ノ宮柳山町29",
+            "coordinates": {
+                "latitude": 34.99594133,
+                "longitude": 135.82862333
+            },
+            "note": "最大収容人数 408人"
+        },
+        {
+            "id": "kyoto-city-shelters:208",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都市生涯学習総合センター山科",
+            "address": "京都市山科区竹鼻竹ノ街道町92 ラクト山科C棟2階",
+            "coordinates": {
+                "latitude": 34.99015559,
+                "longitude": 135.81772699
+            },
+            "note": "最大収容人数 346人"
+        },
+        {
+            "id": "kyoto-city-shelters:209",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都市東部文化会館",
+            "address": "京都市山科区椥辻西浦町1-8",
+            "coordinates": {
+                "latitude": 34.97642112,
+                "longitude": 135.81404365
+            },
+            "note": "最大収容人数 147人"
+        },
+        {
+            "id": "kyoto-city-shelters:21",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "加茂川中学校",
+            "address": "京都市北区紫竹上長目町5",
+            "coordinates": {
+                "latitude": 35.05474801,
+                "longitude": 135.75197741
+            },
+            "note": "最大収容人数 2242人"
+        },
+        {
+            "id": "kyoto-city-shelters:210",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "山科地域体育館",
+            "address": "京都市山科区椥辻西浦町1-12",
+            "coordinates": {
+                "latitude": 34.9769655,
+                "longitude": 135.81366034
+            },
+            "note": "最大収容人数 677人"
+        },
+        {
+            "id": "kyoto-city-shelters:211",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都刑務所 鍛錬場",
+            "address": "京都市山科区東野井ノ上町20",
+            "coordinates": {
+                "latitude": 34.97646561,
+                "longitude": 135.81742947
+            },
+            "note": "最大収容人数 295人"
+        },
+        {
+            "id": "kyoto-city-shelters:212",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都東山老年サナトリウム",
+            "address": "京都市山科区日ノ岡夷谷町11",
+            "coordinates": {
+                "latitude": 35.00038686,
+                "longitude": 135.79436015
+            },
+            "note": "最大収容人数 227人"
+        },
+        {
+            "id": "kyoto-city-shelters:213",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "本願寺山科別院",
+            "address": "京都市山科区東野狐藪町2",
+            "coordinates": {
+                "latitude": 34.9834139,
+                "longitude": 135.8153726
+            },
+            "note": "最大収容人数 237人"
+        },
+        {
+            "id": "kyoto-city-shelters:214",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "東本願寺山科別院長福寺",
+            "address": "京都市山科区竹鼻サイカシ町13-17",
+            "coordinates": {
+                "latitude": 34.98576158,
+                "longitude": 135.81426054
+            },
+            "note": "最大収容人数 161人"
+        },
+        {
+            "id": "kyoto-city-shelters:215",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "洛央小学校",
+            "address": "京都市下京区仏光寺通東洞院東入仏光寺西町345-1",
+            "coordinates": {
+                "latitude": 35.00162838,
+                "longitude": 135.76155765
+            },
+            "note": "最大収容人数 2038人"
+        },
+        {
+            "id": "kyoto-city-shelters:216",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "下京渉成小学校",
+            "address": "京都市下京区皆山町438-1",
+            "coordinates": {
+                "latitude": 34.9896516,
+                "longitude": 135.76230522
+            },
+            "note": "最大収容人数 1503人"
+        },
+        {
+            "id": "kyoto-city-shelters:217",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "下京雅小学校",
+            "address": "京都市下京区醒ケ井通松原下る篠屋町59",
+            "coordinates": {
+                "latitude": 34.99844245,
+                "longitude": 135.75310023
+            },
+            "note": "最大収容人数 1583人"
+        },
+        {
+            "id": "kyoto-city-shelters:218",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "元淳風小学校",
+            "address": "京都市下京区大宮通花屋町上る柿本町609-1",
+            "coordinates": {
+                "latitude": 34.99344559,
+                "longitude": 135.74984235
+            },
+            "note": "最大収容人数 757人"
+        },
+        {
+            "id": "kyoto-city-shelters:219",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "梅小路小学校",
+            "address": "京都市下京区観喜寺町3",
+            "coordinates": {
+                "latitude": 34.9879932,
+                "longitude": 135.74592892
+            },
+            "note": "最大収容人数 1375人"
+        },
+        {
+            "id": "kyoto-city-shelters:22",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "西賀茂中学校",
+            "address": "京都市北区西賀茂円峰2-26",
+            "coordinates": {
+                "latitude": 35.07082403,
+                "longitude": 135.73966716
+            },
+            "note": "最大収容人数 2193人"
+        },
+        {
+            "id": "kyoto-city-shelters:220",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "光徳小学校",
+            "address": "京都市下京区中堂寺坊城町26-1",
+            "coordinates": {
+                "latitude": 34.99673692,
+                "longitude": 135.743815
+            },
+            "note": "最大収容人数 1763人"
+        },
+        {
+            "id": "kyoto-city-shelters:221",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "七条小学校",
+            "address": "京都市下京区西七条石井町61",
+            "coordinates": {
+                "latitude": 34.98719038,
+                "longitude": 135.73495752
+            },
+            "note": "最大収容人数 1364人"
+        },
+        {
+            "id": "kyoto-city-shelters:222",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "西大路小学校",
+            "address": "京都市下京区七条御所ノ内西町71-1",
+            "coordinates": {
+                "latitude": 34.98695425,
+                "longitude": 135.72762197
+            },
+            "note": "最大収容人数 1173人"
+        },
+        {
+            "id": "kyoto-city-shelters:223",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "七条第三小学校",
+            "address": "京都市下京区西七条西石ケ坪町5",
+            "coordinates": {
+                "latitude": 34.99285379,
+                "longitude": 135.73405474
+            },
+            "note": "最大収容人数 1364人"
+        },
+        {
+            "id": "kyoto-city-shelters:224",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "元安寧小学校",
+            "address": "京都市下京区東堀川通木津屋橋下る御方紺屋町1",
+            "coordinates": {
+                "latitude": 34.98755997,
+                "longitude": 135.75232564
+            },
+            "note": "最大収容人数 409人"
+        },
+        {
+            "id": "kyoto-city-shelters:225",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "北総合支援学校中央分校",
+            "address": "京都市下京区油小路通仏光寺下る太子山町６０２-１",
+            "coordinates": {
+                "latitude": 35.00072282,
+                "longitude": 135.75331403
+            },
+            "note": "最大収容人数 596人"
+        },
+        {
+            "id": "kyoto-city-shelters:226",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都市立芸術大学（体育館）",
+            "address": "京都市下京区川端町16",
+            "coordinates": {
+                "latitude": 34.98648252,
+                "longitude": 135.76708258
+            },
+            "note": "最大収容人数 300人"
+        },
+        {
+            "id": "kyoto-city-shelters:227",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "元有隣小学校",
+            "address": "京都市下京区富小路通五条上る本神明町411",
+            "coordinates": {
+                "latitude": 34.99703156,
+                "longitude": 135.76463526
+            },
+            "note": "最大収容人数 973人"
+        },
+        {
+            "id": "kyoto-city-shelters:228",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "下京中学校",
+            "address": "京都市下京区楊梅通新町東入蛭子町120-1",
+            "coordinates": {
+                "latitude": 34.99527052,
+                "longitude": 135.75726385
+            },
+            "note": "最大収容人数 3153人"
+        },
+        {
+            "id": "kyoto-city-shelters:229",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "下京中学校成徳学舎",
+            "address": "京都市下京区高辻通室町西入繁昌町290",
+            "coordinates": {
+                "latitude": 34.99998959,
+                "longitude": 135.75731645
+            },
+            "note": "最大収容人数 205人"
+        },
+        {
+            "id": "kyoto-city-shelters:23",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "旭丘中学校",
+            "address": "京都市北区紫野東蓮台野町1",
+            "coordinates": {
+                "latitude": 35.04657941,
+                "longitude": 135.73993963
+            },
+            "note": "最大収容人数 2144人"
+        },
+        {
+            "id": "kyoto-city-shelters:230",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "七条中学校",
+            "address": "京都市下京区西七条御領町32",
+            "coordinates": {
+                "latitude": 34.99063178,
+                "longitude": 135.73717675
+            },
+            "note": "最大収容人数 1885人"
+        },
+        {
+            "id": "kyoto-city-shelters:231",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "洛友中学校(元郁文中学校)",
+            "address": "京都市下京区大宮通綾小路下る綾大宮町51-2",
+            "coordinates": {
+                "latitude": 35.0019449,
+                "longitude": 135.74873942
+            },
+            "note": "最大収容人数 1650人"
+        },
+        {
+            "id": "kyoto-city-shelters:232",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "元梅逕中学校",
+            "address": "京都市下京区大宮通八条上る三丁目東側垣ケ内町248",
+            "coordinates": {
+                "latitude": 34.98626837,
+                "longitude": 135.74965922
+            },
+            "note": "最大収容人数 697人"
+        },
+        {
+            "id": "kyoto-city-shelters:233",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都産業大学附属中学校・高等学校",
+            "address": "京都市下京区中堂寺命婦町1-10",
+            "coordinates": {
+                "latitude": 34.99792017,
+                "longitude": 135.7445288
+            },
+            "note": "最大収容人数 1045人"
+        },
+        {
+            "id": "kyoto-city-shelters:234",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "龍谷大学付属 平安中学校・平安高等学校",
+            "address": "京都市下京区御器屋町30",
+            "coordinates": {
+                "latitude": 34.9901847,
+                "longitude": 135.7483592
+            },
+            "note": "最大収容人数 1096人"
+        },
+        {
+            "id": "kyoto-city-shelters:235",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都市学校歴史博物館",
+            "address": "京都市下京区御幸町通仏光寺下る橘町437",
+            "coordinates": {
+                "latitude": 35.0009535,
+                "longitude": 135.7658489
+            },
+            "note": "最大収容人数 275人"
+        },
+        {
+            "id": "kyoto-city-shelters:236",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都市修徳特別養護老人ホーム",
+            "address": "京都市下京区新町通松原下る富永町110-1",
+            "coordinates": {
+                "latitude": 34.99815918,
+                "longitude": 135.7570221
+            },
+            "note": "最大収容人数 256人"
+        },
+        {
+            "id": "kyoto-city-shelters:237",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都市総合教育センター",
+            "address": "京都市下京区河原町通仏光寺西入富永町344",
+            "coordinates": {
+                "latitude": 35.0022281,
+                "longitude": 135.7680303
+            },
+            "note": "最大収容人数 839人"
+        },
+        {
+            "id": "kyoto-city-shelters:238",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "下京地域体育館",
+            "address": "京都市下京区川端町13",
+            "coordinates": {
+                "latitude": 34.98657416,
+                "longitude": 135.76628266
+            },
+            "note": "最大収容人数 493人"
+        },
+        {
+            "id": "kyoto-city-shelters:239",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "ひと・まち交流館 京都",
+            "address": "京都市下京区西木屋町通上ノ口上る梅湊町83-1",
+            "coordinates": {
+                "latitude": 34.9932408,
+                "longitude": 135.7651403
+            },
+            "note": "最大収容人数 137人"
+        },
+        {
+            "id": "kyoto-city-shelters:24",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "衣笠中学校",
+            "address": "京都市北区衣笠衣笠山町2",
+            "coordinates": {
+                "latitude": 35.036158,
+                "longitude": 135.72584655
+            },
+            "note": "最大収容人数 2670人"
+        },
+        {
+            "id": "kyoto-city-shelters:240",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "池坊学園",
+            "address": "京都市下京区室町通四条下る鶏鉾町491",
+            "coordinates": {
+                "latitude": 35.00325322,
+                "longitude": 135.7576913
+            },
+            "note": "最大収容人数 318人"
+        },
+        {
+            "id": "kyoto-city-shelters:241",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "稚松保育園",
+            "address": "京都市下京区河原町通上枳殻馬場上ル若松町420",
+            "coordinates": {
+                "latitude": 34.992347,
+                "longitude": 135.762875
+            },
+            "note": "最大収容人数 150人"
+        },
+        {
+            "id": "kyoto-city-shelters:242",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "植柳コミュニティセンター",
+            "address": "京都市下京区西洞院通花屋町下る西洞院町466",
+            "coordinates": {
+                "latitude": 34.991961,
+                "longitude": 135.7543843
+            },
+            "note": "最大収容人数 225人"
+        },
+        {
+            "id": "kyoto-city-shelters:243",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "九条弘道小学校",
+            "address": "京都市南区西九条春日町13",
+            "coordinates": {
+                "latitude": 34.9810716,
+                "longitude": 135.7545368
+            },
+            "note": "最大収容人数 1515人"
+        },
+        {
+            "id": "kyoto-city-shelters:244",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "九条塔南小学校",
+            "address": "京都市南区西九条御幸田町109",
+            "coordinates": {
+                "latitude": 34.97596924,
+                "longitude": 135.74870108
+            },
+            "note": "最大収容人数 1420人"
+        },
+        {
+            "id": "kyoto-city-shelters:245",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "南大内小学校",
+            "address": "京都市南区八条内田町20-2",
+            "coordinates": {
+                "latitude": 34.98014105,
+                "longitude": 135.74442357
+            },
+            "note": "最大収容人数 1441人"
+        },
+        {
+            "id": "kyoto-city-shelters:246",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "唐橋小学校",
+            "address": "京都市南区唐橋西寺町65",
+            "coordinates": {
+                "latitude": 34.97957714,
+                "longitude": 135.73780457
+            },
+            "note": "最大収容人数 1434人"
+        },
+        {
+            "id": "kyoto-city-shelters:247",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "吉祥院小学校",
+            "address": "京都市南区吉祥院船戸町34",
+            "coordinates": {
+                "latitude": 34.9748414,
+                "longitude": 135.7324549
+            },
+            "note": "最大収容人数 1670人"
+        },
+        {
+            "id": "kyoto-city-shelters:248",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "祥栄小学校",
+            "address": "京都市南区吉祥院蒔絵町14",
+            "coordinates": {
+                "latitude": 34.96763644,
+                "longitude": 135.73723502
+            },
+            "note": "最大収容人数 1727人"
+        },
+        {
+            "id": "kyoto-city-shelters:249",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "祥豊小学校",
+            "address": "京都市南区吉祥院三ノ宮町23",
+            "coordinates": {
+                "latitude": 34.9775439,
+                "longitude": 135.72802191
+            },
+            "note": "最大収容人数 1507人"
+        },
+        {
+            "id": "kyoto-city-shelters:25",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "紫野高等学校",
+            "address": "京都市北区紫野大徳寺町22",
+            "coordinates": {
+                "latitude": 35.0430965,
+                "longitude": 135.74197556
+            },
+            "note": "最大収容人数 3589人"
+        },
+        {
+            "id": "kyoto-city-shelters:250",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "上鳥羽小学校",
+            "address": "京都市南区上鳥羽城ケ前町236",
+            "coordinates": {
+                "latitude": 34.96428685,
+                "longitude": 135.74360122
+            },
+            "note": "最大収容人数 1298人"
+        },
+        {
+            "id": "kyoto-city-shelters:251",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "大藪小学校",
+            "address": "京都市南区久世大藪町62",
+            "coordinates": {
+                "latitude": 34.9602355,
+                "longitude": 135.7185164
+            },
+            "note": "最大収容人数 1585人"
+        },
+        {
+            "id": "kyoto-city-shelters:252",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "久世西小学校",
+            "address": "京都市南区久世上久世町454",
+            "coordinates": {
+                "latitude": 34.9630584,
+                "longitude": 135.7143746
+            },
+            "note": "最大収容人数 1680人"
+        },
+        {
+            "id": "kyoto-city-shelters:253",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "元山王小学校",
+            "address": "京都市南区東九条東山王町27",
+            "coordinates": {
+                "latitude": 34.98286,
+                "longitude": 135.762
+            },
+            "note": "最大収容人数 495人"
+        },
+        {
+            "id": "kyoto-city-shelters:254",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "元陶化小学校",
+            "address": "京都市南区東九条中御霊町55",
+            "coordinates": {
+                "latitude": 34.97856923,
+                "longitude": 135.76279723
+            },
+            "note": "最大収容人数 696人"
+        },
+        {
+            "id": "kyoto-city-shelters:255",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "元東和小学校(凌風小中学校第２校舎)",
+            "address": "京都市南区東九条南烏丸町19",
+            "coordinates": {
+                "latitude": 34.97835802,
+                "longitude": 135.75912267
+            },
+            "note": "最大収容人数 307人"
+        },
+        {
+            "id": "kyoto-city-shelters:256",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "凌風小中学校(凌風学園)",
+            "address": "京都市南区東九条下殿田町56",
+            "coordinates": {
+                "latitude": 34.9790635,
+                "longitude": 135.75751719
+            },
+            "note": "最大収容人数 4507人"
+        },
+        {
+            "id": "kyoto-city-shelters:257",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "八条中学校",
+            "address": "京都市南区唐橋門脇町35",
+            "coordinates": {
+                "latitude": 34.98268245,
+                "longitude": 135.73868783
+            },
+            "note": "最大収容人数 1649人"
+        },
+        {
+            "id": "kyoto-city-shelters:258",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "九条中学校",
+            "address": "京都市南区西九条南小路町1",
+            "coordinates": {
+                "latitude": 34.98100493,
+                "longitude": 135.75007874
+            },
+            "note": "最大収容人数 1349人"
+        },
+        {
+            "id": "kyoto-city-shelters:259",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "洛南中学校",
+            "address": "京都市南区吉祥院落合町31",
+            "coordinates": {
+                "latitude": 34.9745081,
+                "longitude": 135.7387461
+            },
+            "note": "最大収容人数 3493人"
+        },
+        {
+            "id": "kyoto-city-shelters:26",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "府立山城高等学校",
+            "address": "京都市北区大将軍坂田町29",
+            "coordinates": {
+                "latitude": 35.02298159,
+                "longitude": 135.72566892
+            },
+            "note": "最大収容人数 770人"
+        },
+        {
+            "id": "kyoto-city-shelters:260",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "久世中学校",
+            "address": "京都市南区久世殿城町481-1",
+            "coordinates": {
+                "latitude": 34.95669276,
+                "longitude": 135.71903321
+            },
+            "note": "最大収容人数 2185人"
+        },
+        {
+            "id": "kyoto-city-shelters:261",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "洛南高等学校・洛南高等学校附属中学校",
+            "address": "京都市南区壬生通八条下る東寺町559",
+            "coordinates": {
+                "latitude": 34.983835,
+                "longitude": 135.746869
+            },
+            "note": "最大収容人数 1308人"
+        },
+        {
+            "id": "kyoto-city-shelters:262",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "元塔南高等学校",
+            "address": "京都市南区吉祥院観音堂町41",
+            "coordinates": {
+                "latitude": 34.96691,
+                "longitude": 135.733484
+            },
+            "note": "最大収容人数 825人"
+        },
+        {
+            "id": "kyoto-city-shelters:263",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "府立鳥羽高等学校",
+            "address": "京都市南区西九条大国町1",
+            "coordinates": {
+                "latitude": 34.978199,
+                "longitude": 135.744725
+            },
+            "note": "最大収容人数 1077人"
+        },
+        {
+            "id": "kyoto-city-shelters:264",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "嵯峨小学校",
+            "address": "京都市右京区嵯峨釈迦堂大門町35-1",
+            "coordinates": {
+                "latitude": 35.0216645,
+                "longitude": 135.67604713
+            },
+            "note": "最大収容人数 1954人"
+        },
+        {
+            "id": "kyoto-city-shelters:265",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "広沢小学校",
+            "address": "京都市右京区嵯峨広沢西裏町25",
+            "coordinates": {
+                "latitude": 35.02248677,
+                "longitude": 135.68747428
+            },
+            "note": "最大収容人数 1826人"
+        },
+        {
+            "id": "kyoto-city-shelters:266",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "嵐山小学校",
+            "address": "京都市右京区嵯峨柳田町35-1",
+            "coordinates": {
+                "latitude": 35.01344068,
+                "longitude": 135.6866803
+            },
+            "note": "最大収容人数 1214人"
+        },
+        {
+            "id": "kyoto-city-shelters:267",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "水尾小学校(休校中)",
+            "address": "京都市右京区嵯峨水尾宮ノ脇町32-2",
+            "coordinates": {
+                "latitude": 35.04543,
+                "longitude": 135.6253
+            },
+            "note": "最大収容人数 173人"
+        },
+        {
+            "id": "kyoto-city-shelters:268",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "太秦小学校",
+            "address": "京都市右京区太秦奥殿町1-1",
+            "coordinates": {
+                "latitude": 35.0122369,
+                "longitude": 135.7070664
+            },
+            "note": "最大収容人数 2579人"
+        },
+        {
+            "id": "kyoto-city-shelters:269",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "南太秦小学校",
+            "address": "京都市右京区太秦前ノ田町22",
+            "coordinates": {
+                "latitude": 35.00948551,
+                "longitude": 135.70343758
+            },
+            "note": "最大収容人数 1354人"
+        },
+        {
+            "id": "kyoto-city-shelters:27",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "府立医科大学花園学舎",
+            "address": "京都市北区大将軍西鷹司町13-2",
+            "coordinates": {
+                "latitude": 35.02342881,
+                "longitude": 135.72770761
+            },
+            "note": "最大収容人数 552人"
+        },
+        {
+            "id": "kyoto-city-shelters:270",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "常磐野小学校",
+            "address": "京都市右京区太秦京ノ道町20-5",
+            "coordinates": {
+                "latitude": 35.02191749,
+                "longitude": 135.70277623
+            },
+            "note": "最大収容人数 2167人"
+        },
+        {
+            "id": "kyoto-city-shelters:271",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "安井小学校",
+            "address": "京都市右京区太秦安井柳通町15",
+            "coordinates": {
+                "latitude": 35.01426847,
+                "longitude": 135.72042783
+            },
+            "note": "最大収容人数 1565人"
+        },
+        {
+            "id": "kyoto-city-shelters:272",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "嵯峨野小学校",
+            "address": "京都市右京区嵯峨野千代ノ道町53",
+            "coordinates": {
+                "latitude": 35.01219357,
+                "longitude": 135.69602417
+            },
+            "note": "最大収容人数 2209人"
+        },
+        {
+            "id": "kyoto-city-shelters:273",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "御室小学校",
+            "address": "京都市右京区御室竪町19",
+            "coordinates": {
+                "latitude": 35.027006,
+                "longitude": 135.71615857
+            },
+            "note": "最大収容人数 1694人"
+        },
+        {
+            "id": "kyoto-city-shelters:274",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "宇多野小学校",
+            "address": "京都市右京区宇多野上ノ谷8",
+            "coordinates": {
+                "latitude": 35.03142759,
+                "longitude": 135.70840353
+            },
+            "note": "最大収容人数 1595人"
+        },
+        {
+            "id": "kyoto-city-shelters:275",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "花園小学校",
+            "address": "京都市右京区花園車道町1",
+            "coordinates": {
+                "latitude": 35.0190069,
+                "longitude": 135.7220499
+            },
+            "note": "最大収容人数 1255人"
+        },
+        {
+            "id": "kyoto-city-shelters:276",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "西院小学校",
+            "address": "京都市右京区西院春日町3-1",
+            "coordinates": {
+                "latitude": 35.0056193,
+                "longitude": 135.7293327
+            },
+            "note": "最大収容人数 1649人"
+        },
+        {
+            "id": "kyoto-city-shelters:277",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "山ノ内小学校",
+            "address": "京都市右京区山ノ内山ノ下町22",
+            "coordinates": {
+                "latitude": 35.00564427,
+                "longitude": 135.7218306
+            },
+            "note": "最大収容人数 1626人"
+        },
+        {
+            "id": "kyoto-city-shelters:278",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "高雄小学校",
+            "address": "京都市右京区梅ケ畑奥殿町15",
+            "coordinates": {
+                "latitude": 35.04538654,
+                "longitude": 135.68195138
+            },
+            "note": "最大収容人数 499人"
+        },
+        {
+            "id": "kyoto-city-shelters:279",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "梅津小学校",
+            "address": "京都市右京区梅津中村町38",
+            "coordinates": {
+                "latitude": 35.00143906,
+                "longitude": 135.69988525
+            },
+            "note": "最大収容人数 1646人"
+        },
+        {
+            "id": "kyoto-city-shelters:28",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "大谷大学",
+            "address": "京都市北区小山上総町",
+            "coordinates": {
+                "latitude": 35.04246,
+                "longitude": 135.7585
+            },
+            "note": "最大収容人数 700人"
+        },
+        {
+            "id": "kyoto-city-shelters:280",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "梅津北小学校",
+            "address": "京都市右京区梅津開キ町16",
+            "coordinates": {
+                "latitude": 35.00619416,
+                "longitude": 135.7002629
+            },
+            "note": "最大収容人数 1944人"
+        },
+        {
+            "id": "kyoto-city-shelters:281",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "西京極小学校",
+            "address": "京都市右京区西京極芝ノ下町31",
+            "coordinates": {
+                "latitude": 34.98748472,
+                "longitude": 135.71932818
+            },
+            "note": "最大収容人数 1774人"
+        },
+        {
+            "id": "kyoto-city-shelters:282",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "西京極西小学校",
+            "address": "京都市右京区西京極藪開町4-1",
+            "coordinates": {
+                "latitude": 34.98620149,
+                "longitude": 135.71609233
+            },
+            "note": "最大収容人数 1385人"
+        },
+        {
+            "id": "kyoto-city-shelters:283",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "葛野小学校",
+            "address": "京都市右京区西京極葛野町2",
+            "coordinates": {
+                "latitude": 34.9982616,
+                "longitude": 135.7180699
+            },
+            "note": "最大収容人数 1522人"
+        },
+        {
+            "id": "kyoto-city-shelters:284",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "元京北第一小学校",
+            "address": "京都市右京区京北周山町下寺田11",
+            "coordinates": {
+                "latitude": 35.1556545,
+                "longitude": 135.63528857
+            },
+            "note": "最大収容人数 1655人"
+        },
+        {
+            "id": "kyoto-city-shelters:285",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "元京北第二小学校",
+            "address": "京都市右京区京北塔町中筋浦8-1",
+            "coordinates": {
+                "latitude": 35.18046892,
+                "longitude": 135.66195087
+            },
+            "note": "最大収容人数 1039人"
+        },
+        {
+            "id": "kyoto-city-shelters:286",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "元京北第三小学校",
+            "address": "京都市右京区京北上弓削町弾正27",
+            "coordinates": {
+                "latitude": 35.20311849,
+                "longitude": 135.63888332
+            },
+            "note": "最大収容人数 803人"
+        },
+        {
+            "id": "kyoto-city-shelters:287",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "元宇津小学校",
+            "address": "京都市右京区京北中地町蛸谷口13",
+            "coordinates": {
+                "latitude": 35.13966,
+                "longitude": 135.5925
+            },
+            "note": "最大収容人数 697人"
+        },
+        {
+            "id": "kyoto-city-shelters:288",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "元細野小学校",
+            "address": "京都市右京区京北細野町東ノ垣内30",
+            "coordinates": {
+                "latitude": 35.12433916,
+                "longitude": 135.6429332
+            },
+            "note": "最大収容人数 270人"
+        },
+        {
+            "id": "kyoto-city-shelters:289",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "宕陰小中学校",
+            "address": "京都市右京区嵯峨越畑南ノ町32-2",
+            "coordinates": {
+                "latitude": 35.08300225,
+                "longitude": 135.61077375
+            },
+            "note": "最大収容人数 569人"
+        },
+        {
+            "id": "kyoto-city-shelters:29",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都産業大学",
+            "address": "京都市北区上賀茂本山",
+            "coordinates": {
+                "latitude": 35.06951,
+                "longitude": 135.7568
+            },
+            "note": "最大収容人数 2562人"
+        },
+        {
+            "id": "kyoto-city-shelters:290",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "蜂ケ岡中学校",
+            "address": "京都市右京区嵯峨野開町1-1",
+            "coordinates": {
+                "latitude": 35.01630422,
+                "longitude": 135.69868775
+            },
+            "note": "最大収容人数 2892人"
+        },
+        {
+            "id": "kyoto-city-shelters:291",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "太秦中学校",
+            "address": "京都市右京区太秦多藪町14-144",
+            "coordinates": {
+                "latitude": 35.01188527,
+                "longitude": 135.70372918
+            },
+            "note": "最大収容人数 2139人"
+        },
+        {
+            "id": "kyoto-city-shelters:292",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "嵯峨中学校",
+            "address": "京都市右京区嵯峨新宮町63-2",
+            "coordinates": {
+                "latitude": 35.02271172,
+                "longitude": 135.68404389
+            },
+            "note": "最大収容人数 2377人"
+        },
+        {
+            "id": "kyoto-city-shelters:293",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "四条中学校",
+            "address": "京都市右京区西院日照町1",
+            "coordinates": {
+                "latitude": 35.00315562,
+                "longitude": 135.72471927
+            },
+            "note": "最大収容人数 2205人"
+        },
+        {
+            "id": "kyoto-city-shelters:294",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "西京極中学校",
+            "address": "京都市右京区西京極宮ノ東町1",
+            "coordinates": {
+                "latitude": 34.99065391,
+                "longitude": 135.72288898
+            },
+            "note": "最大収容人数 2518人"
+        },
+        {
+            "id": "kyoto-city-shelters:295",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "梅津中学校",
+            "address": "京都市右京区梅津北川町34",
+            "coordinates": {
+                "latitude": 35.00621916,
+                "longitude": 135.69755755
+            },
+            "note": "最大収容人数 1873人"
+        },
+        {
+            "id": "kyoto-city-shelters:296",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "西院中学校",
+            "address": "京都市右京区西院矢掛町5",
+            "coordinates": {
+                "latitude": 34.9997921,
+                "longitude": 135.7292495
+            },
+            "note": "最大収容人数 1700人"
+        },
+        {
+            "id": "kyoto-city-shelters:297",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "元高雄中学校",
+            "address": "京都市右京区梅ケ畑奥殿町36",
+            "coordinates": {
+                "latitude": 35.04588092,
+                "longitude": 135.68117925
+            },
+            "note": "最大収容人数 432人"
+        },
+        {
+            "id": "kyoto-city-shelters:298",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "双ケ丘中学校",
+            "address": "京都市右京区花園岡ノ本町5-1",
+            "coordinates": {
+                "latitude": 35.02290086,
+                "longitude": 135.71550589
+            },
+            "note": "最大収容人数 2631人"
+        },
+        {
+            "id": "kyoto-city-shelters:299",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都京北小中学校",
+            "address": "京都市右京区京北周山町中山51",
+            "coordinates": {
+                "latitude": 35.15750431,
+                "longitude": 135.63548592
+            },
+            "note": "最大収容人数 2380人"
+        },
+        {
+            "id": "kyoto-city-shelters:3",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "上賀茂小学校",
+            "address": "京都市北区上賀茂烏帽子ケ垣内町1",
+            "coordinates": {
+                "latitude": 35.0560784,
+                "longitude": 135.7569492
+            },
+            "note": "最大収容人数 1710人"
+        },
+        {
+            "id": "kyoto-city-shelters:30",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "佛教大学",
+            "address": "京都市北区紫野北花ノ坊町96",
+            "coordinates": {
+                "latitude": 35.04316586,
+                "longitude": 135.73730377
+            },
+            "note": "最大収容人数 750人"
+        },
+        {
+            "id": "kyoto-city-shelters:300",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "府立嵯峨野高等学校",
+            "address": "京都市右京区常盤段ノ上町15",
+            "coordinates": {
+                "latitude": 35.01954832,
+                "longitude": 135.70370956
+            },
+            "note": "最大収容人数 990人"
+        },
+        {
+            "id": "kyoto-city-shelters:301",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "府立北嵯峨高等学校",
+            "address": "京都市右京区嵯峨大沢柳井手町7",
+            "coordinates": {
+                "latitude": 35.02590847,
+                "longitude": 135.68106056
+            },
+            "note": "最大収容人数 782人"
+        },
+        {
+            "id": "kyoto-city-shelters:302",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "府立北桑田高等学校",
+            "address": "京都市右京区京北下弓削町沢ノ奥15",
+            "coordinates": {
+                "latitude": 35.19660537,
+                "longitude": 135.63196182
+            },
+            "note": "最大収容人数 619人"
+        },
+        {
+            "id": "kyoto-city-shelters:303",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都外大西高等学校",
+            "address": "京都市右京区山ノ内苗町37",
+            "coordinates": {
+                "latitude": 35.00498042,
+                "longitude": 135.71847811
+            },
+            "note": "最大収容人数 408人"
+        },
+        {
+            "id": "kyoto-city-shelters:304",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "花園高等学校",
+            "address": "京都市右京区花園木辻北町1",
+            "coordinates": {
+                "latitude": 35.02199552,
+                "longitude": 135.72278309
+            },
+            "note": "最大収容人数 660人"
+        },
+        {
+            "id": "kyoto-city-shelters:305",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都外国語大学",
+            "address": "京都市右京区西院笠目町6",
+            "coordinates": {
+                "latitude": 35.00437214,
+                "longitude": 135.71915028
+            },
+            "note": "最大収容人数 609人"
+        },
+        {
+            "id": "kyoto-city-shelters:306",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都先端科学大学 太秦キャンパス",
+            "address": "京都市右京区山ノ内五反田町18",
+            "coordinates": {
+                "latitude": 35.01052,
+                "longitude": 135.7185
+            },
+            "note": "最大収容人数 408人"
+        },
+        {
+            "id": "kyoto-city-shelters:307",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都光華大学・京都光華大学短期大学部",
+            "address": "京都市右京区西京極葛野町38",
+            "coordinates": {
+                "latitude": 34.9973117,
+                "longitude": 135.7190281
+            },
+            "note": "最大収容人数 573人"
+        },
+        {
+            "id": "kyoto-city-shelters:308",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "嵯峨美術大学・嵯峨美術短期大学",
+            "address": "京都市右京区嵯峨五島町1",
+            "coordinates": {
+                "latitude": 35.01281298,
+                "longitude": 135.68797469
+            },
+            "note": "最大収容人数 475人"
+        },
+        {
+            "id": "kyoto-city-shelters:309",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "鳴滝総合支援学校",
+            "address": "京都市右京区音戸山山ノ茶屋町9-2",
+            "coordinates": {
+                "latitude": 35.02813068,
+                "longitude": 135.70410936
+            },
+            "note": "最大収容人数 797人"
+        },
+        {
+            "id": "kyoto-city-shelters:31",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "立命館大学",
+            "address": "京都市北区等持院北町56-1",
+            "coordinates": {
+                "latitude": 35.03265001,
+                "longitude": 135.72416063
+            },
+            "note": "最大収容人数 1227人"
+        },
+        {
+            "id": "kyoto-city-shelters:310",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "府立聾学校",
+            "address": "京都市右京区御室大内4",
+            "coordinates": {
+                "latitude": 35.03229981,
+                "longitude": 135.71334761
+            },
+            "note": "最大収容人数 573人"
+        },
+        {
+            "id": "kyoto-city-shelters:311",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "光華小学校・京都光華中学校・京都光華高等学校",
+            "address": "京都市右京区西京極野田町39",
+            "coordinates": {
+                "latitude": 34.99577567,
+                "longitude": 135.718331
+            },
+            "note": "最大収容人数 1155人"
+        },
+        {
+            "id": "kyoto-city-shelters:312",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "宇津ふれあい会館",
+            "address": "京都市右京区京北中地町蛸谷口23",
+            "coordinates": {
+                "latitude": 35.13895102,
+                "longitude": 135.59147726
+            },
+            "note": "最大収容人数 61人"
+        },
+        {
+            "id": "kyoto-city-shelters:313",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都市市民スポーツ会館",
+            "address": "京都市右京区西京極新明町32",
+            "coordinates": {
+                "latitude": 34.99501462,
+                "longitude": 135.71552291
+            },
+            "note": "最大収容人数 864人"
+        },
+        {
+            "id": "kyoto-city-shelters:314",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都市北部クリーンセンター関連施設(やまごえ温水プール)",
+            "address": "京都市右京区梅ケ畑向ノ地町27-1",
+            "coordinates": {
+                "latitude": 35.0320968,
+                "longitude": 135.69637072
+            },
+            "note": "最大収容人数 68人"
+        },
+        {
+            "id": "kyoto-city-shelters:315",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "黒田基幹集落センター",
+            "address": "京都市右京区京北宮町宮野80-1",
+            "coordinates": {
+                "latitude": 35.20420634,
+                "longitude": 135.71961977
+            },
+            "note": "最大収容人数 100人"
+        },
+        {
+            "id": "kyoto-city-shelters:316",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "黒田トレーニングホール",
+            "address": "京都市右京区京北宮町宮野80-1",
+            "coordinates": {
+                "latitude": 35.20420634,
+                "longitude": 135.71961977
+            },
+            "note": "最大収容人数 218人"
+        },
+        {
+            "id": "kyoto-city-shelters:317",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "細野グリーン会館",
+            "address": "京都市右京区京北細野町東ノ垣内10-1",
+            "coordinates": {
+                "latitude": 35.12380545,
+                "longitude": 135.64176221
+            },
+            "note": "最大収容人数 66人"
+        },
+        {
+            "id": "kyoto-city-shelters:318",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "矢代多目的ホール",
+            "address": "京都市右京区京北矢代中町馬場谷道ノ上29-12",
+            "coordinates": {
+                "latitude": 35.18154829,
+                "longitude": 135.60033579
+            },
+            "note": "最大収容人数 61人"
+        },
+        {
+            "id": "kyoto-city-shelters:319",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "弓削自治会館",
+            "address": "京都市右京区京北下中町東石原8-2",
+            "coordinates": {
+                "latitude": 35.19705263,
+                "longitude": 135.6393695
+            },
+            "note": "最大収容人数 141人"
+        },
+        {
+            "id": "kyoto-city-shelters:32",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "府立盲学校(花ノ坊校地)",
+            "address": "京都市北区紫野花ノ坊町1",
+            "coordinates": {
+                "latitude": 35.04004676,
+                "longitude": 135.73730378
+            },
+            "note": "最大収容人数 177人"
+        },
+        {
+            "id": "kyoto-city-shelters:320",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "宇津コミュニティセンター",
+            "address": "京都市右京区京北下宇津町宮ノ下14-2",
+            "coordinates": {
+                "latitude": 35.1460168,
+                "longitude": 135.57867588
+            },
+            "note": "最大収容人数 62人"
+        },
+        {
+            "id": "kyoto-city-shelters:321",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "田貫公民館",
+            "address": "京都市右京区京北田貫町檀町20",
+            "coordinates": {
+                "latitude": 35.20666189,
+                "longitude": 135.60443324
+            },
+            "note": "最大収容人数 70人"
+        },
+        {
+            "id": "kyoto-city-shelters:322",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "大覚寺(嵯峨寮、学院)",
+            "address": "京都市右京区嵯峨大沢町4",
+            "coordinates": {
+                "latitude": 35.02782759,
+                "longitude": 135.67754677
+            },
+            "note": "最大収容人数 389人"
+        },
+        {
+            "id": "kyoto-city-shelters:323",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "仁和寺(御室会館)",
+            "address": "京都市右京区御室大内33",
+            "coordinates": {
+                "latitude": 35.0288058,
+                "longitude": 135.7152022
+            },
+            "note": "最大収容人数 255人"
+        },
+        {
+            "id": "kyoto-city-shelters:324",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "妙心寺",
+            "address": "京都市右京区花園妙心寺町64",
+            "coordinates": {
+                "latitude": 35.0231648,
+                "longitude": 135.7200389
+            },
+            "note": "最大収容人数 1282人"
+        },
+        {
+            "id": "kyoto-city-shelters:325",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "山国自治会館",
+            "address": "京都市右京区京北比賀江町院谷21",
+            "coordinates": {
+                "latitude": 35.18244648,
+                "longitude": 135.66221469
+            },
+            "note": "最大収容人数 66人"
+        },
+        {
+            "id": "kyoto-city-shelters:326",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "川岡小学校",
+            "address": "京都市西京区川島滑樋町14",
+            "coordinates": {
+                "latitude": 34.97563292,
+                "longitude": 135.70360718
+            },
+            "note": "最大収容人数 1819人"
+        },
+        {
+            "id": "kyoto-city-shelters:327",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "川岡東小学校",
+            "address": "京都市西京区下津林東大般若町44",
+            "coordinates": {
+                "latitude": 34.975819,
+                "longitude": 135.71500344
+            },
+            "note": "最大収容人数 1389人"
+        },
+        {
+            "id": "kyoto-city-shelters:328",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "樫原小学校",
+            "address": "京都市西京区樫原三宅町24",
+            "coordinates": {
+                "latitude": 34.9724729,
+                "longitude": 135.6972724
+            },
+            "note": "最大収容人数 2392人"
+        },
+        {
+            "id": "kyoto-city-shelters:329",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "松尾小学校",
+            "address": "京都市西京区松尾井戸町32",
+            "coordinates": {
+                "latitude": 34.99258154,
+                "longitude": 135.68941407
+            },
+            "note": "最大収容人数 1724人"
+        },
+        {
+            "id": "kyoto-city-shelters:33",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "府立盲学校(大徳寺校地)",
+            "address": "京都市北区紫野大徳寺町27",
+            "coordinates": {
+                "latitude": 35.04382414,
+                "longitude": 135.73875641
+            },
+            "note": "最大収容人数 167人"
+        },
+        {
+            "id": "kyoto-city-shelters:330",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "嵐山東小学校",
+            "address": "京都市西京区嵐山東海道町46",
+            "coordinates": {
+                "latitude": 35.0074608,
+                "longitude": 135.68641668
+            },
+            "note": "最大収容人数 1656人"
+        },
+        {
+            "id": "kyoto-city-shelters:331",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "松陽小学校",
+            "address": "京都市西京区御陵北山下町15",
+            "coordinates": {
+                "latitude": 34.98181851,
+                "longitude": 135.68922243
+            },
+            "note": "最大収容人数 1510人"
+        },
+        {
+            "id": "kyoto-city-shelters:332",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "桂小学校",
+            "address": "京都市西京区桂巽町75-5",
+            "coordinates": {
+                "latitude": 34.98277678,
+                "longitude": 135.70040198
+            },
+            "note": "最大収容人数 1998人"
+        },
+        {
+            "id": "kyoto-city-shelters:333",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "桂徳小学校",
+            "address": "京都市西京区桂徳大寺南町2",
+            "coordinates": {
+                "latitude": 34.9890318,
+                "longitude": 135.70592374
+            },
+            "note": "最大収容人数 1407人"
+        },
+        {
+            "id": "kyoto-city-shelters:334",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "桂川小学校",
+            "address": "京都市西京区桂上野西町274",
+            "coordinates": {
+                "latitude": 34.99513685,
+                "longitude": 135.69976591
+            },
+            "note": "最大収容人数 1789人"
+        },
+        {
+            "id": "kyoto-city-shelters:335",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "桂東小学校",
+            "address": "京都市西京区桂市ノ前町31",
+            "coordinates": {
+                "latitude": 34.97754664,
+                "longitude": 135.70775129
+            },
+            "note": "最大収容人数 1493人"
+        },
+        {
+            "id": "kyoto-city-shelters:336",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "大枝小学校",
+            "address": "京都市西京区大枝塚原町4-44",
+            "coordinates": {
+                "latitude": 34.97369411,
+                "longitude": 135.67240141
+            },
+            "note": "最大収容人数 1884人"
+        },
+        {
+            "id": "kyoto-city-shelters:337",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "桂坂小学校",
+            "address": "京都市西京区御陵大枝山町二丁目1-52",
+            "coordinates": {
+                "latitude": 34.98619282,
+                "longitude": 135.66382399
+            },
+            "note": "最大収容人数 2203人"
+        },
+        {
+            "id": "kyoto-city-shelters:338",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "新林小学校",
+            "address": "京都市西京区大枝西新林町四丁目4",
+            "coordinates": {
+                "latitude": 34.96862514,
+                "longitude": 135.66971813
+            },
+            "note": "最大収容人数 1823人"
+        },
+        {
+            "id": "kyoto-city-shelters:339",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "境谷小学校",
+            "address": "京都市西京区大原野西境谷町三丁目5",
+            "coordinates": {
+                "latitude": 34.9628257,
+                "longitude": 135.670929
+            },
+            "note": "最大収容人数 1715人"
+        },
+        {
+            "id": "kyoto-city-shelters:34",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都市交響楽団練習場",
+            "address": "京都市北区出雲路立テ本町103",
+            "coordinates": {
+                "latitude": 35.03891363,
+                "longitude": 135.76452379
+            },
+            "note": "最大収容人数 288人"
+        },
+        {
+            "id": "kyoto-city-shelters:340",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "元竹の里小学校",
+            "address": "京都市西京区大原野東竹の里町四丁目1",
+            "coordinates": {
+                "latitude": 34.95748455,
+                "longitude": 135.67620627
+            },
+            "note": "最大収容人数 1956人"
+        },
+        {
+            "id": "kyoto-city-shelters:341",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "上里小学校",
+            "address": "京都市西京区大原野上里南ノ町300",
+            "coordinates": {
+                "latitude": 34.95264887,
+                "longitude": 135.68472216
+            },
+            "note": "最大収容人数 1694人"
+        },
+        {
+            "id": "kyoto-city-shelters:342",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "大原野小学校",
+            "address": "京都市西京区大原野灰方町439",
+            "coordinates": {
+                "latitude": 34.95364025,
+                "longitude": 135.66679862
+            },
+            "note": "最大収容人数 1737人"
+        },
+        {
+            "id": "kyoto-city-shelters:343",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "桂中学校",
+            "address": "京都市西京区上桂森上町26",
+            "coordinates": {
+                "latitude": 34.98823744,
+                "longitude": 135.69404146
+            },
+            "note": "最大収容人数 2498人"
+        },
+        {
+            "id": "kyoto-city-shelters:344",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "松尾中学校",
+            "address": "京都市西京区松室中溝町101",
+            "coordinates": {
+                "latitude": 34.99680341,
+                "longitude": 135.69097776
+            },
+            "note": "最大収容人数 2083人"
+        },
+        {
+            "id": "kyoto-city-shelters:345",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "桂川中学校",
+            "address": "京都市西京区下津林東大般若町43",
+            "coordinates": {
+                "latitude": 34.97606342,
+                "longitude": 135.71466459
+            },
+            "note": "最大収容人数 2238人"
+        },
+        {
+            "id": "kyoto-city-shelters:346",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "樫原中学校",
+            "address": "京都市西京区樫原蛸田町11",
+            "coordinates": {
+                "latitude": 34.97664395,
+                "longitude": 135.69065557
+            },
+            "note": "最大収容人数 2047人"
+        },
+        {
+            "id": "kyoto-city-shelters:347",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "大枝中学校",
+            "address": "京都市西京区御陵大枝山町二丁目1-91",
+            "coordinates": {
+                "latitude": 34.98842599,
+                "longitude": 135.66453219
+            },
+            "note": "最大収容人数 2496人"
+        },
+        {
+            "id": "kyoto-city-shelters:348",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "洛西中学校",
+            "address": "京都市西京区大原野西境谷町二丁目8",
+            "coordinates": {
+                "latitude": 34.96358401,
+                "longitude": 135.67127344
+            },
+            "note": "最大収容人数 2587人"
+        },
+        {
+            "id": "kyoto-city-shelters:349",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "元西陵中学校",
+            "address": "京都市西京区大枝南福西町一丁目3",
+            "coordinates": {
+                "latitude": 34.95898721,
+                "longitude": 135.68286135
+            },
+            "note": "最大収容人数 2584人"
+        },
+        {
+            "id": "kyoto-city-shelters:35",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "杉阪公民館",
+            "address": "京都市北区杉阪道風町87",
+            "coordinates": {
+                "latitude": 35.09459021,
+                "longitude": 135.7005009
+            },
+            "note": "最大収容人数 33人"
+        },
+        {
+            "id": "kyoto-city-shelters:350",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "大原野中学校",
+            "address": "京都市西京区大原野上里南ノ町18",
+            "coordinates": {
+                "latitude": 34.9525905,
+                "longitude": 135.67770606
+            },
+            "note": "最大収容人数 2093人"
+        },
+        {
+            "id": "kyoto-city-shelters:351",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "府立桂高等学校",
+            "address": "京都市西京区川島松ノ木本町27",
+            "coordinates": {
+                "latitude": 34.97256651,
+                "longitude": 135.70540697
+            },
+            "note": "最大収容人数 876人"
+        },
+        {
+            "id": "kyoto-city-shelters:352",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "府立洛西高等学校",
+            "address": "京都市西京区大原野西境谷町１丁目12-1・2",
+            "coordinates": {
+                "latitude": 34.96255901,
+                "longitude": 135.66720985
+            },
+            "note": "最大収容人数 659人"
+        },
+        {
+            "id": "kyoto-city-shelters:353",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都成章高等学校",
+            "address": "京都市西京区大枝沓掛町26",
+            "coordinates": {
+                "latitude": 34.9816041,
+                "longitude": 135.6533496
+            },
+            "note": "最大収容人数 793人"
+        },
+        {
+            "id": "kyoto-city-shelters:354",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都明徳高等学校",
+            "address": "京都市西京区大枝東長町3-8",
+            "coordinates": {
+                "latitude": 34.96991119,
+                "longitude": 135.67982576
+            },
+            "note": "最大収容人数 847人"
+        },
+        {
+            "id": "kyoto-city-shelters:355",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都経済短期大学",
+            "address": "京都市西京区大枝東長町3-1",
+            "coordinates": {
+                "latitude": 34.97117218,
+                "longitude": 135.67948415
+            },
+            "note": "最大収容人数 432人"
+        },
+        {
+            "id": "kyoto-city-shelters:356",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "西総合支援学校",
+            "address": "京都市西京区大枝北沓掛町一丁目21-21",
+            "coordinates": {
+                "latitude": 34.98895074,
+                "longitude": 135.65442969
+            },
+            "note": "最大収容人数 2208人"
+        },
+        {
+            "id": "kyoto-city-shelters:357",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "桂川地域体育館",
+            "address": "京都市西京区上桂今井町131",
+            "coordinates": {
+                "latitude": 34.9961201,
+                "longitude": 135.6978244
+            },
+            "note": "最大収容人数 382人"
+        },
+        {
+            "id": "kyoto-city-shelters:358",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都市西文化会館ウエスティ",
+            "address": "京都市西京区上桂森下町31-1",
+            "coordinates": {
+                "latitude": 34.98501548,
+                "longitude": 135.694147
+            },
+            "note": "最大収容人数 180人"
+        },
+        {
+            "id": "kyoto-city-shelters:359",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "法輪寺",
+            "address": "京都市西京区嵐山虚空蔵山町68-3",
+            "coordinates": {
+                "latitude": 35.01023829,
+                "longitude": 135.67697549
+            },
+            "note": "最大収容人数 31人"
+        },
+        {
+            "id": "kyoto-city-shelters:36",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "鳳徳会館",
+            "address": "京都市北区紫竹東高縄町1",
+            "coordinates": {
+                "latitude": 35.045638,
+                "longitude": 135.751386
+            },
+            "note": "最大収容人数 100人"
+        },
+        {
+            "id": "kyoto-city-shelters:360",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "伏見板橋小学校",
+            "address": "京都市伏見区下板橋町610",
+            "coordinates": {
+                "latitude": 34.9388251,
+                "longitude": 135.7615554
+            },
+            "note": "最大収容人数 1644人"
+        },
+        {
+            "id": "kyoto-city-shelters:361",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "伏見南浜小学校",
+            "address": "京都市伏見区丹後町142",
+            "coordinates": {
+                "latitude": 34.92851602,
+                "longitude": 135.7626761
+            },
+            "note": "最大収容人数 2133人"
+        },
+        {
+            "id": "kyoto-city-shelters:362",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "伏見住吉小学校",
+            "address": "京都市伏見区住吉町455",
+            "coordinates": {
+                "latitude": 34.94378665,
+                "longitude": 135.76254063
+            },
+            "note": "最大収容人数 1272人"
+        },
+        {
+            "id": "kyoto-city-shelters:363",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "深草小学校",
+            "address": "京都市伏見区深草西伊達町82-3",
+            "coordinates": {
+                "latitude": 34.9560833,
+                "longitude": 135.7720152
+            },
+            "note": "最大収容人数 2861人"
+        },
+        {
+            "id": "kyoto-city-shelters:364",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "稲荷小学校",
+            "address": "京都市伏見区深草開土町12-1",
+            "coordinates": {
+                "latitude": 34.96932331,
+                "longitude": 135.77157667
+            },
+            "note": "最大収容人数 1155人"
+        },
+        {
+            "id": "kyoto-city-shelters:365",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "藤ノ森小学校",
+            "address": "京都市伏見区深草石橋町11-2",
+            "coordinates": {
+                "latitude": 34.94883643,
+                "longitude": 135.7708872
+            },
+            "note": "最大収容人数 2179人"
+        },
+        {
+            "id": "kyoto-city-shelters:366",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "藤城小学校",
+            "address": "京都市伏見区深草大亀谷五郎太町37",
+            "coordinates": {
+                "latitude": 34.94191216,
+                "longitude": 135.77605573
+            },
+            "note": "最大収容人数 1702人"
+        },
+        {
+            "id": "kyoto-city-shelters:367",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "砂川小学校",
+            "address": "京都市伏見区深草ケナサ町25-5",
+            "coordinates": {
+                "latitude": 34.96426266,
+                "longitude": 135.76915463
+            },
+            "note": "最大収容人数 2130人"
+        },
+        {
+            "id": "kyoto-city-shelters:368",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "竹田小学校",
+            "address": "京都市伏見区竹田桶ノ井町8-2",
+            "coordinates": {
+                "latitude": 34.95529103,
+                "longitude": 135.75721128
+            },
+            "note": "最大収容人数 1584人"
+        },
+        {
+            "id": "kyoto-city-shelters:369",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "桃山小学校",
+            "address": "京都市伏見区桃山町本多上野107",
+            "coordinates": {
+                "latitude": 34.93287685,
+                "longitude": 135.77520546
+            },
+            "note": "最大収容人数 1616人"
+        },
+        {
+            "id": "kyoto-city-shelters:37",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "中川自治会館",
+            "address": "京都市北区中川北山町46",
+            "coordinates": {
+                "latitude": 35.08934,
+                "longitude": 135.687759
+            },
+            "note": "最大収容人数 47人"
+        },
+        {
+            "id": "kyoto-city-shelters:370",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "桃山東小学校",
+            "address": "京都市伏見区桃山町伊庭12",
+            "coordinates": {
+                "latitude": 34.93546312,
+                "longitude": 135.78691291
+            },
+            "note": "最大収容人数 1619人"
+        },
+        {
+            "id": "kyoto-city-shelters:371",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "桃山南小学校",
+            "address": "京都市伏見区桃山町大島38-109",
+            "coordinates": {
+                "latitude": 34.92620847,
+                "longitude": 135.78810434
+            },
+            "note": "最大収容人数 1808人"
+        },
+        {
+            "id": "kyoto-city-shelters:372",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "下鳥羽小学校",
+            "address": "京都市伏見区下鳥羽長田町203",
+            "coordinates": {
+                "latitude": 34.93937794,
+                "longitude": 135.74399738
+            },
+            "note": "最大収容人数 1496人"
+        },
+        {
+            "id": "kyoto-city-shelters:373",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "横大路小学校",
+            "address": "京都市伏見区横大路草津町54-1",
+            "coordinates": {
+                "latitude": 34.92812975,
+                "longitude": 135.73433144
+            },
+            "note": "最大収容人数 958人"
+        },
+        {
+            "id": "kyoto-city-shelters:374",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "納所小学校",
+            "address": "京都市伏見区納所妙徳寺1",
+            "coordinates": {
+                "latitude": 34.9097727,
+                "longitude": 135.719482
+            },
+            "note": "最大収容人数 1581人"
+        },
+        {
+            "id": "kyoto-city-shelters:375",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "向島小学校",
+            "address": "京都市伏見区向島善阿弥町2-3",
+            "coordinates": {
+                "latitude": 34.92652744,
+                "longitude": 135.77079746
+            },
+            "note": "最大収容人数 1696人"
+        },
+        {
+            "id": "kyoto-city-shelters:376",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "向島藤の木小学校",
+            "address": "京都市伏見区向島藤ノ木町82-5",
+            "coordinates": {
+                "latitude": 34.92033383,
+                "longitude": 135.77997995
+            },
+            "note": "最大収容人数 1858人"
+        },
+        {
+            "id": "kyoto-city-shelters:377",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "元向島南小学校",
+            "address": "京都市伏見区向島津田町95-1",
+            "coordinates": {
+                "latitude": 34.92343885,
+                "longitude": 135.76548132
+            },
+            "note": "最大収容人数 825人"
+        },
+        {
+            "id": "kyoto-city-shelters:378",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "向島秀蓮小中学校",
+            "address": "京都府京都市伏見区向島二ノ丸町151-28",
+            "coordinates": {
+                "latitude": 34.91892548,
+                "longitude": 135.7691698
+            },
+            "note": "最大収容人数 5121人"
+        },
+        {
+            "id": "kyoto-city-shelters:379",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "醍醐小学校",
+            "address": "京都市伏見区醍醐東大路町31-1",
+            "coordinates": {
+                "latitude": 34.95001278,
+                "longitude": 135.8177685
+            },
+            "note": "最大収容人数 1348人"
+        },
+        {
+            "id": "kyoto-city-shelters:38",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "やまびこくらぶ",
+            "address": "京都市北区大北山原谷乾町93",
+            "coordinates": {
+                "latitude": 35.044607,
+                "longitude": 135.715594
+            },
+            "note": "最大収容人数 195人"
+        },
+        {
+            "id": "kyoto-city-shelters:380",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "元小栗栖宮山小学校",
+            "address": "京都市伏見区小栗栖宮山1-1",
+            "coordinates": {
+                "latitude": 34.94568212,
+                "longitude": 135.79924531
+            },
+            "note": "最大収容人数 1556人"
+        },
+        {
+            "id": "kyoto-city-shelters:381",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "池田小学校",
+            "address": "京都市伏見区醍醐鍵尾町17",
+            "coordinates": {
+                "latitude": 34.94562961,
+                "longitude": 135.80795002
+            },
+            "note": "最大収容人数 1819人"
+        },
+        {
+            "id": "kyoto-city-shelters:382",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "池田東小学校",
+            "address": "京都市伏見区醍醐多近田町2-2",
+            "coordinates": {
+                "latitude": 34.94487146,
+                "longitude": 135.81266069
+            },
+            "note": "最大収容人数 1458人"
+        },
+        {
+            "id": "kyoto-city-shelters:383",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "春日野小学校",
+            "address": "京都市伏見区日野田中町31",
+            "coordinates": {
+                "latitude": 34.93959411,
+                "longitude": 135.81205244
+            },
+            "note": "最大収容人数 1831人"
+        },
+        {
+            "id": "kyoto-city-shelters:384",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "日野小学校",
+            "address": "京都市伏見区日野谷寺町78",
+            "coordinates": {
+                "latitude": 34.93826654,
+                "longitude": 135.81624929
+            },
+            "note": "最大収容人数 1628人"
+        },
+        {
+            "id": "kyoto-city-shelters:385",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "元石田小学校",
+            "address": "京都市伏見区石田森西24",
+            "coordinates": {
+                "latitude": 34.94072982,
+                "longitude": 135.80103677
+            },
+            "note": "最大収容人数 1274人"
+        },
+        {
+            "id": "kyoto-city-shelters:386",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "醍醐西小学校",
+            "address": "京都市伏見区醍醐川久保町1",
+            "coordinates": {
+                "latitude": 34.95319016,
+                "longitude": 135.81203016
+            },
+            "note": "最大収容人数 1566人"
+        },
+        {
+            "id": "kyoto-city-shelters:387",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "北醍醐小学校",
+            "address": "京都市伏見区醍醐片山町11",
+            "coordinates": {
+                "latitude": 34.95708721,
+                "longitude": 135.82211523
+            },
+            "note": "最大収容人数 1185人"
+        },
+        {
+            "id": "kyoto-city-shelters:388",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "栄桜小中学校",
+            "address": "京都市伏見区小栗栖森本町47番地4",
+            "coordinates": {
+                "latitude": 34.9427995,
+                "longitude": 135.79841851
+            },
+            "note": "最大収容人数 3432人"
+        },
+        {
+            "id": "kyoto-city-shelters:389",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "神川小学校",
+            "address": "京都市伏見区久我東町60-2",
+            "coordinates": {
+                "latitude": 34.93892738,
+                "longitude": 135.73261742
+            },
+            "note": "最大収容人数 2476人"
+        },
+        {
+            "id": "kyoto-city-shelters:39",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "金閣原谷会館",
+            "address": "京都市北区大北山原谷乾町90",
+            "coordinates": {
+                "latitude": 35.044356,
+                "longitude": 135.716802
+            },
+            "note": "最大収容人数 43人"
+        },
+        {
+            "id": "kyoto-city-shelters:390",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "久我の杜小学校",
+            "address": "京都市伏見区久我東町209",
+            "coordinates": {
+                "latitude": 34.93370059,
+                "longitude": 135.72938994
+            },
+            "note": "最大収容人数 2054人"
+        },
+        {
+            "id": "kyoto-city-shelters:391",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "羽束師小学校",
+            "address": "京都市伏見区羽束師菱川町640",
+            "coordinates": {
+                "latitude": 34.93326752,
+                "longitude": 135.72240724
+            },
+            "note": "最大収容人数 1901人"
+        },
+        {
+            "id": "kyoto-city-shelters:392",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "明親小学校",
+            "address": "京都市伏見区淀池上町106",
+            "coordinates": {
+                "latitude": 34.90369909,
+                "longitude": 135.72166984
+            },
+            "note": "最大収容人数 1738人"
+        },
+        {
+            "id": "kyoto-city-shelters:393",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "美豆小学校",
+            "address": "京都市伏見区淀美豆町1244",
+            "coordinates": {
+                "latitude": 34.89675523,
+                "longitude": 135.71308267
+            },
+            "note": "最大収容人数 1725人"
+        },
+        {
+            "id": "kyoto-city-shelters:394",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都教育大学附属桃山小学校",
+            "address": "京都市伏見区桃山筒井伊賀東町46",
+            "coordinates": {
+                "latitude": 34.93900105,
+                "longitude": 135.76665653
+            },
+            "note": "最大収容人数 444人"
+        },
+        {
+            "id": "kyoto-city-shelters:395",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "深草中学校",
+            "address": "京都市伏見区深草西伊達町1-4",
+            "coordinates": {
+                "latitude": 34.95712748,
+                "longitude": 135.77519263
+            },
+            "note": "最大収容人数 2288人"
+        },
+        {
+            "id": "kyoto-city-shelters:396",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "藤森中学校",
+            "address": "京都市伏見区深草池ノ内町55",
+            "coordinates": {
+                "latitude": 34.95586899,
+                "longitude": 135.76515214
+            },
+            "note": "最大収容人数 3738人"
+        },
+        {
+            "id": "kyoto-city-shelters:397",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "桃山中学校",
+            "address": "京都市伏見区桃山水野左近東町19",
+            "coordinates": {
+                "latitude": 34.94228971,
+                "longitude": 135.7691009
+            },
+            "note": "最大収容人数 2274人"
+        },
+        {
+            "id": "kyoto-city-shelters:398",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "伏見中学校",
+            "address": "京都市伏見区御駕籠町97",
+            "coordinates": {
+                "latitude": 34.93784272,
+                "longitude": 135.76046552
+            },
+            "note": "最大収容人数 2115人"
+        },
+        {
+            "id": "kyoto-city-shelters:399",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "神川中学校",
+            "address": "京都市伏見区羽束師菱川町741",
+            "coordinates": {
+                "latitude": 34.93245932,
+                "longitude": 135.72207116
+            },
+            "note": "最大収容人数 3383人"
+        },
+        {
+            "id": "kyoto-city-shelters:4",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "柊野小学校",
+            "address": "京都市北区上賀茂女夫岩町21",
+            "coordinates": {
+                "latitude": 35.06947142,
+                "longitude": 135.74563875
+            },
+            "note": "最大収容人数 1824人"
+        },
+        {
+            "id": "kyoto-city-shelters:40",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "立命館大学原谷グラウンド第三尚友館及び尚友館",
+            "address": "京都市右京区鳴滝宇多野谷17",
+            "coordinates": {
+                "latitude": 35.041832,
+                "longitude": 135.714749
+            },
+            "note": "最大収容人数 519人"
+        },
+        {
+            "id": "kyoto-city-shelters:400",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "醍醐中学校",
+            "address": "京都市伏見区醍醐岸ノ上町21",
+            "coordinates": {
+                "latitude": 34.94366884,
+                "longitude": 135.81532156
+            },
+            "note": "最大収容人数 1684人"
+        },
+        {
+            "id": "kyoto-city-shelters:401",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "春日丘中学校",
+            "address": "京都市伏見区日野谷寺町50",
+            "coordinates": {
+                "latitude": 34.93897764,
+                "longitude": 135.81846575
+            },
+            "note": "最大収容人数 2537人"
+        },
+        {
+            "id": "kyoto-city-shelters:402",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "栗陵中学校",
+            "address": "京都市伏見区醍醐池田町17-1",
+            "coordinates": {
+                "latitude": 34.94660174,
+                "longitude": 135.80779726
+            },
+            "note": "最大収容人数 2113人"
+        },
+        {
+            "id": "kyoto-city-shelters:403",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "桃陵中学校",
+            "address": "京都市伏見区桃陵町1-1",
+            "coordinates": {
+                "latitude": 34.92851884,
+                "longitude": 135.76637849
+            },
+            "note": "最大収容人数 2129人"
+        },
+        {
+            "id": "kyoto-city-shelters:404",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "向島東中学校",
+            "address": "京都市伏見区向島吹田河原町138",
+            "coordinates": {
+                "latitude": 34.92563325,
+                "longitude": 135.77786072
+            },
+            "note": "最大収容人数 1837人"
+        },
+        {
+            "id": "kyoto-city-shelters:405",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "洛水中学校",
+            "address": "京都市伏見区横大路竜ケ池31",
+            "coordinates": {
+                "latitude": 34.92047036,
+                "longitude": 135.73016806
+            },
+            "note": "最大収容人数 1908人"
+        },
+        {
+            "id": "kyoto-city-shelters:406",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "大淀中学校",
+            "address": "京都市伏見区淀下津町257-7",
+            "coordinates": {
+                "latitude": 34.90208825,
+                "longitude": 135.72361704
+            },
+            "note": "最大収容人数 1968人"
+        },
+        {
+            "id": "kyoto-city-shelters:407",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都教育大学附属桃山中学校",
+            "address": "京都市伏見区桃山井伊掃部東町16",
+            "coordinates": {
+                "latitude": 34.94042594,
+                "longitude": 135.76745097
+            },
+            "note": "最大収容人数 583人"
+        },
+        {
+            "id": "kyoto-city-shelters:408",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都橘中学校・高等学校",
+            "address": "京都市伏見区桃山町伊賀50",
+            "coordinates": {
+                "latitude": 34.93233816,
+                "longitude": 135.779444
+            },
+            "note": "最大収容人数 471人"
+        },
+        {
+            "id": "kyoto-city-shelters:409",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都奏和高等学校",
+            "address": "京都市伏見区深草鈴塚町13",
+            "coordinates": {
+                "latitude": 34.96985916,
+                "longitude": 135.76553291
+            },
+            "note": "最大収容人数 2358人"
+        },
+        {
+            "id": "kyoto-city-shelters:41",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都市北いきいき市民活動センター（ふれあい共生館内）",
+            "address": "京都市北区紫野西舟岡町2",
+            "coordinates": {
+                "latitude": 35.03994682,
+                "longitude": 135.7398091
+            },
+            "note": "最大収容人数 199人"
+        },
+        {
+            "id": "kyoto-city-shelters:410",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "府立桃山高等学校",
+            "address": "京都市伏見区桃山毛利長門東町8",
+            "coordinates": {
+                "latitude": 34.93682351,
+                "longitude": 135.76998379
+            },
+            "note": "最大収容人数 712人"
+        },
+        {
+            "id": "kyoto-city-shelters:411",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "府立東稜高等学校",
+            "address": "京都市伏見区醍醐新町裏町25-1",
+            "coordinates": {
+                "latitude": 34.95547063,
+                "longitude": 135.81827118
+            },
+            "note": "最大収容人数 761人"
+        },
+        {
+            "id": "kyoto-city-shelters:412",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "府立洛水高等学校",
+            "address": "京都市伏見区横大路向ヒ18",
+            "coordinates": {
+                "latitude": 34.9237587,
+                "longitude": 135.73385949
+            },
+            "note": "最大収容人数 670人"
+        },
+        {
+            "id": "kyoto-city-shelters:413",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "府立京都すばる高等学校",
+            "address": "京都市伏見区向島西定請120",
+            "coordinates": {
+                "latitude": 34.91267889,
+                "longitude": 135.76469799
+            },
+            "note": "最大収容人数 586人"
+        },
+        {
+            "id": "kyoto-city-shelters:414",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都教育大学附属高等学校",
+            "address": "京都市伏見区深草越後屋敷町111",
+            "coordinates": {
+                "latitude": 34.95083614,
+                "longitude": 135.76528246
+            },
+            "note": "最大収容人数 478人"
+        },
+        {
+            "id": "kyoto-city-shelters:415",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都教育大学",
+            "address": "京都市伏見区深草藤森町1",
+            "coordinates": {
+                "latitude": 34.95021415,
+                "longitude": 135.77318979
+            },
+            "note": "最大収容人数 1024人"
+        },
+        {
+            "id": "kyoto-city-shelters:416",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "種智院大学",
+            "address": "京都市伏見区向島西定請70",
+            "coordinates": {
+                "latitude": 34.91381489,
+                "longitude": 135.76578956
+            },
+            "note": "最大収容人数 297人"
+        },
+        {
+            "id": "kyoto-city-shelters:417",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "聖母女学院",
+            "address": "京都市伏見区深草田谷町1",
+            "coordinates": {
+                "latitude": 34.9585692,
+                "longitude": 135.7723741
+            },
+            "note": "最大収容人数 473人"
+        },
+        {
+            "id": "kyoto-city-shelters:418",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "龍谷大学",
+            "address": "京都市伏見区深草塚本町67",
+            "coordinates": {
+                "latitude": 34.96398488,
+                "longitude": 135.7679131
+            },
+            "note": "最大収容人数 670人"
+        },
+        {
+            "id": "kyoto-city-shelters:419",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "呉竹総合支援学校",
+            "address": "京都市伏見区桃山福島太夫北町52",
+            "coordinates": {
+                "latitude": 34.93905944,
+                "longitude": 135.77009225
+            },
+            "note": "最大収容人数 1376人"
+        },
+        {
+            "id": "kyoto-city-shelters:42",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "室町小学校",
+            "address": "京都市上京区室町通上立売上る室町頭町261",
+            "coordinates": {
+                "latitude": 35.03326711,
+                "longitude": 135.75817419
+            },
+            "note": "最大収容人数 1563人"
+        },
+        {
+            "id": "kyoto-city-shelters:420",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "桃陽総合支援学校",
+            "address": "京都市伏見区深草大亀谷岩山町48-1",
+            "coordinates": {
+                "latitude": 34.94246535,
+                "longitude": 135.78897957
+            },
+            "note": "最大収容人数 828人"
+        },
+        {
+            "id": "kyoto-city-shelters:421",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都教育大学附属特別支援学校",
+            "address": "京都市伏見区深草大亀谷大山町90",
+            "coordinates": {
+                "latitude": 34.9469042,
+                "longitude": 135.7826709
+            },
+            "note": "最大収容人数 229人"
+        },
+        {
+            "id": "kyoto-city-shelters:422",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "北城堀センター",
+            "address": "京都市伏見区納所北城堀10-1",
+            "coordinates": {
+                "latitude": 34.91078177,
+                "longitude": 135.72027893
+            },
+            "note": "最大収容人数 51人"
+        },
+        {
+            "id": "kyoto-city-shelters:423",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都市呉竹文化センター",
+            "address": "京都市伏見区京町南七丁目35-1",
+            "coordinates": {
+                "latitude": 34.93832885,
+                "longitude": 135.76463728
+            },
+            "note": "最大収容人数 218人"
+        },
+        {
+            "id": "kyoto-city-shelters:424",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "伏見北堀公園地域体育館",
+            "address": "京都市伏見区深草大亀谷五郎太町23",
+            "coordinates": {
+                "latitude": 34.94151225,
+                "longitude": 135.77768334
+            },
+            "note": "最大収容人数 520人"
+        },
+        {
+            "id": "kyoto-city-shelters:425",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "府立伏見港公園総合体育館",
+            "address": "京都市伏見区葭島金井戸町",
+            "coordinates": {
+                "latitude": 34.9252978,
+                "longitude": 135.7578535
+            },
+            "note": "最大収容人数 713人"
+        },
+        {
+            "id": "kyoto-city-shelters:426",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "府立消防学校",
+            "address": "京都府八幡市八幡樋ノ口15-15",
+            "coordinates": {
+                "latitude": 34.88826233,
+                "longitude": 135.72111844
+            },
+            "note": "最大収容人数 239人"
+        },
+        {
+            "id": "kyoto-city-shelters:427",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "納所会館",
+            "address": "京都市伏見区納所妙徳寺1",
+            "coordinates": {
+                "latitude": 34.909238,
+                "longitude": 135.7189845
+            },
+            "note": "最大収容人数 145人"
+        },
+        {
+            "id": "kyoto-city-shelters:428",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "天理教淀分教会",
+            "address": "京都市伏見区納所町223",
+            "coordinates": {
+                "latitude": 34.90872629,
+                "longitude": 135.71793462
+            },
+            "note": "最大収容人数 113人"
+        },
+        {
+            "id": "kyoto-city-shelters:429",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都工学院高等学校",
+            "address": "京都市伏見区深草西出山町23",
+            "coordinates": {
+                "latitude": 34.962057,
+                "longitude": 135.778341
+            },
+            "note": "最大収容人数 5451人"
+        },
+        {
+            "id": "kyoto-city-shelters:43",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "西陣中央小学校",
+            "address": "京都市上京区大宮通今出川上る観世町135-1",
+            "coordinates": {
+                "latitude": 35.0302091,
+                "longitude": 135.74844722
+            },
+            "note": "最大収容人数 2021人"
+        },
+        {
+            "id": "kyoto-city-shelters:430",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都拘置所",
+            "address": "京都市伏見区竹田向代町138",
+            "coordinates": {
+                "latitude": 34.965398,
+                "longitude": 135.754962
+            },
+            "note": "最大収容人数 185人"
+        },
+        {
+            "id": "kyoto-city-shelters:431",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "妙福寺",
+            "address": "京都市伏見区柿木浜町423",
+            "coordinates": {
+                "latitude": 34.927809,
+                "longitude": 135.76384
+            },
+            "note": "最大収容人数 132人"
+        },
+        {
+            "id": "kyoto-city-shelters:432",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "伏見北部地域体育館",
+            "address": "京都市伏見区竹田醍醐田町17-6",
+            "coordinates": {
+                "latitude": 34.9502565,
+                "longitude": 135.7579332
+            },
+            "note": "最大収容人数 240人"
+        },
+        {
+            "id": "kyoto-city-shelters:44",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京極小学校",
+            "address": "京都市上京区寺町通石薬師下る西側染殿町658",
+            "coordinates": {
+                "latitude": 35.02772325,
+                "longitude": 135.76770382
+            },
+            "note": "最大収容人数 1122人"
+        },
+        {
+            "id": "kyoto-city-shelters:45",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "新町小学校",
+            "address": "京都市上京区中立売通室町西入三丁町457",
+            "coordinates": {
+                "latitude": 35.02547906,
+                "longitude": 135.75647706
+            },
+            "note": "最大収容人数 2121人"
+        },
+        {
+            "id": "kyoto-city-shelters:46",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "二条城北小学校",
+            "address": "京都市上京区浄福寺通下立売下る中務町487",
+            "coordinates": {
+                "latitude": 35.01907121,
+                "longitude": 135.74526989
+            },
+            "note": "最大収容人数 1751人"
+        },
+        {
+            "id": "kyoto-city-shelters:47",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "乾隆小学校",
+            "address": "京都市上京区寺之内通千本東入1丁目下る姥ケ寺之前町919-3",
+            "coordinates": {
+                "latitude": 35.03376422,
+                "longitude": 135.74269495
+            },
+            "note": "最大収容人数 1550人"
+        },
+        {
+            "id": "kyoto-city-shelters:48",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "翔鸞小学校",
+            "address": "京都市上京区御前通今出川上る鳥居前町671",
+            "coordinates": {
+                "latitude": 35.03193652,
+                "longitude": 135.73795377
+            },
+            "note": "最大収容人数 1562人"
+        },
+        {
+            "id": "kyoto-city-shelters:49",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "仁和小学校",
+            "address": "京都市上京区御前通一条下る東竪町132-1",
+            "coordinates": {
+                "latitude": 35.0247289,
+                "longitude": 135.7368373
+            },
+            "note": "最大収容人数 1833人"
+        },
+        {
+            "id": "kyoto-city-shelters:5",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "大宮小学校",
+            "address": "京都市北区大宮中ノ社町37",
+            "coordinates": {
+                "latitude": 35.05895311,
+                "longitude": 135.74662221
+            },
+            "note": "最大収容人数 2093人"
+        },
+        {
+            "id": "kyoto-city-shelters:50",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "正親小学校",
+            "address": "京都市上京区浄福寺通中立売下る菱丸町173",
+            "coordinates": {
+                "latitude": 35.0246457,
+                "longitude": 135.74549479
+            },
+            "note": "最大収容人数 1230人"
+        },
+        {
+            "id": "kyoto-city-shelters:51",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "御所東小学校",
+            "address": "京都市上京区新烏丸通丸太町上る錦砂町290-2",
+            "coordinates": {
+                "latitude": 35.01824367,
+                "longitude": 135.76848707
+            },
+            "note": "最大収容人数 1422人"
+        },
+        {
+            "id": "kyoto-city-shelters:52",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "元聚楽小学校",
+            "address": "京都市上京区葭屋町通中立売下る北俵町317",
+            "coordinates": {
+                "latitude": 35.02444857,
+                "longitude": 135.7510137
+            },
+            "note": "最大収容人数 617人"
+        },
+        {
+            "id": "kyoto-city-shelters:53",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "元待賢小学校",
+            "address": "京都市上京区丸太町通黒門東入藁屋町536-1",
+            "coordinates": {
+                "latitude": 35.01684925,
+                "longitude": 135.75013889
+            },
+            "note": "最大収容人数 535人"
+        },
+        {
+            "id": "kyoto-city-shelters:54",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "元西陣小学校",
+            "address": "京都市上京区上立売通堀川西入幸在町689",
+            "coordinates": {
+                "latitude": 35.03236695,
+                "longitude": 135.74969682
+            },
+            "note": "最大収容人数 1065人"
+        },
+        {
+            "id": "kyoto-city-shelters:55",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "烏丸中学校",
+            "address": "京都市上京区烏丸通上立売上る相国寺門前町647-23",
+            "coordinates": {
+                "latitude": 35.03444752,
+                "longitude": 135.76012405
+            },
+            "note": "最大収容人数 1361人"
+        },
+        {
+            "id": "kyoto-city-shelters:56",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "上京中学校",
+            "address": "京都市上京区一条通室町西入東日野殿町395・396",
+            "coordinates": {
+                "latitude": 35.02579015,
+                "longitude": 135.75743808
+            },
+            "note": "最大収容人数 2092人"
+        },
+        {
+            "id": "kyoto-city-shelters:57",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "嘉楽中学校",
+            "address": "京都市上京区今出川通千本東入般舟院前町148",
+            "coordinates": {
+                "latitude": 35.03082842,
+                "longitude": 135.74371711
+            },
+            "note": "最大収容人数 1905人"
+        },
+        {
+            "id": "kyoto-city-shelters:58",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "二条中学校",
+            "address": "京都市上京区竹屋町通千本東入主税町911",
+            "coordinates": {
+                "latitude": 35.01535208,
+                "longitude": 135.74475335
+            },
+            "note": "最大収容人数 2177人"
+        },
+        {
+            "id": "kyoto-city-shelters:59",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "府立鴨沂高等学校",
+            "address": "京都市上京区寺町通荒神口下る松蔭町131",
+            "coordinates": {
+                "latitude": 35.02019072,
+                "longitude": 135.76750101
+            },
+            "note": "最大収容人数 673人"
+        },
+        {
+            "id": "kyoto-city-shelters:6",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "待鳳小学校",
+            "address": "京都市北区紫竹西北町1-3",
+            "coordinates": {
+                "latitude": 35.04890424,
+                "longitude": 135.74709729
+            },
+            "note": "最大収容人数 1744人"
+        },
+        {
+            "id": "kyoto-city-shelters:60",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "北総合支援学校",
+            "address": "京都市上京区堀川通寺之内上る2丁目下天神町650-1",
+            "coordinates": {
+                "latitude": 35.03534748,
+                "longitude": 135.75065256
+            },
+            "note": "最大収容人数 2518人"
+        },
+        {
+            "id": "kyoto-city-shelters:61",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "みつば幼稚園",
+            "address": "京都市上京区小川通今出川下る針屋町370",
+            "coordinates": {
+                "latitude": 35.02917311,
+                "longitude": 135.75393841
+            },
+            "note": "最大収容人数 321人"
+        },
+        {
+            "id": "kyoto-city-shelters:62",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都まなびの街生き方探究館",
+            "address": "京都市上京区西洞院通下立売下る東裏辻町402",
+            "coordinates": {
+                "latitude": 35.01989351,
+                "longitude": 135.75485499
+            },
+            "note": "最大収容人数 742人"
+        },
+        {
+            "id": "kyoto-city-shelters:63",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "錦林小学校",
+            "address": "京都市左京区岡崎入江町1-1",
+            "coordinates": {
+                "latitude": 35.01813537,
+                "longitude": 135.78233575
+            },
+            "note": "最大収容人数 1711人"
+        },
+        {
+            "id": "kyoto-city-shelters:64",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "第三錦林小学校",
+            "address": "京都市左京区鹿ケ谷宮ノ前町6",
+            "coordinates": {
+                "latitude": 35.0188466,
+                "longitude": 135.79299041
+            },
+            "note": "最大収容人数 1418人"
+        },
+        {
+            "id": "kyoto-city-shelters:65",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "第四錦林小学校",
+            "address": "京都市左京区吉田上阿達町15-2",
+            "coordinates": {
+                "latitude": 35.02546237,
+                "longitude": 135.77484199
+            },
+            "note": "最大収容人数 1278人"
+        },
+        {
+            "id": "kyoto-city-shelters:66",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "北白川小学校",
+            "address": "京都市左京区北白川別当町70",
+            "coordinates": {
+                "latitude": 35.03203964,
+                "longitude": 135.79267921
+            },
+            "note": "最大収容人数 1398人"
+        },
+        {
+            "id": "kyoto-city-shelters:67",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "養正小学校",
+            "address": "京都市左京区田中飛鳥井町1",
+            "coordinates": {
+                "latitude": 35.03268938,
+                "longitude": 135.77854447
+            },
+            "note": "最大収容人数 1378人"
+        },
+        {
+            "id": "kyoto-city-shelters:68",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "養徳小学校",
+            "address": "京都市左京区田中上大久保町24",
+            "coordinates": {
+                "latitude": 35.03771661,
+                "longitude": 135.78373291
+            },
+            "note": "最大収容人数 1697人"
+        },
+        {
+            "id": "kyoto-city-shelters:69",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "下鴨小学校",
+            "address": "京都市左京区下鴨宮崎町4-2",
+            "coordinates": {
+                "latitude": 35.03741656,
+                "longitude": 135.76844567
+            },
+            "note": "最大収容人数 1604人"
+        },
+        {
+            "id": "kyoto-city-shelters:7",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "紫野小学校",
+            "address": "京都市北区紫野下築山町21",
+            "coordinates": {
+                "latitude": 35.03988584,
+                "longitude": 135.74555299
+            },
+            "note": "最大収容人数 1398人"
+        },
+        {
+            "id": "kyoto-city-shelters:70",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "葵小学校",
+            "address": "京都市左京区下鴨東梅ノ木町8",
+            "coordinates": {
+                "latitude": 35.04548776,
+                "longitude": 135.77306781
+            },
+            "note": "最大収容人数 1537人"
+        },
+        {
+            "id": "kyoto-city-shelters:71",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "修学院小学校",
+            "address": "京都市左京区修学院沖殿町1",
+            "coordinates": {
+                "latitude": 35.05298995,
+                "longitude": 135.79424847
+            },
+            "note": "最大収容人数 2079人"
+        },
+        {
+            "id": "kyoto-city-shelters:72",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "上高野小学校",
+            "address": "京都市左京区上高野松田町8",
+            "coordinates": {
+                "latitude": 35.06129458,
+                "longitude": 135.79527036
+            },
+            "note": "最大収容人数 1236人"
+        },
+        {
+            "id": "kyoto-city-shelters:73",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "修学院第二小学校",
+            "address": "京都市左京区一乗寺里ノ西町35",
+            "coordinates": {
+                "latitude": 35.0450408,
+                "longitude": 135.7886603
+            },
+            "note": "最大収容人数 1495人"
+        },
+        {
+            "id": "kyoto-city-shelters:74",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "松ケ崎小学校",
+            "address": "京都市左京区松ケ崎堀町40",
+            "coordinates": {
+                "latitude": 35.05299539,
+                "longitude": 135.78201641
+            },
+            "note": "最大収容人数 1422人"
+        },
+        {
+            "id": "kyoto-city-shelters:75",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "明徳小学校",
+            "address": "京都市左京区岩倉忠在地町221",
+            "coordinates": {
+                "latitude": 35.0754599,
+                "longitude": 135.7864866
+            },
+            "note": "最大収容人数 1641人"
+        },
+        {
+            "id": "kyoto-city-shelters:76",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "岩倉南小学校",
+            "address": "京都市左京区岩倉北四ノ坪町33",
+            "coordinates": {
+                "latitude": 35.06704385,
+                "longitude": 135.7844572
+            },
+            "note": "最大収容人数 1911人"
+        },
+        {
+            "id": "kyoto-city-shelters:77",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "岩倉北小学校",
+            "address": "京都市左京区岩倉忠在地町5",
+            "coordinates": {
+                "latitude": 35.08543084,
+                "longitude": 135.78804844
+            },
+            "note": "最大収容人数 1394人"
+        },
+        {
+            "id": "kyoto-city-shelters:78",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "八瀬小学校",
+            "address": "京都市左京区八瀬秋元町324-1",
+            "coordinates": {
+                "latitude": 35.084988,
+                "longitude": 135.8173011
+            },
+            "note": "最大収容人数 879人"
+        },
+        {
+            "id": "kyoto-city-shelters:79",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "大原小中学校（京都大原学院）（旧大原小学校）",
+            "address": "京都市左京区大原来迎院町22",
+            "coordinates": {
+                "latitude": 35.12115479,
+                "longitude": 135.82855789
+            },
+            "note": "最大収容人数 641人"
+        },
+        {
+            "id": "kyoto-city-shelters:8",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "鳳徳小学校",
+            "address": "京都市北区紫野上鳥田町30",
+            "coordinates": {
+                "latitude": 35.0452102,
+                "longitude": 135.75230527
+            },
+            "note": "最大収容人数 1280人"
+        },
+        {
+            "id": "kyoto-city-shelters:80",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "元大原小学校百井分校",
+            "address": "京都市左京区大原百井町105",
+            "coordinates": {
+                "latitude": 35.16316959,
+                "longitude": 135.81177594
+            },
+            "note": "最大収容人数 83人"
+        },
+        {
+            "id": "kyoto-city-shelters:81",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "市原野小学校",
+            "address": "京都市左京区静市野中町105",
+            "coordinates": {
+                "latitude": 35.08986909,
+                "longitude": 135.76459239
+            },
+            "note": "最大収容人数 1047人"
+        },
+        {
+            "id": "kyoto-city-shelters:82",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "元静原小学校",
+            "address": "京都市左京区静市静原町1125-1",
+            "coordinates": {
+                "latitude": 35.10928379,
+                "longitude": 135.79678068
+            },
+            "note": "最大収容人数 542人"
+        },
+        {
+            "id": "kyoto-city-shelters:83",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "元鞍馬小学校",
+            "address": "京都市左京区鞍馬本町632",
+            "coordinates": {
+                "latitude": 35.10581992,
+                "longitude": 135.76472287
+            },
+            "note": "最大収容人数 491人"
+        },
+        {
+            "id": "kyoto-city-shelters:84",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "元堰源小学校",
+            "address": "京都市左京区広河原能見町87",
+            "coordinates": {
+                "latitude": 35.24967642,
+                "longitude": 135.76613088
+            },
+            "note": "最大収容人数 132人"
+        },
+        {
+            "id": "kyoto-city-shelters:85",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "元新洞小学校",
+            "address": "京都市左京区仁王門通新東洞院西入新東洞院町252",
+            "coordinates": {
+                "latitude": 35.01246919,
+                "longitude": 135.77506156
+            },
+            "note": "最大収容人数 447人"
+        },
+        {
+            "id": "kyoto-city-shelters:86",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "元別所小学校",
+            "address": "京都市左京区花脊別所町636",
+            "coordinates": {
+                "latitude": 35.17096872,
+                "longitude": 135.78265642
+            },
+            "note": "最大収容人数 121人"
+        },
+        {
+            "id": "kyoto-city-shelters:87",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "元八桝小学校",
+            "address": "京都市左京区花脊八桝町20-1",
+            "coordinates": {
+                "latitude": 35.21527512,
+                "longitude": 135.77769895
+            },
+            "note": "最大収容人数 136人"
+        },
+        {
+            "id": "kyoto-city-shelters:88",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "花背小中学校",
+            "address": "京都市左京区花脊大布施町797",
+            "coordinates": {
+                "latitude": 35.20887862,
+                "longitude": 135.77446306
+            },
+            "note": "最大収容人数 387人"
+        },
+        {
+            "id": "kyoto-city-shelters:89",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "岡崎中学校",
+            "address": "京都市左京区岡崎東天王町1",
+            "coordinates": {
+                "latitude": 35.01624675,
+                "longitude": 135.78962684
+            },
+            "note": "最大収容人数 2005人"
+        },
+        {
+            "id": "kyoto-city-shelters:9",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "元柏野小学校",
+            "address": "京都市北区紫野郷ノ上町36",
+            "coordinates": {
+                "latitude": 35.03770811,
+                "longitude": 135.73649831
+            },
+            "note": "最大収容人数 1151人"
+        },
+        {
+            "id": "kyoto-city-shelters:90",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "高野中学校",
+            "address": "京都市左京区田中上古川町25",
+            "coordinates": {
+                "latitude": 35.0399219,
+                "longitude": 135.78308581
+            },
+            "note": "最大収容人数 2360人"
+        },
+        {
+            "id": "kyoto-city-shelters:91",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "下鴨中学校",
+            "address": "京都市左京区下鴨泉川町40-1",
+            "coordinates": {
+                "latitude": 35.03835256,
+                "longitude": 135.77507285
+            },
+            "note": "最大収容人数 2124人"
+        },
+        {
+            "id": "kyoto-city-shelters:92",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "近衛中学校",
+            "address": "京都市左京区吉田近衛町26-53",
+            "coordinates": {
+                "latitude": 35.02173501,
+                "longitude": 135.77983315
+            },
+            "note": "最大収容人数 1843人"
+        },
+        {
+            "id": "kyoto-city-shelters:93",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "修学院中学校",
+            "address": "京都市左京区一乗寺御祭田町2",
+            "coordinates": {
+                "latitude": 35.0421967,
+                "longitude": 135.78859637
+            },
+            "note": "最大収容人数 2215人"
+        },
+        {
+            "id": "kyoto-city-shelters:94",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "洛北中学校",
+            "address": "京都市左京区岩倉忠在地町823",
+            "coordinates": {
+                "latitude": 35.07081014,
+                "longitude": 135.78774013
+            },
+            "note": "最大収容人数 2505人"
+        },
+        {
+            "id": "kyoto-city-shelters:95",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "大原小中学校（京都大原学院）（旧大原中学校）",
+            "address": "京都市左京区大原来迎院町22",
+            "coordinates": {
+                "latitude": 35.12115479,
+                "longitude": 135.82855789
+            },
+            "note": "最大収容人数 1101人"
+        },
+        {
+            "id": "kyoto-city-shelters:96",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "京都精華学園中学高等学校",
+            "address": "京都市左京区吉田河原町5-1",
+            "coordinates": {
+                "latitude": 35.02499296,
+                "longitude": 135.7726839
+            },
+            "note": "最大収容人数 1836人"
+        },
+        {
+            "id": "kyoto-city-shelters:97",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "同志社中学校・高等学校",
+            "address": "京都市左京区岩倉大鷺町89",
+            "coordinates": {
+                "latitude": 35.06681333,
+                "longitude": 135.7861404
+            },
+            "note": "最大収容人数 1333人"
+        },
+        {
+            "id": "kyoto-city-shelters:98",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "ノートルダム女学院中学高等学校",
+            "address": "京都市左京区鹿ケ谷桜谷町110",
+            "coordinates": {
+                "latitude": 35.01937996,
+                "longitude": 135.79649568
+            },
+            "note": "最大収容人数 655人"
+        },
+        {
+            "id": "kyoto-city-shelters:99",
+            "source_id": "kyoto-city-shelters",
+            "category": "shelter",
+            "name": "東山中学・高等学校",
+            "address": "京都市左京区永観堂町51",
+            "coordinates": {
+                "latitude": 35.0132443,
+                "longitude": 135.79426266
+            },
+            "note": "最大収容人数 1193人"
+        }
+    ]
+}

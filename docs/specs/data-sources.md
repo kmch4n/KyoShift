@@ -10,6 +10,8 @@ Checked: 2026-12-22. These decisions concern data access and integration, not gu
 | [HANDS FREE KYOTO](https://hands-free.kyoto.travel/?lang=ja) / [Kyoto Station Smart Navi](https://www.kyokanko.or.jp/news/20250926/) | Unverified: official links only | Official guidance lists storage/delivery services. The station-map announcement describes locker locations/occupancy and storage counters. | No documented third-party API or redistribution permission established in the checked pages. Do not scrape embedded map endpoints or copy a facility directory. Priority follow-up: request approved export/API access, field coverage, fees/sizes/hours, occupancy timestamps, and redistribution terms. |
 | [Kyoto tourism comfort forecast](https://ja.kyoto.travel/comfort/kyoto/) | Conditional: application required | Official page describes time-specific forecasts and links to a [CSV application form](https://docs.google.com/forms/d/e/1FAIpQLSeM_7mYEBtGMFYqS3O8vvQVvmlIla0rscO9t2rlcbgjnxcwqw/viewform). Read-only inspection confirmed required name, email, affiliation/industry, and intended use. | No form submitted or personal information sent. Confirm reuse conditions and inspect supplied CSV before modeling scores, forecast dates, weather conditions, locations, or refresh frequency. Forecasts are distinct from observations and vehicle crowding. |
 
+The place lists, shared bicycles and weather added on 2026-12-23 are listed with their licenses in [open data hub](open-data.md).
+
 ## Access and attribution
 
 - Kyoto City [portal terms](https://data.city.kyoto.lg.jp/contents.php?category=0) defer to each dataset's license and request acknowledgement of Kyoto City Open Data. The toilet resource explicitly specifies [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

@@ -1,0 +1,1415 @@
+{
+    "source": {
+        "id": "kyoto-city-water-refill",
+        "title": "「給水スポット」（マイボトル用給水機）の設置施設",
+        "publisher": "京都市",
+        "url": "https://data.city.kyoto.lg.jp/dataset/00637/",
+        "license_name": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "updated_on": "2025-12-26",
+        "retrieved_at": "2026-12-23T14:10:49Z",
+        "attribution": "京都市オープンデータ『「給水スポット」（マイボトル用給水機）の設置施設』を利用",
+        "changes": "必要な項目を抜き出し、共通の形式に変換しています。",
+        "notices": [
+            "位置は、同じ名称の京都市施設がある場合だけ補っています。"
+        ]
+    },
+    "original_sha256": [
+        "ca5e34bb8adf35fe509cff5a7a58983fe979059efa33e871fac7bee859e39832",
+        "bd37bbcbc413751f8ae5e3e5c88b397a452f953aad1b330c326cbaba137715cc"
+    ],
+    "places": [
+        {
+            "id": "kyoto-city-water-refill:0258c2662853",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "京都万華鏡ミュージアム",
+            "address": "京都市中京区雲華前町706-3",
+            "note": "1階、常温水のみを給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:0367209bc6e0",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "西京区役所",
+            "address": "京都市西京区上桂森下町25-1",
+            "note": "1階市民窓口課スペース、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:04c99629341f",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "久世地域体育館",
+            "address": "京都市南区久世大築町36",
+            "coordinates": {
+                "latitude": 34.96160258,
+                "longitude": 135.7211629
+            },
+            "note": "玄関ホールの右手，執務室前、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:077314c716d0",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "上鳥羽南部いきいき市民活動センター",
+            "address": "京都市南区上鳥羽山ノ本町332番地",
+            "coordinates": {
+                "latitude": 34.9613205,
+                "longitude": 135.7375523
+            },
+            "note": "卓球台のあるホールの近くの給湯室付近、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:07fc07da5252",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "伏見いきいき市民活動センター",
+            "address": "京都市伏見区深草加賀屋敷町６−２",
+            "coordinates": {
+                "latitude": 34.94950517,
+                "longitude": 135.7581773
+            },
+            "note": "受付、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:0962e0c1114b",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "京都府立図書館",
+            "address": "京都市左京区岡崎成勝寺町９",
+            "note": "１階休憩室、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:0aba4bc349db",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "佛教大学紫野キャンパス1号館",
+            "address": "京都市北区紫野北花ノ坊町96",
+            "note": "カフェテリア入口、地下1階通路、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:0d8a552d3429",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "堀川御池ギャラリー",
+            "address": "京都市中京区油小路通御池押油小路町238―1",
+            "coordinates": {
+                "latitude": 35.011776,
+                "longitude": 135.752757
+            },
+            "note": "入口右手の障害者トイレ付近、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:0e4c78f2d838",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "京都大学総合研究2号館",
+            "address": "京都市左京区吉田本町",
+            "note": "入口付近、常温水のみを給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:10ee5d3a8d28",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "セブン-イレブン西院駅南店",
+            "address": "京都市右京区西院西三蔵町１７",
+            "note": "店舗内、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:1229500383eb",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "無印良品イオン京都五条店【小売店舗】",
+            "address": "京都市右京区西院追分町25−1（イオンモール京都五条1階）",
+            "note": "店舗内、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:12375e3d2b2f",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "リトルドラゴン 【飲食店】",
+            "address": "京都市東山区本町12-225",
+            "note": "店内入口付近、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:157ab5f88d08",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "小畑川中央公園",
+            "address": "京都市西京区大枝東新林町2丁目",
+            "coordinates": {
+                "latitude": 34.96701,
+                "longitude": 135.67549
+            },
+            "note": "2階ロビー、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:16fa3dadce12",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "佛教大学紫野キャンパス鷹陵館",
+            "address": "京都市北区紫野北花ノ坊町96",
+            "note": "1階入口、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:1735447d2448",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "中京区役所",
+            "address": "京都市中京区西堀川通御池下る西三坊堀川町521",
+            "coordinates": {
+                "latitude": 35.01012,
+                "longitude": 135.75146
+            },
+            "note": "1階エレベーター付近、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:180d1df43d88",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "伏見区役所深草支所",
+            "address": "京都市伏見区深草向畑町93-1",
+            "note": "1階保険年金課待合スペース、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:18355845e321",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "北山駅自転車駐車場",
+            "address": "京都市左京区下鴨半木町1番地の23",
+            "note": "駐輪場内、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:1a1ec185dbf8",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "京都市立芸術大学",
+            "address": "京都市下京区下之町57-1",
+            "note": "Ｃ棟１階西側入口付近、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:1cf4c578ba6c",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "叡山電鉄 出町柳駅",
+            "address": "京都市左京区田中上柳町３２−１",
+            "note": "改札内、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:1d28cc462ba0",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "琵琶湖疏水記念館",
+            "address": "京都市左京区南禅寺草川町17",
+            "coordinates": {
+                "latitude": 35.01192,
+                "longitude": 135.7882
+            },
+            "note": "1階出入口付近、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:2064cd8c0a82",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "文化財建造物保存技術研修センター",
+            "address": "京都市東山区清水二丁目205-5",
+            "coordinates": {
+                "latitude": 34.99741,
+                "longitude": 135.78036
+            },
+            "note": "2階資料室、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:20f722643b5d",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "伏見中央図書館",
+            "address": "京都市伏見区今町659-1",
+            "coordinates": {
+                "latitude": 34.93548,
+                "longitude": 135.76175
+            },
+            "note": "トイレ付近手洗い場横、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:225af4518f49",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "山科まち美化事務所",
+            "address": "京都市山科区小野弓田町3番地",
+            "coordinates": {
+                "latitude": 34.96491,
+                "longitude": 135.81483
+            },
+            "note": "1階来庁者用玄関の右側のスペース、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:2942382123c3",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "山科地域体育館",
+            "address": "京都市山科区椥辻西浦町1-12",
+            "coordinates": {
+                "latitude": 34.97692,
+                "longitude": 135.81367
+            },
+            "note": "1階ロビー、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:2b7e5ae6941b",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "京都市学校給食協会",
+            "address": "京都市右京区西京極宮ノ東町7-2",
+            "note": "倉庫内、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:2c0c669656fd",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "障害者スポーツセンター",
+            "address": "京都市左京区高野玉岡町5番地",
+            "coordinates": {
+                "latitude": 35.04577,
+                "longitude": 135.78331
+            },
+            "note": "2階休憩コーナー（自販機横）、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:2c0df7f9dc0e",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "老人福祉センター",
+            "address": "京都市伏見区石田西ノ坪1丁目2番",
+            "note": "冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:2dedd5f34ad9",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "左京図書館",
+            "address": "京都市左京区高野西開町5(左京合同福祉センター2階)",
+            "coordinates": {
+                "latitude": 35.03808,
+                "longitude": 135.77808
+            },
+            "note": "手洗い場横、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:2ee203e0f304",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "㈱インサイトハウス【不動産業】",
+            "address": "京都市山科区椥辻番所ケ口町45-12（インサイトコート椥辻1階）",
+            "note": "店舗内、常温水のみを給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:3176e2c9bfb0",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "伏見青少年活動センター",
+            "address": "京都市伏見区鷹匠町39-2（伏見区総合庁舎4階）",
+            "coordinates": {
+                "latitude": 34.93593496,
+                "longitude": 135.7612646
+            },
+            "note": "ロビー内、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:32454fe02019",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "サンサ右京（右京区役所）",
+            "address": "京都市右京区太秦下刑部町12番地",
+            "note": "1階ホール男子トイレ入口付近、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:3313a2d477cc",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "伏見北堀公園地域体育館",
+            "address": "京都市伏見区深草大亀谷五郎太町23",
+            "coordinates": {
+                "latitude": 34.94151,
+                "longitude": 135.77766
+            },
+            "note": "1階ロビー、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:3596ebbcd3f1",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "下京地域体育館",
+            "address": "京都市下京区川端町13",
+            "coordinates": {
+                "latitude": 34.98646888,
+                "longitude": 135.7662615
+            },
+            "note": "既存の給水機の横、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:370fea308e33",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "東部まち美化事務所",
+            "address": "京都市左京区高野西開町34‐3",
+            "coordinates": {
+                "latitude": 35.03971,
+                "longitude": 135.77793
+            },
+            "note": "1階入口付近、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:37bed55ef2b7",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "ＧＯＯＤ ＮＡＴＵＲＥ ＨＯＴＥＬ KYOTO【ホテル】",
+            "address": "京都市下京区河原町通四条下ル2丁目稲荷町318番6",
+            "note": "4階フロント前、冷水・温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:38fedb13d52d",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "ウォータースタンド㈱京都ショールーム",
+            "address": "京都市南区吉祥院石原西町80",
+            "note": "店舗内、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:39abac677d7d",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "下京青少年活動センター",
+            "address": "京都市下京区川端町13",
+            "coordinates": {
+                "latitude": 34.98657,
+                "longitude": 135.76628
+            },
+            "note": "1階入口付近、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:3af1ac3d991c",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "㈱KAY(カワイ)不動産コンサルティング【不動産業】",
+            "address": "京都市下京区猪熊通綾小路下る瀬戸屋町303",
+            "note": "入口付近、常温水のみを給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:3cb6dcc44d12",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "南部まち美化事務所",
+            "address": "京都市南区西九条森本町50",
+            "coordinates": {
+                "latitude": 34.9727,
+                "longitude": 135.74947
+            },
+            "note": "入口付近、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:3d8e54d19e09",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "西京土木みどり事務所",
+            "address": "京都市西京区桂乾町9",
+            "coordinates": {
+                "latitude": 34.98439,
+                "longitude": 135.69415
+            },
+            "note": "1階、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:406a34c0554b",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "西部土木みどり事務所",
+            "address": "京都市右京区西院西貝川町31",
+            "coordinates": {
+                "latitude": 35.00262,
+                "longitude": 135.7152
+            },
+            "note": "1階入口付近、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:40e929fb4231",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "青少年科学センター",
+            "address": "京都市伏見区深草池ノ内町13番地",
+            "coordinates": {
+                "latitude": 34.95599,
+                "longitude": 135.76681
+            },
+            "note": "展示棟の1階トイレ付近、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:47f58c7574f8",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "京北病院",
+            "address": "京都市右京区京北下中町鳥谷3番地",
+            "coordinates": {
+                "latitude": 35.19801,
+                "longitude": 135.63451
+            },
+            "note": "1階、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:4a13e98c2564",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "上鳥羽北部いきいき市民活動センター",
+            "address": "京都市南区上鳥羽南唐戸町62-2",
+            "coordinates": {
+                "latitude": 34.9720338,
+                "longitude": 135.7421415
+            },
+            "note": "1階廊下、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:4b4d9da26d20",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "無印良品 コープ二条駅【小売店舗】",
+            "address": "京都市中京区西ノ京星池町230 コープ二条駅2階",
+            "note": "店舗内、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:4f0df032e41c",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "東部土木みどり事務所",
+            "address": "京都市山科区西野様子見町1-2",
+            "coordinates": {
+                "latitude": 34.98501,
+                "longitude": 135.81239
+            },
+            "note": "2階執務室内受付付近、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:504abd98ca60",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "伏見まち美化事務所",
+            "address": "京都市伏見区横大路千両松町447",
+            "coordinates": {
+                "latitude": 34.91693,
+                "longitude": 135.73773
+            },
+            "note": "1階入口奥待機室内、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:509379602a83",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "久世ふれあいセンター",
+            "address": "京都市南区久世築山町328",
+            "coordinates": {
+                "latitude": 34.95838,
+                "longitude": 135.72431
+            },
+            "note": "受付カウンター脇、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:515f81e9ccb4",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "京の宿 北海館 お花坊【ホテル】",
+            "address": "京都市下京区不明門通下珠数屋町上ル卓屋町66-2",
+            "note": "1階廊下、2階談話室、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:52481c3f8a64",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "右京中央図書館",
+            "address": "京都市右京区太秦下刑部町12（サンサ右京3階）",
+            "coordinates": {
+                "latitude": 35.01039,
+                "longitude": 135.71593
+            },
+            "note": "トイレ入口脇手洗い場付近、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:531d3dd396d3",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "宇多野ユースホステル",
+            "address": "京都市右京区太秦中山町29番地",
+            "coordinates": {
+                "latitude": 35.02716,
+                "longitude": 135.69977
+            },
+            "note": "1階休憩スペース付近、常温水のみを給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:55a7fc4c978d",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "京都動物愛護センター",
+            "address": "京都市南区上鳥羽仏現寺町11",
+            "note": "出入口横のスペース、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:575966198e34",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "北区役所（北区総合庁舎本庁舎）",
+            "address": "京都市北区紫野東御所田町33-1",
+            "note": "2階身障者トイレ付近、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:589e6ae45b3a",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "児童福祉センター",
+            "address": "京都市中京区壬生東高田町1番地の20",
+            "coordinates": {
+                "latitude": 34.9984519,
+                "longitude": 135.7345066
+            },
+            "note": "1階キッズコーナー付近、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:59fa5cc0aa9f",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "ザグランドウェスト嵐山【ホテル】",
+            "address": "京都市西京区嵐山上海道町48",
+            "note": "フロント裏、常温水のみを給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:5ce076512e60",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "佛教大学二条キャンパス",
+            "address": "京都市中京区西ノ京東栂尾町7",
+            "note": "1階食堂入口、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:5ea68d1bd75e",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "京（みやこ）あんしんこども館",
+            "address": "京都市中京区釜座通丸太町上る梅屋町174-3",
+            "note": "1階、常温水のみを給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:5fbdd4348ec5",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "京都大学吉田南総合図書館",
+            "address": "京都市左京区吉田本町",
+            "note": "入口付近、常温水のみを給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:6197a4cb4d06",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "京都市国際交流会館",
+            "address": "京都市左京区粟田口鳥居町2番地の1",
+            "note": "２階廊下、常温水のみを給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:61ada5e8c1f5",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "ひと・まち交流館",
+            "address": "京都市下京区西木屋町通上ノ口上る梅湊町83番地の1",
+            "note": "1階、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:639c2324cb44",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "烏丸御池駅",
+            "address": "京都市中京区虎屋町",
+            "note": "北改札から入場し，東西線乗り換え方向の通路、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:65f7620d434a",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "久世いきいき市民活動センター",
+            "address": "京都市南区久世大築町54番地の1",
+            "coordinates": {
+                "latitude": 34.96044854,
+                "longitude": 135.7215678
+            },
+            "note": "1階給湯室の入口付近、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:6a13f806a315",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "京（みやこ）エコロジーセンター（京都市環境保全活動センター)",
+            "address": "京都市伏見区深草池ノ内町13",
+            "note": "3階交流コーナー、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:6c04470dff4b",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "京都大学理学研究科6号館",
+            "address": "京都市左京区吉田本町",
+            "note": "1階、常温水のみを給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:6ed1f8f441bf",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "京都市役所分庁舎",
+            "address": "京都市中京区寺町通御池上る上本能寺前町488番地",
+            "note": "1階授乳室入口付近、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:6f0d9369087b",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "無印良品ＭＯＭＯテラス店【小売店舗】",
+            "address": "京都市伏見区桃山町山ノ下32(ＭＯＭＯテラス1階)",
+            "note": "店舗内、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:70785b96fba9",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "北青少年活動センター",
+            "address": "京都市北区紫野西御所田町56番地（北区総合庁舎西庁舎3・4階）",
+            "coordinates": {
+                "latitude": 35.04101,
+                "longitude": 135.75352
+            },
+            "note": "3階ロビー、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:711292b8f1ef",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "大東建託京都東支店【不動産業】",
+            "address": "京都市山科区西野小柳町40-1",
+            "note": "店舗内、冷水・温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:714cde0223b7",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "Sentido（センティード）【コーヒー焙煎所】",
+            "address": "京都市中京区西ノ京三条坊町3",
+            "note": "店舗内、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:72d8ca00f647",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "大東建託京都支店【不動産業】",
+            "address": "京都市伏見区竹田藁屋町72(アクアパレス1階)",
+            "note": "入口付近、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:7327ef131049",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "京都東山荘【旅館】",
+            "address": "京都市東山区清水4-159",
+            "note": "受付付近、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:73fd3356e933",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "ウッディー京北",
+            "address": "京都市右京区京北周山町上寺田1-1",
+            "note": "休憩スペース内、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:7430417705d2",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "京都アスニー（生涯学習総合センター）",
+            "address": "京都市中京区聚楽廻松下町9番地の2",
+            "note": "2階廊下、常温水のみを給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:77a1ec85c16d",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "下京区総合庁舎",
+            "address": "京都市下京区西洞院通塩小路上る東塩小路町608番地の8",
+            "note": "1階カウンター左脇、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:7878c0c29a11",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "京都市動物園",
+            "address": "京都市左京区岡崎法勝寺町(岡崎公園内)",
+            "note": "正面エントランス内カフェ付近、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:7a475176de62",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "無印良品イオン洛南店【小売店舗】",
+            "address": "京都市南区吉祥院御池町31（イオン洛南1階）",
+            "note": "店舗内、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:7abdb5427d96",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "京都大学百周年時計台記念館",
+            "address": "京都市左京区吉田本町",
+            "note": "地下1階、常温水のみを給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:7b35ea2143f4",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "桂川地域体育館",
+            "address": "京都市西京区上桂今井町131",
+            "coordinates": {
+                "latitude": 34.996,
+                "longitude": 135.69781
+            },
+            "note": "1階ロビー、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:7bd85ac2f54f",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "中京地域体育館",
+            "address": "京都市中京区西ノ京北小路町4",
+            "coordinates": {
+                "latitude": 35.00932628,
+                "longitude": 135.7340696
+            },
+            "note": "玄関ホールの右手，執務室前、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:7d0ba25b89a0",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "北部土木みどり事務所",
+            "address": "京都市北区大宮東脇台町8",
+            "coordinates": {
+                "latitude": 35.05428,
+                "longitude": 135.74459
+            },
+            "note": "1階、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:7d21adf2fff3",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "北いきいき市民活動センター",
+            "address": "京都市北区紫野西舟岡町2番地(ふれあい共生館内)",
+            "coordinates": {
+                "latitude": 35.039745,
+                "longitude": 135.739548
+            },
+            "note": "1階手洗い場付近、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:80c832d16b54",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "左京土木みどり事務所",
+            "address": "京都市左京区高野竹屋町4",
+            "coordinates": {
+                "latitude": 35.04241,
+                "longitude": 135.78012
+            },
+            "note": "2階、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:8188141ff85c",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "六根ゲストハウス【ホテル】",
+            "address": "京都市中京区下松屋町720-5",
+            "note": "入口付近、2階廊下、常温水のみを給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:82bac18036ee",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "下鳥羽公園（スポーツ施設）",
+            "address": "京都市伏見区下鳥羽西芹川町",
+            "note": "管理事務所入口付近、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:82e35ad770aa",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "みやこめっせ",
+            "address": "京都市左京区岡崎成勝寺町9番地の1",
+            "note": "1階自販機コーナー内、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:83b88679b315",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "無印良品京都ファミリー店【小売店舗】",
+            "address": "京都市右京区山ノ内池尻町1−1(京都ファミリー2階)",
+            "note": "2階店舗内、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:8544dfd47f9c",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "市民スポーツ会館",
+            "address": "京都市右京区西京極新明町32",
+            "coordinates": {
+                "latitude": 34.99495,
+                "longitude": 135.71548
+            },
+            "note": "2階ロビー、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:87fb43be61fc",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "株式会社河一商店【小売店舗】",
+            "address": "京都市中京区東魚屋町177(錦市場商店街内)",
+            "note": "店舗内、常温水のみを給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:89c5e8170120",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "北消防署",
+            "address": "京都市北区大宮西脇台町17番地の2",
+            "coordinates": {
+                "latitude": 35.05395,
+                "longitude": 135.74395
+            },
+            "note": "1階自動販売機横、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:89e8f7178e4c",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "上下水道局本庁舎",
+            "address": "京都市南区上鳥羽鉾立町11番地3",
+            "note": "1階出入口付近、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:8a4956bbdacb",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "Sentido（センティード）【カフェ】",
+            "address": "京都市中京区笹屋町445（日宝烏丸ビル1階）",
+            "note": "店舗内、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:8a7db639bf70",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "横大路運動公園（体育館）",
+            "address": "京都市伏見区横大路下ノ坪1",
+            "note": "1階、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:8ac0445dbb69",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "山科駅自転車等駐車場",
+            "address": "京都市山科区安朱桟敷町200-2",
+            "coordinates": {
+                "latitude": 34.99164383,
+                "longitude": 135.81651
+            },
+            "note": "駐輪場内、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:8d3869f5366c",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "元離宮二条城",
+            "address": "京都市中京区二条通堀川西入二条城町541",
+            "coordinates": {
+                "latitude": 35.01288,
+                "longitude": 135.75094
+            },
+            "note": "事務所棟玄関前（軒下）の既存ウォータークーラーの横、常温水のみを給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:8f2e63833d61",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "京都市役所本庁舎",
+            "address": "京都市中京区寺町通御池上る上本能寺前町488番地",
+            "note": "1階ホール(自動販売機横)、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:8f7b6b3eded6",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "無印良品イオンモール北大路店【小売店舗】",
+            "address": "京都市北区小山北上総町49-1",
+            "note": "店舗内、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:925f545851a6",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "伏見区役所",
+            "address": "京都市伏見区鷹匠町39番地の2",
+            "coordinates": {
+                "latitude": 34.93593496,
+                "longitude": 135.7612646
+            },
+            "note": "1階水飲み場付近、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:98c2d7dea74d",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "伏見東部地域体育館",
+            "address": "京都市伏見区醍醐辰巳町4-1",
+            "coordinates": {
+                "latitude": 34.9421245,
+                "longitude": 135.813565
+            },
+            "note": "玄関ホールのごみ箱付近、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:9aefb2056bab",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "総合教育センター",
+            "address": "京都市下京区富永町344",
+            "note": "1階玄関の給湯室付近、2階給湯室付近、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:9cc87d5de19e",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "京都工芸繊維大学 KIT HOUSE(食堂)",
+            "address": "京都市左京区松ヶ崎橋上町",
+            "note": "KIT HOUSE1階、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:9e80c6ea12ed",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "無印良品イオンモール京都桂川店 【小売店舗】",
+            "address": "京都市南区久世高田町376番1（イオンモール京都桂川2階）",
+            "note": "店舗内セルフレジ周辺、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:9e8b4eea66f8",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "無印良品イオンモールＫＹＯＴＯ店【小売店舗】",
+            "address": "京都市南区西九条鳥居口町1番地（イオンモールＫＹＯＴＯ2階）",
+            "note": "店舗内、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:a46d6400ded9",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "下京図書館",
+            "address": "京都市下京区新町通松原下る富永町110-1",
+            "coordinates": {
+                "latitude": 34.9978,
+                "longitude": 135.75687
+            },
+            "note": "入口手洗い場横、常温水のみを給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:a4fb47259820",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "阪急電鉄 桂駅",
+            "address": "京都市西京区川島北裏町",
+            "note": "改札内、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:a5935784c4a4",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "京都里山ＳＤＧｓラボ「ことす」",
+            "address": "京都市右京区京北周山町下寺田11（元京北第一小学校内）",
+            "note": "2階廊下、常温水のみを給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:a85846dbf0cb",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "ラボール京都（京都労働者総合会館）",
+            "address": "京都市中京区壬生仙念町30-2",
+            "note": "3階フロア（ラボール学園）、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:a8fd5ba1ab9a",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "無印良品ラクト山科店【小売店舗】",
+            "address": "京都市山科区竹鼻竹ノ街道町91（ラクト山科ショッピングセンター地下1階，1階，2階）",
+            "note": "店舗内、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:b136d8aa50b9",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "第二児童福祉センター",
+            "address": "京都市伏見区深草加賀屋敷町24番地の26",
+            "coordinates": {
+                "latitude": 34.94802777,
+                "longitude": 135.7569408
+            },
+            "note": "1階、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:b37d9805accb",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "南区総合庁舎",
+            "address": "京都市南区西九条南田町1-3",
+            "note": "1階まちづくり推進担当前のロビー、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:b38ef5f8173b",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "やまごえ温水プール",
+            "address": "京都市右京区梅ケ畑向ノ地町27-1",
+            "coordinates": {
+                "latitude": 35.03204,
+                "longitude": 135.69663
+            },
+            "note": "1階受付横、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:b5bbbf6e0a1d",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "中央青少年活動センター",
+            "address": "京都市中京区東洞院通六角下る御射山町262（ウィングス京都3階）",
+            "coordinates": {
+                "latitude": 35.00683,
+                "longitude": 135.76132
+            },
+            "note": "3階ロビー、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:b6defd025335",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "醍醐地域体育館",
+            "address": "京都市伏見区醍醐高畑町30-1（パセオダイゴロー西館3階）",
+            "coordinates": {
+                "latitude": 34.95115,
+                "longitude": 135.81017
+            },
+            "note": "3階ロビー、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:b76330c18995",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "西京区役所洛西支所",
+            "address": "京都市西京区大原野東境谷町二丁目1-2",
+            "note": "1階、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:b78a9f14d729",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "南図書館",
+            "address": "京都市南区東九条南山王町5-5",
+            "coordinates": {
+                "latitude": 34.98108,
+                "longitude": 135.76151
+            },
+            "note": "入口前右側、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:b8ceaac150c3",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "宝が池公園運動施設（体育館）",
+            "address": "京都市左京区松ケ崎西池ノ内町2",
+            "note": "1階自動販売機の横、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:bdeff8ad8065",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "西京まち美化事務所",
+            "address": "京都市西京区樫原秤谷町37",
+            "coordinates": {
+                "latitude": 34.973,
+                "longitude": 135.68107
+            },
+            "note": "事務所棟1階正面玄関内、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:be7e91aaa6ca",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "大谷茶園【飲食店】",
+            "address": "京都市伏見区深草稲荷榎木橋町29",
+            "note": "店舗内、常温水のみを給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:c197c4002951",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "武道センター",
+            "address": "京都市左京区聖護院円頓美町46−2",
+            "coordinates": {
+                "latitude": 35.01702,
+                "longitude": 135.78086
+            },
+            "note": "1階、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:c6bb0e773293",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "障害者教養文化・体育会館",
+            "address": "京都市南区上鳥羽塔ノ森上河原37-4",
+            "coordinates": {
+                "latitude": 34.94801,
+                "longitude": 135.73874
+            },
+            "note": "1階給湯室付近、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:c73b8c13b02e",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "向島図書館",
+            "address": "京都市伏見区向島二ノ丸町151-35",
+            "coordinates": {
+                "latitude": 34.9173,
+                "longitude": 135.77306
+            },
+            "note": "手洗い場横、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:ca9427eb936b",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "西部まち美化事務所",
+            "address": "京都市右京区西院西貝川町５７−１",
+            "coordinates": {
+                "latitude": 35.00185,
+                "longitude": 135.71559
+            },
+            "note": "２階自動販売機横、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:ccff8c2a2e6e",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "醍醐図書館",
+            "address": "京都市伏見区石田西ノ坪町1-2",
+            "coordinates": {
+                "latitude": 34.93866,
+                "longitude": 135.80096
+            },
+            "note": "手洗い場横、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:d045db995e29",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "musubi-cafe（ムスビカフェ） 嵐山店【飲食店】",
+            "address": "京都市西京区嵐山西一川町1−8",
+            "note": "店舗内、常温水のみを給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:d3af4ad7bf7e",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "セブン-イレブン 伏見北鍵屋公園店",
+            "address": "京都市伏見区深草北鍵屋町９９０−３",
+            "note": "店舗内、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:d4f90bba1a3c",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "アスニー山科（生涯学習総合センター山科）",
+            "address": "京都市山科区竹鼻竹ノ街道町92番地（ラクト山科C棟2階）",
+            "note": "給湯室内、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:d5d724a8aa49",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "京北運動公園",
+            "address": "京都市右京区 京北比賀江町院谷21−1",
+            "coordinates": {
+                "latitude": 35.1832,
+                "longitude": 135.66186
+            },
+            "note": "管理事務所内、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:d697726bd701",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "京都アクアリーナ",
+            "address": "京都市右京区西京極徳大寺団子田町64",
+            "coordinates": {
+                "latitude": 34.9898,
+                "longitude": 135.71537
+            },
+            "note": "1階水飲み場付近、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:d9888e56ffff",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "京都大学桂キャンパス",
+            "address": "京都市西京区京都大学桂",
+            "note": "Ｃ３棟多目的トイレ付近、常温水のみを給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:e1c4dc562358",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "中央図書館",
+            "address": "京都市中京区聚楽廻松下町9-2",
+            "coordinates": {
+                "latitude": 35.01872,
+                "longitude": 135.73836
+            },
+            "note": "1階手洗い場横、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:e38c0b586d61",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "岩倉図書館",
+            "address": "京都市左京区岩倉下在地町16",
+            "coordinates": {
+                "latitude": 35.07457,
+                "longitude": 135.78587
+            },
+            "note": "出入口の風除室内、常温水のみを給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:e53e4e2c026c",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "南部区画整理事務所",
+            "address": "京都市伏見区深草五反田町112",
+            "coordinates": {
+                "latitude": 34.956923,
+                "longitude": 135.762933
+            },
+            "note": "2階、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:e5729d1ba8cf",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "山科区役所",
+            "address": "京都市山科区椥辻池尻町14-2",
+            "coordinates": {
+                "latitude": 34.97222,
+                "longitude": 135.81369
+            },
+            "note": "2階大会議室前、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:ef729794b9ee",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "右京区役所京北出張所",
+            "address": "京都市右京区京北周山町上寺田1-1",
+            "note": "1階、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:f007d7c54f56",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "醍醐中央図書館",
+            "address": "京都市伏見区醍醐高畑町30-1（パセオダイゴロー西館4階）",
+            "coordinates": {
+                "latitude": 34.95061,
+                "longitude": 135.81031
+            },
+            "note": "入口入って右側自動貸出機付近、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:f21e346cdf2e",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "上下水道局太秦庁舎",
+            "address": "京都市右京区太秦安井一町田町14番地",
+            "note": "1階ロビー、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:f40b007cdf1a",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "京都大学法経済学部本館",
+            "address": "京都市左京区吉田本町",
+            "note": "1階廊下、常温水のみを給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:f6732da60e11",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "京都大学文学部校舎",
+            "address": "京都市左京区吉田本町",
+            "note": "1階廊下、常温水のみを給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:fc8c02e93616",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "阪急電鉄 京都河原町駅",
+            "address": "京都市下京区河原町西入真町52",
+            "note": "観光案内所内、冷水・温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:fd026dc367e0",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "こども体育館",
+            "address": "京都市左京区松ヶ崎平田町",
+            "coordinates": {
+                "latitude": 35.05446,
+                "longitude": 135.77674
+            },
+            "note": "手洗い場横、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:fd1d43c2ff89",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "立命館大学衣笠キャンパス恒心館",
+            "address": "京都市北区等持院北町56−1",
+            "note": "1階、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:fd5b047365d7",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "東山区総合庁舎（北館）",
+            "address": "京都市東山区清水5丁目130-6",
+            "note": "地下1階元公衆電話置き場、冷水・常温水を給水できる給水機"
+        },
+        {
+            "id": "kyoto-city-water-refill:fe82e432ae09",
+            "source_id": "kyoto-city-water-refill",
+            "category": "drinking_water",
+            "name": "左京区役所",
+            "address": "京都市左京区松ケ崎堂ノ上町7番地の2",
+            "coordinates": {
+                "latitude": 35.0485688,
+                "longitude": 135.7785475
+            },
+            "note": "1階大会議室前、冷水・常温水を給水できる給水機"
+        }
+    ]
+}

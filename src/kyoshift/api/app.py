@@ -1,6 +1,6 @@
 """Create the API without contacting external services."""
 
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from datetime import date, datetime
 from typing import Literal
 from zoneinfo import ZoneInfo
@@ -11,10 +11,15 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
 from kyoshift.adapters.kyoto_toilets import load_snapshot
+from kyoshift.adapters.live_feeds import LiveFiles
+from kyoshift.adapters.place_files import load_places
+from kyoshift.adapters.place_sources import toilets
 from kyoshift.api.guard import Guard
+from kyoshift.api.places import build_place_router
 from kyoshift.api.routes import build_router
 from kyoshift.api.web import add_web
 from kyoshift.domain.models import FacilitySnapshot
+from kyoshift.domain.places import PlaceIndex, PlaceSnapshot
 from kyoshift.settings import Settings
 from kyoshift.transit import TransitData, load_transit
 
@@ -25,8 +30,12 @@ class HealthResponse(BaseModel):
     status: Literal["ok"] = "ok"
 
 
+def tokyo_now() -> datetime:
+    return datetime.now(ZoneInfo("Asia/Tokyo"))
+
+
 def tokyo_today() -> date:
-    return datetime.now(ZoneInfo("Asia/Tokyo")).date()
+    return tokyo_now().date()
 
 
 MAX_PROBLEMS = 20
@@ -37,11 +46,16 @@ def create_app(
     snapshot: FacilitySnapshot | None = None,
     transit: TransitData | None = None,
     today: Callable[[], date] = tokyo_today,
+    places: Iterable[PlaceSnapshot] | None = None,
+    now: Callable[[], datetime] = tokyo_now,
 ) -> FastAPI:
     """Build an isolated application instance for serving or testing."""
     config = settings if settings is not None else Settings()
     facilities = snapshot if snapshot is not None else load_snapshot()
     timetable = transit if transit is not None else load_transit(config.gtfs_dir)
+
+    others = places if places is not None else load_places()
+    index = PlaceIndex([toilets(facilities), *others])
 
     app = FastAPI(
         title="KyoShift API",
@@ -49,7 +63,10 @@ def create_app(
         openapi_url="/openapi.json" if config.api_docs else None,
     )
     app.add_middleware(Guard, limited=config.rate_limits)
-    app.include_router(build_router(facilities, timetable, today))
+    app.include_router(build_router(facilities, timetable, today, index))
+    app.include_router(
+        build_place_router(index, LiveFiles(config.live_dir), timetable, today, now)
+    )
 
     @app.exception_handler(RequestValidationError)
     async def invalid(_: Request, error: Exception) -> JSONResponse:

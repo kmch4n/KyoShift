@@ -1,0 +1,190 @@
+"""Download the published place lists and replace the packaged snapshots."""
+
+import argparse
+import hashlib
+import html
+import json
+import os
+import re
+import sys
+from collections.abc import Iterable
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
+from datetime import UTC, date, datetime
+from pathlib import Path
+
+import httpx2
+
+from kyoshift.adapters.place_sources import (
+    CITY_PORTAL,
+    SOURCES,
+    CatalogFile,
+    CityFile,
+    Origin,
+    PlaceSource,
+    Query,
+)
+from kyoshift.adapters.tables import TableError
+from kyoshift.domain.places import PlaceIndex, PlaceSnapshot
+
+OUTPUT = Path(__file__).resolve().parents[1] / "src/kyoshift/data/places"
+CATALOG = "https://data.bodik.jp/api/3/action/package_show"
+MAX_DOWNLOAD_BYTES = 50_000_000
+MOST_LOST = 0.3
+AGENT = "open-data-import/1.0"
+
+
+class UpdateError(Exception):
+    """This source was not replaced."""
+
+
+@dataclass(frozen=True)
+class Download:
+    content: bytes
+    updated_on: date | None
+
+
+def fetch(
+    cl: httpx2.Client, method: str, url: str, form: dict[str, str] | None = None
+) -> bytes:
+    content = bytearray()
+    with cl.stream(method, url, data=form) as answer:
+        if answer.status_code != 200:
+            raise UpdateError(f"HTTP {answer.status_code} from {answer.url.host}")
+        for chunk in answer.iter_bytes():
+            content += chunk
+            if len(content) > MAX_DOWNLOAD_BYTES:
+                raise UpdateError("the download is over the size limit")
+    return bytes(content)
+
+
+def from_city(cl: httpx2.Client, wanted: CityFile) -> Download:
+    """The portal lists the newest file first and serves files through a form."""
+    page = fetch(cl, "GET", f"{CITY_PORTAL}/dataset/{wanted.dataset}/").decode()
+    if "creativecommons.org/licenses/by/4.0/" not in page:
+        raise UpdateError(f"dataset {wanted.dataset} does not name its license")
+    pattern = (
+        r"resource/\?id=(\d+)' method.*?name='upload_file' type='hidden' "
+        r"value='([^']*)'.*?更新：(\d{4}-\d\d-\d\d)"
+    )
+    for number, name, updated in re.findall(pattern, page, re.DOTALL):
+        if re.search(wanted.title + "$", html.unescape(name)):
+            form = {"upload_file": html.unescape(name), "upload_url": ""}
+            url = f"{CITY_PORTAL}/resource/?id={number}"
+            content = fetch(cl, "POST", url, {**form, "download": "Download"})
+            if content.lstrip()[:1] == b"<":
+                raise UpdateError("the portal sent a page instead of the file")
+            return Download(content, date.fromisoformat(updated))
+    raise UpdateError(f"dataset {wanted.dataset} has no matching file")
+
+
+def from_catalog(cl: httpx2.Client, wanted: CatalogFile) -> Download:
+    answer = json.loads(fetch(cl, "GET", f"{CATALOG}?id={wanted.package}"))["result"]
+    if answer["license_id"] != "cc-by-40-intl":
+        raise UpdateError(f"the license is now {answer['license_id']}")
+    found = [one for one in answer["resources"] if one["format"].upper() == "CSV"]
+    if len(found) != 1:
+        raise UpdateError(f"{wanted.package} has {len(found)} CSV files")
+    changed = found[0]["last_modified"] or found[0]["created"]
+    return Download(fetch(cl, "GET", found[0]["url"]), date.fromisoformat(changed[:10]))
+
+
+def get(cl: httpx2.Client, wanted: Origin) -> Download:
+    if isinstance(wanted, CityFile):
+        return from_city(cl, wanted)
+    if isinstance(wanted, CatalogFile):
+        return from_catalog(cl, wanted)
+    assert isinstance(wanted, Query)
+    return Download(fetch(cl, "POST", wanted.url, {wanted.field: wanted.text}), None)
+
+
+def convert(
+    source: PlaceSource, downloads: list[Download], now: datetime
+) -> PlaceSnapshot:
+    places = source.parse([one.content for one in downloads])
+    metadata = source.metadata.model_copy(
+        update={"retrieved_at": now, "updated_on": downloads[0].updated_on}
+    )
+    snapshot = PlaceSnapshot(
+        source=metadata,
+        original_sha256=[hashlib.sha256(one.content).hexdigest() for one in downloads],
+        places=sorted(places, key=lambda place: place.id),
+    )
+    PlaceIndex([snapshot])  # Refuses repeated IDs.
+    return snapshot
+
+
+def install(snapshot: PlaceSnapshot, folder: Path, allow_shrink: bool) -> int:
+    """Replace the file in one step; return how many places it had before."""
+    path = folder / f"{snapshot.source.id}.json"
+    before = 0
+    if path.exists():
+        before = len(PlaceSnapshot.model_validate_json(path.read_bytes()).places)
+        if len(snapshot.places) < before * (1 - MOST_LOST) and not allow_shrink:
+            raise UpdateError(
+                f"only {len(snapshot.places)} of {before} places are left"
+            )
+    data = snapshot.model_dump(mode="json", exclude_defaults=True)
+    folder.mkdir(parents=True, exist_ok=True)
+    pending = path.with_suffix(".new")
+    pending.write_text(
+        json.dumps(data, ensure_ascii=False, indent=4) + "\n", encoding="utf-8"
+    )
+    os.replace(pending, path)
+    return before
+
+
+def update(
+    cl: httpx2.Client, source: PlaceSource, folder: Path, allow_shrink: bool
+) -> str:
+    try:
+        downloads = [get(cl, wanted) for wanted in source.files]
+        snapshot = convert(source, downloads, datetime.now(UTC).replace(microsecond=0))
+        before = install(snapshot, folder, allow_shrink)
+    except (UpdateError, TableError) as error:
+        raise UpdateError(str(error)) from error
+    except Exception as error:  # A published file can be wrong in any way.
+        raise UpdateError(type(error).__name__) from error
+    lost = sum(place.coordinates is None for place in snapshot.places)
+    return f"{len(snapshot.places)} places (before {before}), {lost} without a position"
+
+
+def main(
+    argv: list[str] | None = None,
+    sources: Iterable[PlaceSource] = SOURCES,
+    transport: httpx2.BaseTransport | None = None,
+) -> int:
+    known = {source.id: source for source in sources}
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", nargs="*", help="all of them when none is named")
+    parser.add_argument("--output", type=Path, default=OUTPUT)
+    parser.add_argument("--allow-shrink", action="store_true")
+    args = parser.parse_args(argv)
+    if unknown := set(args.source) - set(known):
+        parser.error(f"unknown source: {', '.join(sorted(unknown))}")
+    chosen = [known[name] for name in args.source or known]
+    failed = 0
+    with (
+        httpx2.Client(
+            timeout=90,
+            follow_redirects=True,
+            headers={"User-Agent": AGENT},
+            transport=transport,
+        ) as cl,
+        ThreadPoolExecutor(4) as pool,
+    ):
+        jobs = [
+            (one.id, pool.submit(update, cl, one, args.output, args.allow_shrink))
+            for one in chosen
+        ]
+        for name, job in jobs:
+            try:
+                print(f"{name}: {job.result()}")
+            except UpdateError as error:
+                failed += 1
+                print(f"{name}: not updated: {error}", file=sys.stderr)
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
