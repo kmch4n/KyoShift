@@ -1,4 +1,4 @@
-# Proposed unit; not installed. See ../specs/hosting.md and install.md.
+# Installed since 2026-12-23. See ../specs/hosting.md and install.md.
 [Unit]
 Description=KyoShift
 After=network-online.target

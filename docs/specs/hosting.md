@@ -1,6 +1,6 @@
 # Public Hosting
 
-Status: the user chose the host and shape on 2026-12-22. Nothing has been deployed or configured, and the deployment itself still needs approval after the review below.
+Status: public at https://kyoshift.kmchan.jp since 2026-12-23, approved by the user after the security review.
 
 ## Needs
 
@@ -17,6 +17,7 @@ KyoShift is published from the existing Ubuntu server in the same way as KCB API
 
 - A systemd service runs the application on a loopback port of its own and restarts it after a failure or reboot.
 - The server's existing Apache terminates HTTPS on a subdomain and forwards to that port.
+- Cloudflare stands in front, as for the server's other sites. It adds an analytics script to pages, which the page's content policy blocks.
 - KCB API, its service, port and site configuration are not changed.
 
 This needs no new machine, account or payment. The server's connection and power become the contest's uptime, so a small rented server stays the fallback; the application would be the same there.
@@ -27,7 +28,7 @@ This needs no new machine, account or payment. The server's connection and power
 | [Service unit](../hosting/kyoshift.service) and [Apache site](../hosting/apache-site.conf), prepared for review | Developer |
 | [Installing them and going public](../hosting/install.md) | Only after the user approves the deployment |
 
-The proposed unit runs as a temporary account that cannot read home directories, so the application is installed under `/srv/kyoshift/app` with the system Python and the feeds are copied to `/srv/kyoshift/gtfs`, where only root and the service's group can read them. On 2026-12-23 the application was run on other ports behind a private Apache with this site file, and with the parts of the unit's sandbox an ordinary account can use. The complete unit has only been checked with `systemd-analyze`.
+The unit runs as a temporary account that cannot read home directories, so the application is installed under `/srv/kyoshift/app` with the system Python and the feeds are copied to `/srv/kyoshift/gtfs`, where only root and the service's group can read them.
 
 ## Before anything is public
 
@@ -61,8 +62,3 @@ The license requires an update within one week of a notice. The catalog is check
 ## After 2027-03-12
 
 Take the public site down or remove the subway, and delete the subway data. This is a user decision made before that date.
-
-## Open
-
-1. The subdomain name, once the user has created it.
-2. Approval of the deployment, after the review above.
