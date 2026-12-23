@@ -1,6 +1,6 @@
 # Installing and Updating
 
-Status: a proposal, rehearsed on 2026-12-23 on other ports with a private Apache. Run nothing here until the user approves the deployment. Why it looks like this: [public hosting](../specs/hosting.md).
+Status: carried out on 2026-12-23 for `kyoshift.kmchan.jp`, with the user's approval. Ask again before publishing a change. Why it looks like this: [public hosting](../specs/hosting.md).
 
 Replace `kyoshift.example` with the real name. Steps 2 to 4 need `sudo`.
 
