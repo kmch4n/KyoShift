@@ -72,7 +72,7 @@ A failed hourly run is mailed by GitHub to the person who last changed its sched
 
 ## Updating, and going back
 
-Repeat steps 1 and 2 (without `groupadd`). When a unit file changed, repeat step 3 up to `enable --now`, which does not restart a running application. Then:
+Repeat steps 1 and 2 (without `groupadd`). When a unit file changed, repeat step 3 up to and including `enable --now`, which does not restart a running application. Then:
 
 ```bash
 sudo systemctl restart kyoshift && uv run --locked --no-env-file python scripts/check_site.py http://127.0.0.1:8094
@@ -80,6 +80,6 @@ sudo systemctl restart kyoshift && uv run --locked --no-env-file python scripts/
 
 The site is away for about ten seconds.
 
-To go back, check out the earlier commit and follow its own version of this page. Before going back to a version without live data (before 2026-12-24), run `sudo systemctl disable --now kyoshift-live.timer`; the hourly check then fails until the newer version returns.
+To go back, check out the earlier commit and follow its own version of this page, without the `git switch main && git pull` in its step 1. Before going back to a version without live data (before 2026-12-24), run `sudo systemctl disable --now kyoshift-live.timer`; the hourly check then fails until the newer version returns.
 
 To take the site down: `sudo a2dissite kyoshift && sudo systemctl reload apache2 && sudo systemctl disable --now kyoshift kyoshift-live.timer`, and remove the variable `KYOSHIFT_URL`.

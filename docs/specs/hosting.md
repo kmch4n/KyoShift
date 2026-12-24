@@ -5,7 +5,7 @@ Status: public at https://kyoshift.kmchan.jp since 2026-12-23, approved by the u
 ## Needs
 
 - Publicly usable free of charge from submission until 2027-03-12, per the [contest conditions](product.md#contest-conditions).
-- One Python process, about 375 MB of memory with both feeds loaded (461 MB at most under load), and usually 7–9 seconds to start (up to 12 when the server is busy).
+- One Python process, about 375 MB of memory with both feeds loaded (461 MB in a load test), and usually 7–9 seconds to start (up to 12 when the server is busy).
 - Feeds copied to the host privately. They are never in the image, the repository or a public bucket.
 - The built page, `web/dist`, made on the development machine. The host needs no Node.
 - Bicycle counts and the forecast, fetched every five minutes by a second unit.
