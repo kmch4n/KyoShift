@@ -5,9 +5,10 @@ Status: public at https://kyoshift.kmchan.jp since 2026-12-23, approved by the u
 ## Needs
 
 - Publicly usable free of charge from submission until 2027-03-12, per the [contest conditions](product.md#contest-conditions).
-- One Python process, about 360 MB of memory with both feeds loaded, and usually 7–9 seconds to start (up to 12 when the server is busy).
+- One Python process, about 375 MB of memory with both feeds loaded (461 MB in a load test), and usually 7–9 seconds to start (up to 12 when the server is busy).
 - Feeds copied to the host privately. They are never in the image, the repository or a public bucket.
 - The built page, `web/dist`, made on the development machine. The host needs no Node.
+- Bicycle counts and the forecast, fetched every five minutes by a second unit.
 - The contact address in `KYOSHIFT_CONTACT`, set only on the host.
 - HTTPS, because browsers restrict features and users expect it.
 
@@ -18,6 +19,7 @@ KyoShift is published from the existing Ubuntu server in the same way as KCB API
 - A systemd service runs the application on a loopback port of its own and restarts it after a failure or reboot.
 - The server's existing Apache terminates HTTPS on a subdomain and forwards to that port.
 - Cloudflare stands in front, as for the server's other sites. It adds an analytics script to pages, which the page's content policy blocks.
+- A [second unit](../hosting/kyoshift-live.service), started by a [timer](../hosting/kyoshift-live.timer), fetches live data into `/srv/kyoshift/live`. The application itself has no outgoing network. The second unit has one, but may write only that folder and may not read the feeds. It holds no token.
 - KCB API, its service, port and site configuration are not changed.
 
 This needs no new machine, account or payment. The server's connection and power become the contest's uptime, so a small rented server stays the fallback; the application would be the same there.
@@ -36,7 +38,7 @@ The unit runs as a temporary account that cannot read home directories, so the a
 - The process has read-only access to its files and feeds and holds no token. The token stays on the machine that updates the feeds.
 - Dependencies checked for known vulnerabilities, and an independent security review.
 - Logs without places, labels or full IP addresses, kept 14 days.
-- A restart brings the service back by itself. An external check reports when the page or the timetable data becomes unavailable.
+- A restart brings the service back by itself. An external check reports when the page or the timetable data becomes unavailable, or the forecast is out of date, which also shows a stopped timer within a day. A missing bicycle provider is not reported: the answer itself says `stale`.
 
 ## Limits
 
@@ -51,7 +53,7 @@ The application applies these itself, so they hold whatever stands in front of i
 | A fault in the application | 500 `internal_error`; the log gets the kind and place of the fault, not its message, which may quote the traveller |
 | `/docs`, `/redoc`, `/openapi.json`, unless `KYOSHIFT_API_DOCS` is set | 404 |
 
-An address is an IPv4 address or an IPv6 /64 network, kept in memory only, for the 10,000 most recent. People behind one address, such as a school or a mobile carrier, share an allowance. The page and `/health` are not limited. A few addresses together can still keep the search `busy`; the rest of the site stays usable, and a rule at Cloudflare is the next step if it happens. A program that is not a browser can still ask within the limits; that cannot be told apart from the page.
+An address is an IPv4 address or an IPv6 /64 network, kept in memory only, for the 10,000 most recent. People behind one address, such as a school or a mobile carrier, share an allowance. The page and `/health` are not limited. A few addresses together can still keep the search `busy`; and many wide place searches slow every answer to about a second. The rest of the site stays usable, and a rule at Cloudflare is the next step if it happens. A program that is not a browser can still ask within the limits; that cannot be told apart from the page.
 
 Before each release, `uvx pip-audit` on the exported lock and `pnpm --dir web audit` must report nothing. Both were clear on 2026-12-23.
 

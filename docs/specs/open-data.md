@@ -7,7 +7,7 @@ Status: direction accepted by the user on 2026-12-23. KyoShift becomes a base th
 - Included: anything a visitor could use on the day, or that describes a place worth visiting. Examples: sights, toilets, baby care, bins, water, Wi-Fi, AEDs, shelters, shared bicycles, weather.
 - Left out: information for residents only, such as household waste collection, schools, childcare places, housing and statistics.
 - A source needs written terms that permit reuse, and its file must have been opened. A catalogue title is not enough: the pedestrian network named "Kyoto" covers only part of Uji in 2011.
-- The public site is not changed by this work. Publishing needs the user's approval, and a timer for `scripts/update_live.py` outside the API's service.
+- Publishing on the public site was approved by the user on 2026-12-24. A timer runs `scripts/update_live.py` [outside the API's service](hosting.md#shape).
 
 ## Places
 

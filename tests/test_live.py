@@ -1,6 +1,7 @@
 """Live data: conversion, reading, and exactly when it is withheld."""
 
 import json
+import os
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -11,6 +12,7 @@ import update_live
 import update_places
 from fastapi.testclient import TestClient
 
+from kyoshift.adapters import live_feeds
 from kyoshift.adapters.live_feeds import (
     TOKYO,
     LiveFiles,
@@ -318,6 +320,50 @@ def test_files_are_read_again_only_when_replaced(folder: Path) -> None:
     assert second is not None and second.office == "別の気象台"
     path.write_text("{", encoding="utf-8")
     assert files.forecast() is None
+
+
+@pytest.mark.parametrize("kind", ["pipe", "link", "folder", "large"])
+def test_only_plain_files_of_a_sensible_size_are_read(
+    folder: Path, kind: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    path = folder / "jma-forecast.json"
+    good = path.rename(folder / "elsewhere.json")
+    if kind == "pipe":
+        os.mkfifo(path)
+    elif kind == "link":
+        path.symlink_to(good)
+    elif kind == "folder":
+        path.mkdir()
+    else:
+        good.rename(path)
+        monkeypatch.setattr(live_feeds, "MAX_FILE_BYTES", 100)
+    assert LiveFiles(folder).forecast() is None
+
+
+def test_a_slow_answer_is_given_up(
+    folder: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(update_live, "MAX_SECONDS", -1)
+    before = {path.name: path.read_bytes() for path in folder.iterdir()}
+    assert (
+        update_live.main(["--output", str(folder)], httpx2.MockTransport(answers)) == 1
+    )
+    assert {path.name: path.read_bytes() for path in folder.iterdir()} == before
+
+
+def test_a_failed_write_leaves_nothing_behind(
+    folder: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    before = sorted(folder.iterdir())
+
+    def full(*_: object) -> None:
+        raise OSError
+
+    monkeypatch.setattr(os, "chmod", full)
+    assert (
+        update_live.main(["--output", str(folder)], httpx2.MockTransport(answers)) == 1
+    )
+    assert sorted(folder.iterdir()) == before
 
 
 def test_too_frequent_updates_are_refused() -> None:

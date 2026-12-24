@@ -13,7 +13,7 @@ User=kyoshift-app
 # The one group that may read the feeds, which must not be passed on.
 SupplementaryGroups=kyoshift
 WorkingDirectory=/srv/kyoshift/app
-Environment=KYOSHIFT_GTFS_DIR=/srv/kyoshift/gtfs PYTHONDONTWRITEBYTECODE=1
+Environment=KYOSHIFT_GTFS_DIR=/srv/kyoshift/gtfs KYOSHIFT_LIVE_DIR=/srv/kyoshift/live PYTHONDONTWRITEBYTECODE=1
 # KYOSHIFT_CONTACT is set here, outside the public repository.
 EnvironmentFile=/srv/kyoshift/site.env
 ExecStart=/srv/kyoshift/app/.venv/bin/uvicorn kyoshift.api.app:create_app --factory --host 127.0.0.1 --port 8094 --no-access-log --no-server-header --proxy-headers --forwarded-allow-ips 127.0.0.1 --limit-concurrency 100

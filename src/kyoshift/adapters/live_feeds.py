@@ -1,13 +1,15 @@
 """Convert the providers' live answers, and read them back from local files."""
 
 import logging
+import os
+import stat
 from collections.abc import Mapping
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 
-from pydantic import BaseModel, ValidationError
+from pydantic import BaseModel
 
 from kyoshift.adapters.place_sources import CC_BY, CHANGES, point, web
 from kyoshift.domain.live import (
@@ -30,6 +32,7 @@ STATION = "61286"  # Kyoto
 WEATHER = "jma-forecast"
 MOST_UNREADABLE = 0.05
 RAIN_PERIOD = timedelta(hours=6)
+MAX_FILE_BYTES = 20_000_000
 
 # Our name for each operator, and the name in the feed's address.
 OPERATORS: Mapping[str, str] = {
@@ -185,6 +188,23 @@ def parse_forecast(answer: Any) -> Forecast:
     )
 
 
+def read_regular(path: Path) -> bytes:
+    """Read a plain file of a sensible size.
+
+    The writer is the only part that talks to the internet. Whatever it leaves here
+    must not make the reader wait or fill its memory.
+    """
+    handle = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    if not stat.S_ISREG(os.fstat(handle).st_mode):
+        os.close(handle)
+        raise ValueError("not a regular file")
+    with open(handle, "rb") as file:
+        content = file.read(MAX_FILE_BYTES + 1)
+    if len(content) > MAX_FILE_BYTES:
+        raise ValueError("over the size limit")
+    return content
+
+
 class LiveFiles:
     """Read the files that scripts/update_live.py writes, again when they change."""
 
@@ -214,7 +234,7 @@ class LiveFiles:
     @staticmethod
     def _parse[Kind: BaseModel](path: Path, kind: type[Kind]) -> Kind | None:
         try:
-            return kind.model_validate_json(path.read_bytes())
-        except ValidationError:
+            return kind.model_validate_json(read_regular(path))
+        except ValueError:
             logger.error("Live file %s cannot be used", path.name)
             return None

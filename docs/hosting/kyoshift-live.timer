@@ -1,0 +1,13 @@
+# Counts are withheld 15 minutes after the provider's own time, so one fetch may
+# fail without a gap.
+[Unit]
+Description=KyoShift live data every five minutes
+
+[Timer]
+OnBootSec=1min
+OnCalendar=*:0/5
+RandomizedDelaySec=30
+AccuracySec=10
+
+[Install]
+WantedBy=timers.target

@@ -25,16 +25,20 @@ from kyoshift.settings import Settings
 
 AGENT = "open-data-import/1.0"
 MAX_DOWNLOAD_BYTES = 30_000_000
+MAX_SECONDS = 40  # For one answer, so that a slow provider leaves time for the rest.
 
 
 def fetch(cl: httpx2.Client, url: str) -> Any:
     content = bytearray()
+    end = time.monotonic() + MAX_SECONDS
     with cl.stream("GET", url) as answer:
         answer.raise_for_status()
         for chunk in answer.iter_bytes():
             content += chunk
             if len(content) > MAX_DOWNLOAD_BYTES:
                 raise ValueError("the answer is over the size limit")
+            if time.monotonic() > end:
+                raise TimeoutError("the answer takes too long")
     return json.loads(content)
 
 
@@ -45,9 +49,14 @@ def write(path: Path, record: BaseModel) -> None:
     with tempfile.NamedTemporaryFile(
         "w", dir=path.parent, encoding="utf-8", delete=False
     ) as pending:
-        pending.write(text + "\n")
-    os.chmod(pending.name, 0o640)
-    os.replace(pending.name, path)
+        try:
+            pending.write(text + "\n")
+            pending.close()
+            os.chmod(pending.name, 0o640)
+            os.replace(pending.name, path)
+        except BaseException:
+            os.unlink(pending.name)
+            raise
 
 
 def bicycles(cl: httpx2.Client, name: str) -> BaseModel:

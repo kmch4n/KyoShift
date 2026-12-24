@@ -1,0 +1,53 @@
+# Fetches bicycle counts and the forecast. Started by kyoshift-live.timer.
+# See ../specs/hosting.md and install.md.
+[Unit]
+Description=KyoShift live data
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+User=kyoshift-fetch
+# The folder belongs to this group, which the application reads it through.
+SupplementaryGroups=kyoshift
+WorkingDirectory=/srv/kyoshift/app
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/srv/kyoshift/app/.venv/bin/python scripts/update_live.py --output /srv/kyoshift/live
+TimeoutStartSec=4min
+MemoryMax=512M
+TasksMax=50
+LogNamespace=kyoshift
+
+# Unlike the application it reaches the internet, so it may write one folder and
+# may not read the feeds, which must not be passed on.
+ReadWritePaths=/srv/kyoshift/live
+InaccessiblePaths=/srv/kyoshift/gtfs
+UMask=0077
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectProc=invisible
+ProcSubset=pid
+# No IPv6: its local machines have public addresses and cannot be told apart.
+RestrictAddressFamilies=AF_INET AF_UNIX
+# Localhost only for the name service; no other machine of the local network.
+IPAddressAllow=127.0.0.53
+IPAddressDeny=localhost link-local multicast 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 100.64.0.0/10 ::/0
+CapabilityBoundingSet=
+NoNewPrivileges=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
