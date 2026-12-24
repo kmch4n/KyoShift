@@ -16,12 +16,16 @@ This also builds `web/dist`.
 
 ```bash
 sudo groupadd --system kyoshift
-sudo install -d -o root -g kyoshift -m 0750 /srv/kyoshift /srv/kyoshift/app /srv/kyoshift/app/web
+sudo install -d -o root -g kyoshift -m 0750 /srv/kyoshift /srv/kyoshift/app /srv/kyoshift/app/web /srv/kyoshift/app/scripts
+sudo install -d -o root -g kyoshift -m 2770 /srv/kyoshift/live
 sudo rsync -a --delete --chown=root:kyoshift --chmod=D750,F640 src pyproject.toml uv.lock README.md .python-version /srv/kyoshift/app/
 sudo rsync -a --delete --chown=root:kyoshift --chmod=D750,F640 web/dist /srv/kyoshift/app/web/
+sudo rsync -a --chown=root:kyoshift --chmod=D750,F640 scripts/update_live.py /srv/kyoshift/app/scripts/
 sudo rsync -a --delete --chown=root:kyoshift --chmod=D750,F640 .run/gtfs/ /srv/kyoshift/gtfs/
 sudo env -C /srv/kyoshift/app "$(command -v uv)" sync --locked --no-dev --compile-bytecode --python /usr/bin/python3.14
 ```
+
+Only the group may enter the live folder. Its set-group bit gives every new file to that group.
 
 Never copy `.env`: it holds the feed token. Only the address shown to users is taken from it; the service does not start without this file:
 
@@ -35,13 +39,14 @@ The first command shows the line it wrote. If it shows nothing, `.env` has no ad
 ## 3. Service
 
 ```bash
-sudo install -m 0644 docs/hosting/kyoshift.service /etc/systemd/system/
+sudo install -m 0644 docs/hosting/kyoshift.service docs/hosting/kyoshift-live.service docs/hosting/kyoshift-live.timer /etc/systemd/system/
 sudo install -m 0644 docs/hosting/journald@kyoshift.conf /etc/systemd/
-sudo systemctl daemon-reload && sudo systemctl enable --now kyoshift
+sudo systemctl daemon-reload && sudo systemctl start kyoshift-live.service
+sudo systemctl enable --now kyoshift-live.timer kyoshift
 uv run --locked --no-env-file python scripts/check_site.py http://127.0.0.1:8094
 ```
 
-Its log is read with `journalctl --namespace=kyoshift`. If it does not start, stop here: nothing is public yet.
+Its log is read with `journalctl --namespace=kyoshift`. The live data is fetched once before the application starts, and `systemctl list-timers kyoshift-live.timer` shows the next time. If the application does not start, stop here: nothing is public yet.
 
 ## 4. Apache
 
@@ -67,6 +72,6 @@ A failed hourly run is mailed by GitHub to the person who last changed its sched
 
 ## Updating, and going back
 
-Repeat steps 1 and 2 (without `groupadd`), then `sudo systemctl restart kyoshift` and `check_site.py`. The site is away for about ten seconds. To go back, check out the earlier commit and do the same.
+Repeat steps 1 and 2 (without `groupadd`), then `sudo systemctl restart kyoshift` and `check_site.py`. When a unit file changed, repeat step 3 with `restart kyoshift` as well. The site is away for about ten seconds. To go back, check out the earlier commit and do the same.
 
-To take the site down: `sudo a2dissite kyoshift && sudo systemctl reload apache2 && sudo systemctl disable --now kyoshift`, and remove the variable `KYOSHIFT_URL`.
+To take the site down: `sudo a2dissite kyoshift && sudo systemctl reload apache2 && sudo systemctl disable --now kyoshift kyoshift-live.timer`, and remove the variable `KYOSHIFT_URL`.

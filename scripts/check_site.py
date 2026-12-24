@@ -50,6 +50,9 @@ def problems(site: str) -> list[str]:
     status, text = ask(f"{site}/v1/journeys", journey())
     if status != 200 or not json.loads(text)["options"]:
         found.append(f"timetable data: {status}")
+    status, text = ask(f"{site}/v1/weather")
+    if status != 200 or json.loads(text)["status"] != "current":
+        found.append(f"live data: {status}")
     status, _ = ask(f"{site}/openapi.json")
     if status != 404:
         found.append(f"documentation is not off: {status}")
