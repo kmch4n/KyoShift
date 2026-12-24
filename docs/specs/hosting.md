@@ -5,7 +5,7 @@ Status: public at https://kyoshift.kmchan.jp since 2026-12-23, approved by the u
 ## Needs
 
 - Publicly usable free of charge from submission until 2027-03-12, per the [contest conditions](product.md#contest-conditions).
-- One Python process, about 360 MB of memory with both feeds loaded, and usually 7–9 seconds to start (up to 12 when the server is busy).
+- One Python process, about 375 MB of memory with both feeds loaded (461 MB at most under load), and usually 7–9 seconds to start (up to 12 when the server is busy).
 - Feeds copied to the host privately. They are never in the image, the repository or a public bucket.
 - The built page, `web/dist`, made on the development machine. The host needs no Node.
 - Bicycle counts and the forecast, fetched every five minutes by a second unit.
@@ -53,7 +53,7 @@ The application applies these itself, so they hold whatever stands in front of i
 | A fault in the application | 500 `internal_error`; the log gets the kind and place of the fault, not its message, which may quote the traveller |
 | `/docs`, `/redoc`, `/openapi.json`, unless `KYOSHIFT_API_DOCS` is set | 404 |
 
-An address is an IPv4 address or an IPv6 /64 network, kept in memory only, for the 10,000 most recent. People behind one address, such as a school or a mobile carrier, share an allowance. The page and `/health` are not limited. A few addresses together can still keep the search `busy`; the rest of the site stays usable, and a rule at Cloudflare is the next step if it happens. A program that is not a browser can still ask within the limits; that cannot be told apart from the page.
+An address is an IPv4 address or an IPv6 /64 network, kept in memory only, for the 10,000 most recent. People behind one address, such as a school or a mobile carrier, share an allowance. The page and `/health` are not limited. A few addresses together can still keep the search `busy`; and many wide place searches slow every answer to about a second. The rest of the site stays usable, and a rule at Cloudflare is the next step if it happens. A program that is not a browser can still ask within the limits; that cannot be told apart from the page.
 
 Before each release, `uvx pip-audit` on the exported lock and `pnpm --dir web audit` must report nothing. Both were clear on 2026-12-23.
 

@@ -36,10 +36,11 @@ ProtectKernelModules=yes
 ProtectControlGroups=yes
 ProtectProc=invisible
 ProcSubset=pid
-RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+# No IPv6: its local machines have public addresses and cannot be told apart.
+RestrictAddressFamilies=AF_INET AF_UNIX
 # Localhost only for the name service; no other machine of the local network.
 IPAddressAllow=127.0.0.53
-IPAddressDeny=localhost link-local multicast 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 100.64.0.0/10 fc00::/7
+IPAddressDeny=localhost link-local multicast 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 100.64.0.0/10 ::/0
 CapabilityBoundingSet=
 NoNewPrivileges=yes
 RestrictNamespaces=yes

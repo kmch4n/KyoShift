@@ -1,4 +1,5 @@
-# Counts are withheld after 15 minutes, so two fetches in a row may fail.
+# Counts are withheld 15 minutes after the provider's own time, so one fetch may
+# fail without a gap.
 [Unit]
 Description=KyoShift live data every five minutes
 

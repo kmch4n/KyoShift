@@ -51,8 +51,9 @@ def problems(site: str) -> list[str]:
     if status != 200 or not json.loads(text)["options"]:
         found.append(f"timetable data: {status}")
     status, text = ask(f"{site}/v1/weather")
-    if status != 200 or json.loads(text)["status"] != "current":
-        found.append(f"live data: {status}")
+    forecast = json.loads(text)["status"] if status == 200 else status
+    if forecast != "current":
+        found.append(f"live data: {forecast}")
     status, _ = ask(f"{site}/openapi.json")
     if status != 404:
         found.append(f"documentation is not off: {status}")
