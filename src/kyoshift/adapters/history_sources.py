@@ -5,6 +5,7 @@ import re
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import date
+from statistics import median
 from typing import Any
 
 from kyoshift.adapters.place_sources import (
@@ -80,14 +81,24 @@ def parse_blocks(raw: Sequence[bytes]) -> list[HeianBlock]:
 
 EXCAVATIONS = "ritsumeikan-heian-excavations"
 FAR_M = 300  # A block is about 120 m wide.
-CUT_AT = 80  # The source cuts texts off after 84 to 126 letters.
+CUT_AT = 252  # Texts end at 254 bytes, and most letters take three.
+ERAS = {"明治": 1867, "大正": 1911, "昭和": 1925, "平成": 1988}
 
 
 def finding(text: str) -> str | None:
     """Mark a text that the source cut off in the middle of a sentence."""
-    if len(text) >= CUT_AT and not re.search(r"[。．.」）)]$", text):
-        return f"{text}…"
-    return text or None
+    words = clean(text)
+    if len(text.encode()) >= CUT_AT and not words.endswith("。"):
+        return f"{words}…"
+    return words or None
+
+
+def agreed_year(year: int, text: str) -> int | None:
+    """The year, unless the Japanese year beside it says another one."""
+    stated = re.match(r"(明治|大正|昭和|平成)(\d+)年?[（(]", text)
+    if stated and ERAS[stated[1]] + int(stated[2]) != year:
+        return None
+    return year
 
 
 def contradicted(
@@ -112,7 +123,7 @@ def parse_excavations(raw: Sequence[bytes]) -> list[Place]:
         fields = record["properties"]
         text = {
             name: clean(fields[name])
-            for name in ("内容", "書名", "公開PDF_", "条坊", "年月日", "正規化")
+            for name in ("書名", "公開PDF_", "条坊", "年月日", "正規化")
         }
         longitude, latitude = record["geometry"]["coordinates"]
         where = point(str(latitude), str(longitude))
@@ -126,11 +137,11 @@ def parse_excavations(raw: Sequence[bytes]) -> list[Place]:
                 name=text["条坊"] or None,
                 address=text["正規化"] or None,
                 coordinates=where,
-                description=finding(text["内容"]),
+                description=finding(fields["内容"]),
                 url=web(text["公開PDF_"]),
                 history=History(
                     surveyed_text=text["年月日"] or None,
-                    surveyed_year=fields["西暦年"],
+                    surveyed_year=agreed_year(fields["西暦年"], text["年月日"]),
                     reference=text["書名"] or None,
                 ),
             )
@@ -181,6 +192,7 @@ REGISTERS: Mapping[str, Category] = {
 # Kyoto City with a margin.
 CITY_LATITUDES = (34.87, 35.33)
 CITY_LONGITUDES = (135.55, 135.89)
+STRAY_M = 1000  # Buildings of one university are up to 500 m apart.
 
 
 def compact_day(text: str) -> date | None:
@@ -198,6 +210,34 @@ def in_city(found: Coordinates | None) -> Coordinates | None:
     return None
 
 
+def without_strays(places: list[Place]) -> list[Place]:
+    """Drop a position far from the other works that the same institution keeps."""
+    kept: dict[str, list[Coordinates]] = {}
+    for place in places:
+        if place.note and place.coordinates:
+            kept.setdefault(place.note, []).append(place.coordinates)
+    usual = {
+        note: (
+            median(one.latitude for one in found),
+            median(one.longitude for one in found),
+        )
+        for note, found in kept.items()
+        if len(found) >= 3
+    }
+
+    def stray(place: Place) -> bool:
+        where = place.coordinates
+        if where is None or place.note not in usual:
+            return False
+        middle = usual[place.note]
+        return straight_line_m(where.latitude, where.longitude, *middle) > STRAY_M
+
+    return [
+        place.model_copy(update={"coordinates": None}) if stray(place) else place
+        for place in places
+    ]
+
+
 def parse_heritage(raw: Sequence[bytes]) -> list[Place]:
     places = []
     for part in raw:
@@ -207,6 +247,8 @@ def parse_heritage(raw: Sequence[bytes]) -> list[Place]:
             + ("時代", "重文指定年月日", "国宝指定年月日", "所在地", "保管施設の名称")
             + ("緯度", "経度"),
         )
+        if not rows:
+            raise TableError("a search for cultural properties found nothing")
         for row in rows:
             address, keeper = row["所在地"], row["保管施設の名称"]
             if address and "京都市" not in address:
@@ -237,7 +279,7 @@ def parse_heritage(raw: Sequence[bytes]) -> list[Place]:
                     ),
                 )
             )
-    return without_repeats(places)
+    return without_strays(without_repeats(places))
 
 
 # Definitions --------------------------------------------------------------------

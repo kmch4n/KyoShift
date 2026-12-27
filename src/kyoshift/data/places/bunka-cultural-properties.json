@@ -6,7 +6,7 @@
         "url": "https://kunishitei.bunka.go.jp/bsys/index",
         "license_name": "出典を記載すれば自由に利用可（文字情報）",
         "license_url": "https://kunishitei.bunka.go.jp/top/policy",
-        "retrieved_at": "2026-12-27T13:59:16Z",
+        "retrieved_at": "2026-12-27T14:13:01Z",
         "attribution": "国指定文化財等データベース（文化庁）を加工して作成",
         "changes": "必要な項目を抜き出し、共通の形式に変換しています。",
         "notices": [
@@ -23688,10 +23688,6 @@
             "category": "art_treasure",
             "name": "勧修寺文書(九百三十五通)",
             "address": "京都府京都市左京区吉田本町",
-            "coordinates": {
-                "latitude": 34.96152,
-                "longitude": 135.80862583
-            },
             "note": "保管: 京都大学総合博物館",
             "url": "https://kunishitei.bunka.go.jp/heritage/detail/201/00011766",
             "history": {
@@ -25297,10 +25293,6 @@
             "category": "art_treasure",
             "name": "紙本著色仏鬼軍絵巻",
             "address": "京都府京都市東山区茶屋町５２７",
-            "coordinates": {
-                "latitude": 35.03308377,
-                "longitude": 135.76686994
-            },
             "note": "保管: 京都国立博物館",
             "url": "https://kunishitei.bunka.go.jp/heritage/detail/201/1308",
             "history": {
@@ -25605,10 +25597,6 @@
             "category": "art_treasure",
             "name": "絹本著色花園天皇御像",
             "address": "京都府京都市東山区茶屋町５２７",
-            "coordinates": {
-                "latitude": 35.02321202,
-                "longitude": 135.72015752
-            },
             "note": "保管: 京都国立博物館",
             "url": "https://kunishitei.bunka.go.jp/heritage/detail/201/1549",
             "history": {
@@ -28577,10 +28565,6 @@
             "category": "art_treasure",
             "name": "祇園会鯉山飾毛綴",
             "address": "京都府京都市左京区下鴨半木町1-29",
-            "coordinates": {
-                "latitude": 34.98995551,
-                "longitude": 135.77351414
-            },
             "note": "保管: 京都府立京都学・歴彩館",
             "url": "https://kunishitei.bunka.go.jp/heritage/detail/201/5303",
             "history": {
@@ -29615,10 +29599,6 @@
             "category": "art_treasure",
             "name": "革包太刀〈（笹丸）則宗ノ銘アリ／〉",
             "address": "京都府京都市東山区茶屋町５２７",
-            "coordinates": {
-                "latitude": 35.05988952,
-                "longitude": 135.6345688
-            },
             "note": "保管: 京都国立博物館",
             "url": "https://kunishitei.bunka.go.jp/heritage/detail/201/6261",
             "history": {
@@ -32964,10 +32944,6 @@
             "category": "art_treasure",
             "name": "紫紙金字法華経〈巻第一／〉",
             "address": "京都府京都市東山区茶屋町527",
-            "coordinates": {
-                "latitude": 35.00929023,
-                "longitude": 135.74216027
-            },
             "note": "保管: 京都国立博物館",
             "url": "https://kunishitei.bunka.go.jp/heritage/detail/201/8485",
             "history": {
@@ -34883,10 +34859,6 @@
             "category": "art_treasure",
             "name": "山城国花背別所経塚群出土品",
             "address": "京都府京都市東山区茶屋町５２７",
-            "coordinates": {
-                "latitude": 35.16702513,
-                "longitude": 135.78181696
-            },
             "note": "保管: 京都国立博物館",
             "url": "https://kunishitei.bunka.go.jp/heritage/detail/201/9663",
             "history": {

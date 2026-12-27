@@ -9,6 +9,7 @@ from fastapi.testclient import TestClient
 
 from kyoshift.adapters import history_sources as hs
 from kyoshift.adapters.place_files import load_blocks, load_places
+from kyoshift.adapters.place_sources import Layer
 from kyoshift.adapters.tables import TableError
 from kyoshift.api.app import create_app
 from kyoshift.domain.heian import BlockSnapshot, HeianBlock, heian_address
@@ -45,8 +46,9 @@ def test_excavations_keep_the_words_of_the_source() -> None:
     [
         ("", None),
         ("短い記録", "短い記録"),
-        ("あ" * 79, "あ" * 79),
-        ("あ" * 80, "あ" * 80 + "…"),
+        ("あ" * 83, "あ" * 83),
+        ("あ" * 84, "あ" * 84 + "…"),
+        ("あ" * 80 + "(1591)\x0b\x0b\x0b\x0b\x0b\x0b", "あ" * 80 + "(1591)…"),
         ("あ" * 90 + "。", "あ" * 90 + "。"),
     ],
 )
@@ -54,6 +56,35 @@ def test_texts_cut_off_by_the_source_are_marked(
     text: str, expected: str | None
 ) -> None:
     assert hs.finding(text) == expected
+
+
+@pytest.mark.parametrize(
+    ("text", "year", "expected"),
+    [
+        ("昭和59年（1984）6・4", 1984, 1984),
+        ("昭和60（1985）1・18", 1985, 1985),
+        ("平成23年(2011)2・20", 2011, 2011),
+        ("昭和61年（1864）6・4", 1864, None),
+        ("平成3年（2001）9・17", 2001, None),
+        ("", 1984, 1984),
+    ],
+)
+def test_a_year_the_source_contradicts_is_unknown(
+    text: str, year: int, expected: int | None
+) -> None:
+    record = dig(年月日=text, 西暦年=year)
+    [place] = hs.parse_excavations([layer(record), layer(ONE)])
+    assert place.history and place.history.surveyed_year == expected
+
+
+def test_presenters_are_not_asked_for() -> None:
+    [source] = [one for one in hs.HISTORY_SOURCES if one.id == hs.EXCAVATIONS]
+    fields = [one.fields for one in source.files if isinstance(one, Layer)]
+    assert not any("発表者" in names for names in fields)
+    record = dig(発表者="ある個人", 書名="ある報告書")
+    [place] = hs.parse_excavations([layer(record), layer(ONE)])
+    assert place.history and place.history.reference == "ある報告書"
+    assert "ある個人" not in place.model_dump_json()
 
 
 @pytest.mark.parametrize(
@@ -158,6 +189,7 @@ def test_historic_places_go_by_the_address_not_the_code() -> None:
     )
     [place] = hs.parse_historic_places([raw.encode()])
     assert (place.name, place.address) == ("瑠璃堂", "京都府京都市左京区八瀬")
+    assert place.name_reading == "るりどう"
     assert place.history and place.history.kinds == ["お堂"]
 
 
@@ -183,7 +215,35 @@ def test_heritage_without_owners() -> None:
     assert place.coordinates and place.history
     assert place.history.national_treasure_on == date(1953, 3, 31)
     assert place.history.designated_on == date(1901, 8, 2)
+    assert place.history.period_text == "江戸末期"
+    assert place.history.kinds[1:] == ["国宝", "近世以前／神社"]
     assert "ある個人" not in place.model_dump_json()
+
+
+def work(number: int, latitude: float, keeper: str = "ある博物館") -> str:
+    return f"201,{number},名,,類,,,,,,京都市東山区,{keeper},人,{latitude},135.77"
+
+
+def test_works_far_from_their_keeper_lose_the_position() -> None:
+    places = heritage(
+        *(work(number, 35.0) for number in range(3)),
+        work(3, 35.0089),  # 990 m
+        work(4, 35.0091),  # 1012 m
+        work(5, 35.0, "別の館"),  # Two works do not tell which one is right.
+        work(6, 35.1, "別の館"),
+    )
+    assert [one.coordinates is not None for one in places] == [True] * 4 + [
+        False,
+        True,
+        True,
+    ]
+    assert places[4].note == "保管: ある博物館"
+
+
+def test_a_search_without_rows_is_refused() -> None:
+    found = (HEADINGS + work(1, 35.0)).encode()
+    with pytest.raises(TableError):
+        hs.parse_heritage([found, HEADINGS.encode()])
 
 
 @pytest.mark.parametrize(
@@ -239,8 +299,17 @@ def cl(snapshot: FacilitySnapshot) -> TestClient:
             made("bench", "bench", 35.0005),
         ],
     )
+    # Counted, but farther than the others: its source must be named all the same.
+    other = made("x", "excavation", 35.0025).model_copy(
+        update={"id": "other:x", "source_id": "other"}
+    )
+    more = PlaceSnapshot(
+        source=metadata("other"), original_sha256=["0" * 64], places=[other]
+    )
     config = Settings(_env_file=None, rate_limits=False)
-    return TestClient(create_app(config, snapshot, places=[places], blocks=BLOCKS))
+    return TestClient(
+        create_app(config, snapshot, places=[places, more], blocks=BLOCKS)
+    )
 
 
 def test_one_question_returns_the_history(cl: TestClient) -> None:
@@ -251,7 +320,7 @@ def test_one_question_returns_the_history(cl: TestClient) -> None:
         "distance_m": 0,
     }
     assert {one["id"]: one["total"] for one in answer["records"]} == {
-        "excavation": 2,
+        "excavation": 3,
         "historic_place": 0,
         "heritage": 0,
         "art_treasure": 0,
@@ -259,7 +328,7 @@ def test_one_question_returns_the_history(cl: TestClient) -> None:
     }
     [nearest] = answer["records"][0]["nearest"]
     assert nearest["id"] == "made:a" and nearest["distance_m"] > 0
-    assert [one["id"] for one in answer["sources"]] == ["blocks", "made"]
+    assert [one["id"] for one in answer["sources"]] == ["blocks", "made", "other"]
     assert answer["notices"]
 
 
