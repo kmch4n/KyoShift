@@ -8,7 +8,7 @@ import pytest
 from openpyxl import Workbook
 
 from kyoshift.adapters import place_sources as ps
-from kyoshift.adapters.place_files import load_places
+from kyoshift.adapters.place_files import PLACE_SOURCES, load_places
 from kyoshift.adapters.tables import TableError, read_table
 from kyoshift.domain.places import CATEGORIES, PlaceIndex
 
@@ -356,7 +356,7 @@ def test_openstreetmap_leaves_private_and_bus_shelters_out() -> None:
 def test_packaged_snapshots_are_complete_and_credited() -> None:
     snapshots = load_places()
     index = PlaceIndex(snapshots)  # Refuses repeated IDs and sources.
-    assert {one.source.id for one in snapshots} == {one.id for one in ps.SOURCES}
+    assert {one.source.id for one in snapshots} == {one.id for one in PLACE_SOURCES}
     for snapshot in snapshots:
         source = snapshot.source
         assert source.license_name and source.license_url and source.attribution

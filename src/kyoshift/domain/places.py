@@ -35,6 +35,10 @@ Category = Literal[
     "bicycle_parking",
     "aed",
     "shelter",
+    "excavation",
+    "historic_place",
+    "heritage",
+    "art_treasure",
 ]
 CATEGORIES: Mapping[Category, str] = {
     "sight": "観光地・観光施設",
@@ -57,6 +61,10 @@ CATEGORIES: Mapping[Category, str] = {
     "bicycle_parking": "駐輪場",
     "aed": "AED",
     "shelter": "指定避難所",
+    "excavation": "発掘調査の記録",
+    "historic_place": "歴史的な場所",
+    "heritage": "国の文化財（建造物・史跡など）",
+    "art_treasure": "国の文化財（美術工芸品など）",
 }
 Feature = Literal[
     "wheelchair",
@@ -72,6 +80,18 @@ Feature = Literal[
     "general_waste",
     "recyclable_waste",
 ]
+
+
+class History(Record):
+    """What a publisher says about the past, in its own words."""
+
+    kinds: list[str] = Field(default_factory=list)
+    period_text: str | None = None
+    designated_on: date | None = None
+    national_treasure_on: date | None = None
+    surveyed_text: str | None = None
+    surveyed_year: int | None = None
+    reference: str | None = None
 
 
 class Place(Record):
@@ -93,12 +113,16 @@ class Place(Record):
     # A missing feature is unknown, not absent.
     features: dict[Feature, bool] = Field(default_factory=dict)
     recorded_on: date | None = None
+    history: History | None = None
 
 
 class PlaceSnapshot(Record):
     source: SourceMetadata
     original_sha256: list[str]
     places: list[Place] = Field(min_length=1)
+
+    def __len__(self) -> int:
+        return len(self.places)
 
 
 class FoundPlace(Place):

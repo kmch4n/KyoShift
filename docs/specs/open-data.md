@@ -20,6 +20,7 @@ One record type for everything with a location. Values are copied from the sourc
 | `hours_text`, `closed_text`, `fee_text`, `access_text`, `note`, `description` | The publisher's own words, without mail addresses. Hours that cannot be read, such as damaged spreadsheet values or unexplained day codes, are left out. There is no open-now judgement. |
 | `features` | Only what the source states, as `true` or `false`. A missing key means unknown, not "no". |
 | `recorded_on` | When the publisher last changed this record, if stated. |
+| `history` | Only for records about the past: see [History of a place](#history-of-a-place). |
 
 The same real place may appear once per source. Records are not merged, because a wrong merge would invent facts and because OpenStreetMap's license applies to databases mixed with it. Each snapshot stays in its own file with its own license.
 
@@ -38,8 +39,23 @@ The same real place may appear once per source. Records are not merged, because 
 | Kyoto Prefecture AEDs | `aed` | CC BY 4.0 |
 | Kyoto Prefecture child-friendly shops, visitor categories | `shop` | CC BY 4.0 |
 | OpenStreetMap, without private, customer-only and closed facilities | `toilet`, `drinking_water`, `bench`, `rest_shelter`, `luggage_locker`, `viewpoint` | ODbL 1.0 |
+| Heian-kyo excavations, 1957–2017 (Ritsumeikan University Art Research Center) | `excavation` | CC BY-SA, version not stated |
+| Facilities and sites of 日本歴史地名大系 (CODH), Kyoto Prefecture | `historic_place` | CC BY 4.0 |
+| Nationally designated cultural properties (Agency for Cultural Affairs), Kyoto City | `heritage`, `art_treasure` | Text free to use with credit |
 
 Water refill points have no coordinates in the source. A point gets them only when its name equals exactly one facility in the city's facility list; the others stay `null`.
+
+## History of a place
+
+Accepted by the user on 2026-12-27: one question returns the history of a place. `GET /v1/history` answers with the block of the Heian capital at a point and the nearest excavations, historical places, cultural properties and stone monuments.
+
+`history` on a record holds the publisher's own words and dates: `kinds`, `period_text`, `designated_on`, `national_treasure_on`, `surveyed_text`, `surveyed_year` and `reference`, the report an excavation is described in.
+
+- **Excavations.** About a quarter of the texts are cut off in the source; those end with `…`. Points were geocoded from addresses, and the makers warn that they may be wrong. Of the 313 records that name one exact block, 64% lie within 85 m of its center and 8% more than 300 m away, up to 2.3 km. The latter keep their text but lose their position; the other records cannot be checked this way. The field with presenters' names is not downloaded; a published report's author can appear in `reference`. `surveyed_year` is `null` for the 8 records whose Japanese and Western years disagree.
+- **Cultural properties.** Owners' names are not kept. `heritage` is what stays in place: buildings, sites, gardens, and festivals. `art_treasure` is what can be moved. Many of those are at a museum and not always on display, and a notice says so. A position outside Kyoto City is dropped, as is one for a work the Agency keeps, because the address is then its office, and one more than 1 km from the middle of the other works when a keeper has three or more. A few wrong points of smaller keepers remain, and a notice says so. World Heritage has one point for 17 sites, so it gets none. Records whose address is outside the city are left out.
+- **Heian blocks.** 1,136 blocks (町) of the reconstructed plan, CC BY-SA (version not stated), in their own file. `status` is `inside`, `nearest` or `none`. Streets lie between blocks: a point within 45 m of a block gets the nearest one. The widest street, Suzaku Avenue, is at most 42 m from a block. `none` means no block in the data, not "outside the capital": the palace is missing from the data, and a notice says so. The palace offices and residents published beside it have no license and are not used.
+
+The CC BY-SA sources are changed only by selecting and converting fields. Their files keep that license.
 
 ## Live data
 
@@ -60,6 +76,7 @@ Water refill points have no coordinates in the source. A point gets them only wh
 | `GET /v1/places/{id}` | One place, or 404 `place_not_found` |
 | `GET /v1/bicycles` | Ports within `radius_m` of `lat`/`lon`, nearest first, with counts and `observed_at` |
 | `GET /v1/weather` | The forecast by day, without days and periods that are over |
+| `GET /v1/history` | The Heian block at `lat`/`lon`, and per history category the total and the nearest few within `radius_m` (300 by default, 2,000 at most) |
 | `GET /v1/around` | Everything near one point in one answer: per category the total and the nearest few, bicycle ports, stops, weather |
 
 Every answer names the sources of all records it counted. Only the records on the page are built, because one client must not slow down the others. `/v1/facilities`, `/v1/stops`, `/v1/journeys` do not change.
@@ -69,6 +86,8 @@ An empty category near a point means that no source lists one, not that none exi
 ## Updating
 
 `scripts/update_places.py` downloads the published files, converts them and writes one JSON file per source to `src/kyoshift/data/places/`. A source is replaced only when all its rows can be read, IDs are unique, and it did not shrink by more than 30% (`--allow-shrink` overrides). Coordinates outside 34.6–35.9 N, 134.8–136.1 E are treated as unknown, and their number is printed. The API never downloads anything.
+
+The cultural properties come from the site's own CSV button, one ward at a time, because a search for the whole city times out. Any refusal, or a ward without a single row, ends the update of that source. The script does not check the site's [terms](https://kunishitei.bunka.go.jp/top/policy); read them before an update.
 
 ## Acceptance
 

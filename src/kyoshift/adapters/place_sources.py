@@ -50,7 +50,31 @@ class Query:
     text: str
 
 
-Origin = CityFile | CatalogFile | Query
+@dataclass(frozen=True)
+class LinkedFile:
+    """The newest file a page links to; the pattern's group is its date."""
+
+    page: str
+    pattern: str
+
+
+@dataclass(frozen=True)
+class Layer:
+    """Some fields of a map layer that is published under CC BY-SA."""
+
+    service: str
+    number: int
+    fields: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class HeritageSearch:
+    """The rows for one phrase in the Agency for Cultural Affairs' database."""
+
+    phrase: str
+
+
+Origin = CityFile | CatalogFile | Query | LinkedFile | Layer | HeritageSearch
 
 
 @dataclass(frozen=True)

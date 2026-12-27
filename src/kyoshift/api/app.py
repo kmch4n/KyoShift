@@ -12,12 +12,14 @@ from pydantic import BaseModel
 
 from kyoshift.adapters.kyoto_toilets import load_snapshot
 from kyoshift.adapters.live_feeds import LiveFiles
-from kyoshift.adapters.place_files import load_places
+from kyoshift.adapters.place_files import load_blocks, load_places
 from kyoshift.adapters.place_sources import toilets
 from kyoshift.api.guard import Guard
+from kyoshift.api.history import build_history_router
 from kyoshift.api.places import build_place_router
 from kyoshift.api.routes import build_router
 from kyoshift.api.web import add_web
+from kyoshift.domain.heian import BlockSnapshot
 from kyoshift.domain.models import FacilitySnapshot
 from kyoshift.domain.places import PlaceIndex, PlaceSnapshot
 from kyoshift.settings import Settings
@@ -48,6 +50,7 @@ def create_app(
     today: Callable[[], date] = tokyo_today,
     places: Iterable[PlaceSnapshot] | None = None,
     now: Callable[[], datetime] = tokyo_now,
+    blocks: BlockSnapshot | None = None,
 ) -> FastAPI:
     """Build an isolated application instance for serving or testing."""
     config = settings if settings is not None else Settings()
@@ -55,6 +58,7 @@ def create_app(
     timetable = transit if transit is not None else load_transit(config.gtfs_dir)
 
     others = places if places is not None else load_places()
+    plan = blocks if blocks is not None else load_blocks()
     index = PlaceIndex([toilets(facilities), *others])
 
     app = FastAPI(
@@ -63,10 +67,11 @@ def create_app(
         openapi_url="/openapi.json" if config.api_docs else None,
     )
     app.add_middleware(Guard, limited=config.rate_limits)
-    app.include_router(build_router(facilities, timetable, today, index))
+    app.include_router(build_router(facilities, timetable, today, index, plan.source))
     app.include_router(
         build_place_router(index, LiveFiles(config.live_dir), timetable, today, now)
     )
+    app.include_router(build_history_router(index, plan))
 
     @app.exception_handler(RequestValidationError)
     async def invalid(_: Request, error: Exception) -> JSONResponse:
