@@ -7,9 +7,19 @@ import httpx2
 import pytest
 import update_places
 
-from kyoshift.adapters.place_sources import CatalogFile, CityFile, PlaceSource
+from kyoshift.adapters.history_sources import BlockSource
+from kyoshift.adapters.place_sources import (
+    CatalogFile,
+    CityFile,
+    HeritageSearch,
+    Layer,
+    LinkedFile,
+    Origin,
+    PlaceSource,
+)
 from kyoshift.adapters.tables import read_table
-from kyoshift.domain.models import SourceMetadata
+from kyoshift.domain.heian import BlockSnapshot, HeianBlock
+from kyoshift.domain.models import Coordinates, SourceMetadata
 from kyoshift.domain.places import Place, PlaceSnapshot
 
 
@@ -21,7 +31,7 @@ def parse(raw: object) -> list[Place]:
     ]
 
 
-def source(origin: CityFile | CatalogFile) -> PlaceSource:
+def source(origin: Origin) -> PlaceSource:
     metadata = SourceMetadata(
         id="made", title="m", publisher="m", url="u", attribution="a"
     )
@@ -131,3 +141,105 @@ def test_catalogue_license_and_file(
     chosen = source(CatalogFile("package"))
     transport = httpx2.MockTransport(answer)
     assert update_places.main(["--output", str(tmp_path)], [chosen], transport) == code
+
+
+@pytest.mark.parametrize(
+    ("license_link", "names", "code"),
+    [
+        ("/by/", ["20250101", "20261118", "20260101"], 0),
+        ("/by-nc/", ["20261118"], 1),
+        ("/by/", [], 1),
+    ],
+)
+def test_the_newest_linked_file(
+    tmp_path: Path, license_link: str, names: list[str], code: int
+) -> None:
+    def answer(request: httpx2.Request) -> httpx2.Response:
+        if request.url.path == "/set/":
+            links = "".join(f'<a href="files/a-{name}.csv">' for name in names)
+            license_url = f"https://creativecommons.org/licenses{license_link}4.0/"
+            return httpx2.Response(200, text=license_url + links)
+        assert request.url.path == "/set/files/a-20261118.csv"
+        return httpx2.Response(200, content=numbers(2))
+
+    chosen = source(LinkedFile("https://example.org/set/", r"files/a-(\d{8})\.csv"))
+    transport = httpx2.MockTransport(answer)
+    assert update_places.main(["--output", str(tmp_path)], [chosen], transport) == code
+    if code == 0:
+        assert str(stored(tmp_path).source.updated_on) == "2026-11-18"
+
+
+def corner(latitude: float) -> Coordinates:
+    return Coordinates(latitude=latitude, longitude=135)
+
+
+@pytest.mark.parametrize(
+    ("terms", "code"),
+    [("<b>CC-BY -SA</b>", 0), ("CC-BY-NC", 1), (None, 1)],
+)
+def test_a_map_layer_needs_its_license(
+    tmp_path: Path, terms: str | None, code: int
+) -> None:
+    def answer(request: httpx2.Request) -> httpx2.Response:
+        if request.url.path == "/区画/FeatureServer":
+            return httpx2.Response(200, json={"serviceItemId": "abc"})
+        if request.url.host == "www.arcgis.com":
+            assert request.url.path.endswith("/items/abc")
+            about = {"description": terms, "licenseInfo": None, "modified": 0}
+            return httpx2.Response(200, json=about)
+        assert request.url.path == "/区画/FeatureServer/4/query"
+        assert request.url.params["outFields"] == "id,内容"
+        return httpx2.Response(200, content=b"raw")
+
+    def blocks(raw: object) -> list[HeianBlock]:
+        assert raw == [b"raw"]
+        return [HeianBlock(name="b", corners=[corner(35), corner(36), corner(37)])]
+
+    layer = Layer("https://example.org/区画/FeatureServer", 4, ("id", "内容"))
+    chosen = BlockSource(CITY.metadata, (layer,), blocks)
+    transport = httpx2.MockTransport(answer)
+    for _ in range(2):  # The second run also reads the file of the first.
+        options = ["--output", str(tmp_path)]
+        assert update_places.main(options, [chosen], transport) == code
+    if code == 0:
+        content = (tmp_path / "made.json").read_bytes()
+        found = BlockSnapshot.model_validate_json(content)
+        assert len(found) == 1 and str(found.source.updated_on) == "1970-01-01"
+
+
+@pytest.mark.parametrize(
+    ("page", "content", "code"),
+    [
+        ('<input name="_csrfToken" autocomplete="off" value="ab12"/>', None, 0),
+        ("<p>maintenance</p>", None, 1),
+        ('<input name="_csrfToken" value="ab12"/>', b"\r\n<html>", 1),
+    ],
+)
+def test_the_csv_button_of_the_heritage_site(
+    tmp_path: Path, page: str, content: bytes | None, code: int
+) -> None:
+    def answer(request: httpx2.Request) -> httpx2.Response:
+        if request.method == "GET":
+            return httpx2.Response(200, text=page)
+        form = parse_qs(request.content.decode())
+        assert request.url.path == "/utile/csv-list"
+        assert form["_csrfToken"] == ["ab12"] and form["freeword"] == ["京都市北区"]
+        return httpx2.Response(200, content=content or numbers(2))
+
+    chosen = source(HeritageSearch("京都市北区"))
+    transport = httpx2.MockTransport(answer)
+    assert update_places.main(["--output", str(tmp_path)], [chosen], transport) == code
+
+
+def test_a_refusal_ends_the_update_of_a_source(tmp_path: Path) -> None:
+    asked = []
+
+    def answer(request: httpx2.Request) -> httpx2.Response:
+        asked.append(request.url.path)
+        return httpx2.Response(403)
+
+    files = (HeritageSearch("京都市北区"), HeritageSearch("京都市南区"))
+    chosen = PlaceSource(CITY.metadata, files, parse)
+    transport = httpx2.MockTransport(answer)
+    assert update_places.main(["--output", str(tmp_path)], [chosen], transport) == 1
+    assert asked == ["/bsys/index"]

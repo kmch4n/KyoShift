@@ -20,6 +20,7 @@ from kyoshift.domain.models import (
     Latitude,
     Longitude,
     Platform,
+    SourceMetadata,
     SourcesResponse,
     StopGroupRecord,
     StopResponse,
@@ -38,6 +39,7 @@ def build_router(
     transit: TransitData,
     today: Callable[[], date],
     index: PlaceIndex,
+    blocks: SourceMetadata,
 ) -> APIRouter:
     router = APIRouter(prefix="/v1")
     places = Places(transit, snapshot)
@@ -48,7 +50,11 @@ def build_router(
     @router.get("/sources", response_model=SourcesResponse)
     def sources() -> SourcesResponse:
         return source_catalog(
-            snapshot.source, transit, today(), index.sources, LIVE_SOURCES.values()
+            snapshot.source,
+            transit,
+            today(),
+            [*index.sources, blocks],
+            LIVE_SOURCES.values(),
         )
 
     @router.get("/facilities", response_model=FacilityResponse)

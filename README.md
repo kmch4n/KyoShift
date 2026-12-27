@@ -20,7 +20,7 @@ API は複数の利用場面に対応する汎用性を持たせます。上の�
 
 公衆トイレの検索、市バス・地下鉄の停留所検索、時刻表に基づく移動案の検索を行う API と、それを使う Web 画面を実装しています。画面では、荷物預けやトイレの寄り道を入れた移動案を調べ、直接行く場合との差を確認できます。<https://kyoshift.kmchan.jp> で公開しています。公開用の設定と手順は [公開の仕様](docs/specs/hosting.md) にまとめています。施設検索には京都市の公開データ136件を使用します。
 
-これに加えて、観光地、授乳室、ごみ箱、給水場所、Wi-Fi、AED など20種類の場所と、シェアサイクルの台数、天気予報を調べられる API を実装しました。公開中のサイトの API でも使えますが、画面にはまだ反映していません。荷物預かりと混雑予測は、データの取得・再利用条件を確認してから追加します。
+これに加えて、観光地、授乳室、ごみ箱、給水場所、Wi-Fi、AED など20種類の場所と、シェアサイクルの台数、天気予報を調べられる API を実装しました。公開中のサイトの API でも使えますが、画面にはまだ反映していません。さらに、発掘調査の記録、平安京の区画、歴史的な場所、国の文化財を取り込み、ある地点の歴史をまとめて返す API を加えました。こちらはまだ公開していません。荷物預かりと混雑予測は、データの取得・再利用条件を確認してから追加します。
 
 開発は24時間稼働する Ubuntu Server 上で進めます。通常の自動テストには外部 API や実際の認証情報を使いません。
 
@@ -76,6 +76,7 @@ uv run --locked uvicorn kyoshift.api.app:create_app --factory --host 127.0.0.1 -
 | --- | --- |
 | `GET /v1/sources` | 出典・ライセンス・更新情報・接続状況と制約の一覧 |
 | `GET /v1/around` | ある地点の周辺にある場所、シェアサイクル、停留所と、天気をまとめて取得 |
+| `GET /v1/history` | ある地点の平安京での区画と、周辺の発掘記録、歴史的な場所、国の文化財、石碑をまとめて取得 |
 | `GET /v1/categories` | 場所の種類と収録件数の一覧 |
 | `GET /v1/places` | 場所の検索。種類、設備、名称、周辺で絞り込み |
 | `GET /v1/bicycles` | 周辺のシェアサイクルのポートと台数。ライブデータの取得が必要 |
@@ -86,6 +87,7 @@ uv run --locked uvicorn kyoshift.api.app:create_app --factory --host 127.0.0.1 -
 
 ```bash
 curl --get http://127.0.0.1:8092/v1/around --data 'lat=34.9949' --data 'lon=135.7850'
+curl --get http://127.0.0.1:8092/v1/history --data 'lat=35.0037' --data 'lon=135.7597'
 curl --get http://127.0.0.1:8092/v1/places --data 'category=baby_care' --data 'feature=nursing_room' --data 'lat=34.9858' --data 'lon=135.7588'
 curl --get http://127.0.0.1:8092/v1/facilities --data-urlencode 'q=清水' --data 'wheelchair=true'
 curl --get http://127.0.0.1:8092/v1/facilities --data 'lat=34.9858' --data 'lon=135.7588' --data 'radius_m=1000'
@@ -120,7 +122,7 @@ uv run --locked --no-env-file python scripts/check.py
 
 実際の取得日時が分かる場合は `--retrieved-at` にタイムゾーン付きの日時を指定してください。省略時は取得日時を `null` とし、変換した時刻で補いません。
 
-そのほかの場所のデータは、京都市と京都府のオープンデータ（CC BY 4.0）と OpenStreetMap（© OpenStreetMap contributors、[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)）を利用しています。`src/kyoshift/data/places/` に出典ごとのファイルとして同梱し、それぞれのファイルに出典とライセンスを記録しています。次のコマンドで、公開元から取得し直します。読めない行がある場合や件数が大きく減った場合は、以前のファイルを残します。
+そのほかの場所のデータは、京都市と京都府のオープンデータ（CC BY 4.0）と OpenStreetMap（© OpenStreetMap contributors、[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)）を利用しています。歴史のデータは、立命館大学アート・リサーチセンターの平安京跡データベースと平安京区画ポリゴン（CC BY-SA）、[『日本歴史地名大系』施設・地点項目データセット](https://geoshape.ex.nii.ac.jp/nrct-poi/)（CODH作成、CC BY 4.0）、文化庁の[国指定文化財等データベース](https://kunishitei.bunka.go.jp/)（出典を記載すれば自由に利用可）を加工したものです。`src/kyoshift/data/places/` に出典ごとのファイルとして同梱し、それぞれのファイルに出典とライセンスを記録しています。次のコマンドで、公開元から取得し直します。読めない行がある場合や件数が大きく減った場合は、以前のファイルを残します。
 
 ```bash
 uv run --locked --no-env-file python scripts/update_places.py
