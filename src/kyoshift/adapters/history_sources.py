@@ -137,7 +137,7 @@ def parse_excavations(raw: Sequence[bytes]) -> list[Place]:
                 name=text["条坊"] or None,
                 address=text["正規化"] or None,
                 coordinates=where,
-                description=finding(fields["内容"]),
+                description=finding(fields["内容"] or ""),
                 url=web(text["公開PDF_"]),
                 history=History(
                     surveyed_text=text["年月日"] or None,
@@ -386,6 +386,7 @@ HISTORY_SOURCES: tuple[PlaceSource, ...] = (
             changes=CHANGES,
             notices=[
                 "美術工芸品は、保管場所にあっても常に展示されているとは限りません。",
+                "美術工芸品の位置は、実際の保管場所と異なる場合があります。",
                 "建造物には、住宅や非公開の建物が含まれます。",
             ],
         ),

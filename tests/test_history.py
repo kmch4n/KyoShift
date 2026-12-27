@@ -41,6 +41,11 @@ def test_excavations_keep_the_words_of_the_source() -> None:
     assert place.history.reference is None
 
 
+def test_an_excavation_without_a_text() -> None:
+    [place] = hs.parse_excavations([layer(dig(内容=None)), layer(ONE)])
+    assert place.description is None
+
+
 @pytest.mark.parametrize(
     ("text", "expected"),
     [
@@ -65,6 +70,9 @@ def test_texts_cut_off_by_the_source_are_marked(
         ("昭和60（1985）1・18", 1985, 1985),
         ("平成23年(2011)2・20", 2011, 2011),
         ("昭和61年（1864）6・4", 1864, None),
+        ("明治45年（1912）7・1", 1912, 1912),
+        ("大正元年（1912）8・1", 1912, 1912),
+        ("大正2年（1913）8・1", 1913, 1913),
         ("平成3年（2001）9・17", 2001, None),
         ("", 1984, 1984),
     ],
