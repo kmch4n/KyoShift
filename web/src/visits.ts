@@ -1,4 +1,4 @@
-import { type Facility, type PlaceInput, type StopGroup, toiletsNear } from "./api.ts";
+import { type PlaceInput, type StopGroup, type Toilet, toiletsNear } from "./api.ts";
 import { h, uniqueId } from "./dom.ts";
 import { PlaceField, stopName } from "./place-field.ts";
 import { failureText } from "./texts.ts";
@@ -152,29 +152,29 @@ export function luggage(remove: () => void): VisitBlock {
 }
 
 const EQUIPMENT = {
-    wheelchair: "車いす",
+    wheelchair_toilet: "車いす",
     ostomate: "オストメイト",
     baby_support: "ベビー",
 };
 
 const PUBLISHED = "掲載時点の情報です。今使えるかどうかは分かりません。";
 
-function hours(item: Facility): string {
-    return `利用時間 ${item.opening_hours_text ?? "不明"}`;
+function hours(item: Toilet): string {
+    return `利用時間 ${item.hours_text ?? "不明"}`;
 }
 
 interface Row {
-    item: Facility;
+    item: Toilet;
     element: HTMLElement;
 }
 
-function known(value: boolean | null): string {
-    return value === null ? "不明" : value ? "あり" : "なし";
+function known(value: boolean | undefined): string {
+    return value === undefined ? "不明" : value ? "あり" : "なし";
 }
 
 export function toilet(remove: () => void): VisitBlock {
     const group = uniqueId("toilet");
-    let chosen: Facility | null = null;
+    let chosen: Toilet | null = null;
     let loading: AbortController | null = null;
     let rows: Row[] = [];
     let pointed = false;
@@ -212,13 +212,13 @@ export function toilet(remove: () => void): VisitBlock {
         list.append(h("button", { class: "btn", type: "button", click: open }, label));
     };
 
-    const row = (item: Facility): Row => {
+    const row = (item: Toilet): Row => {
         const id = uniqueId("choice");
         const equipment = Object.entries(EQUIPMENT).map(
             ([key, name]) =>
-                `${name} ${known(item.equipment[key as keyof typeof EQUIPMENT])}`,
+                `${name} ${known(item.features[key as keyof typeof EQUIPMENT])}`,
         );
-        const distance = Math.round(item.distance_m ?? 0);
+        const distance = Math.round(item.distance_m);
         const element = h(
             "label",
             { class: "toilet" },
@@ -309,7 +309,7 @@ export function toilet(remove: () => void): VisitBlock {
             return good[2] ? null : minutes;
         },
         read: () => ({
-            place: { facility_id: chosen!.id },
+            place: { place_id: chosen!.id },
             minutes: minutes.value(),
             label: chosen!.name,
             placeName: chosen!.name,

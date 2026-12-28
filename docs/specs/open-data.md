@@ -82,7 +82,7 @@ The CC BY-SA sources are changed only by selecting and converting fields. Their 
 | `GET /v1/history` | The Heian block at `lat`/`lon`, and per history category the total and the nearest few within `radius_m` (300 by default, 2,000 at most) |
 | `GET /v1/around` | Everything near one point in one answer: per category the total and the nearest few, bicycle ports, stops, weather |
 
-Every answer names the sources of all records it counted. Only the records on the page are built, because one client must not slow down the others. `/v1/facilities`, `/v1/stops`, `/v1/journeys` do not change.
+Every answer names the sources of all records it counted. Only the records on the page are built, because one client must not slow down the others. `/v1/stops` and `/v1/journeys` do not change.
 
 An empty category near a point means that no source lists one, not that none exists; `/v1/around` therefore lists such categories with `total: 0` and a notice says so.
 

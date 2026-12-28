@@ -20,6 +20,7 @@ logger = logging.getLogger("kyoshift")
 MAX_BODY = 16 * 1024  # The longest valid journey request is under 3 KB.
 MAX_SENDERS = 10_000
 SEARCH_PATH = "/v1/journeys"
+DESCRIPTIONS = ("/docs", "/openapi.json")  # Counted, so that keys cannot be tried.
 HEADERS = {
     "Cross-Origin-Resource-Policy": "same-origin",
     "Referrer-Policy": "no-referrer",
@@ -129,7 +130,7 @@ class Guard:
 
         if is_data and from_other_site(Headers(scope=scope)):
             return await refuse(403, "other_origin")
-        if path.startswith("/v1/"):
+        if path.startswith("/v1/") or path in DESCRIPTIONS:
             allowance = self.searches if path == SEARCH_PATH else self.lookups
             wait = allowance.wait(sender(scope)) if allowance is not None else 0
             if wait:

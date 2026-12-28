@@ -17,14 +17,14 @@
 
 ## Tasks
 
-- [ ] **1.1 Opening times.** Reader, judgement, holidays, `schedule`, `open_at`.
-- [ ] **1.2 Links.** Groups, `related` on one place.
-- [ ] **1.3 Along a way.**
-- [ ] **1.4 Seasons and cherry trees.**
-- [ ] **2.1 One toilet search.** API, journeys, web page, specs.
-- [ ] **2.2 Description page with a key.**
-- [ ] **2.3 Watching the sources.**
-- [ ] **2.4 README** built around the API; import procedures move to `docs/data-updates.md`.
+- [x] **1.1 Opening times.** Reader, judgement, holidays, `schedule`, `open_at`.
+- [x] **1.2 Links.** Groups, `related` on one place.
+- [x] **1.3 Along a way.**
+- [x] **1.4 Seasons and cherry trees.**
+- [x] **2.1 One toilet search.** API, journeys, web page, specs.
+- [x] **2.2 Description page with a key.**
+- [x] **2.3 Watching the sources.**
+- [x] **2.4 README** built around the API; import procedures move to `docs/data-updates.md`.
 - [ ] **Publish**, after the user's approval: put a key in `/srv/kyoshift/site.env`, follow [the procedure](../hosting/install.md).
 
 ## Inputs likely to surprise us

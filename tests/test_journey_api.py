@@ -105,7 +105,7 @@ def test_j1_drop_bags_then_travel(cl: TestClient) -> None:
 
 
 def test_j2_toilet_on_the_way(cl: TestClient) -> None:
-    visit = {"place": {"facility_id": "fixture:B"}, "minutes": 5}
+    visit = {"place": {"place_id": "fixture:B"}, "minutes": 5}
     result = ask(cl, body(visits=[visit]))
     option = result["options"][0]
     # 2 minutes there, 5 inside and 3 back to the stop: exactly the 10:20 bus.
@@ -258,14 +258,14 @@ def test_nothing_found_on_covered_days_is_an_empty_list(cl: TestClient) -> None:
 
 
 def test_unknown_places(cl: TestClient) -> None:
-    unknown = {"place": {"facility_id": "none"}, "minutes": 5}
+    unknown = {"place": {"place_id": "none"}, "minutes": 5}
     assert refused(cl, body(visits=[LUGGAGE_VISIT, unknown]), 404) == {
         "code": "place_not_found",
         "place": "visits.1",
     }
     wanted = body(origin={"stop_group_id": "none"})
     assert refused(cl, wanted, 404)["place"] == "origin"
-    wanted = body(destination={"facility_id": "fixture:C"})
+    wanted = body(destination={"place_id": "fixture:C"})
     assert refused(cl, wanted, 422)["code"] == "place_without_coordinates"
 
 
@@ -278,7 +278,7 @@ PLACE = {"stop_group_id": TEMPLE}
         {"origin": {}},
         {"origin": {"lat": 35.0}},
         {"origin": {**PLACE, "lat": 35.0, "lon": 135.0}},
-        {"origin": {**PLACE, "facility_id": "x"}},
+        {"origin": {**PLACE, "place_id": "x"}},
         {"origin": {"lat": 91.0, "lon": 135.0}},
         {"origin": {"lat": "35", "lon": 135.0}},
         {"origin": {**PLACE, "name": "x"}},

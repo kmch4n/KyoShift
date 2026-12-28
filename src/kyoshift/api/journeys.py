@@ -1,7 +1,7 @@
 """Turn a journey request into a search, and its options into the contract."""
 
 import math
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from datetime import date, datetime, timedelta
 from typing import Any, Literal
 from zoneinfo import ZoneInfo
@@ -32,8 +32,9 @@ from kyoshift.domain.journeys import (
     WalkLeg,
     search,
 )
-from kyoshift.domain.models import Coordinates, FacilitySnapshot
+from kyoshift.domain.models import Coordinates, SourceMetadata
 from kyoshift.domain.network import Place, Platform
+from kyoshift.domain.places import PlaceIndex
 from kyoshift.transit import TransitData
 
 TOKYO = ZoneInfo("Asia/Tokyo")
@@ -43,10 +44,13 @@ WINDOW = timedelta(hours=24)
 class Places:
     """Look up the points of a place by the identifiers other endpoints return."""
 
-    def __init__(self, transit: TransitData, snapshot: FacilitySnapshot) -> None:
+    def __init__(self, transit: TransitData, index: PlaceIndex) -> None:
         self._groups = transit.groups
-        self._facilities = {f.id: f.coordinates for f in snapshot.facilities}
-        self.used_facilities = snapshot.source
+        self._index = index
+
+    def sources_of(self, inputs: Iterable[PlaceInput]) -> list[SourceMetadata]:
+        used = (self._index.get(one.place_id) for one in inputs if one.place_id)
+        return self._index.sources_of(place for place in used if place is not None)
 
     def find(self, place: PlaceInput, name: str) -> Place:
         if place.lat is not None and place.lon is not None:
@@ -54,8 +58,8 @@ class Places:
         if place.stop_group_id is not None:
             if group := self._groups.get(place.stop_group_id):
                 return frozenset((s.latitude, s.longitude) for s in group.platforms)
-        elif place.facility_id in self._facilities:
-            if point := self._facilities[place.facility_id]:
+        elif place.place_id and (known := self._index.get(place.place_id)):
+            if point := known.coordinates:
                 return frozenset({(point.latitude, point.longitude)})
             raise problem(422, "place_without_coordinates", place=name)
         raise problem(404, "place_not_found", place=name)
@@ -100,8 +104,7 @@ def plan(
     # Tonight's service may belong to yesterday's date until its last call.
     first_day = min(day for d in days for day in (*d.covered, *d.uncovered))
     sources = [feed_source(loaded) for loaded in transit.feeds]
-    if any(place.facility_id is not None for place, _ in inputs):
-        sources.append(places.used_facilities)
+    sources += places.sources_of(place for place, _ in inputs)
     return JourneyResponse(
         options=[
             option_record(option, wanted, None if wanted.time.arrive_by else first_day)

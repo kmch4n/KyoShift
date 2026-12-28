@@ -19,7 +19,7 @@ Status: accepted by the user on 2026-12-22; implemented in M2. Depends on [trans
 }
 ```
 
-- A place is exactly one of `stop_group_id`, `facility_id`, or `lat`/`lon`. A visit may have a `label` of up to 50 characters, returned unchanged and never stored or logged.
+- A place is exactly one of `stop_group_id`, `place_id`, or `lat`/`lon`. A visit may have a `label` of up to 50 characters, returned unchanged and never stored or logged.
 - `visits` holds 0–3 entries in the order given, each 1–240 minutes. KyoShift does not reorder them.
 - `time` is exactly one of `depart_after` or `arrive_by`, with a UTC offset.
 - `limit` is 1–5. `pace` is `normal` (4 km/h) or `slow` (3 km/h), for people moving with luggage.
@@ -59,7 +59,7 @@ Each option has four values: departure, arrival, rides, and total walking distan
 
 ## Errors
 
-Invalid shape, coordinates, times without an offset, or both time fields: 422. Unknown stop group or facility: 404 `place_not_found`. A facility without published coordinates: 422 `place_without_coordinates`. Both name the `place` as `origin`, `visits.0` and so on, or `destination`. A search that would take too much work gets 422 `search_too_large` instead of an incomplete list. The limit counts work, not time: up to about four seconds of CPU on the development server. It is rare, mostly with two or more visits on journeys that run overnight, and a smaller `limit` may succeed. At most two searches run at once and eight wait; a request beyond those, or one that waits over 5 seconds, gets 503 `busy`. Data errors follow [transit data](transit-data.md). Errors contain no file paths, tokens or stack traces.
+Invalid shape, coordinates, times without an offset, or both time fields: 422. Unknown stop group or place: 404 `place_not_found`. A place without published coordinates: 422 `place_without_coordinates`. Both name the `place` as `origin`, `visits.0` and so on, or `destination`. A search that would take too much work gets 422 `search_too_large` instead of an incomplete list. The limit counts work, not time: up to about four seconds of CPU on the development server. It is rare, mostly with two or more visits on journeys that run overnight, and a smaller `limit` may succeed. At most two searches run at once and eight wait; a request beyond those, or one that waits over 5 seconds, gets 503 `busy`. Data errors follow [transit data](transit-data.md). Errors contain no file paths, tokens or stack traces.
 
 ## Structure
 

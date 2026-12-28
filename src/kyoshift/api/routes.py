@@ -12,13 +12,8 @@ from kyoshift.adapters.live_feeds import LIVE_SOURCES
 from kyoshift.api.journey_models import JourneyRequest, JourneyResponse
 from kyoshift.api.journeys import Places, plan
 from kyoshift.catalog import feed_source, source_catalog
-from kyoshift.domain.facilities import search_facilities
 from kyoshift.domain.models import (
     Coordinates,
-    FacilityResponse,
-    FacilitySnapshot,
-    Latitude,
-    Longitude,
     Platform,
     SourceMetadata,
     SourcesResponse,
@@ -35,14 +30,13 @@ SEARCH_WAIT_SECONDS = 5.0
 
 
 def build_router(
-    snapshot: FacilitySnapshot,
     transit: TransitData,
     today: Callable[[], date],
     index: PlaceIndex,
     beside: Sequence[SourceMetadata],
 ) -> APIRouter:
     router = APIRouter(prefix="/v1")
-    places = Places(transit, snapshot)
+    places = Places(transit, index)
     # Waiting takes a worker thread, which the other endpoints need too.
     admitted = BoundedSemaphore(MAX_SEARCHES + MAX_WAITING)
     searching = BoundedSemaphore(MAX_SEARCHES)
@@ -50,38 +44,10 @@ def build_router(
     @router.get("/sources", response_model=SourcesResponse)
     def sources() -> SourcesResponse:
         return source_catalog(
-            snapshot.source,
             transit,
             today(),
             [*index.sources, *beside],
             LIVE_SOURCES.values(),
-        )
-
-    @router.get("/facilities", response_model=FacilityResponse)
-    def facilities(
-        q: Annotated[str | None, Query(min_length=1, max_length=100)] = None,
-        lat: Annotated[Latitude | None, Query()] = None,
-        lon: Annotated[Longitude | None, Query()] = None,
-        radius_m: Annotated[
-            float | None, Query(gt=0, le=10000, allow_inf_nan=False)
-        ] = None,
-        wheelchair: bool | None = None,
-        ostomate: bool | None = None,
-        baby_support: bool | None = None,
-        limit: Annotated[int, Query(ge=1, le=100)] = 20,
-        offset: Annotated[int, Query(ge=0)] = 0,
-    ) -> FacilityResponse:
-        origin = search_origin(q, lat, lon, radius_m)
-        return search_facilities(
-            snapshot,
-            query=q.strip() if q else None,
-            origin=origin,
-            radius_m=radius_m if radius_m is not None else 1000,
-            wheelchair=wheelchair,
-            ostomate=ostomate,
-            baby_support=baby_support,
-            limit=limit,
-            offset=offset,
         )
 
     @router.get("/stops", response_model=StopResponse)

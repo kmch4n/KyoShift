@@ -44,7 +44,8 @@ function entry({ source, feed }: Source): HTMLElement {
     );
 }
 
-const USED = new Set(["snapshot", "local_feed", "unavailable_feed"]);
+/** The page itself shows only toilets and timetables. */
+const USED = new Set(["kyoto-city-toilets", "kyoto-city-bus", "kyoto-city-subway"]);
 
 /** Fill the footer. Both parts appear on their own, whatever happens to the other. */
 export function showSources(place: HTMLElement): void {
@@ -54,7 +55,7 @@ export function showSources(place: HTMLElement): void {
 
     loadSources()
         .then((all) => {
-            const used = all.filter((one) => USED.has(one.integration));
+            const used = all.filter((one) => USED.has(one.source.id));
             const texts = new Set(
                 used.flatMap((one) => (one.feed ? one.source.notices : [])),
             );

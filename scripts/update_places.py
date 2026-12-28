@@ -72,8 +72,15 @@ def fetch(
     return bytes(content)
 
 
-def from_city(cl: httpx2.Client, wanted: CityFile) -> Download:
-    """The portal lists the newest file first and serves files through a form."""
+@dataclass(frozen=True)
+class CityEntry:
+    number: str
+    name: str
+    updated_on: date
+
+
+def find_in_city(cl: httpx2.Client, wanted: CityFile) -> CityEntry:
+    """The portal lists the newest file first."""
     page = fetch(cl, "GET", f"{CITY_PORTAL}/dataset/{wanted.dataset}/").decode()
     if "creativecommons.org/licenses/by/4.0/" not in page:
         raise UpdateError(f"dataset {wanted.dataset} does not name its license")
@@ -83,16 +90,20 @@ def from_city(cl: httpx2.Client, wanted: CityFile) -> Download:
     )
     for number, name, updated in re.findall(pattern, page, re.DOTALL):
         if re.search(wanted.title + "$", html.unescape(name)):
-            form = {"upload_file": html.unescape(name), "upload_url": ""}
-            url = f"{CITY_PORTAL}/resource/?id={number}"
-            content = fetch(cl, "POST", url, {**form, "download": "Download"})
-            if content.lstrip()[:1] == b"<":
-                raise UpdateError("the portal sent a page instead of the file")
-            return Download(content, date.fromisoformat(updated))
+            return CityEntry(number, html.unescape(name), date.fromisoformat(updated))
     raise UpdateError(f"dataset {wanted.dataset} has no matching file")
 
 
-def from_catalog(cl: httpx2.Client, wanted: CatalogFile) -> Download:
+def from_city(cl: httpx2.Client, wanted: CityFile) -> Download:
+    found = find_in_city(cl, wanted)
+    form = {"upload_file": found.name, "upload_url": "", "download": "Download"}
+    content = fetch(cl, "POST", f"{CITY_PORTAL}/resource/?id={found.number}", form)
+    if content.lstrip()[:1] == b"<":
+        raise UpdateError("the portal sent a page instead of the file")
+    return Download(content, found.updated_on)
+
+
+def find_in_catalog(cl: httpx2.Client, wanted: CatalogFile) -> tuple[str, date]:
     answer = json.loads(fetch(cl, "GET", f"{CATALOG}?id={wanted.package}"))["result"]
     if answer["license_id"] != "cc-by-40-intl":
         raise UpdateError(f"the license is now {answer['license_id']}")
@@ -100,10 +111,10 @@ def from_catalog(cl: httpx2.Client, wanted: CatalogFile) -> Download:
     if len(found) != 1:
         raise UpdateError(f"{wanted.package} has {len(found)} CSV files")
     changed = found[0]["last_modified"] or found[0]["created"]
-    return Download(fetch(cl, "GET", found[0]["url"]), date.fromisoformat(changed[:10]))
+    return found[0]["url"], date.fromisoformat(changed[:10])
 
 
-def from_link(cl: httpx2.Client, wanted: LinkedFile) -> Download:
+def find_link(cl: httpx2.Client, wanted: LinkedFile) -> tuple[str, date]:
     page = fetch(cl, "GET", wanted.page).decode()
     if "creativecommons.org/licenses/by/4.0/" not in page:
         raise UpdateError(f"{wanted.page} does not name its license")
@@ -112,7 +123,7 @@ def from_link(cl: httpx2.Client, wanted: LinkedFile) -> Download:
         raise UpdateError(f"{wanted.page} links to no matching file")
     newest = max(files, key=lambda found: found[1])
     changed = datetime.strptime(newest[1], "%Y%m%d").date()
-    return Download(fetch(cl, "GET", urljoin(wanted.page, newest[0])), changed)
+    return urljoin(wanted.page, newest[0]), changed
 
 
 def from_free_file(cl: httpx2.Client, wanted: FreeFile) -> Download:
@@ -123,7 +134,7 @@ def from_free_file(cl: httpx2.Client, wanted: FreeFile) -> Download:
     return Download(fetch(cl, "GET", urljoin(wanted.page, wanted.file)), None)
 
 
-def from_layer(cl: httpx2.Client, wanted: Layer) -> Download:
+def find_layer(cl: httpx2.Client, wanted: Layer) -> tuple[str, date]:
     """The license is a sentence in the terms or the description of the item."""
     service = quote(wanted.service, safe=":/")
     item = json.loads(fetch(cl, "GET", f"{service}?f=json"))["serviceItemId"]
@@ -141,7 +152,7 @@ def from_layer(cl: httpx2.Client, wanted: Layer) -> Download:
     )
     changed = datetime.fromtimestamp(about["modified"] / 1000, UTC).date()
     url = f"{service}/{wanted.number}/query?{query}"
-    return Download(fetch(cl, "GET", url), changed)
+    return url, changed
 
 
 def from_heritage(cl: httpx2.Client, wanted: HeritageSearch) -> Download:
@@ -157,15 +168,32 @@ def from_heritage(cl: httpx2.Client, wanted: HeritageSearch) -> Download:
     return Download(content, None)
 
 
+def find(
+    cl: httpx2.Client, wanted: CatalogFile | LinkedFile | Layer
+) -> tuple[str, date]:
+    """The address of a dated file, once its license is confirmed."""
+    if isinstance(wanted, CatalogFile):
+        return find_in_catalog(cl, wanted)
+    if isinstance(wanted, LinkedFile):
+        return find_link(cl, wanted)
+    return find_layer(cl, wanted)
+
+
+def published_on(cl: httpx2.Client, wanted: Origin) -> date | None:
+    """When the publisher last changed a file; None when it does not say."""
+    if isinstance(wanted, CityFile):
+        return find_in_city(cl, wanted).updated_on
+    if isinstance(wanted, CatalogFile | LinkedFile | Layer):
+        return find(cl, wanted)[1]
+    return None
+
+
 def get(cl: httpx2.Client, wanted: Origin) -> Download:
     if isinstance(wanted, CityFile):
         return from_city(cl, wanted)
-    if isinstance(wanted, CatalogFile):
-        return from_catalog(cl, wanted)
-    if isinstance(wanted, LinkedFile):
-        return from_link(cl, wanted)
-    if isinstance(wanted, Layer):
-        return from_layer(cl, wanted)
+    if isinstance(wanted, CatalogFile | LinkedFile | Layer):
+        url, changed = find(cl, wanted)
+        return Download(fetch(cl, "GET", url), changed)
     if isinstance(wanted, HeritageSearch):
         return from_heritage(cl, wanted)
     if isinstance(wanted, FreeFile):

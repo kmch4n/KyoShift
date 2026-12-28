@@ -201,11 +201,11 @@ test("stops with the same name stay distinguishable", async ({ page }) => {
 
 test("a failed toilet list can be asked for again", async ({ page }) => {
     await open(page);
-    await page.route("**/v1/facilities?*", (route) => route.abort());
+    await page.route("**/v1/places?*", (route) => route.abort());
     await page.getByRole("button", { name: "＋トイレに寄る" }).click();
     await choose(page, "どの停留所か駅の近くで寄るか", LUGGAGE);
     await expect(page.getByText("通信できませんでした")).toBeVisible();
-    await page.unroute("**/v1/facilities?*");
+    await page.unroute("**/v1/places?*");
     await page.getByRole("button", { name: "もう一度調べる" }).click();
     await expect(page.locator(".toilet")).toHaveCount(5);
 });
