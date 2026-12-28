@@ -366,3 +366,26 @@ def test_packaged_snapshots_are_complete_and_credited() -> None:
         assert all("/" not in place.id for place in snapshot.places)
     assert all(counts for counts in index.counts().values())
     assert set(index.counts()) == set(CATEGORIES)
+
+
+CHERRY_HEAD = (
+    "個体ID",
+    "桜のタイプ",
+    "木の大きさ",
+    "お花見最適度",
+    "緯度",
+    "経度",
+    "撮影日",
+)
+
+
+def test_cherry_trees() -> None:
+    terms = ["rdfs:label"] * len(CHERRY_HEAD)
+    tree = ["skr1", "2_枝垂れタイプ", "3_普通", "0_不適", "35.0", "135.7", "2022-03-12"]
+    (found,) = ps.parse_cherry_trees([sheet(CHERRY_HEAD, terms, tree)])
+    assert (found.id, found.category) == ("kamogawa-cherry-trees:skr1", "cherry_tree")
+    assert found.note == "枝垂れタイプ、大きさ：普通、お花見：不適"
+    assert str(found.recorded_on) == "2022-03-12"
+    tree[1] = "枝垂れ"
+    with pytest.raises(TableError):
+        ps.parse_cherry_trees([sheet(CHERRY_HEAD, terms, tree)])

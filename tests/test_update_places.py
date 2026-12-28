@@ -11,6 +11,7 @@ from kyoshift.adapters.history_sources import BlockSource
 from kyoshift.adapters.place_sources import (
     CatalogFile,
     CityFile,
+    FreeFile,
     HeritageSearch,
     Layer,
     LinkedFile,
@@ -243,3 +244,23 @@ def test_a_refusal_ends_the_update_of_a_source(tmp_path: Path) -> None:
     transport = httpx2.MockTransport(answer)
     assert update_places.main(["--output", str(tmp_path)], [chosen], transport) == 1
     assert asked == ["/bsys/index"]
+
+
+@pytest.mark.parametrize(
+    ("page", "code"),
+    [
+        ('<a href="a.csv">a</a> <a href="//x/publicdomain/zero/1.0/">CC0</a>', 0),
+        ('<a href="a.csv">a</a> <a href="//x/licenses/by/4.0/">BY</a>', 1),
+        ('<a href="b.csv">b</a> <a href="//x/publicdomain/zero/1.0/">CC0</a>', 1),
+    ],
+)
+def test_a_free_file_needs_its_dedication(tmp_path: Path, page: str, code: int) -> None:
+    def answer(request: httpx2.Request) -> httpx2.Response:
+        if request.url.path == "/a.csv":
+            return httpx2.Response(200, content=numbers(2))
+        return httpx2.Response(200, text=page)
+
+    one = source(FreeFile("https://trees.example/", "a.csv"))
+    transport = httpx2.MockTransport(answer)
+    assert update_places.main(["--output", str(tmp_path)], [one], transport) == code
+    assert (tmp_path / "made.json").exists() is (code == 0)

@@ -7,9 +7,12 @@ from typing import Annotated, Literal
 from fastapi import APIRouter, HTTPException, Query
 
 from kyoshift.adapters.live_feeds import LIVE_SOURCES, WEATHER, LiveFiles
+from kyoshift.api.opening import OPENING_NOTICE, OpenAt, OpeningCounts, opened
 from kyoshift.api.routes import search_origin, stop_record
 from kyoshift.catalog import feed_source
 from kyoshift.domain.geo import straight_line_m
+from kyoshift.domain.hours import Holidays
+from kyoshift.domain.links import Links, Relation
 from kyoshift.domain.live import (
     BicycleResponse,
     OperatorStatus,
@@ -42,6 +45,9 @@ EMPTY_NOTICE = (
     "0件は、収録データに載っていないという意味です。"
     "現地に無いことを示すものではありません。"
 )
+LINK_NOTICE = (
+    "relatedは、名称と位置から機械的に結んだ記録です。漏れがある場合があります。"
+)
 UNKNOWN_NOTICE = "featuresに無い項目は不明です。「無い」という意味ではありません。"
 
 
@@ -63,12 +69,21 @@ class PlacesResponse(Record):
     offset: int
     limit: int
     distance_kind: Literal["straight_line"] | None = None
+    # Only with open_at: how the matches were judged before that filter.
+    opening: OpeningCounts | None = None
     notices: list[str]
     sources: list[SourceMetadata]
 
 
+class RelatedPlace(Record):
+    relation: Relation
+    distance_m: float
+    place: Place
+
+
 class PlaceResponse(Record):
     data: Place
+    related: list[RelatedPlace]
     notices: list[str]
     sources: list[SourceMetadata]
 
@@ -117,6 +132,8 @@ def build_place_router(
     transit: TransitData,
     today: Callable[[], date],
     now: Callable[[], datetime],
+    links: Links,
+    holidays: Holidays,
 ) -> APIRouter:
     router = APIRouter(prefix="/v1")
 
@@ -144,6 +161,7 @@ def build_place_router(
         lat: Annotated[Latitude | None, Query()] = None,
         lon: Annotated[Longitude | None, Query()] = None,
         radius_m: Radius | None = None,
+        open_at: OpenAt | None = None,
         limit: Annotated[int, Query(ge=1, le=100)] = 20,
         offset: Annotated[int, Query(ge=0)] = 0,
     ) -> PlacesResponse:
@@ -156,6 +174,11 @@ def build_place_router(
             origin=origin,
             radius_m=radius_m if radius_m is not None else 1000,
         )
+        notices = [EMPTY_NOTICE, UNKNOWN_NOTICE]
+        opening = None
+        if open_at is not None:
+            found, opening = opened(found, open_at, holidays)
+            notices.append(OPENING_NOTICE)
         page = found[offset : offset + limit]
         return PlacesResponse(
             data=[match.record() for match in page],
@@ -163,8 +186,12 @@ def build_place_router(
             offset=offset,
             limit=limit,
             distance_kind="straight_line" if origin else None,
-            notices=[EMPTY_NOTICE, UNKNOWN_NOTICE],
-            sources=index.sources_of(match.place for match in found),
+            opening=opening,
+            notices=notices,
+            sources=[
+                *index.sources_of(match.place for match in found),
+                *([holidays.source] if opening else []),
+            ],
         )
 
     @router.get("/places/{identifier}", response_model=PlaceResponse)
@@ -172,8 +199,15 @@ def build_place_router(
         found = index.get(identifier)
         if found is None:
             raise HTTPException(404, detail={"code": "place_not_found"})
+        related = links.of(found)
         return PlaceResponse(
-            data=found, notices=[UNKNOWN_NOTICE], sources=index.sources_of([found])
+            data=found,
+            related=[
+                RelatedPlace(relation=relation, distance_m=distance, place=other)
+                for relation, distance, other in related
+            ],
+            notices=[UNKNOWN_NOTICE, *([LINK_NOTICE] if related else [])],
+            sources=index.sources_of([found, *(other for *_, other in related)]),
         )
 
     def ports_near(

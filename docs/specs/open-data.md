@@ -17,7 +17,7 @@ One record type for everything with a location. Values are copied from the sourc
 | --- | --- |
 | `id`, `source_id`, `category` | The ID is `<source_id>:<key>`. The key is the publisher's ID, or a digest of the record when there is none; such an ID changes when the record does. City toilets keep the IDs of `/v1/facilities`. |
 | `name`, `name_reading`, `name_en`, `address`, `coordinates`, `url` | `null` when the source has none. Many benches have no name. |
-| `hours_text`, `closed_text`, `fee_text`, `access_text`, `note`, `description` | The publisher's own words, without mail addresses. Hours that cannot be read, such as damaged spreadsheet values or unexplained day codes, are left out. There is no open-now judgement. |
+| `hours_text`, `closed_text`, `fee_text`, `access_text`, `note`, `description` | The publisher's own words, without mail addresses. Hours that cannot be read, such as damaged spreadsheet values or unexplained day codes, are left out. What can be read of them is in [`schedule`](connected-data.md#published-opening-times). |
 | `features` | Only what the source states, as `true` or `false`. A missing key means unknown, not "no". |
 | `recorded_on` | When the publisher last changed this record, if stated. |
 | `history` | Only for records about the past: see [History of a place](#history-of-a-place). |
@@ -42,6 +42,7 @@ The same real place may appear once per source. Records are not merged, because 
 | Heian-kyo excavations, 1957–2017 (Ritsumeikan University Art Research Center) | `excavation` | CC BY-SA, version not stated |
 | Facilities and sites of 日本歴史地名大系 (CODH), Kyoto Prefecture | `historic_place` | CC BY 4.0 |
 | Nationally designated cultural properties (Agency for Cultural Affairs), Kyoto City | `heritage`, `art_treasure` | Text free to use with credit |
+| Cherry trees along the Kamo (Masahiro Hayashi, March 2022) | `cherry_tree` | CC0 1.0 |
 
 Water refill points have no coordinates in the source. A point gets them only when its name equals exactly one facility in the city's facility list; the others stay `null`.
 
@@ -73,7 +74,9 @@ The CC BY-SA sources are changed only by selecting and converting fields. Their 
 | --- | --- |
 | `GET /v1/categories` | Each category with its Japanese name, number of records and sources |
 | `GET /v1/places` | Filter by `category` and `feature` (both repeatable), `source`, `q`, and `lat`/`lon` with `radius_m`. `category` values are alternatives; every `feature` must be `true`. Paging, distance and errors as for `/v1/facilities`. |
-| `GET /v1/places/{id}` | One place, or 404 `place_not_found` |
+| `GET /v1/places/{id}` | One place with the records [tied to it](connected-data.md#records-of-the-same-place), or 404 `place_not_found` |
+| `GET /v1/along` | Places [beside a line](connected-data.md#along-a-way), in walking order |
+| `GET /v1/seasons` | [Signs of the seasons](connected-data.md#seasons) observed in Kyoto |
 | `GET /v1/bicycles` | Ports within `radius_m` of `lat`/`lon`, nearest first, with counts and `observed_at` |
 | `GET /v1/weather` | The forecast by day, without days and periods that are over |
 | `GET /v1/history` | The Heian block at `lat`/`lon`, and per history category the total and the nearest few within `radius_m` (300 by default, 2,000 at most) |
@@ -88,6 +91,8 @@ An empty category near a point means that no source lists one, not that none exi
 `scripts/update_places.py` downloads the published files, converts them and writes one JSON file per source to `src/kyoshift/data/places/`. A source is replaced only when all its rows can be read, IDs are unique, and it did not shrink by more than 30% (`--allow-shrink` overrides). Coordinates outside 34.6–35.9 N, 134.8–136.1 E are treated as unknown, and their number is printed. The API never downloads anything.
 
 The cultural properties come from the site's own CSV button, one ward at a time, because a search for the whole city times out. Any refusal, or a ward without a single row, ends the update of that source. The script does not check the site's [terms](https://kunishitei.bunka.go.jp/top/policy); read them before an update.
+
+`scripts/update_calendar.py` does the same for the national holidays and the season records, one file each.
 
 ## Acceptance
 

@@ -1,6 +1,6 @@
 """HTTP validation and source delivery; domain search remains reusable."""
 
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterator, Sequence
 from contextlib import contextmanager
 from datetime import date
 from threading import BoundedSemaphore
@@ -39,7 +39,7 @@ def build_router(
     transit: TransitData,
     today: Callable[[], date],
     index: PlaceIndex,
-    blocks: SourceMetadata,
+    beside: Sequence[SourceMetadata],
 ) -> APIRouter:
     router = APIRouter(prefix="/v1")
     places = Places(transit, snapshot)
@@ -53,7 +53,7 @@ def build_router(
             snapshot.source,
             transit,
             today(),
-            [*index.sources, blocks],
+            [*index.sources, *beside],
             LIVE_SOURCES.values(),
         )
 
