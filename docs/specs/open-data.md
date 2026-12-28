@@ -15,7 +15,7 @@ One record type for everything with a location. Values are copied from the sourc
 
 | Field | Meaning |
 | --- | --- |
-| `id`, `source_id`, `category` | The ID is `<source_id>:<key>`. The key is the publisher's ID, or a digest of the record when there is none; such an ID changes when the record does. City toilets keep the IDs of `/v1/facilities`. |
+| `id`, `source_id`, `category` | The ID is `<source_id>:<key>`. The key is the publisher's ID, or a digest of the record when there is none; such an ID changes when the record does. City toilets are `kyoto-toilet:<map ID>`. |
 | `name`, `name_reading`, `name_en`, `address`, `coordinates`, `url` | `null` when the source has none. Many benches have no name. |
 | `hours_text`, `closed_text`, `fee_text`, `access_text`, `note`, `description` | The publisher's own words, without mail addresses. Hours that cannot be read, such as damaged spreadsheet values or unexplained day codes, are left out. What can be read of them is in [`schedule`](connected-data.md#published-opening-times). |
 | `features` | Only what the source states, as `true` or `false`. A missing key means unknown, not "no". |
