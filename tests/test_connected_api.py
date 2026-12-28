@@ -15,6 +15,7 @@ from kyoshift.domain.way import Way
 from kyoshift.settings import Settings
 
 METRE = 1 / 111_195
+LEFT_OUT = ("openstreetmap", "ritsumeikan-heian-excavations")
 
 
 def made(source: str, *places: Place) -> PlaceSnapshot:
@@ -122,6 +123,8 @@ def test_places_come_in_walking_order(cl: TestClient) -> None:
     late = get(cl, f"along?{UP}&open_at=2026-12-16T18:00")
     assert keys(late) == ["bar"]
     assert late["opening"] == {"open": 1, "closed": 1, "unknown": 4}
+    assert [one["id"] for one in answer["sources"]] == ["one", "two"]
+    assert [one["id"] for one in late["sources"]] == ["one", "cabinet-office-holidays"]
 
 
 def test_only_near_the_line(cl: TestClient) -> None:
@@ -132,6 +135,23 @@ def test_only_near_the_line(cl: TestClient) -> None:
     ahead = "point=35.1009,135&point=35.103,135"
     assert "bench" not in keys(get(cl, f"along?{ahead}&within_m=50"))
     assert "bench" in keys(get(cl, f"along?{ahead}&within_m=51"))
+
+
+def test_the_longest_way(cl: TestClient) -> None:
+    for metres, status in ((9_999, 200), (10_001, 422)):
+        end = 35.1 + metres * METRE
+        answer = cl.get(f"/v1/along?point=35.1,135&point={end:.6f},135")
+        assert answer.status_code == status
+
+
+def test_share_alike_sources_stay_apart(snapshot: FacilitySnapshot) -> None:
+    lists = [
+        made("one", place("one:1", "sight", 0, "見本寺")),
+        *(made(name, place(f"{name}:1", "culture", 0, "見本寺")) for name in LEFT_OUT),
+    ]
+    config = Settings(_env_file=None, rate_limits=False)
+    cl = TestClient(create_app(config, snapshot, places=lists))
+    assert get(cl, "places/one:1")["related"] == []
 
 
 def test_a_way_may_stand_still_and_cross_itself() -> None:
@@ -194,6 +214,8 @@ def test_the_nearest_normal_day(normal: str, day: date, expected: int) -> None:
         "places?open_at=2026-12-16T25:00",
         "places?open_at=2026-12-16T12:00%2B09:00",
         "places?open_at=1790000000",
+        "places?open_at=0001-01-01T00:30",
+        f"along?{UP}&open_at=9999-12-31T23:59",
         "seasons?on=2027-02-29",
         "seasons?on=0001-01-01",
         "seasons?on=20270101",

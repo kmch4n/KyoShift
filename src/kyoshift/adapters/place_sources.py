@@ -14,7 +14,7 @@ from datetime import date
 from pydantic import ValidationError
 
 from kyoshift.adapters.tables import Row, TableError, cells, clean, heading, read_table
-from kyoshift.domain.hours import read_schedule
+from kyoshift.domain.hours import SHUT, read_schedule
 from kyoshift.domain.models import Coordinates, FacilitySnapshot, SourceMetadata
 from kyoshift.domain.places import Category, Feature, Place, PlaceSnapshot, folded
 
@@ -911,7 +911,8 @@ def scheduled(snapshot: PlaceSnapshot) -> PlaceSnapshot:
                 "schedule": read_schedule(place.hours_text, place.closed_text, stated)
             }
         )
-        if place.hours_text
+        # Some names end in `（休館中）` while the old texts are still there.
+        if place.hours_text and not SHUT.search(place.name or "")
         else place
         for place in snapshot.places
     ]

@@ -188,7 +188,10 @@ def build_place_router(
             distance_kind="straight_line" if origin else None,
             opening=opening,
             notices=notices,
-            sources=index.sources_of(match.place for match in found),
+            sources=[
+                *index.sources_of(match.place for match in found),
+                *([holidays.source] if opening else []),
+            ],
         )
 
     @router.get("/places/{identifier}", response_model=PlaceResponse)

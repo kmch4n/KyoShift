@@ -24,6 +24,8 @@ FACILITIES: frozenset[Category] = frozenset(
 )
 # Checked by hand: the usual name of a place whose official one differs.
 ALSO = {"元離宮二条城": "二条城"}
+# Also by hand: districts, whose name many buildings of others begin with.
+DISTRICTS = frozenset(("kyoto-pref-sights:0000003714",))  # 祇園
 
 
 def names(text: str) -> set[str]:
@@ -82,7 +84,10 @@ class Links:
         usable = [
             place
             for place in places
-            if place.name and place.coordinates and place.source_id not in closed
+            if place.name
+            and place.coordinates
+            and place.source_id not in closed
+            and place.id not in DISTRICTS
         ]
         groups = _grouped([place for place in usable if place.category in PLACES])
         self._named: dict[str, list[Group]] = defaultdict(list)

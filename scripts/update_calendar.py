@@ -23,16 +23,21 @@ from kyoshift.adapters.calendar_files import (
 from kyoshift.domain.hours import Holidays
 from kyoshift.domain.seasons import SeasonSnapshot
 
+FEWEST = 14  # Holidays in a year; since 2016 there are at least 15.
 OUTPUT = Path(__file__).resolve().parents[1] / "src/kyoshift/data"
 
 
 def holidays(raw: bytes, now: datetime) -> Holidays:
     days = parse_holidays(raw)
+    last = max(days).year
+    # A list that ends early would make closed places look open.
+    if last > now.year + 1 or sum(day.year == last for day in days) < FEWEST:
+        raise UpdateError(f"the holidays of {last} cannot be right")
     return Holidays(
         source=HOLIDAYS.model_copy(update={"retrieved_at": now}),
         original_sha256=[hashlib.sha256(raw).hexdigest()],
         first_year=min(days).year,
-        last_year=max(days).year,
+        last_year=last,
         days=days,
     )
 

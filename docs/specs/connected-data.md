@@ -14,7 +14,7 @@ Status: accepted by the user on 2026-12-28. The API is the core of KyoShift, and
 | `belongs_to` | The way back from a part or a facility to the place. |
 
 - Names are compared without width, case and spaces. `教王護国寺（東寺）` is also `教王護国寺` and `東寺`. A name given by hand is a pair in the code, reviewed like code: only `元離宮二条城` = `二条城`.
-- When a group would hold two records of one source and category, or two points too far apart, none of it is linked. A missing link is better than a wrong one. A part joins the longest name that fits.
+- When a group would hold two records of one source and category, or two points too far apart, none of it is linked. A missing link is better than a wrong one. A part joins the longest name that fits. Records of a whole district, now only 祇園, are listed by hand and never linked.
 - OpenStreetMap (ODbL) and the excavations and blocks (CC BY-SA) are never linked.
 - A notice says that links are made from names and positions and can miss some.
 
@@ -40,9 +40,9 @@ Status: accepted by the user on 2026-12-28. The API is the core of KyoShift, and
 | `undated` | `year_end` or `obon`, when a break is named without dates |
 | `closing_days_stated` | `false` when the source has no such field: city toilets, bicycle parking, OpenStreetMap |
 
-- Not understood, so `null`: "about", irregular holidays, seasons, two shifts, times that differ by day, several facilities in one text, `拝観自由`, and an empty closing-day field in a source that has one. AEDs are never read.
+- Not understood, so `null`: "about", irregular holidays, seasons, two shifts, times that differ by day, several facilities in one text, `拝観自由`, a closing time before the opening time without a word such as `翌` unless it is 2:00 or earlier, a place whose name says that it is shut, and an empty closing-day field in a source that has one. AEDs are never read.
 - `open_at=2026-12-29T17:00`, Kyoto time without an offset, on `/v1/places` and `/v1/along` keeps places that let a visitor in at that moment according to those texts. `opening` counts `open`, `closed` and `unknown` among the matches before this filter. Unknown ones are never returned as open.
-- Unknown days: undated breaks from 25 December to 7 January and from 10 to 18 August; a holiday rule in a year that the holiday list does not cover; and the day after a shifted holiday when it is a holiday itself.
+- Unknown days: undated breaks from 25 December to 7 January and from 10 to 18 August; a holiday rule in a year that the holiday list does not cover; and, when the day after a shifted holiday is a holiday itself, every day up to and including the first working day.
 - Holidays come from the Cabinet Office's list (Public Data License 1.0), 1955–2027.
 - This changes the earlier rule of making no opening judgement. It stays a statement about published texts, some from 2015; a notice says so.
 

@@ -3,11 +3,14 @@
 import io
 import json
 import zipfile
+from datetime import UTC, datetime
 from pathlib import Path
 
 import httpx2
 import pytest
 import update_calendar
+from update_calendar import holidays
+from update_places import UpdateError
 
 from kyoshift.adapters.calendar_files import (
     HOLIDAYS_URL,
@@ -18,6 +21,7 @@ from kyoshift.adapters.calendar_files import (
 )
 from kyoshift.adapters.tables import TableError
 
+HEADING = "国民の祝日・休日月日,名称\n"
 HEAD = (
     "番号,地点名,1953,rm,1954,rm,1955,rm,e,平年値,rm,最早値,rm,最早年,最晩値,rm,最晩年"
 )
@@ -72,10 +76,17 @@ def test_holidays_need_their_heading() -> None:
         parse_holidays(b"<html>")
 
 
+@pytest.mark.parametrize(("year", "count"), [(2026, 13), (2207, 15)])
+def test_a_doubtful_last_year_is_refused(year: int, count: int) -> None:
+    rows = "".join(f"{year}/1/{n},祝日\n" for n in range(1, count + 1))
+    with pytest.raises(UpdateError, match=f"holidays of {year}"):
+        holidays((HEADING + rows).encode("cp932"), datetime(2026, 12, 28, tzinfo=UTC))
+
+
 def test_a_failed_download_keeps_the_file(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    days = "国民の祝日・休日月日,名称\n2027/1/1,元日\n2027/1/11,成人の日\n"
+    days = HEADING + "".join(f"2026/1/{n},祝日\n" for n in range(1, 15))
 
     def answer(request: httpx2.Request) -> httpx2.Response:
         if str(request.url) == HOLIDAYS_URL:
@@ -88,13 +99,13 @@ def test_a_failed_download_keeps_the_file(
     assert "seasons: not updated: HTTP 503" in capsys.readouterr().err
     assert (tmp_path / "seasons.json").read_text() == '{"signs": [1]}'
     saved = json.loads((tmp_path / "holidays.json").read_text())
-    assert saved["days"] == ["2027-01-01", "2027-01-11"]
-    assert (saved["first_year"], saved["last_year"]) == (2027, 2027)
+    assert saved["days"] == [f"2026-01-{n:02}" for n in range(1, 15)]
+    assert (saved["first_year"], saved["last_year"]) == (2026, 2026)
     # Far fewer than before is a mistake of the publisher.
-    many = {"days": [f"2027-01-{n:02}" for n in range(1, 20)]}
+    many = {"days": [f"2027-01-{n:02}" for n in range(1, 29)]}
     (tmp_path / "holidays.json").write_text(json.dumps(many))
     assert update_calendar.main(["--output", str(tmp_path)], transport) == 1
-    assert "only 2 of 19" in capsys.readouterr().err
+    assert "only 14 of 28" in capsys.readouterr().err
 
 
 def test_the_packaged_records() -> None:
