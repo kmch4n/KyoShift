@@ -14,6 +14,7 @@ from datetime import date
 from pydantic import ValidationError
 
 from kyoshift.adapters.tables import Row, TableError, cells, clean, heading, read_table
+from kyoshift.domain.hours import read_schedule
 from kyoshift.domain.models import Coordinates, FacilitySnapshot, SourceMetadata
 from kyoshift.domain.places import Category, Feature, Place, PlaceSnapshot, folded
 
@@ -74,7 +75,15 @@ class HeritageSearch:
     phrase: str
 
 
-Origin = CityFile | CatalogFile | Query | LinkedFile | Layer | HeritageSearch
+@dataclass(frozen=True)
+class FreeFile:
+    """A file without a date, on a page that puts it under CC0."""
+
+    page: str
+    file: str
+
+
+Origin = CityFile | CatalogFile | Query | LinkedFile | Layer | HeritageSearch | FreeFile
 
 
 @dataclass(frozen=True)
@@ -317,6 +326,7 @@ def parse_shops(raw: Sequence[bytes]) -> list[Place]:
 
 # Kyoto City ---------------------------------------------------------------------
 
+TOILETS = "kyoto-city-toilets"
 FACILITIES = "kyoto-city-facilities"
 FACILITY_FILE = CityFile("00003", r"csv")
 FACILITY_CATEGORIES: Mapping[str, Category] = {
@@ -663,6 +673,48 @@ def parse_osm(raw: Sequence[bytes]) -> list[Place]:
     return places
 
 
+# Kamo River ---------------------------------------------------------------------
+
+CHERRY_TREES = "kamogawa-cherry-trees"
+CHERRY_PAGE = "https://sakura.mirko.jp/"
+
+
+def parse_cherry_trees(raw: Sequence[bytes]) -> list[Place]:
+    """Each value is a rank and its name, such as `2_枝垂れタイプ`."""
+    rows = read_table(
+        raw[0],
+        (
+            "個体ID",
+            "桜のタイプ",
+            "木の大きさ",
+            "お花見最適度",
+            "緯度",
+            "経度",
+            "撮影日",
+        ),
+    )
+
+    def label(row: Row, column: str) -> str:
+        found = re.fullmatch(r"\d_(.+)", row[column])
+        if found is None:
+            raise TableError(f"{column} has an unknown value")
+        return found[1]
+
+    return [
+        Place(
+            id=f"{CHERRY_TREES}:{row['個体ID']}",
+            source_id=CHERRY_TREES,
+            category="cherry_tree",
+            coordinates=point(row["緯度"], row["経度"]),
+            note=f"{label(row, '桜のタイプ')}、大きさ：{label(row, '木の大きさ')}、"
+            f"お花見：{label(row, 'お花見最適度')}",
+            recorded_on=day(row["撮影日"]),
+        )
+        for row in rows
+        if row["個体ID"].startswith("skr")  # The second row holds the terms' names.
+    ]
+
+
 def city(id_: str, title: str, dataset: str, *notices: str) -> SourceMetadata:
     return SourceMetadata(
         id=id_,
@@ -795,6 +847,24 @@ SOURCES: tuple[PlaceSource, ...] = (
         (Query("https://overpass-api.de/api/interpreter", "data", OSM_QUERY),),
         parse_osm,
     ),
+    PlaceSource(
+        SourceMetadata(
+            id=CHERRY_TREES,
+            title="京都鴨川の桜マップデータ",
+            publisher="林正洋",
+            url=CHERRY_PAGE,
+            license_name="CC0 1.0",
+            license_url="https://creativecommons.org/publicdomain/zero/1.0/",
+            attribution="京都鴨川の桜マップ（林正洋）",
+            changes=CHANGES,
+            notices=[
+                "2022年3月に調べた、四条から出町柳までの鴨川沿いの302本です。",
+                "お花見に向くかどうかは作成者の評価です。",
+            ],
+        ),
+        (FreeFile(CHERRY_PAGE, "LOD/sakuradata.xlsx"),),
+        parse_cherry_trees,
+    ),
 )
 
 
@@ -820,8 +890,29 @@ def toilets(snapshot: FacilitySnapshot) -> PlaceSnapshot:
                 features={k: v for k, v in stated.items() if v is not None},
             )
         )
-    return PlaceSnapshot(
-        source=snapshot.source,
-        original_sha256=[snapshot.original_sha256],
-        places=places,
+    return scheduled(
+        PlaceSnapshot(
+            source=snapshot.source,
+            original_sha256=[snapshot.original_sha256],
+            places=places,
+        )
     )
+
+
+def scheduled(snapshot: PlaceSnapshot) -> PlaceSnapshot:
+    """Add the opening times that can be read completely."""
+    if snapshot.source.id == AEDS:  # Days and times are mixed into one text.
+        return snapshot
+    # These publish no closing days, because they have no field for them.
+    stated = snapshot.source.id not in (TOILETS, BICYCLE_PARKING, OSM)
+    places = [
+        place.model_copy(
+            update={
+                "schedule": read_schedule(place.hours_text, place.closed_text, stated)
+            }
+        )
+        if place.hours_text
+        else place
+        for place in snapshot.places
+    ]
+    return snapshot.model_copy(update={"places": places})

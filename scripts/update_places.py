@@ -26,6 +26,7 @@ from kyoshift.adapters.place_sources import (
     CITY_PORTAL,
     CatalogFile,
     CityFile,
+    FreeFile,
     HeritageSearch,
     Layer,
     LinkedFile,
@@ -114,6 +115,14 @@ def from_link(cl: httpx2.Client, wanted: LinkedFile) -> Download:
     return Download(fetch(cl, "GET", urljoin(wanted.page, newest[0])), changed)
 
 
+def from_free_file(cl: httpx2.Client, wanted: FreeFile) -> Download:
+    page = fetch(cl, "GET", wanted.page).decode()
+    link = rf'href="{re.escape(wanted.file)}"(?:(?!href="LOD).)*publicdomain/zero/1\.0/'
+    if not re.search(link, page, re.DOTALL):
+        raise UpdateError(f"{wanted.page} no longer puts the file under CC0")
+    return Download(fetch(cl, "GET", urljoin(wanted.page, wanted.file)), None)
+
+
 def from_layer(cl: httpx2.Client, wanted: Layer) -> Download:
     """The license is a sentence in the terms or the description of the item."""
     service = quote(wanted.service, safe=":/")
@@ -159,6 +168,8 @@ def get(cl: httpx2.Client, wanted: Origin) -> Download:
         return from_layer(cl, wanted)
     if isinstance(wanted, HeritageSearch):
         return from_heritage(cl, wanted)
+    if isinstance(wanted, FreeFile):
+        return from_free_file(cl, wanted)
     assert isinstance(wanted, Query)
     return Download(fetch(cl, "POST", wanted.url, {wanted.field: wanted.text}), None)
 

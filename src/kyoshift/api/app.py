@@ -10,16 +10,20 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
+from kyoshift.adapters.calendar_files import load_holidays, load_seasons
 from kyoshift.adapters.kyoto_toilets import load_snapshot
 from kyoshift.adapters.live_feeds import LiveFiles
-from kyoshift.adapters.place_files import load_blocks, load_places
+from kyoshift.adapters.place_files import NEVER_LINKED, load_blocks, load_places
 from kyoshift.adapters.place_sources import toilets
+from kyoshift.api.along import build_along_router
 from kyoshift.api.guard import Guard
 from kyoshift.api.history import build_history_router
 from kyoshift.api.places import build_place_router
 from kyoshift.api.routes import build_router
+from kyoshift.api.seasons import build_season_router
 from kyoshift.api.web import add_web
 from kyoshift.domain.heian import BlockSnapshot
+from kyoshift.domain.links import Links
 from kyoshift.domain.models import FacilitySnapshot
 from kyoshift.domain.places import PlaceIndex, PlaceSnapshot
 from kyoshift.settings import Settings
@@ -60,6 +64,9 @@ def create_app(
     others = places if places is not None else load_places()
     plan = blocks if blocks is not None else load_blocks()
     index = PlaceIndex([toilets(facilities), *others])
+    links = Links(index, NEVER_LINKED)
+    holidays, seasons = load_holidays(), load_seasons()
+    beside = [plan.source, seasons.source, holidays.source]
 
     app = FastAPI(
         title="KyoShift API",
@@ -67,10 +74,20 @@ def create_app(
         openapi_url="/openapi.json" if config.api_docs else None,
     )
     app.add_middleware(Guard, limited=config.rate_limits)
-    app.include_router(build_router(facilities, timetable, today, index, plan.source))
+    app.include_router(build_router(facilities, timetable, today, index, beside))
     app.include_router(
-        build_place_router(index, LiveFiles(config.live_dir), timetable, today, now)
+        build_place_router(
+            index,
+            LiveFiles(config.live_dir),
+            timetable,
+            today,
+            now,
+            links,
+            holidays,
+        )
     )
+    app.include_router(build_along_router(index, holidays))
+    app.include_router(build_season_router(seasons))
     app.include_router(build_history_router(index, plan))
 
     @app.exception_handler(RequestValidationError)

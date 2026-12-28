@@ -1,0 +1,3344 @@
+{
+    "source": {
+        "id": "kamogawa-cherry-trees",
+        "title": "京都鴨川の桜マップデータ",
+        "publisher": "林正洋",
+        "url": "https://sakura.mirko.jp/",
+        "license_name": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "retrieved_at": "2026-12-28T12:12:18Z",
+        "attribution": "京都鴨川の桜マップ（林正洋）",
+        "changes": "必要な項目を抜き出し、共通の形式に変換しています。",
+        "notices": [
+            "2022年3月に調べた、四条から出町柳までの鴨川沿いの302本です。",
+            "お花見に向くかどうかは作成者の評価です。"
+        ]
+    },
+    "original_sha256": [
+        "0d8487ca27b9174734c16c69e03851e57dc1dc552e1efa4ab7901ad18110487c"
+    ],
+    "places": [
+        {
+            "id": "kamogawa-cherry-trees:skr00001",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.004773972222,
+                "longitude": 135.772105
+            },
+            "note": "枝垂れタイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00002",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.004607972222,
+                "longitude": 135.772000972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00003",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.004955972222,
+                "longitude": 135.771919972222
+            },
+            "note": "枝垂れタイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00004",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.005034972222,
+                "longitude": 135.771936
+            },
+            "note": "枝垂れタイプ、大きさ：やや小さめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00005",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.005088972222,
+                "longitude": 135.77197
+            },
+            "note": "枝垂れタイプ、大きさ：やや大きめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00006",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.005128972222,
+                "longitude": 135.77197
+            },
+            "note": "枝垂れタイプ、大きさ：やや小さめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00007",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.005169972222,
+                "longitude": 135.771961
+            },
+            "note": "枝垂れタイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00008",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.005173972222,
+                "longitude": 135.771962972222
+            },
+            "note": "枝垂れタイプ、大きさ：やや大きめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00009",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.005243972222,
+                "longitude": 135.772017
+            },
+            "note": "枝垂れタイプ、大きさ：やや小さめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00010",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.005321972222,
+                "longitude": 135.772007972222
+            },
+            "note": "普通タイプ、大きさ：小さい、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00011",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.005352,
+                "longitude": 135.772009972222
+            },
+            "note": "枝垂れタイプ、大きさ：やや小さめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00012",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.00538,
+                "longitude": 135.772020972222
+            },
+            "note": "枝垂れタイプ、大きさ：やや小さめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00013",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.005426972222,
+                "longitude": 135.772011972222
+            },
+            "note": "枝垂れタイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00014",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.005805972222,
+                "longitude": 135.772030972222
+            },
+            "note": "普通タイプ、大きさ：大きい、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00015",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.005921,
+                "longitude": 135.772044972222
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00016",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.005997972222,
+                "longitude": 135.772051
+            },
+            "note": "普通タイプ、大きさ：小さい、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00017",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.006394,
+                "longitude": 135.772100972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00018",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.006481,
+                "longitude": 135.772112972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00019",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.006605,
+                "longitude": 135.772102972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00020",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.006698972222,
+                "longitude": 135.772089972222
+            },
+            "note": "普通タイプ、大きさ：大きい、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00021",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.006942972222,
+                "longitude": 135.772112972222
+            },
+            "note": "枝垂れタイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00022",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.006993972222,
+                "longitude": 135.772124972222
+            },
+            "note": "枝垂れタイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00023",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.007064972222,
+                "longitude": 135.772107
+            },
+            "note": "枝垂れタイプ、大きさ：やや大きめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00024",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.007196,
+                "longitude": 135.772104
+            },
+            "note": "枝垂れタイプ、大きさ：やや大きめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00025",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.007224,
+                "longitude": 135.772100972222
+            },
+            "note": "枝垂れタイプ、大きさ：大きい、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00026",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.007375,
+                "longitude": 135.772107
+            },
+            "note": "枝垂れタイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00027",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.007393,
+                "longitude": 135.772109
+            },
+            "note": "枝垂れタイプ、大きさ：やや大きめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00028",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.0075,
+                "longitude": 135.772102972222
+            },
+            "note": "枝垂れタイプ、大きさ：大きい、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00029",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.007531972222,
+                "longitude": 135.772099972222
+            },
+            "note": "枝垂れタイプ、大きさ：やや小さめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00030",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.007579972222,
+                "longitude": 135.772099972222
+            },
+            "note": "枝垂れタイプ、大きさ：やや小さめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00031",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.00786,
+                "longitude": 135.772098972222
+            },
+            "note": "枝垂れタイプ、大きさ：大きい、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00032",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.007933,
+                "longitude": 135.772205
+            },
+            "note": "枝垂れタイプ、大きさ：やや小さめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00033",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.007964972222,
+                "longitude": 135.772195
+            },
+            "note": "枝垂れタイプ、大きさ：やや大きめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00034",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.008017972222,
+                "longitude": 135.772206
+            },
+            "note": "枝垂れタイプ、大きさ：やや小さめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00035",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.008079972222,
+                "longitude": 135.772191972222
+            },
+            "note": "枝垂れタイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00036",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.008136972222,
+                "longitude": 135.772172
+            },
+            "note": "枝垂れタイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00037",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.008197,
+                "longitude": 135.772165
+            },
+            "note": "枝垂れタイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00038",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.008259,
+                "longitude": 135.772167972222
+            },
+            "note": "枝垂れタイプ、大きさ：やや大きめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00039",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.008375,
+                "longitude": 135.772152
+            },
+            "note": "枝垂れタイプ、大きさ：やや大きめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00040",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.009359,
+                "longitude": 135.772093
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00041",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.009421,
+                "longitude": 135.772085
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00042",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.009856972222,
+                "longitude": 135.772083
+            },
+            "note": "普通タイプ、大きさ：大きい、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00043",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.010224,
+                "longitude": 135.772039
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00044",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.011494972222,
+                "longitude": 135.772071
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00045",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.011758972222,
+                "longitude": 135.772147972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00046",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.011764972222,
+                "longitude": 135.77214
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00047",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.011808972222,
+                "longitude": 135.772117
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00048",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.012366,
+                "longitude": 135.772034972222
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00049",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.012791972222,
+                "longitude": 135.772078972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00050",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.012838972222,
+                "longitude": 135.772085
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00051",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.012883,
+                "longitude": 135.772091972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00052",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.012906,
+                "longitude": 135.772096
+            },
+            "note": "普通タイプ、大きさ：大きい、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00053",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.01297,
+                "longitude": 135.772082
+            },
+            "note": "普通タイプ、大きさ：大きい、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00054",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.013033,
+                "longitude": 135.77206
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00055",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.013413972222,
+                "longitude": 135.77204
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00056",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.013466972222,
+                "longitude": 135.772054972222
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00057",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.013540972222,
+                "longitude": 135.772073
+            },
+            "note": "普通タイプ、大きさ：大きい、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00058",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.013604972222,
+                "longitude": 135.772089972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00059",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.013671972222,
+                "longitude": 135.772075972222
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00060",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.013789,
+                "longitude": 135.772041
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00061",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.013907,
+                "longitude": 135.772048
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00062",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.014009,
+                "longitude": 135.772056972222
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00063",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.014059,
+                "longitude": 135.772057972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00064",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.014105972222,
+                "longitude": 135.772064
+            },
+            "note": "普通タイプ、大きさ：大きい、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00065",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.014147,
+                "longitude": 135.772074
+            },
+            "note": "普通タイプ、大きさ：大きい、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00066",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.014204972222,
+                "longitude": 135.77207
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00067",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.014262972222,
+                "longitude": 135.772054972222
+            },
+            "note": "普通タイプ、大きさ：大きい、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00068",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.014315,
+                "longitude": 135.772048
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00069",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.014358,
+                "longitude": 135.772052
+            },
+            "note": "普通タイプ、大きさ：大きい、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00070",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.014504,
+                "longitude": 135.77205
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00071",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.014557,
+                "longitude": 135.772051
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00072",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.014595972222,
+                "longitude": 135.77205
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00073",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.014640972222,
+                "longitude": 135.772056972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00074",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.014701972222,
+                "longitude": 135.772041972222
+            },
+            "note": "普通タイプ、大きさ：大きい、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00075",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.014789,
+                "longitude": 135.772046972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00076",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.014803,
+                "longitude": 135.772059
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00077",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.014833,
+                "longitude": 135.772053972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00078",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.014896972222,
+                "longitude": 135.772044972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00079",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.01498,
+                "longitude": 135.772052
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00080",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.015056,
+                "longitude": 135.772051
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00081",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.015270972222,
+                "longitude": 135.772036
+            },
+            "note": "普通タイプ、大きさ：大きい、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00082",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.015355972222,
+                "longitude": 135.772030972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00083",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.015799,
+                "longitude": 135.772011972222
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00084",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.015895972222,
+                "longitude": 135.772014
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00085",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.016108,
+                "longitude": 135.771991
+            },
+            "note": "普通タイプ、大きさ：大きい、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00086",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.016312972222,
+                "longitude": 135.771987972222
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00087",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.016582972222,
+                "longitude": 135.772005
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00088",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.016655972222,
+                "longitude": 135.772001972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00089",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.016677,
+                "longitude": 135.771996
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00090",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.016719,
+                "longitude": 135.771993
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00091",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.016764972222,
+                "longitude": 135.772003
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00092",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.016809,
+                "longitude": 135.772016
+            },
+            "note": "普通タイプ、大きさ：大きい、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00093",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.016868972222,
+                "longitude": 135.772019972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00094",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.017077,
+                "longitude": 135.771985
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00095",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.017921972222,
+                "longitude": 135.771940972222
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00096",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.017977,
+                "longitude": 135.771951972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00097",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.018031972222,
+                "longitude": 135.771964972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00098",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.018070972222,
+                "longitude": 135.771974972222
+            },
+            "note": "普通タイプ、大きさ：小さい、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00099",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.018231972222,
+                "longitude": 135.771951
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00100",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.018304,
+                "longitude": 135.771952972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00101",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.018369972222,
+                "longitude": 135.771962
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00102",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.018393,
+                "longitude": 135.771969
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00103",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.018428972222,
+                "longitude": 135.771967972222
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00104",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.018498,
+                "longitude": 135.771962
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00105",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.018557972222,
+                "longitude": 135.771952972222
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00106",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.018608972222,
+                "longitude": 135.771952972222
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00107",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.018684972222,
+                "longitude": 135.771956972222
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00108",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.018728,
+                "longitude": 135.771954972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00109",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.018839972222,
+                "longitude": 135.771954972222
+            },
+            "note": "普通タイプ、大きさ：大きい、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00110",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.018884972222,
+                "longitude": 135.771952972222
+            },
+            "note": "普通タイプ、大きさ：大きい、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00111",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.018937972222,
+                "longitude": 135.771956972222
+            },
+            "note": "普通タイプ、大きさ：小さい、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00112",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.019004,
+                "longitude": 135.771953972222
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00113",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.019066,
+                "longitude": 135.771940972222
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00114",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.019151972222,
+                "longitude": 135.771927
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00115",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.019201,
+                "longitude": 135.771930972222
+            },
+            "note": "普通タイプ、大きさ：小さい、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00116",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.01924,
+                "longitude": 135.771938
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00117",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.019264972222,
+                "longitude": 135.771937
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00118",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.019322972222,
+                "longitude": 135.771935
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00119",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.019427972222,
+                "longitude": 135.771943972222
+            },
+            "note": "普通タイプ、大きさ：小さい、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00120",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.019475972222,
+                "longitude": 135.77194
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00121",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.019559,
+                "longitude": 135.771947
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00122",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.0197,
+                "longitude": 135.771963972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00123",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.019745972222,
+                "longitude": 135.771982
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00124",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.019812972222,
+                "longitude": 135.771965972222
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00125",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.019852972222,
+                "longitude": 135.771963972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00126",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.019942,
+                "longitude": 135.771959
+            },
+            "note": "普通タイプ、大きさ：大きい、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00127",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.020068,
+                "longitude": 135.771956972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00128",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.020128972222,
+                "longitude": 135.771959
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00129",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.02042,
+                "longitude": 135.771940972222
+            },
+            "note": "普通タイプ、大きさ：大きい、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00130",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.020752,
+                "longitude": 135.771947
+            },
+            "note": "普通タイプ、大きさ：大きい、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00131",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.020788,
+                "longitude": 135.771952972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00132",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.021067972222,
+                "longitude": 135.771961
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00133",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.021115972222,
+                "longitude": 135.771988972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00134",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.021169,
+                "longitude": 135.771998972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00135",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.021217972222,
+                "longitude": 135.771996972222
+            },
+            "note": "普通タイプ、大きさ：大きい、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00136",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.021251972222,
+                "longitude": 135.771981
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00137",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.021286,
+                "longitude": 135.771925
+            },
+            "note": "普通タイプ、大きさ：大きい、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00138",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.021597972222,
+                "longitude": 135.771949
+            },
+            "note": "普通タイプ、大きさ：小さい、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00139",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.021605,
+                "longitude": 135.771987972222
+            },
+            "note": "普通タイプ、大きさ：大きい、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00140",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.021627,
+                "longitude": 135.771977972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00141",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.021655,
+                "longitude": 135.771994
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00142",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.021709972222,
+                "longitude": 135.772000972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00143",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.021762972222,
+                "longitude": 135.771992
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00144",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.022008972222,
+                "longitude": 135.771943972222
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00145",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.022053972222,
+                "longitude": 135.771964972222
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00146",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.022139,
+                "longitude": 135.771962
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00147",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.022145,
+                "longitude": 135.77196
+            },
+            "note": "普通タイプ、大きさ：小さい、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00148",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.022191972222,
+                "longitude": 135.771971
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00149",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.022210972222,
+                "longitude": 135.771982
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00150",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.022337972222,
+                "longitude": 135.771943972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00151",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.022390972222,
+                "longitude": 135.771964972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00152",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.02246,
+                "longitude": 135.771966972222
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00153",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.022514972222,
+                "longitude": 135.771975972222
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00154",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.022565972222,
+                "longitude": 135.771986972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00155",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.022657972222,
+                "longitude": 135.771976972222
+            },
+            "note": "普通タイプ、大きさ：大きい、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00156",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.022711972222,
+                "longitude": 135.771987972222
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00157",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.022747972222,
+                "longitude": 135.771984
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00158",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.022922,
+                "longitude": 135.771984
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00159",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.022953972222,
+                "longitude": 135.771993
+            },
+            "note": "普通タイプ、大きさ：大きい、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00160",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.022967972222,
+                "longitude": 135.772003
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00161",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.023091972222,
+                "longitude": 135.771966972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00162",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.023139,
+                "longitude": 135.771976972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00163",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.023257,
+                "longitude": 135.772030972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00164",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.023426,
+                "longitude": 135.772018
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00165",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.023480972222,
+                "longitude": 135.772009972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00166",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.023660972222,
+                "longitude": 135.771988972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00167",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.023708972222,
+                "longitude": 135.77198
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00168",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.023777,
+                "longitude": 135.772001972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00169",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.023823972222,
+                "longitude": 135.772021972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00170",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.024107972222,
+                "longitude": 135.772049
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00171",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.024174972222,
+                "longitude": 135.772048
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00172",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.024321972222,
+                "longitude": 135.772044972222
+            },
+            "note": "普通タイプ、大きさ：小さい、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00173",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.024355972222,
+                "longitude": 135.77206
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00174",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.024393,
+                "longitude": 135.77206
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00175",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.024453972222,
+                "longitude": 135.772068972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00176",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.02449,
+                "longitude": 135.772066972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00177",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.024552972222,
+                "longitude": 135.772064972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00178",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.024745,
+                "longitude": 135.772086
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00179",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.024855972222,
+                "longitude": 135.772066972222
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00180",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.024903972222,
+                "longitude": 135.772064972222
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00181",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.025036972222,
+                "longitude": 135.772064
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00182",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.025073972222,
+                "longitude": 135.772064972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00183",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.025117972222,
+                "longitude": 135.772079972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00184",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.02519,
+                "longitude": 135.772073
+            },
+            "note": "普通タイプ、大きさ：小さい、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00185",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.025244972222,
+                "longitude": 135.772073
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00186",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.025393,
+                "longitude": 135.772064972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00187",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.025444972222,
+                "longitude": 135.77207
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00188",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.025497,
+                "longitude": 135.772091972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00189",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.025516,
+                "longitude": 135.772086972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00190",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.025539,
+                "longitude": 135.772084
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00191",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.025578,
+                "longitude": 135.772085
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00192",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.02562,
+                "longitude": 135.772079972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00193",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.025669,
+                "longitude": 135.772097
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00194",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.025717972222,
+                "longitude": 135.772106
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00195",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.025750972222,
+                "longitude": 135.772119
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00196",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.025807972222,
+                "longitude": 135.772099972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00197",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.025992,
+                "longitude": 135.772048
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00198",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.026043,
+                "longitude": 135.772046972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00199",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.026111972222,
+                "longitude": 135.772067972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00200",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.026150972222,
+                "longitude": 135.772089972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00201",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.026190972222,
+                "longitude": 135.772098972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00202",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.026257,
+                "longitude": 135.772091972222
+            },
+            "note": "普通タイプ、大きさ：小さい、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00203",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.026294972222,
+                "longitude": 135.772084
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00204",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.026338,
+                "longitude": 135.772100972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00205",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.026386,
+                "longitude": 135.772111972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00206",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.026409972222,
+                "longitude": 135.77214
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00207",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.026456,
+                "longitude": 135.772168972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00208",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.026491972222,
+                "longitude": 135.772165972222
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00209",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.026542972222,
+                "longitude": 135.772186
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00210",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.026667,
+                "longitude": 135.772102972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00211",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.026780972222,
+                "longitude": 135.772117
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00212",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.026781972222,
+                "longitude": 135.772149
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00213",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.026873,
+                "longitude": 135.772131
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00214",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.026865,
+                "longitude": 135.772168972222
+            },
+            "note": "普通タイプ、大きさ：小さい、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00215",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.027062972222,
+                "longitude": 135.77216
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00216",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.027110972222,
+                "longitude": 135.772145972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00217",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.027163,
+                "longitude": 135.772170972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00218",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.027194972222,
+                "longitude": 135.772172
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00219",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.027406972222,
+                "longitude": 135.772161
+            },
+            "note": "普通タイプ、大きさ：大きい、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00220",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.027600972222,
+                "longitude": 135.772179972222
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00221",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.027650972222,
+                "longitude": 135.772176
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00222",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.027768972222,
+                "longitude": 135.772158972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00223",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.027881972222,
+                "longitude": 135.772154
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00224",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.027985972222,
+                "longitude": 135.772165972222
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00225",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.028064,
+                "longitude": 135.772166972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00226",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.028114972222,
+                "longitude": 135.772185
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00227",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.02817,
+                "longitude": 135.772203972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00228",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.028218972222,
+                "longitude": 135.772218
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00229",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.028252972222,
+                "longitude": 135.772218
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00230",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.028329972222,
+                "longitude": 135.772208
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00231",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.028396972222,
+                "longitude": 135.772215972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00232",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.028561,
+                "longitude": 135.772211972222
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00233",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.028637,
+                "longitude": 135.772215972222
+            },
+            "note": "普通タイプ、大きさ：大きい、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00234",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.029142,
+                "longitude": 135.772257972222
+            },
+            "note": "普通タイプ、大きさ：大きい、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00235",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.029099,
+                "longitude": 135.772268972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00236",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.029336,
+                "longitude": 135.772256972222
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00237",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.029361972222,
+                "longitude": 135.772268972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00238",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.029443,
+                "longitude": 135.772285
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00239",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.029482,
+                "longitude": 135.772309
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00240",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.029513,
+                "longitude": 135.772321
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00241",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.029542972222,
+                "longitude": 135.772323
+            },
+            "note": "普通タイプ、大きさ：大きい、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00242",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.029583972222,
+                "longitude": 135.772323972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00243",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.029631,
+                "longitude": 135.772329
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00244",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.029684,
+                "longitude": 135.772341
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00245",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.03049,
+                "longitude": 135.771967972222
+            },
+            "note": "普通タイプ、大きさ：大きい、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00246",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.030413,
+                "longitude": 135.771845
+            },
+            "note": "普通タイプ、大きさ：小さい、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00247",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.030332972222,
+                "longitude": 135.771818972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00248",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.029716972222,
+                "longitude": 135.770745
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00249",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.029786972222,
+                "longitude": 135.770724
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00250",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.029831,
+                "longitude": 135.770726972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00251",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.029884,
+                "longitude": 135.770739972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00252",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.030008,
+                "longitude": 135.770740972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00253",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.028841972222,
+                "longitude": 135.771061
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00254",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.028664972222,
+                "longitude": 135.771048
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00255",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.028565972222,
+                "longitude": 135.770939972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00256",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.028514972222,
+                "longitude": 135.770972972222
+            },
+            "note": "普通タイプ、大きさ：大きい、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00257",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.028492972222,
+                "longitude": 135.770927972222
+            },
+            "note": "普通タイプ、大きさ：小さい、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00258",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.028427972222,
+                "longitude": 135.7709
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00259",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.02839,
+                "longitude": 135.770993
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00260",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.028362,
+                "longitude": 135.771008972222
+            },
+            "note": "枝垂れタイプ、大きさ：やや小さめ、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00261",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.028312972222,
+                "longitude": 135.771017
+            },
+            "note": "枝垂れタイプ、大きさ：やや小さめ、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00262",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.028227,
+                "longitude": 135.771046
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00263",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.028174972222,
+                "longitude": 135.771086972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00264",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.028075972222,
+                "longitude": 135.771074972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00265",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.02803,
+                "longitude": 135.771055972222
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00266",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.027991972222,
+                "longitude": 135.771065972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00267",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.027549,
+                "longitude": 135.770847
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00268",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.027486,
+                "longitude": 135.770854
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00269",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.027425972222,
+                "longitude": 135.770864972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00270",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.027369972222,
+                "longitude": 135.770859
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00271",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.027264,
+                "longitude": 135.770859972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00272",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.027196,
+                "longitude": 135.770862972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00273",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.027127972222,
+                "longitude": 135.770856
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00274",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.02711,
+                "longitude": 135.770937
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00275",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.025754972222,
+                "longitude": 135.771123972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00276",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.025157972222,
+                "longitude": 135.770915972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00277",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.024982,
+                "longitude": 135.770920972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00278",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.024417972222,
+                "longitude": 135.770914
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00279",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.021192972222,
+                "longitude": 135.770943972222
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00280",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.021180972222,
+                "longitude": 135.770931972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00281",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.021134,
+                "longitude": 135.770846
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00282",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.021053,
+                "longitude": 135.770840972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00283",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.021067972222,
+                "longitude": 135.770893
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00284",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.021073,
+                "longitude": 135.770897972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：最適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00285",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.021048,
+                "longitude": 135.770904972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00286",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.020907,
+                "longitude": 135.770884972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：不適",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00287",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.020625,
+                "longitude": 135.770920972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00288",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.0206,
+                "longitude": 135.770902
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00289",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.020367972222,
+                "longitude": 135.770913
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00290",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.020324972222,
+                "longitude": 135.770928972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00291",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.020297972222,
+                "longitude": 135.770927972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00292",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.020263972222,
+                "longitude": 135.770931972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00293",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.020201,
+                "longitude": 135.770933
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00294",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.020121,
+                "longitude": 135.770972972222
+            },
+            "note": "普通タイプ、大きさ：やや大きめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00295",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.02008,
+                "longitude": 135.770974972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00296",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.020034,
+                "longitude": 135.770982
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00297",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.019992972222,
+                "longitude": 135.770967
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00298",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.019970972222,
+                "longitude": 135.770952972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00299",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.019952,
+                "longitude": 135.770953972222
+            },
+            "note": "普通タイプ、大きさ：やや小さめ、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00300",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.019927,
+                "longitude": 135.770951972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00301",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.019852,
+                "longitude": 135.77096
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：可",
+            "recorded_on": "2022-03-12"
+        },
+        {
+            "id": "kamogawa-cherry-trees:skr00302",
+            "source_id": "kamogawa-cherry-trees",
+            "category": "cherry_tree",
+            "coordinates": {
+                "latitude": 35.019671,
+                "longitude": 135.771007972222
+            },
+            "note": "普通タイプ、大きさ：普通、お花見：可",
+            "recorded_on": "2022-03-12"
+        }
+    ]
+}
