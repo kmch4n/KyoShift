@@ -15,7 +15,7 @@ One record type for everything with a location. Values are copied from the sourc
 
 | Field | Meaning |
 | --- | --- |
-| `id`, `source_id`, `category` | The ID is `<source_id>:<key>`. The key is the publisher's ID, or a digest of the record when there is none; such an ID changes when the record does. City toilets keep the IDs of `/v1/facilities`. |
+| `id`, `source_id`, `category` | The ID is `<source_id>:<key>`. The key is the publisher's ID, or a digest of the record when there is none; such an ID changes when the record does. City toilets are `kyoto-toilet:<map ID>`. |
 | `name`, `name_reading`, `name_en`, `address`, `coordinates`, `url` | `null` when the source has none. Many benches have no name. |
 | `hours_text`, `closed_text`, `fee_text`, `access_text`, `note`, `description` | The publisher's own words, without mail addresses. Hours that cannot be read, such as damaged spreadsheet values or unexplained day codes, are left out. What can be read of them is in [`schedule`](connected-data.md#published-opening-times). |
 | `features` | Only what the source states, as `true` or `false`. A missing key means unknown, not "no". |
@@ -73,7 +73,7 @@ The CC BY-SA sources are changed only by selecting and converting fields. Their 
 | Endpoint | Contract |
 | --- | --- |
 | `GET /v1/categories` | Each category with its Japanese name, number of records and sources |
-| `GET /v1/places` | Filter by `category` and `feature` (both repeatable), `source`, `q`, and `lat`/`lon` with `radius_m`. `category` values are alternatives; every `feature` must be `true`. Paging, distance and errors as for `/v1/facilities`. |
+| `GET /v1/places` | Filter by `category` and `feature` (both repeatable), `source`, `q`, and `lat`/`lon` with `radius_m`. `category` values are alternatives; every `feature` must be `true`. Paging, distance and errors as in the [data API contract](data-api.md). |
 | `GET /v1/places/{id}` | One place with the records [tied to it](connected-data.md#records-of-the-same-place), or 404 `place_not_found` |
 | `GET /v1/along` | Places [beside a line](connected-data.md#along-a-way), in walking order |
 | `GET /v1/seasons` | [Signs of the seasons](connected-data.md#seasons) observed in Kyoto |
@@ -82,7 +82,7 @@ The CC BY-SA sources are changed only by selecting and converting fields. Their 
 | `GET /v1/history` | The Heian block at `lat`/`lon`, and per history category the total and the nearest few within `radius_m` (300 by default, 2,000 at most) |
 | `GET /v1/around` | Everything near one point in one answer: per category the total and the nearest few, bicycle ports, stops, weather |
 
-Every answer names the sources of all records it counted. Only the records on the page are built, because one client must not slow down the others. `/v1/facilities`, `/v1/stops`, `/v1/journeys` do not change.
+Every answer names the sources of all records it counted. Only the records on the page are built, because one client must not slow down the others. `/v1/stops` and `/v1/journeys` do not change.
 
 An empty category near a point means that no source lists one, not that none exists; `/v1/around` therefore lists such categories with `total: 0` and a notice says so.
 

@@ -76,7 +76,7 @@ def test_holidays_need_their_heading() -> None:
         parse_holidays(b"<html>")
 
 
-@pytest.mark.parametrize(("year", "count"), [(2026, 13), (2207, 15)])
+@pytest.mark.parametrize(("year", "count"), [(2026, 13), (2026, 20), (2207, 15)])
 def test_a_doubtful_last_year_is_refused(year: int, count: int) -> None:
     rows = "".join(f"{year}/1/{n},祝日\n" for n in range(1, count + 1))
     with pytest.raises(UpdateError, match=f"holidays of {year}"):
@@ -87,6 +87,7 @@ def test_a_failed_download_keeps_the_file(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     days = HEADING + "".join(f"2026/1/{n},祝日\n" for n in range(1, 15))
+    days += "2026/11/23,祝日\n"
 
     def answer(request: httpx2.Request) -> httpx2.Response:
         if str(request.url) == HOLIDAYS_URL:
@@ -99,13 +100,13 @@ def test_a_failed_download_keeps_the_file(
     assert "seasons: not updated: HTTP 503" in capsys.readouterr().err
     assert (tmp_path / "seasons.json").read_text() == '{"signs": [1]}'
     saved = json.loads((tmp_path / "holidays.json").read_text())
-    assert saved["days"] == [f"2026-01-{n:02}" for n in range(1, 15)]
+    assert saved["days"] == [f"2026-01-{n:02}" for n in range(1, 15)] + ["2026-11-23"]
     assert (saved["first_year"], saved["last_year"]) == (2026, 2026)
     # Far fewer than before is a mistake of the publisher.
     many = {"days": [f"2027-01-{n:02}" for n in range(1, 29)]}
     (tmp_path / "holidays.json").write_text(json.dumps(many))
     assert update_calendar.main(["--output", str(tmp_path)], transport) == 1
-    assert "only 14 of 28" in capsys.readouterr().err
+    assert "only 15 of 28" in capsys.readouterr().err
 
 
 def test_the_packaged_records() -> None:

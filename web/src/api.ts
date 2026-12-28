@@ -8,12 +8,15 @@ export interface StopGroup {
     platforms: { id: string; label: string | null }[];
 }
 
-export interface Facility {
+export interface Toilet {
     id: string;
     name: string;
-    opening_hours_text: string | null;
-    equipment: Record<"baby_support" | "ostomate" | "wheelchair", boolean | null>;
-    distance_m: number | null;
+    hours_text: string | null;
+    /** What is not listed is unknown. */
+    features: Partial<
+        Record<"baby_support" | "ostomate" | "wheelchair_toilet", boolean>
+    >;
+    distance_m: number;
 }
 
 export interface Platform {
@@ -76,10 +79,9 @@ export interface Source {
         valid_to: string | null;
         usable_until: string | null;
     } | null;
-    integration: string;
 }
 
-export type PlaceInput = { stop_group_id: string } | { facility_id: string };
+export type PlaceInput = { stop_group_id: string } | { place_id: string };
 
 export interface JourneyRequest {
     origin: PlaceInput;
@@ -141,15 +143,16 @@ export async function findStops(q: string, signal: AbortSignal): Promise<StopGro
 export async function toiletsNear(
     stop: StopGroup,
     signal: AbortSignal,
-): Promise<Facility[]> {
+): Promise<Toilet[]> {
     const query = new URLSearchParams({
+        category: "toilet",
+        source: "kyoto-city-toilets",
         lat: String(stop.coordinates.latitude),
         lon: String(stop.coordinates.longitude),
         radius_m: "1000",
         limit: "20",
     });
-    return (await call<{ data: Facility[] }>(`/v1/facilities?${query}`, { signal }))
-        .data;
+    return (await call<{ data: Toilet[] }>(`/v1/places?${query}`, { signal })).data;
 }
 
 export function findJourneys(

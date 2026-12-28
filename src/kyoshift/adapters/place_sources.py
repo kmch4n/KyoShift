@@ -869,7 +869,7 @@ SOURCES: tuple[PlaceSource, ...] = (
 
 
 def toilets(snapshot: FacilitySnapshot) -> PlaceSnapshot:
-    """The city's toilets as places, under the IDs of the facility search."""
+    """The city's toilets as places, under the IDs they have had from the start."""
     places = []
     for facility in snapshot.facilities:
         stated: dict[Feature, bool | None] = {

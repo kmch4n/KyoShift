@@ -18,9 +18,9 @@ KyoShift combines Kyoto transport and other data into a reusable mobility API, t
 | --- | --- |
 | Setup and checks | [README](../../README.md), [pyproject](../../pyproject.toml), [check runner](../../scripts/check.py); Python 3.14.4, uv 0.9.26, locked dependencies. Ruff, strict mypy with Pydantic plugin, pytest. |
 | HTTP construction | [Application factory](../../src/kyoshift/api/app.py), [routes](../../src/kyoshift/api/routes.py). No upstream requests or source downloads at startup. |
-| Data/domain | [Models](../../src/kyoshift/domain/models.py), [facility search](../../src/kyoshift/domain/facilities.py); source provenance, tri-state equipment, explicit unknown availability. |
+| Data/domain | [Models](../../src/kyoshift/domain/models.py), facility search (since replaced by the [place search](../../src/kyoshift/domain/places.py)); source provenance, tri-state equipment, explicit unknown availability. |
 | Public facilities | 136 real Kyoto City toilet records, CC BY 4.0, source updated 2026-09-04. Importer and licensed snapshot are packaged with the application. |
-| Endpoints | `/health`, `/v1/sources`, `/v1/facilities`, `/v1/stops`, `/docs`, `/openapi.json`. Detailed parameters/errors: [data API contract](../specs/data-api.md). |
+| Endpoints | `/health`, `/v1/sources`, `/v1/facilities` (removed on 2026-12-28), `/v1/stops`, `/docs`, `/openapi.json`. Detailed parameters/errors: [data API contract](../specs/data-api.md). |
 | Transit | KCB stop-name adapter only. Dedicated upstream key required; missing key returns 503. Mock tests passed; protected live stop search has not been exercised. |
 | Verification evidence | 60 tests passed; clean checkout without `.env`/`.run` passed; wheel included all records; loopback smoke passed. Code/data audits independently completed; timestamp and boolean-coordinate findings fixed/reviewed. [PR CI](https://github.com/kmch4n/KyoShift/actions/runs/51007808089) and [merged-main CI](https://github.com/kmch4n/KyoShift/actions/runs/51007992874) succeeded. |
 

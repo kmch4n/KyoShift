@@ -55,8 +55,8 @@ def problems(site: str) -> list[str]:
     if forecast != "current":
         found.append(f"live data: {forecast}")
     status, _ = ask(f"{site}/openapi.json")
-    if status != 404:
-        found.append(f"documentation is not off: {status}")
+    if status not in (401, 404):  # Behind a key, or off.
+        found.append(f"documentation is open: {status}")
     status, _ = ask(f"{site}/v1/sources", headers={"Origin": "https://other.example"})
     if status != 403:
         found.append(f"another site is not refused: {status}")

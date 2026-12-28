@@ -29,7 +29,7 @@ Identifier = Annotated[str, StringConstraints(min_length=1, max_length=200)]
 
 class PlaceInput(Record):
     stop_group_id: Identifier | None = None
-    facility_id: Identifier | None = None
+    place_id: Identifier | None = None
     lat: Annotated[float, Field(ge=-90, le=90, strict=True)] | None = None
     lon: Annotated[float, Field(ge=-180, le=180, strict=True)] | None = None
 
@@ -37,9 +37,9 @@ class PlaceInput(Record):
     def exactly_one(self) -> Self:
         if (self.lat is None) != (self.lon is None):
             raise ValueError("lat and lon must be given together")
-        given = (self.stop_group_id, self.facility_id, self.lat)
+        given = (self.stop_group_id, self.place_id, self.lat)
         if sum(value is not None for value in given) != 1:
-            raise ValueError("give one of stop_group_id, facility_id, or lat and lon")
+            raise ValueError("give one of stop_group_id, place_id, or lat and lon")
         return self
 
 

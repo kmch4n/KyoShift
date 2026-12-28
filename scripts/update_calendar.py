@@ -31,7 +31,8 @@ def holidays(raw: bytes, now: datetime) -> Holidays:
     days = parse_holidays(raw)
     last = max(days).year
     # A list that ends early would make closed places look open.
-    if last > now.year + 1 or sum(day.year == last for day in days) < FEWEST:
+    listed = [day for day in days if day.year == last]
+    if last > now.year + 1 or len(listed) < FEWEST or max(listed).month < 11:
         raise UpdateError(f"the holidays of {last} cannot be right")
     return Holidays(
         source=HOLIDAYS.model_copy(update={"retrieved_at": now}),

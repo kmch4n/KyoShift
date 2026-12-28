@@ -16,6 +16,7 @@ from kyoshift.adapters.live_feeds import LiveFiles
 from kyoshift.adapters.place_files import NEVER_LINKED, load_blocks, load_places
 from kyoshift.adapters.place_sources import toilets
 from kyoshift.api.along import build_along_router
+from kyoshift.api.docs import add_docs
 from kyoshift.api.guard import Guard
 from kyoshift.api.history import build_history_router
 from kyoshift.api.places import build_place_router
@@ -71,10 +72,10 @@ def create_app(
     app = FastAPI(
         title="KyoShift API",
         version="0.1.0",
-        openapi_url="/openapi.json" if config.api_docs else None,
+        openapi_url=None,  # Served by add_docs, behind a key.
     )
     app.add_middleware(Guard, limited=config.rate_limits)
-    app.include_router(build_router(facilities, timetable, today, index, beside))
+    app.include_router(build_router(timetable, today, index, beside))
     app.include_router(
         build_place_router(
             index,
@@ -108,6 +109,8 @@ def create_app(
     async def health() -> HealthResponse:
         return HealthResponse()
 
+    if config.api_docs or config.docs_key is not None:
+        add_docs(app, None if config.api_docs else config.docs_key)
     add_web(app, config.web_dir, config.contact)
 
     return app

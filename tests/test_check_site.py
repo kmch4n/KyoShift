@@ -30,8 +30,11 @@ def answers(
     monkeypatch.setattr("sys.argv", ["check_site.py", SITE + "/"])
 
 
-def test_a_working_site_passes(monkeypatch: pytest.MonkeyPatch) -> None:
-    answers(monkeypatch, {})
+@pytest.mark.parametrize("documentation", [401, 404])
+def test_a_working_site_passes(
+    monkeypatch: pytest.MonkeyPatch, documentation: int
+) -> None:
+    answers(monkeypatch, {"/openapi.json": (documentation, "{}")})
     assert check_site.main() == 0
 
 
@@ -82,4 +85,5 @@ def test_proposed_files_agree_with_each_other() -> None:
     assert "\nReadWritePaths=/srv/kyoshift/live\n" in live
     assert "\nIPAddressDeny=any\n" in unit  # Only the other unit goes outside.
     assert "KYOSHIFT_API_DOCS" not in unit
+    assert "KYOSHIFT_DOCS_KEY=" not in unit  # Secrets stay on the host.
     assert "KYOSHIFT_RATE_LIMITS" not in unit

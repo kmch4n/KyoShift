@@ -50,7 +50,6 @@ def _feed_entry(loaded: LoadedFeed, today: date) -> SourceEntry:
 
 
 def source_catalog(
-    toilets: SourceMetadata,
     transit: TransitData,
     today: date,
     places: Iterable[SourceMetadata] = (),
@@ -58,26 +57,17 @@ def source_catalog(
 ) -> SourcesResponse:
     return SourcesResponse(
         data=[
-            SourceEntry(
-                source=toilets,
-                integration="snapshot",
-                limitations=[
-                    "Published snapshot; current opening and availability unknown.",
-                    "Baby support does not establish diaper-changing equipment.",
-                ],
-            ),
             *(_feed_entry(loaded, today) for loaded in transit.feeds),
             *(
                 SourceEntry(
                     source=source,
                     integration="place_snapshot",
                     limitations=[
-                        "Published snapshot; current opening and availability unknown.",
+                        "Published snapshot; what is true now may differ.",
                         "A feature that is not listed is unknown, not absent.",
                     ],
                 )
                 for source in places
-                if source.id != toilets.id
             ),
             *(
                 SourceEntry(

@@ -130,7 +130,7 @@ def test_one_unusable_feed_stops_transit_but_not_the_rest(
     assert unavailable(cl)
     assert "kyoto-city-subway" in caplog.text
     assert cl.get("/health").status_code == 200
-    assert cl.get("/v1/facilities").status_code == 200
+    assert cl.get("/v1/places").status_code == 200
     states = {
         row["source"]["id"]: row["integration"]
         for row in cl.get("/v1/sources").json()["data"]

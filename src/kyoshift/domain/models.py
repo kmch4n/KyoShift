@@ -46,7 +46,6 @@ class SourceEntry(Record):
     source: SourceMetadata
     feed: FeedStatus | None = None
     integration: Literal[
-        "snapshot",
         "place_snapshot",
         "live_file",
         "local_feed",
@@ -80,19 +79,6 @@ class FacilitySnapshot(Record):
     source: SourceMetadata
     original_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
     facilities: list[Facility]
-
-
-class FacilityResult(Facility):
-    distance_m: float | None = None
-
-
-class FacilityResponse(Record):
-    data: list[FacilityResult]
-    total: int
-    offset: int
-    limit: int
-    distance_kind: Literal["straight_line"] | None = None
-    source: SourceMetadata
 
 
 class Platform(Record):

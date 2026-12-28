@@ -88,7 +88,7 @@ def test_sources_list_places_and_live_data_apart_from_the_page(cl: TestClient) -
     entries = cl.get("/v1/sources").json()["data"]
     kinds = {one["source"]["id"]: one["integration"] for one in entries}
     assert kinds["made"] == "place_snapshot"
-    assert kinds["kyoto-city-toilets"] == "snapshot"
+    assert kinds["kyoto-city-toilets"] == "place_snapshot"
     assert {name for name, kind in kinds.items() if kind == "live_file"} == {
         "docomo-bike-share",
         "hello-cycling",

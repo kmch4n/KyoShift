@@ -34,8 +34,8 @@ The unit runs as a temporary account that cannot read home directories, so the a
 
 ## Before anything is public
 
-- API documentation pages off, cross-origin requests refused, request size and rate limits on, and errors without internal detail. See [limits](#limits).
-- The process has read-only access to its files and feeds and holds no token. The token stays on the machine that updates the feeds.
+- API documentation pages off or [behind a key](connected-data.md#description-page), cross-origin requests refused, request size and rate limits on, and errors without internal detail. See [limits](#limits).
+- The process has read-only access to its files and feeds and holds no token of others. The token stays on the machine that updates the feeds.
 - Dependencies checked for known vulnerabilities, and an independent security review.
 - Logs without places, labels or full IP addresses, kept 14 days.
 - A restart brings the service back by itself. An external check reports when the page or the timetable data becomes unavailable, or the forecast is out of date, which also shows a stopped timer within a day. A missing bicycle provider is not reported: the answer itself says `stale`.
@@ -51,7 +51,7 @@ The application applies these itself, so they hold whatever stands in front of i
 | More than 60 other data requests at once, then more than 2 a second | the same |
 | A body over 16 KB | 413 `request_too_large` |
 | A fault in the application | 500 `internal_error`; the log gets the kind and place of the fault, not its message, which may quote the traveller |
-| `/docs`, `/redoc`, `/openapi.json`, unless `KYOSHIFT_API_DOCS` is set | 404 |
+| `/docs`, `/openapi.json` without the right key; they count as data requests | 401 `key_required`, or 404 when no `KYOSHIFT_DOCS_KEY` is set |
 
 An address is an IPv4 address or an IPv6 /64 network, kept in memory only, for the 10,000 most recent. People behind one address, such as a school or a mobile carrier, share an allowance. The page and `/health` are not limited. A few addresses together can still keep the search `busy`; and many wide place searches slow every answer to about a second. The rest of the site stays usable, and a rule at Cloudflare is the next step if it happens. A program that is not a browser can still ask within the limits; that cannot be told apart from the page.
 
@@ -59,7 +59,7 @@ Before each release, `uvx pip-audit` on the exported lock and `pnpm --dir web au
 
 ## Feed updates
 
-The license requires an update within one week of a notice. The catalog is checked twice a week, an update is validated and accepted on the development machine, then copied and the process restarted. Bus and subway data end on 2027-03-31; subway use ends on 2027-03-12, the last contest day.
+The license requires an update within one week of a notice. The catalog is checked twice a week by hand, because its pages give no date a program could read; [other sources](../data-updates.md) are checked automatically. An update is validated and accepted on the development machine, then copied and the process restarted. Bus and subway data end on 2027-03-31; subway use ends on 2027-03-12, the last contest day.
 
 ## After 2027-03-12
 
