@@ -30,15 +30,15 @@ SOON = timedelta(days=30)
 @dataclass(frozen=True)
 class Copy:
     source: SourceMetadata
-    origin: Origin | None = None
+    origins: tuple[Origin, ...] = ()
 
 
 def copies() -> list[Copy]:
-    origins = {one.id: one.files[0] for one in PLACE_SOURCES}
-    origins[HEIAN_BLOCKS.metadata.id] = HEIAN_BLOCKS.files[0]
+    origins = {one.id: one.files for one in PLACE_SOURCES}
+    origins[HEIAN_BLOCKS.metadata.id] = HEIAN_BLOCKS.files
     packaged = [*(one.source for one in load_places()), load_blocks().source]
     return [
-        Copy(load_snapshot().source, TOILET_FILE),
+        Copy(load_snapshot().source, (TOILET_FILE,)),
         *(Copy(source, origins[source.id]) for source in packaged),
         Copy(load_seasons().source),
         Copy(load_holidays().source),
@@ -49,17 +49,20 @@ def outdated(cl: httpx2.Client, copy: Copy, today: date) -> str | None:
     """What to do about one copy, or None when nothing is needed."""
     name = copy.source.id
     try:
-        newest = published_on(cl, copy.origin) if copy.origin else None
+        dates = [published_on(cl, origin) for origin in copy.origins]
     except UpdateError as error:
         return f"{name}: cannot be checked: {error}"
     except Exception as error:  # A published page can be wrong in any way.
         return f"{name}: cannot be checked: {type(error).__name__}"
-    if newest is not None:
-        ours = copy.source.updated_on
-        if ours is None or newest > ours:
-            return f"{name}: the publisher has {newest}, the copy is from {ours}"
-        return None
     taken = copy.source.retrieved_at
+    if dates and dates[0] is not None:
+        # The copy keeps the date of its first file only; others count from the day
+        # they were downloaded.
+        ours = [copy.source.updated_on] + [taken and taken.date()] * len(dates[1:])
+        for newest, had in zip(dates, ours, strict=True):
+            if newest is not None and (had is None or newest > had):
+                return f"{name}: the publisher has {newest}, the copy is from {had}"
+        return None
     if taken is None or today - taken.date() > OLD:
         return f"{name}: the copy is older than {OLD.days} days"
     return None
@@ -73,6 +76,9 @@ def ending(cl: httpx2.Client, site: str, today: date) -> list[str]:
         found = []
         for one in feeds:
             ends = [one["feed"][key] for key in ("valid_to", "usable_until")]
+            if ends[0] is None:
+                found.append(f"{one['source']['id']}: the timetable is not loaded")
+                continue
             last = min(date.fromisoformat(end) for end in ends if end)
             if last - today <= SOON:
                 found.append(f"{one['source']['id']}: the timetable ends on {last}")

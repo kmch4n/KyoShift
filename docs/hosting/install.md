@@ -30,16 +30,16 @@ Only the group may enter the live folder. Its set-group bit gives every new file
 Never copy `.env`: it holds the feed token. Only the address shown to users is taken from it; the service does not start without this file:
 
 ```bash
-grep '^KYOSHIFT_CONTACT=.' .env | sudo tee /srv/kyoshift/site.env
+sudo grep -qs '^KYOSHIFT_CONTACT=.' /srv/kyoshift/site.env || grep '^KYOSHIFT_CONTACT=.' .env | sudo tee -a /srv/kyoshift/site.env
 sudo chmod 600 /srv/kyoshift/site.env
 ```
 
-The first command shows the line it wrote. If it shows nothing, `.env` has no address.
+The first command shows the line it wrote. If it shows nothing, the address is already there, or `.env` has none. Repeating it changes nothing, so the key below survives an update.
 
 The description of the API, `/docs`, needs a key of its own. Without this line the page is off. The key is made once, on the server, and is not shown:
 
 ```bash
-sudo sh -c 'umask 077; grep -q ^KYOSHIFT_DOCS_KEY= /srv/kyoshift/site.env || echo "KYOSHIFT_DOCS_KEY=$(openssl rand -hex 24)" >> /srv/kyoshift/site.env'
+sudo sh -c 'umask 077; grep -q "^KYOSHIFT_DOCS_KEY=." /srv/kyoshift/site.env || { key=$(openssl rand -hex 24) && printf "\nKYOSHIFT_DOCS_KEY=%s\n" "$key" >> /srv/kyoshift/site.env; }'
 ```
 
 To read it: `sudo grep ^KYOSHIFT_DOCS_KEY= /srv/kyoshift/site.env`. The browser asks for a user name, which may be anything, and the key is the password. To change it, delete the line, repeat the command and restart.

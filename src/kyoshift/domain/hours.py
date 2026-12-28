@@ -245,7 +245,7 @@ def read_closing_days(text: str) -> Schedule | None:
     )
 
 
-SHUT = re.compile(r"休[館業園止]|閉[館業園鎖店]")
+SHUT = re.compile(r"休[館業園止]|閉[館業園鎖店]|廃業|改修中|工事中")
 
 
 def read_schedule(

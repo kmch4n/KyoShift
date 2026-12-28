@@ -12,6 +12,7 @@ from kyoshift.adapters.place_sources import CityFile, FreeFile, Origin
 from kyoshift.domain.models import SourceMetadata
 
 TODAY = date(2026, 12, 28)
+NOT_LOADED = {"valid_to": None, "usable_until": "2027-03-12"}
 CITY = CityFile("1", r"list\.csv")
 PAGE = """<a href="https://creativecommons.org/licenses/by/4.0/">
 <form action='/resource/?id=8' method='post'>
@@ -33,7 +34,7 @@ def copy(
         updated_on=updated,
         retrieved_at=taken,
     )
-    return Copy(source, origin)
+    return Copy(source, (origin,) if origin else ())
 
 
 def cl(status: int, text: str) -> httpx2.Client:
@@ -62,6 +63,13 @@ def test_a_source_without_a_date(origin: Origin | None) -> None:
     assert "older than 180 days" in str(outdated(silent, copy(origin), TODAY))
 
 
+def test_a_second_file_counts_from_the_download() -> None:
+    page = cl(200, PAGE)
+    for age, newer in ((142, False), (143, True)):  # 8 and 7 August.
+        both = Copy(copy(CITY, date(2026, 8, 8), age).source, (CITY, CITY))
+        assert (outdated(page, both, TODAY) is not None) == newer
+
+
 def feed(valid_to: str, usable_until: str | None) -> dict[str, object]:
     dates = {"valid_to": valid_to, "usable_until": usable_until}
     return {"source": {"id": "bus"}, "feed": dates}
@@ -73,6 +81,10 @@ def feed(valid_to: str, usable_until: str | None) -> dict[str, object]:
         (feed("2027-01-28", None), []),
         (feed("2027-01-27", None), ["bus: the timetable ends on 2027-01-27"]),
         (feed("2027-03-31", "2027-01-10"), ["bus: the timetable ends on 2027-01-10"]),
+        (
+            {**feed("", "2027-03-12"), "feed": NOT_LOADED},
+            ["bus: the timetable is not loaded"],
+        ),
         ({"source": {"id": "x"}, "feed": None}, ["the site names no timetables"]),
         (feed("soon", None), ["the site cannot be checked: ValueError"]),
     ],

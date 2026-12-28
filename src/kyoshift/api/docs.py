@@ -74,6 +74,8 @@ def limits(parameter: Mapping[str, Any]) -> str:
         words.append(f"{low:g}{above}{high:g}以下")
     elif low is not None:
         words.append(f"{low:g}以上")
+    if "maxLength" in kind:
+        words.append(f"{kind['maxLength']}文字まで")
     if schema.get("default") is not None:
         words.append(f"省略すると{schema['default']:g}")
     return "、".join(words)

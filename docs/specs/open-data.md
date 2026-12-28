@@ -73,7 +73,7 @@ The CC BY-SA sources are changed only by selecting and converting fields. Their 
 | Endpoint | Contract |
 | --- | --- |
 | `GET /v1/categories` | Each category with its Japanese name, number of records and sources |
-| `GET /v1/places` | Filter by `category` and `feature` (both repeatable), `source`, `q`, and `lat`/`lon` with `radius_m`. `category` values are alternatives; every `feature` must be `true`. Paging, distance and errors as for `/v1/facilities`. |
+| `GET /v1/places` | Filter by `category` and `feature` (both repeatable), `source`, `q`, and `lat`/`lon` with `radius_m`. `category` values are alternatives; every `feature` must be `true`. Paging, distance and errors as in the [data API contract](data-api.md). |
 | `GET /v1/places/{id}` | One place with the records [tied to it](connected-data.md#records-of-the-same-place), or 404 `place_not_found` |
 | `GET /v1/along` | Places [beside a line](connected-data.md#along-a-way), in walking order |
 | `GET /v1/seasons` | [Signs of the seasons](connected-data.md#seasons) observed in Kyoto |

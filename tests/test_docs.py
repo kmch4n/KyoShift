@@ -134,7 +134,18 @@ def test_every_example_works(local: TestClient) -> None:
                 # Without timetables, stops cannot be searched.
                 expected = 503 if one.path == "/v1/stops" else 200
                 assert local.get(url).status_code == expected, url
-    JourneyRequest.model_validate_json(JOURNEY_EXAMPLE)
+    wanted = JourneyRequest.model_validate_json(JOURNEY_EXAMPLE).model_dump()
+    visit = wanted["visits"][0]
+    longest = {**visit, "minutes": 240, "label": "x" * 50}
+    JourneyRequest.model_validate({**wanted, "visits": [longest] * 3, "limit": 5})
+    for wrong in (
+        {"limit": 6},
+        {"visits": [longest] * 4},
+        {"visits": [{**visit, "minutes": 241}]},
+        {"visits": [{**visit, "label": "x" * 51}]},
+    ):
+        with pytest.raises(ValidationError):
+            JourneyRequest.model_validate({**wanted, **wrong})
     assert local.get("/v1/places/kyoto-toilet:1").status_code == 200
 
 
@@ -146,6 +157,7 @@ def test_the_page(local: TestClient) -> None:
     assert "<script" not in text and "http" not in text
     for code in CATEGORIES:
         assert f"<code>{code}</code>" in text
+    assert "100文字まで" in text
     assert "0より大きく10000以下" in text and "1以上100以下、省略すると20" in text
     ids = set(re.findall(r'id="([\w-]+)"', text))
     assert set(re.findall(r'href="#([\w-]+)"', text)) <= ids
