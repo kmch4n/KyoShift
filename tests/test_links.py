@@ -120,6 +120,7 @@ def test_packaged_places(packaged: list[Place]) -> None:
         found = links.of(by_id[f"kyoto-pref-sights:000000{number}"])
         relations = Counter(relation for relation, _, _ in found)
         assert relations["same_place"] and relations["part"] >= least
+    assert links.of(by_id["kyoto-pref-sights:0000003714"]) == []  # A district.
     for place in packaged:
         found = links.of(place)
         if place.source_id in NEVER_LINKED:

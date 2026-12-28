@@ -69,6 +69,7 @@ UNDATED: dict[Undated, DateSpan] = {
 # Reading ------------------------------------------------------------------------
 
 LATEST_CLOSE = 6 * 60  # A closing time before the opening is next morning, or wrong.
+LATEST_UNMARKED = 2 * 60  # Without a word such as `翌`.
 TIME = r"(?:(午前|午後|翌)?(\d{1,2})(?::(\d\d)|時(?:(\d{1,2})分)?))"
 # After the last order a visitor is too late as well.
 ENTRY = (
@@ -139,7 +140,11 @@ def read_hours(text: str) -> Schedule | None:
     if opens is None or closes is None or opens >= 24 * 60:
         return None
     if closes <= opens:
-        if closes > LATEST_CLOSE:
+        marked = parts[4] in ("午前", "翌")
+        # `午前9時～5時` and `10時～5時` mean the afternoon, or are mistakes.
+        if closes > (LATEST_CLOSE if marked else LATEST_UNMARKED):
+            return None
+        if closes and parts[0] in ("午前", "午後") and not marked:
             return None
         closes += 24 * 60
     if closes > 24 * 60 + LATEST_CLOSE or closes - opens > 24 * 60:
@@ -240,6 +245,9 @@ def read_closing_days(text: str) -> Schedule | None:
     )
 
 
+SHUT = re.compile(r"休[館業園止]|閉[館業園鎖店]")
+
+
 def read_schedule(
     hours_text: str | None, closed_text: str | None, has_closing_days: bool = True
 ) -> Schedule | None:
@@ -269,9 +277,14 @@ def _weekly_state(closure: WeeklyClosure, day: date, days: Collection[date]) -> 
     if _due(closure, day):
         return "open" if day in days and closure.on_holiday != "closed" else "closed"
     if closure.on_holiday == "next_day":
+        # When the next day is a holiday too, the closing day may move further.
         before = day - timedelta(days=1)
-        if _due(closure, before) and before in days:
-            return "unknown" if day in days else "closed"
+        sure = day not in days
+        while before in days:
+            if _due(closure, before):
+                return "closed" if sure else "unknown"
+            sure = False
+            before -= timedelta(days=1)
     if closure.on_holiday == "next_weekday" and day not in days and day.weekday() < 5:
         before = day - timedelta(days=1)
         while before in days or before.weekday() >= 5:

@@ -18,7 +18,9 @@ OPENING_NOTICE = (
 
 
 def _moment(text: str) -> str:
-    datetime.fromisoformat(text)  # Refuses days and times that do not exist.
+    found = datetime.fromisoformat(text)  # Refuses what does not exist.
+    if not 1900 <= found.year <= 2200:
+        raise ValueError("the year is out of range")
     return text
 
 

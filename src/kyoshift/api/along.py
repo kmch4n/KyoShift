@@ -104,7 +104,10 @@ def build_along_router(index: PlaceIndex, holidays: Holidays) -> APIRouter:
             ],
             opening=opening,
             notices=notices,
-            sources=index.sources_of(match.place for match in found),
+            sources=[
+                *index.sources_of(match.place for match in found),
+                *([holidays.source] if opening else []),
+            ],
         )
 
     return router

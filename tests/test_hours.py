@@ -30,6 +30,9 @@ HOLIDAYS = load_holidays()
         ("11:00～21:30（L.O21:00）", ("11:00", "21:30", False, "21:00")),
         ("5:00〜翌1:00", ("05:00", "01:00", True, None)),
         ("5:00〜00:50", ("05:00", "00:50", True, None)),
+        ("17:00～2:00", ("17:00", "02:00", True, None)),
+        ("17:00～翌6:00", ("17:00", "06:00", True, None)),
+        ("午前9時～0時", ("09:00", "00:00", True, None)),
         ("7時～24時", ("07:00", "00:00", True, None)),
         ("Mo-Su 09:00-16:00", ("09:00", "16:00", False, None)),
         ("24H", ("00:00", "00:00", True, None)),
@@ -64,6 +67,12 @@ def test_times_that_are_read(
         "午後13時～午後5時",
         "9時～17時（入館は18時まで）",
         "9時～17時（夏期は延長あり）",
+        "午前9時～5時",
+        "午前9時～1時",
+        "午後1時～5時",
+        "10時～5時",
+        "17:00～2:01",
+        "17:00～翌6:01",
         "11:30～14:30 17:00～21:00",
         "平日 10時～18時30分日曜日、祝日 11時～18時",
         "終日\n（多機能トイレのみ、午前９時から午後４時３０分まで）",
@@ -204,6 +213,9 @@ def test_after_midnight_the_day_before_counts() -> None:
         ("月曜日（祝日の場合は翌日）", "2027-01-19", "open"),
         ("月曜日（祝日の場合は翌日）", "2027-01-18", "closed"),
         ("月曜日（祝日の場合は翌日）", "2027-05-04", "unknown"),
+        ("月曜日（祝日の場合は翌日）", "2027-05-05", "unknown"),
+        ("月曜日（祝日の場合は翌日）", "2027-05-06", "unknown"),
+        ("月曜日（祝日の場合は翌日）", "2027-05-07", "open"),
         ("月曜日（祝日の場合は翌平日）", "2027-05-04", "open"),
         ("月曜日（祝日の場合は翌平日）", "2027-05-06", "closed"),
         ("月曜日（祝日の場合は翌平日）", "2027-05-07", "open"),
@@ -246,6 +258,8 @@ def test_packaged_places_keep_their_texts_beside_the_schedule() -> None:
     assert len(read) > 1500
     assert all(place.hours_text for place in read)
     assert not any(place.category == "aed" for place in read)
+    shut = [place for place in places if "休館中" in (place.name or "")]
+    assert shut and not any(place.schedule for place in shut)
     vague = ("頃", "不定", "臨時", "HP", "ホームページ")
     texts = [f"{place.hours_text}{place.closed_text}" for place in read]
     assert not any(word in text for word in vague for text in texts)
